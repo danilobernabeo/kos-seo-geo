@@ -1,0 +1,1 @@
+Anteprima completa OSS Lombardia. Apri index.html dopo aver estratto lo ZIP. La mappa usa le posizioni delle residenze della pagina originale, visualizzate con Leaflet/OpenStreetMap: richiede connessione Internet. Non è la mappa Google Maps originale del sito. Nessuna landing provinciale viene collegata. Le disponibilità lavorative non sono verificate.
