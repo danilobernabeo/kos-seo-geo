@@ -49,8 +49,8 @@ della galleria e dei video.
 - **Testata** (TV `newsImage`): `testata.jpg`, dell'agenzia (29/10), **980 × 551 px** come le altre news; originale
   in `foto-sorgenti/Testata/`, fuori da git. `--aggiorna` riallinea anche la TV. La testata è anche l'immagine
   dell'elenco delle news e della condivisione social.
-- **Foto della galleria**: oggi 61 in 5 gruppi: Navigli 15 (7 più 8 da WhatsApp del 29/10, 1200 × 1600), San Luca 7, San Rocco 10 (7 più 3 ingrandimenti scattati
-  lì), San Faustino e PGR Milano 21 (evento unico con gli ospiti delle due strutture insieme, non distinguibili: un
+- **Foto della galleria**: oggi 82 in 5 gruppi: Navigli 27 (7 più 8 da WhatsApp del 29/10, 1200 × 1600, più 12 del laboratorio al MUBA del 18/11, cartella `RSA Navigli 2`), San Luca 7, San Rocco 19 (7 più 3 ingrandimenti scattati
+  lì, più 9 del 18/11, cartella `RSA San Rocco 2`; una con una banda nera in basso già nell'originale, tagliata con `ritagli`), San Faustino e PGR Milano 21 (evento unico con gli ospiti delle due strutture insieme, non distinguibili: un
   gruppo solo, con il link a entrambe le pagine; 3 scatti quasi doppi esclusi in `escluse`), Mirasole 8 (Noverasco di Opera, 5/11:
   foto da telefono senza data di scatto, quindi in ordine di nome; 6 verticali, rotazione EXIF applicata). Ne arriveranno altre.
   Liberatorie presenti. San Luca è a 1200 × 1600: se ci sono gli originali dal telefono, meglio quelli. Testi
@@ -65,7 +65,8 @@ della galleria e dei video.
    mosaico (`mosaico.invito`, oggi «Oltre 50 ospiti, un solo laboratorio», dal testo del 29/10) si cambia a mano. Scatti doppi: nome del file in
    `escluse`. Con un gruppo in più va rimisurato sullo stage il punto (oggi 1024 px, con il titolo del visore nascosto fino a 1279) da cui i pulsanti sostituiscono il menu. Misura del 5/11 («Tutte» + 5 gruppi, carattere del sito): pulsanti 906 px, su una riga da 996 px senza titolo e da circa 1220 con il titolo (in anteprima, con il carattere di ripiego, solo 810 px: la misura vale solo sullo stage). Prima era 992 / 1199, con 5 pulsanti.
 3. Testi alternativi in `foto.json` → `alt`, con il nome del file come chiave (lo script avvisa di quelli mancanti).
-4. `python prepara-foto.py` (serve Pillow). Prepara solo le foto nuove o cambiate (`--forza` le rifà tutte), toglie
+4. `python prepara-foto.py` (serve Pillow). Prepara solo le foto nuove o cambiate (`--forza` le rifà tutte), porta
+   ogni file sotto 194.000 byte (97% del tetto di 200.000, a gradini di qualità come `tetto-peso.php`, dal 29/11), toglie
    quelle che non servono più e riscrive il blocco fra `<!-- galleria:inizio -->` e `<!-- galleria:fine -->` in
    `contenuto.html`. Quel blocco non si modifica a mano.
 5. Commit, archivio e `installa.php --aggiorna` come sotto.
@@ -165,7 +166,9 @@ Ogni immagine pubblicata (tutte le varianti: `-1600.jpg`, `-1600.webp`, `-800.we
 deve pesare **meno di 200 kB decimali, cioè 200.000 byte** (la misura della scheda Rete di Chrome e dell'audit; non
 204.800). Dopo ogni generazione o aggiornamento della galleria:
 
-1. controllare i pesi in `foto/` (ad esempio `find files/assets/news-muba -type f -size +195k`, con margine);
+1. controllare i pesi in `foto/` (ad esempio `find files/assets/news-muba -type f -size +194000c`); dal 29/11
+   `prepara-foto.py` li porta da sé sotto 194.000 byte (il 29/11 ha ricompresso così anche le 59 varianti già nel
+   pacchetto sopra soglia: le foto pubblicate prima del 18/11 erano state preparate con il tetto vecchio di 1024 kB);
 2. se un file supera la soglia, ricomprimerlo nello stesso file, stesse dimensioni, con
    `php scripts/immagini/tetto-peso.php` (obiettivo 97% di 200.000 byte), oppure abbassare la qualità nello script
    della galleria per quella foto;

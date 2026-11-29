@@ -8,7 +8,8 @@
       "luogo": "Milano",
       "slug": "navigli",
       "cartelle": [
-        "RSA Navigli"
+        "RSA Navigli",
+        "RSA Navigli 2"
       ],
       "collegamenti": [
         {
@@ -41,7 +42,8 @@
       "slug": "san-rocco",
       "cartelle": [
         "RSA San Rocco",
-        "Generiche"
+        "Generiche",
+        "RSA San Rocco 2"
       ],
       "collegamenti": [
         {
@@ -165,12 +167,42 @@
     "1793880481185.jpg": "Ospiti e operatrici al lavoro intorno al tavolo del laboratorio",
     "1793880481212.jpg": "Ospiti al tavolo del laboratorio tra riviste, nastri e stelle di cartoncino",
     "1793880481239.jpg": "Un'ospite sorridente con la sua stella rossa",
-    "1793880481310.jpg": "Un'ospite incolla le punte di una stella gialla"
+    "1793880481310.jpg": "Un'ospite incolla le punte di una stella gialla",
+    "XC4A9013.JPG": "Un'ospite in felpa rosa ritaglia una stella di cartoncino giallo",
+    "XC4A9015.JPG": "Un'ospite intreccia le strisce di carta rossa, verde e bianca per la pallina",
+    "XC4A9016.JPG": "Un'operatrice aiuta un'ospite a legare le strisce di carta con il filo rosso",
+    "XC4A9021.JPG": "Mani che chiudono con il filo rosso la pallina di strisce di carta",
+    "XC4A9022.JPG": "Un'ospite infila il filo rosso nelle strisce di carta colorata",
+    "XC4A9023.JPG": "Ospiti e operatrici al lavoro intorno al tavolo del laboratorio",
+    "XC4A9027.JPG": "Un'ospite sorridente mostra la sua stella arancione e gialla",
+    "XC4A9033.JPG": "Un'ospite sorridente mostra la pallina di carta rossa, bianca e verde",
+    "XC4A9037.JPG": "Ospiti e operatrici al tavolo mostrano stelle e palline appena finite",
+    "XC4A9046.JPG": "Un'operatrice e un'ospite ritagliano immagini dalle riviste",
+    "XC4A9055.JPG": "Un'operatrice sorride accanto a un'ospite che compone un collage di ritagli",
+    "XC4A9060.JPG": "Un'ospite con gli occhiali sistema i ritagli di rivista sul foglio",
+    "XC4A9017.JPG": "Un'ospite in maglione rosso piega una stella di cartoncino giallo",
+    "XC4A9019.JPG": "Un'ospite piega una stella di cartoncino",
+    "XC4A9025.JPG": "Un'ospite con il foulard arancione incolla una stella di carta",
+    "XC4A9032.JPG": "Un'ospite in maglione rosso mostra la sua stella gialla",
+    "XC4A9045.JPG": "Ospiti e operatrici al tavolo mostrano le stelle appena fatte",
+    "XC4A9052.JPG": "Un'ospite sorridente mostra una stella di carta appesa al nastro",
+    "XC4A9059.JPG": "Un'ospite strappa i ritagli di rivista per il suo collage",
+    "XC4A9066.JPG": "Ospiti al tavolo piegano le stelle con l'aiuto di un'operatrice",
+    "XC4A9068.JPG": "Un'ospite incolla i ritagli di rivista sul cartoncino"
   },
   "escluse": [
     "XC4A8875.JPG",
     "XC4A8951.JPG",
     "XC4A8990.JPG"
   ],
-  "_nota_escluse": "Scatti quasi identici al precedente (1-3 secondi dopo): restano negli originali, non vanno sul sito. Per rimetterne uno, toglierlo da qui."
+  "_nota_escluse": "Scatti quasi identici al precedente (1-3 secondi dopo): restano negli originali, non vanno sul sito. Per rimetterne uno, toglierlo da qui.",
+  "ritagli": {
+    "XC4A9045.JPG": [
+      0,
+      0,
+      6960,
+      3800
+    ]
+  },
+  "_nota_ritagli": "XC4A9045.JPG ha in basso una banda quasi nera (circa il 18% dell'altezza) già nell'originale: si taglia a 6960 × 3800 (29/11)."
 }

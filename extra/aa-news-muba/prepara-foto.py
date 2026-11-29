@@ -13,6 +13,10 @@ files/assets/news-muba/foto/:
     <slug>-800.webp   lato lungo 800 px: mosaico e smartphone
     <slug>-q.webp     miniatura quadrata 160 px per la striscia del visore
 Rotazione applicata, colori in sRGB, nessun metadato (le originali della fotocamera hanno la posizione GPS).
+Ritagli facoltativi in foto.json → «ritagli» (nome del file: [sinistra, alto, destra, basso] in pixel dell'originale
+già ruotato), per togliere difetti come una banda nera. Ogni file deve pesare meno di 200.000 byte (AA-17, AA 9):
+dopo la generazione, i file sopra 194.000 byte (margine del 3%) si ricomprimono nello stesso file e con le stesse
+misure, a gradini di qualità come scripts/immagini/tetto-peso.php (JPEG 78…46, WebP 74…40).
 Toglie dalla cartella i file che non servono più e riscrive in elementi/contenuto.html il blocco fra
 <!-- galleria:inizio --> e <!-- galleria:fine -->: mosaico e dati del visore.
 """
@@ -27,6 +31,8 @@ URL = '/assets/news-muba/foto/'
 CONTENUTO = DIR / 'elementi' / 'contenuto.html'
 FORZA = '--forza' in sys.argv
 ESTENSIONI = {'.jpg', '.jpeg', '.png', '.webp'}
+RITAGLI = CONF.get('ritagli', {})
+TETTO = 194000   # 97% di 200.000 byte
 ESCLUSE = set(CONF.get('escluse', []))   # scatti quasi identici a un altro: restano in foto-sorgenti, non vanno sul sito
 SRGB = ImageCms.createProfile('sRGB')
 
@@ -56,7 +62,10 @@ def apri(p):
                 im = ImageCms.profileToProfile(im.convert('RGB'), sorg, SRGB, outputMode='RGB')
         except Exception:
             pass
-    return im.convert('RGB')
+    im = im.convert('RGB')
+    if p.name in RITAGLI:
+        im = im.crop(tuple(RITAGLI[p.name]))
+    return im
 
 
 def lato_lungo(im, l):
@@ -113,6 +122,29 @@ for f in foto:
     ImageOps.fit(im, (160, 160), Image.LANCZOS, centering=(0.5, 0.4)).save(OUT / f'{s}-q.webp', 'WEBP', quality=75, method=6)
     f['w'], f['h'], f['w8'] = *g.size, m.size[0]
     print(f'  {p.parent.name}/{p.name} -> {s} ({g.size[0]}x{g.size[1]})')
+
+# ---------- tetto di peso: ogni file sotto 200.000 byte ----------
+GRADINI = {'.jpg': [78, 72, 66, 60, 54, 50, 46], '.webp': [74, 68, 62, 56, 50, 45, 40]}
+for n in sorted(attesi):
+    q = OUT / n
+    if not q.exists() or q.stat().st_size <= TETTO:
+        continue
+    prima = q.stat().st_size
+    with Image.open(q) as orig:
+        im = orig.convert('RGB')
+    for qual in GRADINI[q.suffix]:
+        b = io.BytesIO()
+        if q.suffix == '.jpg':
+            im.save(b, 'JPEG', quality=qual, optimize=True, progressive=True)
+        else:
+            im.save(b, 'WEBP', quality=qual, method=6)
+        if b.tell() <= TETTO:
+            break
+    if b.tell() >= prima:
+        print(f'  ATTENZIONE {n}: nessun gradino lo alleggerisce ({prima} byte)')
+        continue
+    q.write_bytes(b.getvalue())
+    print(f'  tetto {n}: {prima} -> {b.tell()} byte (qualità {qual})' + ('' if b.tell() <= TETTO else '  SOPRA'))
 
 for vecchio in OUT.iterdir():
     if vecchio.name not in attesi:
