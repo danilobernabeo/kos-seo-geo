@@ -143,3 +143,6 @@
 .aa-oss-provincia { margin-bottom: 1rem; }
 .aa-oss-faq h3 { font-size: 1.1rem; }
 .aa-oss-faq p { margin-bottom: 1rem; }
+/* immagini delle card: l'<img> generato dallo snippet immagine ha width/height (proporzioni, niente spostamenti al
+   caricamento); .card-img del tema fissa solo la larghezza al 100%, quindi l'altezza va lasciata libera */
+.aa-oss-sezione img.card-img { height: auto; }
