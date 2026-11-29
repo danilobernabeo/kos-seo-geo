@@ -76,9 +76,12 @@ function bloccoModulo(string $c): ?string
 }
 
 /** Video al clic (elementi/video-facciata.html): nessun iframe YouTube nell'HTML iniziale. */
-$facciata = function (string $embed, string $link, string $titolo, string $sotto) use ($DIR, $h): string {
+$facciata = function (string $embed, string $link, string $titolo, string $sotto, string $poster = '') use ($DIR, $h): string {
+    // anteprima: miniatura del video salvata sul sito (files/assets/img/lavora-con-noi/), mai caricata da YouTube
+    $ha = $poster !== '' && is_file("$DIR/files/" . ltrim($poster, '/'));
     return strtr((string) file_get_contents("$DIR/elementi/video-facciata.html"), ['{{embed}}' => $h($embed), '{{link}}' => $h($link),
-        '{{titolo}}' => $h($titolo), '{{sottotitolo}}' => $h($sotto)]);
+        '{{titolo}}' => $h($titolo), '{{sottotitolo}}' => $h($sotto), '{{classe_poster}}' => $ha ? ' aa-video-con-poster' : '',
+        '{{poster}}' => $ha ? '  [[immagine? &src=`' . $poster . '` &alt=`` &class=`aa-video-poster` &sizes=`(min-width: 992px) 900px, 100vw`]]' : '']);
 };
 
 $genera = function (array $r, string $modulo) use ($facciata, $CONF, $TPL_PAGINA, $h, $DIR, $CSS): string {
@@ -104,7 +107,8 @@ $genera = function (array $r, string $modulo) use ($facciata, $CONF, $TPL_PAGINA
         '{{alias}}' => $r['alias'], '{{prep}}' => $r['prep'], '{{regione}}' => $r['nome'],
         '{{cosa_offriamo}}' => $li($C['cosa_offriamo']), '{{requisiti}}' => $li($C['requisiti']),
         '{{retribuzione}}' => $C['retribuzione'], '{{video_facciata}}' => $facciata('https://www.youtube-nocookie.com/embed/' . $C['video_youtube'] . '?rel=0&autoplay=1',
-            'https://www.youtube.com/watch?v=' . $C['video_youtube'], 'Guarda le testimonianze degli operatori', 'Video su YouTube'), '{{form}}' => trim($modulo),
+            'https://www.youtube.com/watch?v=' . $C['video_youtube'], 'Guarda le testimonianze degli operatori', 'Video su YouTube',
+            '/assets/img/lavora-con-noi/video-testimonianze-oss.jpg'), '{{form}}' => trim($modulo),
         '{{h2_province}}' => $h($r['h2_province']), '{{province}}' => rtrim($prov),
         '{{sigle}}' => implode(',', array_map(fn($p) => $p['sigla'], $r['province'])),
         '{{numeri}}' => rtrim($num), '{{faq}}' => rtrim($faq),
@@ -157,7 +161,8 @@ $lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS, $facciata): arr
     // video KOSplayers al clic al posto del chunk con l'iframe (che con Cookiebot lascia un riquadro vuoto)
     $lista = 'PLzzx4jrDVm0unUkY6k3FoOpeUD8fDFxkM';
     $video = "<div class=\"my-4 my-md-5\">\n" . $facciata("https://www.youtube-nocookie.com/embed/videoseries?list=$lista&rel=0&autoplay=1",
-        "https://www.youtube.com/playlist?list=$lista", 'Guarda i video di KOSplayers', 'La parola ai nostri professionisti · playlist su YouTube') . "\n</div>";
+        "https://www.youtube.com/playlist?list=$lista", 'Guarda i video di KOSplayers', 'La parola ai nostri professionisti · playlist su YouTube',
+        '/assets/img/lavora-con-noi/video-kosplayers.jpg') . "\n</div>";
     if (str_contains($c, '[[$playlist-kosplayers]]')) {
         if (substr_count($c, '[[$playlist-kosplayers]]') !== 1) $err[] = 'video [[$playlist-kosplayers]] più di una volta';
         else { $c = str_replace('[[$playlist-kosplayers]]', "<!-- aa-lavora-con-noi:video:inizio -->\n$video\n<!-- aa-lavora-con-noi:video:fine -->", $c); $log[] = '+ video KOSplayers al clic (al posto del chunk playlist-kosplayers)'; }
