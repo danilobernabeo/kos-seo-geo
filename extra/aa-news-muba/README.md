@@ -167,7 +167,7 @@ deve pesare **meno di 200 kB decimali, cioè 200.000 byte** (la misura della sch
 204.800). Dopo ogni generazione o aggiornamento della galleria:
 
 1. controllare i pesi in `foto/` (ad esempio `find files/assets/news-muba -type f -size +194000c`); dal 29/11
-   `prepara-foto.py` li porta da sé sotto 194.000 byte (il 29/11 ha ricompresso così anche le 59 varianti già nel
+   `prepara-foto.py` li porta da sé sotto 194.000 byte (il 29/11 ha ricompresso così anche le 51 varianti già nel
    pacchetto sopra soglia: le foto pubblicate prima del 18/11 erano state preparate con il tetto vecchio di 1024 kB);
 2. se un file supera la soglia, ricomprimerlo nello stesso file, stesse dimensioni, con
    `php scripts/immagini/tetto-peso.php` (obiettivo 97% di 200.000 byte), oppure abbassare la qualità nello script
