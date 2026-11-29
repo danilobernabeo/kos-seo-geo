@@ -75,7 +75,13 @@ function bloccoModulo(string $c): ?string
     return str_contains($b, 'FormIt') ? $b : null;
 }
 
-$genera = function (array $r, string $modulo) use ($CONF, $TPL_PAGINA, $h, $DIR, $CSS): string {
+/** Video al clic (elementi/video-facciata.html): nessun iframe YouTube nell'HTML iniziale. */
+$facciata = function (string $embed, string $link, string $titolo, string $sotto) use ($DIR, $h): string {
+    return strtr((string) file_get_contents("$DIR/elementi/video-facciata.html"), ['{{embed}}' => $h($embed), '{{link}}' => $h($link),
+        '{{titolo}}' => $h($titolo), '{{sottotitolo}}' => $h($sotto)]);
+};
+
+$genera = function (array $r, string $modulo) use ($facciata, $CONF, $TPL_PAGINA, $h, $DIR, $CSS): string {
     $C = $CONF['comune'];
     $li = fn(array $v) => implode("\n", array_map(fn($x) => "              <li>$x</li>", $v));
     $prov = '';
@@ -97,7 +103,8 @@ $genera = function (array $r, string $modulo) use ($CONF, $TPL_PAGINA, $h, $DIR,
         '{{intro}}' => implode("\n", array_map(fn($p) => '              <p>' . $h($p) . '</p>', $r['intro'])),
         '{{alias}}' => $r['alias'], '{{prep}}' => $r['prep'], '{{regione}}' => $r['nome'],
         '{{cosa_offriamo}}' => $li($C['cosa_offriamo']), '{{requisiti}}' => $li($C['requisiti']),
-        '{{retribuzione}}' => $C['retribuzione'], '{{video}}' => $C['video_youtube'], '{{form}}' => trim($modulo),
+        '{{retribuzione}}' => $C['retribuzione'], '{{video_facciata}}' => $facciata('https://www.youtube-nocookie.com/embed/' . $C['video_youtube'] . '?rel=0&autoplay=1',
+            'https://www.youtube.com/watch?v=' . $C['video_youtube'], 'Guarda le testimonianze degli operatori', 'Video su YouTube'), '{{form}}' => trim($modulo),
         '{{h2_province}}' => $h($r['h2_province']), '{{province}}' => rtrim($prov),
         '{{sigle}}' => implode(',', array_map(fn($p) => $p['sigla'], $r['province'])),
         '{{numeri}}' => rtrim($num), '{{faq}}' => rtrim($faq),
@@ -109,7 +116,7 @@ $genera = function (array $r, string $modulo) use ($CONF, $TPL_PAGINA, $h, $DIR,
  * intestazione dell'informativa non più titolo) e sezione nuova dopo il video KOSplayers, tra due segni. Ripetibile:
  * una sostituzione già fatta si salta, la sezione tra i segni si rigenera. [contenuto, righe di log] o [null, errori].
  */
-$lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS): array {
+$lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS, $facciata): array {
     $L = $CONF['lavora_con_noi'];
     $nl = '\r?\n\s*';
     $regole = [
@@ -123,6 +130,7 @@ $lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS): array {
         ['H2 KOSplayers', '#<h3 class="text-primary mt-5">KOSplayers\. Una squadra di professionisti</h3>#', '<h2 class="h3 text-primary mt-5">KOSplayers. Una squadra di professionisti</h2>', 'KOSplayers. Una squadra di professionisti</h2>'],
         ['informativa non più titolo', '#<h2 class="accordion-header">(' . $nl . '<button[^>]*>' . $nl . ')<h4 class="flex-1 pt-4 pe-5">(Informativa[^<]*)</h4>(.*?</button>' . $nl . ')</h2>#su',
             '<div class="accordion-header">$1<span class="h4 d-block flex-1 pt-4 pe-5">$2</span>$3</div>', '<span class="h4 d-block flex-1 pt-4 pe-5">Informativa'],
+        ['ancora #stage', '#<h2 class="h3 text-primary">Opportunità di stage e tirocini</h2>#u', '<h2 class="h3 text-primary" id="stage" style="scroll-margin-top: 6em;">Opportunità di stage e tirocini</h2>', 'id="stage"'],
     ];
     $log = []; $err = [];
     foreach ($regole as [$nome, $re, $sost, $dopo]) {
@@ -132,6 +140,29 @@ $lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS): array {
         $c = preg_replace($re, $sost, $c, 1);
         $log[] = "~ $nome";
     }
+    // blocchi tra segni: si rigenerano; la prima volta si inseriscono dopo un punto di aggancio
+    $blocco = function (string $nome, string $html, string $dopoRe) use (&$c, &$log, &$err) {
+        $re = '#<!-- aa-lavora-con-noi:' . $nome . ':inizio -->.*?<!-- aa-lavora-con-noi:' . $nome . ':fine -->#s';
+        $b = "<!-- aa-lavora-con-noi:$nome:inizio -->\n$html\n<!-- aa-lavora-con-noi:$nome:fine -->";
+        if (preg_match($re, $c)) { $c = preg_replace_callback($re, fn() => $b, $c, 1); $log[] = "~ $nome rigenerato"; return; }
+        $n = preg_match_all($dopoRe, $c);
+        if ($n !== 1) { $err[] = "$nome: punto di aggancio trovato $n volte, atteso 1"; return; }
+        $c = preg_replace_callback($dopoRe, fn($m) => $m[0] . "\n" . $b, $c, 1);
+        $log[] = "+ $nome";
+    };
+    $blocco('percorsi', "<nav class=\"aa-lcn-percorsi\" aria-label=\"Percorsi rapidi\">\n"
+        . "<a href=\"https://lavoraconnoi.kosgroup.com/jobs.php\" target=\"_blank\" rel=\"noopener\">Posizioni aperte</a>\n"
+        . "<a href=\"/lavora-con-noi#lavoro-oss\">Lavoro OSS per regione</a>\n<a href=\"/lavora-con-noi#stage\">Stage e tirocini</a>\n</nav>",
+        '#<p><a class="mt-4 btn btn-primary" href="https://lavoraconnoi\.kosgroup\.com/job-seekers\.php"[^>]*>Invia il curriculum vitae</a></p>#');
+    // video KOSplayers al clic al posto del chunk con l'iframe (che con Cookiebot lascia un riquadro vuoto)
+    $lista = 'PLzzx4jrDVm0unUkY6k3FoOpeUD8fDFxkM';
+    $video = "<div class=\"my-4 my-md-5\">\n" . $facciata("https://www.youtube-nocookie.com/embed/videoseries?list=$lista&rel=0&autoplay=1",
+        "https://www.youtube.com/playlist?list=$lista", 'Guarda i video di KOSplayers', 'La parola ai nostri professionisti · playlist su YouTube') . "\n</div>";
+    if (str_contains($c, '[[$playlist-kosplayers]]')) {
+        if (substr_count($c, '[[$playlist-kosplayers]]') !== 1) $err[] = 'video [[$playlist-kosplayers]] più di una volta';
+        else { $c = str_replace('[[$playlist-kosplayers]]', "<!-- aa-lavora-con-noi:video:inizio -->\n$video\n<!-- aa-lavora-con-noi:video:fine -->", $c); $log[] = '+ video KOSplayers al clic (al posto del chunk playlist-kosplayers)'; }
+    } else $blocco('video', $video, '#(?!)#');
+
     $ruoli = implode("\n", array_map(fn($r) => '  <li><b>' . $h($r['ruolo']) . ':</b> ' . $h($r['testo']) . '</li>', $L['ruoli']));
     $card = implode("\n", array_map(fn($r) => "  [[aaLavoraConNoi? &type=`regione` &regione=`{$r['nome']}` &alias=`{$r['alias']}`]]", $CONF['regioni']));
     $sez = "<!-- aa-lavora-con-noi:inizio (generato da installa.php, testi in regioni.json) -->\n"
@@ -144,10 +175,10 @@ $lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS): array {
         . "\n<ul class=\"aa-lcn-regioni\" aria-label=\"Offerte di lavoro OSS per regione\">\n$card\n</ul>\n</div>\n</section>\n<!-- aa-lavora-con-noi:fine -->";
     $reSez = '#<!-- aa-lavora-con-noi:inizio.*?<!-- aa-lavora-con-noi:fine -->#s';
     if (preg_match($reSez, $c)) { $c = preg_replace_callback($reSez, fn() => $sez, $c, 1); $log[] = '~ sezione figure professionali e regioni OSS rigenerata'; }
-    elseif (substr_count($c, '[[$playlist-kosplayers]]') === 1) {
-        $c = str_replace('[[$playlist-kosplayers]]', "[[\$playlist-kosplayers]]\n\n$sez", $c);
+    elseif (substr_count($c, '<!-- aa-lavora-con-noi:video:fine -->') === 1) {
+        $c = str_replace('<!-- aa-lavora-con-noi:video:fine -->', "<!-- aa-lavora-con-noi:video:fine -->\n\n$sez", $c);
         $log[] = '+ sezione figure professionali e regioni OSS dopo il video KOSplayers';
-    } else $err[] = 'video [[$playlist-kosplayers]] non trovato una volta sola';
+    } else $err[] = 'segno della fine del video non trovato una volta sola';
     $v = is_file("$DIR/files/$CSS") ? substr(md5_file("$DIR/files/$CSS"), 0, 8) : '1';
     $link = "<link rel=\"stylesheet\" href=\"/$CSS?v=$v\">";
     $reLink = '#<link rel="stylesheet" href="/' . preg_quote($CSS, '#') . '\?v=[^"]*">#';

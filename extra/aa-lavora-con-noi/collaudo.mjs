@@ -71,6 +71,7 @@ for (const r of regioni) {
   if (extraH2.length) esito('AVV', 'altri H2 nella pagina', extraH2.join(' | '));
   verifica(!h.includes('[[') && !h.includes('{{') && !/SEGNAPOSTO|segnaposto/.test(h), 'nessun tag MODX, {{…}} o segnaposto');
   verifica(/id="contatti"/.test(h) && /<form\b/i.test(h), 'modulo di candidatura #contatti');
+  verifica(/class="aa-video-facciata"/.test(h) && !/<iframe[^>]+youtube/i.test(h), 'video al clic, nessun iframe YouTube nell\'HTML iniziale');
 
   // offerte
   const io = h.indexOf('id="offerte"'), fo = h.indexOf('video-section', io);
@@ -179,6 +180,13 @@ if ('lavora-con-noi' in arg) {
     const s = await stato(`${base}/${r.alias}`);
     verifica(s.stato === 200, `/${r.alias} 200`, String(s.stato));
   }
+  const perc = (h.match(/<nav class="aa-lcn-percorsi"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || '';
+  const hrefP = [...perc.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  verifica(hrefP.length === 3 && hrefP.includes('/lavora-con-noi#lavoro-oss') && hrefP.includes('/lavora-con-noi#stage') && /id="lavoro-oss"/.test(h) && /id="stage"/.test(h),
+    'percorsi rapidi con le ancore presenti', hrefP.join(' '));
+  verifica(/class="aa-video-facciata"/.test(h) && !/<iframe[^>]+youtube/i.test(h), 'video KOSplayers al clic, nessun iframe YouTube nell\'HTML iniziale');
+  const conteggi = voci.map(v => (v.match(/aa-lcn-regione-offerte">(\d+)/) || [, '0'])[1] + ' ' + testo((v.match(/>([^<]+)<\/a>/) || [])[1] || ''));
+  esito('OK', 'offerte aperte per regione', conteggi.join(', '));
   const ld = [...h.matchAll(/application\/ld\+json/g)].length;
   verifica(ld === 1, 'un solo JSON-LD', String(ld));
   const src = new Set([...corpo.matchAll(/\b(?:src|srcset)="([^"]+)"/g)].flatMap(m => m[1].split(',').map(x => x.trim().split(/\s+/)[0])).filter(u => /\.(jpe?g|png|webp)(\?|$)/i.test(u)));

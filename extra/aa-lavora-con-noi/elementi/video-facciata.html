@@ -1,0 +1,28 @@
+<div class="aa-video-facciata" data-embed="{{embed}}">
+  <a class="aa-video-link" href="{{link}}" target="_blank" rel="noopener" data-titolo="{{titolo}}">
+    <span class="aa-video-play" aria-hidden="true"></span>
+    <span class="aa-video-testo"><strong>{{titolo}}</strong><span>{{sottotitolo}}</span></span>
+  </a>
+</div>
+<script>
+/* video al clic (aa-lavora-con-noi): niente YouTube finché non lo si chiede; senza consenso marketing di Cookiebot
+   si apre YouTube in una nuova scheda (il link), con il consenso il video parte qui da youtube-nocookie */
+if (!window.aaVideoFacciata) {
+  window.aaVideoFacciata = true;
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('.aa-video-facciata a') : null;
+    if (!a) return;
+    var cb = window.Cookiebot;
+    if (cb && cb.consent && !cb.consent.marketing) return;
+    ev.preventDefault();
+    var box = a.parentNode, f = document.createElement('iframe');
+    f.src = box.getAttribute('data-embed');
+    f.title = a.getAttribute('data-titolo');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    box.innerHTML = '';
+    box.appendChild(f);
+    f.focus();
+  });
+}
+</script>

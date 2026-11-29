@@ -137,7 +137,7 @@ final class OssOfferte
         }
     }
 
-    /** Pagine OSS (template oss-landing con la TV regione): la loro cache va svuotata quando l'elenco cambia. */
+    /** Pagine OSS (template oss-landing, alias oss-…) e /lavora-con-noi: la loro cache va svuotata quando l'elenco cambia. */
     public function pagineOss(): array
     {
         $tpl = $this->modx->getObject(modTemplate::class, ['templatename' => 'oss-landing']);
@@ -145,6 +145,8 @@ final class OssOfferte
         $ids = [];
         foreach ($this->modx->getIterator(modResource::class, ['template' => $tpl->get('id'), 'deleted' => 0]) as $r)
             if (str_starts_with((string) $r->get('alias'), 'oss-')) $ids[] = (int) $r->get('id');
+        // /lavora-con-noi mostra il numero di offerte per regione
+        if ($l = $this->modx->getObject(modResource::class, ['uri:IN' => ['lavora-con-noi', 'lavora-con-noi/'], 'deleted' => 0])) $ids[] = (int) $l->get('id');
         return $ids;
     }
 
