@@ -71,7 +71,7 @@ for (const r of regioni) {
   if (extraH2.length) esito('AVV', 'altri H2 nella pagina', extraH2.join(' | '));
   verifica(!h.includes('[[') && !h.includes('{{') && !/SEGNAPOSTO|segnaposto/.test(h), 'nessun tag MODX, {{…}} o segnaposto');
   verifica(/id="contatti"/.test(h) && /<form\b/i.test(h), 'modulo di candidatura #contatti');
-  verifica(/class="aa-video-facciata"/.test(h) && !/<iframe[^>]+youtube/i.test(h), 'video al clic, nessun iframe YouTube nell\'HTML iniziale');
+  verifica(/class="aa-video-facciata[ "]/.test(h) && !/<iframe[^>]+youtube/i.test(h), 'video al clic, nessun iframe YouTube nell\'HTML iniziale');
 
   // offerte
   const io = h.indexOf('id="offerte"'), fo = h.indexOf('video-section', io);
@@ -176,7 +176,7 @@ if ('lavora-con-noi' in arg) {
   verifica(voci.length === CONF.regioni.length, `regioni OSS nell'elenco: ${voci.length}`);
   for (const r of CONF.regioni) {
     const v = voci.find(x => x.includes(`href="/${r.alias}"`)) || '';
-    verifica(v !== '', `${r.nome}: link /${r.alias}, province ${testo(v.replace(/<a[^>]*>[^<]*<\/a>/, '')).replace(/^· /, '')}`);
+    verifica(v !== '', `${r.nome}: link /${r.alias}, province ${testo((v.match(/aa-lcn-regione-province">([^<]*)/) || [, ''])[1])}`);
     const s = await stato(`${base}/${r.alias}`);
     verifica(s.stato === 200, `/${r.alias} 200`, String(s.stato));
   }
@@ -184,7 +184,7 @@ if ('lavora-con-noi' in arg) {
   const hrefP = [...perc.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
   verifica(hrefP.length === 3 && hrefP.includes('/lavora-con-noi#lavoro-oss') && hrefP.includes('/lavora-con-noi#stage') && /id="lavoro-oss"/.test(h) && /id="stage"/.test(h),
     'percorsi rapidi con le ancore presenti', hrefP.join(' '));
-  verifica(/class="aa-video-facciata"/.test(h) && !/<iframe[^>]+youtube/i.test(h), 'video KOSplayers al clic, nessun iframe YouTube nell\'HTML iniziale');
+  verifica(/class="aa-video-facciata[ "]/.test(h) && !/<iframe[^>]+youtube/i.test(h), 'video KOSplayers al clic, nessun iframe YouTube nell\'HTML iniziale');
   const conteggi = voci.map(v => (v.match(/aa-lcn-regione-offerte">(\d+)/) || [, '0'])[1] + ' ' + testo((v.match(/>([^<]+)<\/a>/) || [])[1] || ''));
   esito('OK', 'offerte aperte per regione', conteggi.join(', '));
   const ld = [...h.matchAll(/application\/ld\+json/g)].length;
