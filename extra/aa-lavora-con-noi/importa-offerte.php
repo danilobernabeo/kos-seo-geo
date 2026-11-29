@@ -20,6 +20,7 @@ $modx->initialize('mgr');
 $scrivi = in_array('--scrivi', $argv, true);
 $imp = new AaLavoraConNoi\OssOfferte($modx);
 $imp->creaTabella();
+echo '   token: ' . (strlen($imp->token()) ? strlen($imp->token()) . ' caratteri' : 'VUOTO (impostazione aa.lcn_arca24_token)') . "\n";
 $r = $imp->importa($scrivi);
 echo ($scrivi ? '== IMPORT' : '== PROVA (aggiungere --scrivi)') . ": {$r['esito']}" . (isset($r['messaggio']) ? " — {$r['messaggio']}" : '') . "\n";
 if (isset($r['feed'])) echo "   feed {$r['feed']} offerte, OSS nelle RSA delle regioni: {$r['offerte']}\n";

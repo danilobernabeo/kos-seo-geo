@@ -53,10 +53,17 @@ final class OssOfferte
             || preg_match('/(^|[^A-Za-z])OSS([^A-Za-z]|$)/', $titolo) === 1;
     }
 
+    /** Token dal database (non dalla cache delle impostazioni: appena incollato nel pannello vale subito). */
+    public function token(): string
+    {
+        $s = $this->modx->getObject(\MODX\Revolution\modSystemSetting::class, 'aa.lcn_arca24_token');
+        return $s ? trim((string) $s->get('value')) : '';
+    }
+
     /** Scarica il feed. [elenco, errore]: elenco null se la risposta non è un elenco JSON valido. */
     public function scarica(): array
     {
-        $token = trim((string) $this->modx->getOption('aa.lcn_arca24_token'));
+        $token = $this->token();
         if ($token === '') return [null, 'impostazione aa.lcn_arca24_token vuota'];
         $ch = curl_init(self::FEED);
         curl_setopt_array($ch, [
