@@ -1,0 +1,70 @@
+== kos_jobs: 76 offerte
+
+== per employer
+  34    Diego De Stefano
+  23    Martina Ragni
+  19    Riccardo Cittadini
+
+== per custom_sector (valori esatti; filtro: Rsa)
+  52    (OSS 23)        [Rsa]
+  16    (OSS 2) [Riabilitazione]
+  7     (OSS 2) [Psichiatria]
+  1     (OSS 0) [Servizi ospedalieri]
+
+== per region (valori esatti, tra parentesi quadre)
+  1     (OSS 0) [Campania]
+  5     (OSS 2) [Emilia-Romagna]
+  5     (OSS 1) [Lazio]
+  8     (OSS 5) [Liguria]
+  14    (OSS 1) [Marche]
+  25    (OSS 11)        [Piemonte]
+  8     (OSS 3) [Toscana]
+  1     (OSS 0) [Umbria]
+  9     (OSS 4) [Veneto]
+
+== titoli con «OSS» o «Operatore Socio Sanitario» (filtro proposto)
+  14    Operatore Socio Sanitario (OSS)
+  10    Operatore socio sanitario
+  1     Operatore socio sanitario/ADB
+  1     Coordinatore OSS
+  1     Operatore Socio Sanitario/ASA/OSA_ con alloggio
+
+== titoli con «oss» o «socio» esclusi dal filtro (da controllare)
+
+== offerte OSS (tutti i settori, per vedere cosa toglie il filtro Rsa): settore, employer, regione, città, retribuzione, data, host dell'URL
+  Psichiatria | Martina Ragni | Lazio | Roma | stip: EUR 1200 - | 10/11/2026 09:14:24 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Psichiatria | Martina Ragni | Toscana | Firenze | stip: EUR 1200 - | 29/10/2026 06:24:16 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Riabilitazione | Riccardo Cittadini | Marche | Porto Potenza Picena | stip: EUR 1200 - | 27/10/2026 08:59:17 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Riabilitazione | Diego De Stefano | Veneto | Vicenza | stip: EUR 1200 - | 16/11/2026 08:43:59 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Riccardo Cittadini | Emilia-Romagna | Castenaso | stip: EUR 1200 - | 27/10/2026 08:59:29 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Riccardo Cittadini | Emilia-Romagna | Reggio Emilia | stip: EUR 1200 - | 27/10/2026 08:59:24 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Martina Ragni | Liguria | Chiavari | stip: EUR 1200 - | 17/11/2026 02:20:12 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Martina Ragni | Liguria | Favale Di Malvaro | stip: EUR 1200 - | 21/10/2026 01:32:59 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Martina Ragni | Liguria | Genova | stip: EUR 1200 - | 03/11/2026 07:08:22 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Martina Ragni | Liguria | Genova | stip: EUR 1200 - | 16/10/2026 01:17:03 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Martina Ragni | Liguria | Riva Ligure | stip: EUR 1200 - | 30/09/2026 06:08:01 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Borgomanero | stip: EUR 1200 - | 16/11/2026 08:45:15 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Carmagnola | stip: EUR 1200 - | 16/11/2026 08:46:26 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Dormelletto | stip: EUR 1200 - | 16/11/2026 08:47:43 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Gattinara | stip: EUR 1200 - | 16/11/2026 08:48:24 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Marene | stip: EUR 1200 - | 16/11/2026 08:49:16 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Montanaro | stip: EUR 1200 - | 16/11/2026 08:59:07 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | San Benigno Canavese | stip: EUR 1200 - | 16/11/2026 09:17:56 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Coordinatore OSS
+  Rsa | Diego De Stefano | Piemonte | Santena | stip: EUR 1200 - | 16/11/2026 09:00:48 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Scarnafigi | stip: EUR 1200 - | 16/11/2026 09:02:03 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Tonengo | stip: EUR 1200 - | 16/11/2026 09:04:50 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Piemonte | Volpiano | stip: EUR 1200 - | 16/11/2026 09:18:48 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Martina Ragni | Toscana | Campi Bisenzio | stip: EUR 1200 - | 21/10/2026 01:33:39 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Martina Ragni | Toscana | Grosseto | stip: EUR 1200 - | 26/11/2026 07:47:49 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Veneto | Mestre | stip: EUR 1200 - | 16/11/2026 08:50:00 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Veneto | Quarto D`Altino | stip: EUR 1200 - | 16/11/2026 08:59:51 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+  Rsa | Diego De Stefano | Veneto | Rovigo | stip: EUR 1200 - | 16/11/2026 09:15:33 | lavoraconnoi.kosgroup.com | role: Medicina/Sanità | profile: Operatore Socio Sanitario
+
+== offerte del filtro completo (OSS e custom_sector = Rsa) per regione
+  2     [Emilia-Romagna]
+  5     [Liguria]
+  11    [Piemonte]
+  2     [Toscana]
+  3     [Veneto]
+
+== retribuzione (net_salary) presente: 76 offerte su tutte

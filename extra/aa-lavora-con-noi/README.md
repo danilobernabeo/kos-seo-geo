@@ -48,6 +48,20 @@ Brief dell'agenzia (29/11): `materiali/brief-agenzia.md`.
 `esplora-offerte.php` (sola lettura, su kos-prod) descrive la tabella `kos_jobs`: valori di `custom_sector`, `region` ed `employer`, titoli
 presi ed esclusi dal filtro OSS, presenza di `net_salary`.
 
+### Offerte Arca24 al 29/11 (`materiali/esplora-offerte-20261129.txt`)
+
+- 76 offerte; con il filtro completo (OSS e `custom_sector` = Rsa) 23: Piemonte 11, Liguria 5, Veneto 3,
+  Emilia-Romagna 2, Toscana 2. **Lombardia, Marche, Lazio: 0** (la Lombardia non ha offerte di nessun settore).
+- Valori di `region` uguali ai nomi delle pagine (`Emilia-Romagna` con il trattino). `employer` è il nome del selezionatore,
+  non la società: non serve al filtro.
+- `net_salary` = «EUR 1200 -» su tutte le 76 offerte, anche per «Coordinatore OSS»: sembra un valore predefinito, non una
+  retribuzione dell'offerta. Da confermare con HR prima di mostrarlo.
+- `city` non basta per collegare l'offerta alla residenza: capoluogo al posto del comune (Reggio Emilia per Bagnolo in
+  Piano, Rovigo per Villadose), due residenze nella stessa città (Genova, Grosseto), comune senza residenza (San Benigno
+  Canavese), grafie da normalizzare («Quarto D`Altino», «Favale Di Malvaro»). Si mostra la città, senza link alla residenza.
+- Titoli presi dal filtro: «Operatore Socio Sanitario (OSS)», «Operatore socio sanitario», «.../ADB», «.../ASA/OSA_ con
+  alloggio», «Coordinatore OSS». Nessun titolo escluso da controllare. `custom_profile` coincide con il ruolo.
+
 ## Cosa tocca
 
 Da definire con la proposta (vedi la chat del 29/11). Elementi attuali rilevati: template `contatti` (`/lavora-con-noi`),
