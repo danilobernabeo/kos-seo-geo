@@ -154,10 +154,15 @@ $lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS, $facciata): arr
         $c = preg_replace_callback($dopoRe, fn($m) => $m[0] . "\n" . $b, $c, 1);
         $log[] = "+ $nome";
     };
-    $blocco('percorsi', "<nav class=\"aa-lcn-percorsi\" aria-label=\"Percorsi rapidi\">\n"
+    // percorsi rapidi: sotto l'apertura (testo e foto), centrati, prima del contenuto (Danilo, 29/11); una versione
+    // precedente dentro la colonna del testo si toglie e si rimette qui
+    $percorsi = "<!-- aa-lavora-con-noi:percorsi:inizio -->\n<div class=\"container\">\n<nav class=\"aa-lcn-percorsi\" aria-label=\"Percorsi rapidi\">\n"
         . "<a href=\"https://lavoraconnoi.kosgroup.com/jobs.php\" target=\"_blank\" rel=\"noopener\">Posizioni aperte</a>\n"
-        . "<a href=\"/lavora-con-noi#lavoro-oss\">Lavoro OSS per regione</a>\n<a href=\"/lavora-con-noi#stage\">Stage e tirocini</a>\n</nav>",
-        '#<p><a class="mt-4 btn btn-primary" href="https://lavoraconnoi\.kosgroup\.com/job-seekers\.php"[^>]*>Invia il curriculum vitae</a></p>#');
+        . "<a href=\"/lavora-con-noi#lavoro-oss\">Lavoro OSS per regione</a>\n<a href=\"/lavora-con-noi#stage\">Stage e tirocini</a>\n</nav>\n</div>\n<!-- aa-lavora-con-noi:percorsi:fine -->";
+    $c = preg_replace('#\n?<!-- aa-lavora-con-noi:percorsi:inizio -->.*?<!-- aa-lavora-con-noi:percorsi:fine -->#s', '', $c, 1, $tolti);
+    $reCorpo = '#<div class="row">\s*<div class="col-lg-9">#';
+    if (preg_match_all($reCorpo, $c) !== 1) $err[] = 'percorsi: inizio del contenuto (row > col-lg-9) non trovato una volta sola';
+    else { $c = preg_replace_callback($reCorpo, fn($m) => $percorsi . "\n\n" . $m[0], $c, 1); $log[] = ($tolti ? '~' : '+') . ' percorsi rapidi sotto l\'apertura'; }
     // video KOSplayers al clic al posto del chunk con l'iframe (che con Cookiebot lascia un riquadro vuoto)
     $lista = 'PLzzx4jrDVm0unUkY6k3FoOpeUD8fDFxkM';
     $video = "<div class=\"my-4 my-md-5\">\n" . $facciata("https://www.youtube-nocookie.com/embed/videoseries?list=$lista&rel=0&autoplay=1",

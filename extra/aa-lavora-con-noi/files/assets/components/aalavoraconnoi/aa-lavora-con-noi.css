@@ -161,7 +161,8 @@
 .aa-lcn-oss-card img.card-img-top, [card-news] img.card-img-top { height: auto; }
 
 /* percorsi rapidi sotto l'apertura di /lavora-con-noi */
-.aa-lcn-percorsi { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.aa-lcn-percorsi { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: .5rem auto 3.5rem; padding: 0 .5rem; }
+@media (max-width: 991.98px) { .aa-lcn-percorsi { margin-top: 0; margin-bottom: 2.5rem; } }
 .aa-lcn-percorsi a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem 1rem; border: 1px solid #003d7c; border-radius: 999px; color: #003d7c; font-weight: 600; font-size: .9rem; text-decoration: none; background: #fff; }
 .aa-lcn-percorsi a:hover, .aa-lcn-percorsi a:focus-visible { background: #003d7c; color: #fff; }
 .aa-lcn-percorsi a:focus-visible { outline: 2px solid #003d7c; outline-offset: 2px; }
