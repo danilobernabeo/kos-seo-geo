@@ -79,6 +79,7 @@ dalle pagine rifatte).
 | `/assets/components/aalavoraconnoi/importa.php` | file | indirizzo dell'import pianificato (POST con intestazione `X-Chiave`) |
 | `/lavora-con-noi` (risorsa 124) | risorsa | `--lavora-con-noi`: titoli del brief (H1, H2, H3), meta title e description, immagine OSSigeno con dimensioni, intestazione dell'informativa non più titolo; dopo il video KOSplayers sezione tra i segni `aa-lavora-con-noi:inizio/fine` (figure professionali dal docx, Gruppo KOS, elenco delle 8 regioni con link alla pagina OSS, numero di offerte aperte e province dal database, senza immagini); percorsi rapidi sotto l'apertura (posizioni aperte, OSS per regione, stage); video KOSplayers al clic al posto del chunk `playlist-kosplayers` (con Cookiebot l'iframe lasciava un riquadro vuoto). Immagini, impaginazione e resto del contenuto invariati |
 | `elementi/video-facciata.html` | modello | video al clic (pagine OSS e `/lavora-con-noi`): link a YouTube senza consenso marketing, `youtube-nocookie` nella pagina con il consenso |
+| `/assets/img/lavora-con-noi/video-kosplayers.jpg`, `video-testimonianze-oss.jpg` | file | anteprime dei video, fotogrammi di YouTube salvati sul sito (978×550 senza sottotitoli, 1280×720; 67 KB); persone con liberatoria (Danilo, 29/11) |
 | `/assets/components/aalavoraconnoi/aa-lavora-con-noi.css` | file | stili delle pagine (mappa e video ripresi dai chunk attuali), caricato dal contenuto: nessun cambio all'head |
 
 Il blocco del modulo di candidatura (`#contatti`, FormIt, destinatari, pagina di ringraziamento 267) si riprende
