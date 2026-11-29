@@ -13,7 +13,7 @@
  * H2 nell'ordine del brief; offerte (elenco con link https o messaggio con link al modulo); province e residenze con
  * link 200 e uguali all'ItemList del dato strutturato; FAQ visibili uguali alla FAQPage; un solo JSON-LD con WebPage,
  * BreadcrumbList, FAQPage, ItemList; ogni #localbusiness citato esiste nella scheda; link assoluti, nessun tag MODX
- * o segnaposto; immagini con alt, width, height e sotto 200.000 byte; modulo di candidatura presente.
+ * o segnaposto; immagini con alt, width, height, sotto 200.000 byte e con variante WebP; modulo di candidatura presente.
  * Esiti OK, KO, AVV.
  */
 import fs from 'node:fs';
@@ -144,6 +144,9 @@ for (const r of regioni) {
     const s = await scarica(assoluto(u));
     if (s.stato !== 200 || s.byte >= TETTO) esito('KO', 'immagine 200 e sotto 200.000 byte', `${s.stato} ${s.byte} ${u}`);
   }
+  const senzaWebp = imgs.filter(i => !/\.webp(\?|$)/i.test((i.match(/\bsrc="([^"]+)"/) || [])[1] || ''))
+    .filter(i => { const k = cont.indexOf(i); const pic = cont.lastIndexOf('<picture', k); return pic < 0 || cont.slice(pic, k).includes('</picture>') || !/<source[^>]+type="image\/webp"/.test(cont.slice(pic, k)); });
+  verifica(!senzaWebp.length, 'immagini con variante WebP (<picture> con <source type="image/webp">)', senzaWebp.slice(0, 3).join(' '));
   esito('OK', `immagini controllate: ${src.size}`);
 }
 if ('lavora-con-noi' in arg) {
@@ -180,6 +183,9 @@ if ('lavora-con-noi' in arg) {
   verifica(ld === 1, 'un solo JSON-LD', String(ld));
   const src = new Set([...corpo.matchAll(/\b(?:src|srcset)="([^"]+)"/g)].flatMap(m => m[1].split(',').map(x => x.trim().split(/\s+/)[0])).filter(u => /\.(jpe?g|png|webp)(\?|$)/i.test(u)));
   for (const u of src) { const s = await scarica(assoluto(u)); if (s.stato !== 200 || s.byte >= TETTO) esito('KO', 'immagine 200 e sotto 200.000 byte', `${s.stato} ${s.byte} ${u}`); }
+  const lcnImg = [...corpo.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]).filter(i => !/\.(svg|gif)/i.test(i) && !/logo|icon/i.test(i));
+  const lcnSenza = lcnImg.filter(i => { const k = corpo.indexOf(i); const pic = corpo.lastIndexOf('<picture', k); return pic < 0 || corpo.slice(pic, k).includes('</picture>') || !/<source[^>]+type="image\/webp"/.test(corpo.slice(pic, k)); });
+  verifica(!lcnSenza.length, `immagini con variante WebP (${lcnImg.length})`, lcnSenza.slice(0, 3).join(' '));
   esito('OK', `immagini controllate: ${src.size}`);
 }
 console.log(`\n== ${conta.OK} OK, ${conta.KO} KO, ${conta.AVV} AVV`);
