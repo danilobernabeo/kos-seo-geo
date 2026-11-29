@@ -18,7 +18,8 @@
  *   4. per ogni regione: contenuto generato da elementi/pagina-regione.html e regioni.json (il blocco del modulo di
  *      candidatura #contatti si riprende identico dalla pagina, o da /oss-piemonte per le pagine nuove), pagetitle,
  *      longtitle (meta title), description, TV regione; editor visuale spento sulla pagina (TinyMCE toglie <link>);
- *      le pagine nuove (/oss-marche, /oss-lazio) si creano accanto alle altre, stesso template e TV;
+ *      le pagine nuove (/oss-marche, /oss-lazio) si creano con lo stesso template e TV; tutte figlie di /lavora-con-noi
+ *      con l'indirizzo bloccato (uri_override: l'URL resta /oss-<regione>);
  *   5. chunk schema-<id> della pagina: FAQPage con le domande visibili e ItemList delle residenze (riferimento al loro
  *      #localbusiness), uniti da aaSchema nell'unico @graph della pagina;
  *   6. svuota la cache.
@@ -213,7 +214,8 @@ $CANON = rtrim((string) ($modx->getOption('aa.canonical_base') ?: 'https://annia
 
 $lcn = $modx->getObject(modResource::class, ['uri:IN' => ['lavora-con-noi', 'lavora-con-noi/'], 'deleted' => 0])
     ?: $modx->getObject(modResource::class, ['alias' => 'lavora-con-noi', 'deleted' => 0]);
-echo "\n-- /lavora-con-noi (per le briciole): " . ($lcn ? "risorsa {$lcn->get('id')}, madre {$lcn->get('parent')}, uri {$lcn->get('uri')}" : 'non trovata per uri o alias') . "\n";
+echo "\n-- /lavora-con-noi (madre delle pagine OSS, per le briciole): " . ($lcn ? "risorsa {$lcn->get('id')}, madre {$lcn->get('parent')}, uri {$lcn->get('uri')}, contenitore {$lcn->get('isfolder')} (non si modifica)" : 'non trovata') . "\n";
+if (!$lcn) $ferma('/lavora-con-noi non trovata: le pagine OSS non possono esserne figlie');
 
 echo "\n-- Pagine\n";
 $piemonte = $modx->getObject(modResource::class, ['alias' => 'oss-piemonte', 'deleted' => 0]);
@@ -228,7 +230,8 @@ foreach ($regioni as $r) {
     if ($p && $tpl && (int) $p->get('template') !== (int) $tpl->get('id')) $ferma('template diverso da oss-landing');
     $modulo = $p ? bloccoModulo((string) $p->get('content')) : $moduloPiemonte;
     if ($modulo === null) { $ferma('blocco del modulo di candidatura (id="contatti" con FormIt) non riconosciuto'); continue; }
-    echo $p ? "    = risorsa {$p->get('id')}, modulo ripreso dalla pagina (" . strlen($modulo) . " byte)\n" : "    + pagina nuova accanto a /oss-piemonte, modulo ripreso da /oss-piemonte\n";
+    echo $p ? "    = risorsa {$p->get('id')}, modulo ripreso dalla pagina (" . strlen($modulo) . " byte)\n" : "    + pagina nuova, modulo ripreso da /oss-piemonte\n";
+    if ($lcn && (!$p || (int) $p->get('parent') !== (int) $lcn->get('id'))) echo "    ~ sotto /lavora-con-noi (risorsa {$lcn->get('id')}), indirizzo bloccato su /{$r['alias']}\n";
     $nuovo = $genera($r, $modulo);
     // residenze della regione e controllo dei nomi nei testi dell'agenzia
     $mie = array_filter($res, fn($x) => $PROV[strtoupper($x['str.provincia'])] === $r['nome']);
@@ -300,17 +303,19 @@ foreach ($piano as [$r, $p, $nuovo, $mie]) {
     $creata = false;
     if (!$p) {
         $p = $modx->newObject(modDocument::class);
-        $p->fromArray(['context_key' => 'web', 'parent' => (int) $piemonte->get('parent'), 'template' => (int) $tpl->get('id'),
+        $p->fromArray(['context_key' => 'web', 'parent' => (int) $lcn->get('id'), 'template' => (int) $tpl->get('id'),
             'alias' => $r['alias'], 'published' => 1, 'publishedon' => time(), 'searchable' => 1, 'cacheable' => 1, 'hidemenu' => (int) $piemonte->get('hidemenu'),
             'content_type' => 1, 'class_key' => modDocument::class, 'menuindex' => (int) $piemonte->get('menuindex') + 1]);
         $creata = true;
     } else {
-        $R['pagine'][] = ['id' => (int) $p->get('id'), 'campi' => array_intersect_key($p->toArray(), array_flip(['content', 'pagetitle', 'longtitle', 'description', 'menutitle', 'richtext'])),
+        $R['pagine'][] = ['id' => (int) $p->get('id'), 'campi' => array_intersect_key($p->toArray(), array_flip(['content', 'pagetitle', 'longtitle', 'description', 'menutitle', 'richtext', 'parent', 'uri', 'uri_override'])),
             'tv' => ['regione' => (string) $p->getTVValue('regione'), 'data-yext-id' => (string) $p->getTVValue('data-yext-id'), 'cta-landing' => (string) $p->getTVValue('cta-landing')]];
         file_put_contents("$bk/risorsa-{$p->get('id')}.html", (string) $p->get('content'));
     }
     $p->fromArray(['content' => $nuovo, 'pagetitle' => $r['pagetitle'], 'longtitle' => $r['longtitle'], 'description' => $r['description'],
-        'menutitle' => $r['pagetitle'], 'richtext' => 0]);
+        'menutitle' => $r['pagetitle'], 'richtext' => 0,
+        // figlia di /lavora-con-noi (briciole «Anni Azzurri > Lavora con noi > …»), con l'indirizzo di sempre bloccato
+        'parent' => (int) $lcn->get('id'), 'uri_override' => 1, 'uri' => $r['alias']]);
     if (!$p->save()) { echo "  ! /{$r['alias']}: salvataggio non riuscito\n"; $errori++; continue; }
     if ($creata) $R['pagine_create'][] = (int) $p->get('id');
     $p->setTVValue('regione', $r['nome']);

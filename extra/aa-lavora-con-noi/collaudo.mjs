@@ -110,8 +110,9 @@ for (const r of regioni) {
   verifica(wp['@id'] === `${canon}#webpage`, 'WebPage @id', wp['@id']);
   const bc = (di('BreadcrumbList')[0] || {}).itemListElement || [];
   const bcNomi = bc.map(x => x.name);
-  if (bc.some(x => /\/landing\/?$/.test(x.item || ''))) esito('AVV', 'briciole del dato strutturato passano da /landing/ (404)', bcNomi.join(' > ') + ': richiesta al progetto');
-  else esito('OK', 'briciole del dato strutturato', bcNomi.join(' > '));
+  const bcUrl = bc.map(x => x.item);
+  verifica(JSON.stringify(bcUrl) === JSON.stringify(['https://anniazzurri.it/', 'https://anniazzurri.it/lavora-con-noi', canon])
+    && bcNomi[2] === r.pagetitle, 'briciole del dato strutturato: Anni Azzurri > Lavora con noi > pagina', bcNomi.join(' > '));
   const fq = (di('FAQPage')[0] || {}).mainEntity || [];
   verifica(fq.length === faqVis.length && fq.every((q, i) => q.name === faqVis[i][0] && testo(q.acceptedAnswer?.text) === faqVis[i][1]), 'FAQPage uguale alle FAQ visibili');
   const il = ((di('ItemList')[0] || {}).itemListElement || []).map(x => x.item?.['@id']);
