@@ -129,10 +129,14 @@ for (const r of regioni) {
   const relativi = link.filter(u => !/^(\/|https?:\/\/)/.test(u) || u.startsWith('//'));
   esito(relativi.length ? 'AVV' : 'OK', 'link e immagini con percorso assoluto', relativi.slice(0, 8).join(' '));
   const ii = h.indexOf('aa-lavora-con-noi: contenuto generato');
-  const imgs = [...h.slice(ii).matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
+  const ff = h.indexOf('<footer', ii);
+  const cont = h.slice(ii, ff > ii ? ff : undefined);       // solo il contenuto: header e footer sono del template
+  const imgs = [...cont.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
+  const fuori = [...h.slice(ff > ii ? ff : h.length).matchAll(/<img\b[^>]*>/gi)].map(m => m[0]).filter(i => !/\bwidth="\d+"/.test(i) || !/\bheight="\d+"/.test(i));
+  if (fuori.length) esito('AVV', 'immagini del template senza width/height (fuori dal lavoro)', fuori.join(' '));
   const senza = imgs.filter(i => !/\balt="/.test(i) || !/\bwidth="\d+"/.test(i) || !/\bheight="\d+"/.test(i));
   verifica(!senza.length, `immagini del contenuto con alt, width, height (${imgs.length})`, senza.slice(0, 3).join(' '));
-  const src = new Set([...h.slice(ii).matchAll(/\b(?:src|srcset)="([^"]+)"/g)].flatMap(m => m[1].split(',').map(x => x.trim().split(/\s+/)[0]))
+  const src = new Set([...cont.matchAll(/\b(?:src|srcset)="([^"]+)"/g)].flatMap(m => m[1].split(',').map(x => x.trim().split(/\s+/)[0]))
     .filter(u => /\.(jpe?g|png|webp|avif|gif)(\?|$)/i.test(u)));
   for (const u of src) {
     const s = await scarica(assoluto(u));
