@@ -4,7 +4,7 @@ Lavoro extra: sezione «Lavora con noi» orientata al recruiting OSS (SEO/GEO). 
 regionali esistenti (`/oss-piemonte`, `/oss-lombardia`, `/oss-toscana`, `/oss-veneto`, `/oss-emilia-romagna`,
 `/oss-liguria`) e due nuove (`/oss-marche`, `/oss-lazio`), con le posizioni aperte da Arca24.
 
-Stato: **proposta** (29/11): brief e testi dell'agenzia ricevuti, in attesa delle risposte di Danilo alle domande aperte.
+Stato: **stage** (29/11), collaudo 271 OK, 0 KO. Produzione dopo l'11/12.
 
 ## Materiali (`materiali/`)
 
@@ -130,3 +130,15 @@ Fino all'11/12 tutto solo sullo stage. In produzione dopo l'11/12: le pagine usa
 
 | Data | Ambiente | Esito | Ripristino |
 |---|---|---|---|
+| 29/11 | stage | `/oss-piemonte` (prova), poi tutte le regioni e `/lavora-con-noi`; import 23 offerte; collaudo 271 OK, 0 KO, 8 AVV (logo del template senza dimensioni) | `--ripristina /paas/c0025/backup-kos-seo-geo/20261129-104415-aa-lavora-con-noi/ripristino.json` (ultima esecuzione; le precedenti in `20261129-102411-…` e `20261129-094725-…`) |
+
+## Richieste al progetto (29/11)
+
+- Contenuti delle pagine OSS e di `/lavora-con-noi` nel pacchetto AA-1/AA-6: riscritti dal lavoro extra (sullo stage), con le stesse regole (`immagine`, `kos-sfondo`, percorsi assoluti). Le copie di `anniazzurri/dati/aa-6-contenuti/` (124, 266-270, 286, 405) non vanno riapplicate dopo il rilascio.
+- `aaSchema`: oggi legge i nodi propri della pagina dal chunk `schema-<id>` (scritto dall'installazione). Proposta per dopo l'11/12: nodi passati da uno snippet in cache con un segnaposto, per non avere JSON-LD in un chunk.
+- `/landing/` (risorsa 200, 404) nelle briciole delle landing `ip-*`, `assunzione-*`: escluderla con `aa.breadcrumb_exclude` o spostarle come le OSS.
+- Template `oss-landing`: logo del footer senza width/height.
+- Sitemap: `/oss-marche` e `/oss-lazio` nuove (ricercabili); `/lavora-con-noi` e le OSS restano ricercabili.
+- GTM: eventuale evento sui clic delle offerte (link esterni a lavoraconnoi.kosgroup.com) e sul modulo.
+- Cookiebot: il video YouTube delle testimonianze (già presente) e Google Maps (già presente) invariati.
+- Privacy: pagine `report-*` (template `recruiting`) pubblicate e ricercabili; modulo OSS con copia nascosta a un indirizzo Gmail personale; CV in `/assets/doc/cv/` (voce del 29/11 del registro).
