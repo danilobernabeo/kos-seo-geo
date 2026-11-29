@@ -6,6 +6,8 @@
  *   php extra/aa-lavora-con-noi/installa.php /www --regioni=piemonte            prova: controlla e mostra, non scrive
  *   php extra/aa-lavora-con-noi/installa.php /www --regioni=piemonte --scrivi   installa (ripetibile: aggiorna)
  *   php extra/aa-lavora-con-noi/installa.php /www --regioni=tutte --scrivi      tutte le regioni di regioni.json
+ *   php extra/aa-lavora-con-noi/installa.php /www --lavora-con-noi [--scrivi]     pagina principale /lavora-con-noi (titoli del
+ *        brief, sezione figure professionali, Gruppo KOS e regioni OSS sotto il video; ripetibile)
  *   php extra/aa-lavora-con-noi/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
  *   php extra/aa-lavora-con-noi/installa.php --test --regioni=piemonte          genera il contenuto senza MODX (stdout)
  *
@@ -42,7 +44,8 @@ $CSS = 'assets/components/aalavoraconnoi/aa-lavora-con-noi.css';
 
 $scelte = strtolower((string) ($opt['regioni'] ?? ''));
 $regioni = array_values(array_filter($CONF['regioni'], fn($r) => $scelte === 'tutte' || in_array($r['alias'], array_map(fn($x) => 'oss-' . trim($x), explode(',', $scelte)), true)));
-if (!isset($opt['ripristina']) && !$regioni) { fwrite(STDERR, "Indicare --regioni=piemonte[,lombardia...] oppure --regioni=tutte\n"); exit(1); }
+$LCN_MODO = isset($opt['lavora-con-noi']);
+if (!isset($opt['ripristina']) && !$regioni && !$LCN_MODO) { fwrite(STDERR, "Indicare --regioni=piemonte[,lombardia...] oppure --regioni=tutte\n"); exit(1); }
 
 /* ---------------------------------------------------------------- funzioni pure */
 $h = fn($s) => htmlspecialchars((string) $s, ENT_NOQUOTES, 'UTF-8');
@@ -101,6 +104,58 @@ $genera = function (array $r, string $modulo) use ($CONF, $TPL_PAGINA, $h, $DIR,
     ]);
 };
 
+/**
+ * /lavora-con-noi: sostituzioni puntuali sul contenuto attuale (titoli del brief, immagine OSSigeno con dimensioni,
+ * intestazione dell'informativa non più titolo) e sezione nuova dopo il video KOSplayers, tra due segni. Ripetibile:
+ * una sostituzione già fatta si salta, la sezione tra i segni si rigenera. [contenuto, righe di log] o [null, errori].
+ */
+$lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS): array {
+    $L = $CONF['lavora_con_noi'];
+    $nl = '\r?\n\s*';
+    $regole = [
+        // [nome, espressione del prima, sostituzione, testo che c'è solo dopo]
+        ['H1', '#<h1 class="h2 text-primary">Lavora con noi</h1>#', '<h1 class="h2 text-primary">' . $h($L['h1']) . '</h1>', '<h1 class="h2 text-primary">' . $h($L['h1'])],
+        ['H2 stage', '#<h3 class="text-primary">Le opportunità di stage</h3>#u', '<h2 class="h3 text-primary">Opportunità di stage e tirocini</h2>', 'Opportunità di stage e tirocini</h2>'],
+        ['H2 selezione', '#<h3 class="text-primary">Il processo di selezione</h3>#', '<h2 class="h3 text-primary">Il processo di selezione</h2>', '<h2 class="h3 text-primary">Il processo di selezione</h2>'],
+        ['immagine OSSigeno', '#<img src="assets/img/news/giornata-nazionale-delloss\.jpg" alt="([^"]*)" class="card-img-top">#',
+            '[[immagine? &src=`/assets/img/news/giornata-nazionale-delloss.jpg` &alt=`$1` &class=`card-img-top` &sizes=`(min-width: 992px) 700px, 100vw`]]', '&src=`/assets/img/news/giornata-nazionale-delloss.jpg`'],
+        ['H3 OSSigeno', '#<h4 class="card-title text-primary mb-3">Nasce OSSigeno puro[^<]*</h4>#u', '<h3 class="h4 card-title text-primary mb-3">OSSigeno puro: uno spazio dedicato agli operatori socio sanitari</h3>', 'OSSigeno puro: uno spazio dedicato agli operatori socio sanitari</h3>'],
+        ['H2 KOSplayers', '#<h3 class="text-primary mt-5">KOSplayers\. Una squadra di professionisti</h3>#', '<h2 class="h3 text-primary mt-5">KOSplayers. Una squadra di professionisti</h2>', 'KOSplayers. Una squadra di professionisti</h2>'],
+        ['informativa non più titolo', '#<h2 class="accordion-header">(' . $nl . '<button[^>]*>' . $nl . ')<h4 class="flex-1 pt-4 pe-5">(Informativa[^<]*)</h4>(.*?</button>' . $nl . ')</h2>#su',
+            '<div class="accordion-header">$1<span class="h4 d-block flex-1 pt-4 pe-5">$2</span>$3</div>', '<span class="h4 d-block flex-1 pt-4 pe-5">Informativa'],
+    ];
+    $log = []; $err = [];
+    foreach ($regole as [$nome, $re, $sost, $dopo]) {
+        $n = preg_match_all($re, $c);
+        if ($n === 0 && str_contains($c, $dopo)) { $log[] = "= $nome: già fatto"; continue; }
+        if ($n !== 1) { $err[] = "$nome: trovato $n volte, atteso 1"; continue; }
+        $c = preg_replace($re, $sost, $c, 1);
+        $log[] = "~ $nome";
+    }
+    $ruoli = implode("\n", array_map(fn($r) => '  <li><b>' . $h($r['ruolo']) . ':</b> ' . $h($r['testo']) . '</li>', $L['ruoli']));
+    $card = implode("\n", array_map(fn($r) => "  [[aaLavoraConNoi? &type=`regione` &regione=`{$r['nome']}` &alias=`{$r['alias']}` &immagine=`{$r['immagine']}` &alt=`" . str_replace('`', "'", $r['immagine_alt']) . '`]]', $CONF['regioni']));
+    $sez = "<!-- aa-lavora-con-noi:inizio (generato da installa.php, testi in regioni.json) -->\n"
+        . "<section class=\"aa-lcn-figure\" id=\"figure-professionali\">\n<h2 class=\"h3 text-primary\">Lavorare in una casa di riposo: le figure professionali</h2>\n"
+        . '<p class="text-brown">' . $h($L['figure_intro']) . "</p>\n<p class=\"text-brown\">" . $h($L['figure_lead']) . "</p>\n<ul class=\"aa-lcn-ruoli text-brown\">\n$ruoli\n</ul>\n"
+        . "<div class=\"aa-lcn-kos\">\n<h3 class=\"h5 text-primary mb-2\">Scopri le opportunità di lavoro nel Gruppo KOS</h3>\n<p class=\"text-brown mb-3\">" . $h($L['kos_testo'])
+        . "</p>\n<a class=\"btn btn-primary\" href=\"{$L['kos_link']}\" target=\"_blank\" rel=\"noopener\">Scopri le posizioni aperte</a>\n</div>\n"
+        . "<div class=\"aa-lcn-oss\" id=\"lavoro-oss\">\n<h3 class=\"h5 text-primary mb-2\">Cerchi lavoro come OSS? Scopri le opportunità per regione</h3>\n"
+        . implode("\n", array_map(fn($p) => '<p class="text-brown">' . $h($p) . '</p>', $L['oss_testi']))
+        . "\n<div class=\"aa-lcn-regioni\">\n$card\n</div>\n</div>\n</section>\n<!-- aa-lavora-con-noi:fine -->";
+    $reSez = '#<!-- aa-lavora-con-noi:inizio.*?<!-- aa-lavora-con-noi:fine -->#s';
+    if (preg_match($reSez, $c)) { $c = preg_replace_callback($reSez, fn() => $sez, $c, 1); $log[] = '~ sezione figure professionali e regioni OSS rigenerata'; }
+    elseif (substr_count($c, '[[$playlist-kosplayers]]') === 1) {
+        $c = str_replace('[[$playlist-kosplayers]]', "[[\$playlist-kosplayers]]\n\n$sez", $c);
+        $log[] = '+ sezione figure professionali e regioni OSS dopo il video KOSplayers';
+    } else $err[] = 'video [[$playlist-kosplayers]] non trovato una volta sola';
+    $v = is_file("$DIR/files/$CSS") ? substr(md5_file("$DIR/files/$CSS"), 0, 8) : '1';
+    $link = "<link rel=\"stylesheet\" href=\"/$CSS?v=$v\">";
+    $reLink = '#<link rel="stylesheet" href="/' . preg_quote($CSS, '#') . '\?v=[^"]*">#';
+    if (preg_match($reLink, $c)) $c = preg_replace($reLink, $link, $c, 1);
+    else { $c = $link . "\n" . $c; $log[] = '+ foglio di stile del lavoro'; }
+    return $err ? [null, $err] : [$c, $log];
+};
+
 $controllaTesti = function (array $r): array {
     $err = [];
     foreach (['longtitle' => 60, 'description' => 155] as $k => $max)
@@ -109,6 +164,11 @@ $controllaTesti = function (array $r): array {
     return $err;
 };
 
+if (isset($opt['test']) && $LCN_MODO) {
+    [$c, $log] = $lcnTrasforma((string) file_get_contents((string) ($opt['file'] ?? '')));
+    echo implode("\n", $log) . "\n" . ($c ?? '') . "\n";
+    exit($c === null ? 2 : 0);
+}
 if (isset($opt['test'])) {
     foreach ($regioni as $r) {
         $mod = '<div class="bg-primary" stripe-text=""><div id="contatti">[[!FormIt? …]] modulo di prova</div></div>';
@@ -247,6 +307,20 @@ foreach ($regioni as $r) {
     $piano[] = [$r, $p, $nuovo, $mie];
 }
 
+$lcnNuovo = null;
+if ($LCN_MODO) {
+    echo "\n-- /lavora-con-noi\n";
+    $L = $CONF['lavora_con_noi'];
+    foreach (['longtitle' => 60, 'description' => 155] as $k => $max) if (mb_strlen($L[$k]) > $max) $ferma("$k di " . mb_strlen($L[$k]) . " caratteri");
+    if (!$lcn || (int) $lcn->get('id') !== (int) $L['id']) $ferma('risorsa /lavora-con-noi diversa da quella di regioni.json');
+    else {
+        [$lcnNuovo, $log] = $lcnTrasforma((string) $lcn->get('content'));
+        foreach ($log as $x) echo ($lcnNuovo === null ? '  ! ' : '    ') . "$x\n";
+        if ($lcnNuovo === null) $errori++;
+        else echo "    = title " . mb_strlen($L['longtitle']) . ", description " . mb_strlen($L['description']) . ', ' . count($L['ruoli']) . ' figure, ' . count($CONF['regioni']) . " regioni\n";
+    }
+}
+
 if ($errori) { echo "\n== $errori problemi: niente è stato scritto.\n"; exit(2); }
 if (!$scrivi) { echo "\n== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
 
@@ -348,6 +422,14 @@ foreach ($piano as [$r, $p, $nuovo, $mie]) {
         $ch->save();
         echo "  ~ chunk $nome (FAQPage " . count($r['faq']) . " domande, ItemList " . count($mie) . " residenze)\n";
     }
+    $salva();
+}
+
+if ($lcnNuovo !== null) {
+    $R['pagine'][] = ['id' => (int) $lcn->get('id'), 'campi' => array_intersect_key($lcn->toArray(), array_flip(['content', 'longtitle', 'description', 'richtext'])), 'tv' => []];
+    file_put_contents("$bk/risorsa-{$lcn->get('id')}.html", (string) $lcn->get('content'));
+    $lcn->fromArray(['content' => $lcnNuovo, 'longtitle' => $CONF['lavora_con_noi']['longtitle'], 'description' => $CONF['lavora_con_noi']['description'], 'richtext' => 0]);
+    if ($lcn->save()) echo "  ~ /lavora-con-noi (risorsa {$lcn->get('id')})\n"; else { echo "  ! /lavora-con-noi: salvataggio non riuscito\n"; $errori++; }
     $salva();
 }
 

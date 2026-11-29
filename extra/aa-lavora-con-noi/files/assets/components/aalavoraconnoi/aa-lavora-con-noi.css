@@ -146,3 +146,18 @@
 /* immagini delle card: l'<img> generato dallo snippet immagine ha width/height (proporzioni, niente spostamenti al
    caricamento); .card-img del tema fissa solo la larghezza al 100%, quindi l'altezza va lasciata libera */
 .aa-oss-sezione img.card-img { height: auto; }
+
+/* ── /lavora-con-noi: figure professionali, Gruppo KOS, regioni OSS ─────────── */
+.aa-lcn-figure { margin: 2.5rem 0; }
+.aa-lcn-ruoli { padding-left: 1.2rem; }
+.aa-lcn-ruoli li { margin-bottom: .5rem; }
+.aa-lcn-kos { background: #f7f7f5; border-radius: 6px; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+.aa-lcn-regioni { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 1rem; }
+@media (max-width: 991.98px) { .aa-lcn-regioni { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.aa-lcn-regione { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s ease, transform .2s ease; }
+.aa-lcn-regione:hover, .aa-lcn-regione:focus-within { box-shadow: 0 6px 18px rgba(0,0,0,.10); transform: translateY(-2px); }
+.aa-lcn-regione img.aa-lcn-regione-img { width: 100%; height: auto; aspect-ratio: 660 / 564; object-fit: cover; display: block; }
+.aa-lcn-regione-nome { font-weight: 600; color: #003d7c; text-decoration: none; padding: .6rem .8rem 0; }
+.aa-lcn-regione-nome:focus { outline: 2px solid #003d7c; outline-offset: 2px; }
+.aa-lcn-regione-province { color: #4b5563; font-size: .85rem; padding: .15rem .8rem .7rem; }
+.aa-lcn-oss-card img.card-img-top, [card-news] img.card-img-top { height: auto; }

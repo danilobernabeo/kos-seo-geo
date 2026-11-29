@@ -7,6 +7,7 @@
  *   $env:AUTH = "kos:<password dello stage>"        # solo per lo stage
  *   node extra/aa-lavora-con-noi/collaudo.mjs --base=https://stage.anniazzurri.it --regioni=piemonte
  *   node extra/aa-lavora-con-noi/collaudo.mjs --base=https://anniazzurri.it --regioni=tutte
+ *   node extra/aa-lavora-con-noi/collaudo.mjs --base=https://stage.anniazzurri.it --lavora-con-noi        solo la pagina principale
  *
  * Controlli: 200 e niente noindex; title ≤ 60 e description ≤ 155 come in regioni.json; un solo H1 uguale al testo;
  * H2 nell'ordine del brief; offerte (elenco con link https o messaggio con link al modulo); province e residenze con
@@ -25,7 +26,7 @@ if (!arg.base) { console.error('Uso: node collaudo.mjs --base=https://stage.anni
 const base = arg.base.replace(/\/$/, '');
 const CONF = JSON.parse(fs.readFileSync(path.join(DIR, 'regioni.json'), 'utf8'));
 const scelte = (arg.regioni || 'tutte').split(',');
-const regioni = CONF.regioni.filter(r => scelte.includes('tutte') || scelte.includes(r.alias.replace(/^oss-/, '')));
+const regioni = arg.regioni === undefined && 'lavora-con-noi' in arg ? [] : CONF.regioni.filter(r => scelte.includes('tutte') || scelte.includes(r.alias.replace(/^oss-/, '')));
 const auth = process.env.AUTH ? 'Basic ' + Buffer.from(process.env.AUTH.includes(':') ? process.env.AUTH : 'kos:' + process.env.AUTH).toString('base64') : null;
 const pausa = ms => new Promise(r => setTimeout(r, ms));
 const TETTO = 200000;
@@ -143,6 +144,42 @@ for (const r of regioni) {
     const s = await scarica(assoluto(u));
     if (s.stato !== 200 || s.byte >= TETTO) esito('KO', 'immagine 200 e sotto 200.000 byte', `${s.stato} ${s.byte} ${u}`);
   }
+  esito('OK', `immagini controllate: ${src.size}`);
+}
+if ('lavora-con-noi' in arg) {
+  const L = CONF.lavora_con_noi;
+  const url = `${base}/lavora-con-noi`;
+  console.log(`\n== ${url}`);
+  const p = await scarica(url);
+  verifica(p.stato === 200, 'pagina 200', String(p.stato));
+  const h = p.html;
+  const title = testo((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
+  verifica(title === L.longtitle, 'title', `${title.length}: ${title}`);
+  const desc = testo((h.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '');
+  verifica(desc === L.description, 'description', String(desc.length));
+  const corpo = h.slice(h.indexOf('<body'), h.indexOf('<footer'));
+  const tit = [...corpo.matchAll(/<(h[1-4])\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => `${m[1].toUpperCase()} ${testo(m[2])}`);
+  const attesi = [`H1 ${L.h1}`, 'H2 Opportunità di stage e tirocini', 'H2 Il processo di selezione',
+    'H3 OSSigeno puro: uno spazio dedicato agli operatori socio sanitari', 'H2 KOSplayers. Una squadra di professionisti',
+    'H2 Lavorare in una casa di riposo: le figure professionali', 'H3 Scopri le opportunità di lavoro nel Gruppo KOS',
+    'H3 Cerchi lavoro come OSS? Scopri le opportunità per regione'];
+  const pos = attesi.map(a => tit.indexOf(a));
+  verifica(pos.every((x, i) => x >= 0 && (i === 0 || x > pos[i - 1])), 'titoli nell\'ordine del brief', pos.some(x => x < 0) ? 'mancano: ' + attesi.filter((a, i) => pos[i] < 0).join(' | ') : '');
+  const altri = tit.filter(t => !attesi.includes(t));
+  if (altri.length) esito('AVV', 'altri titoli nel contenuto (menu e footer esclusi)', altri.join(' | '));
+  const card = [...h.matchAll(/<div class="aa-lcn-regione">([\s\S]*?)<\/div>/g)].map(m => m[1]);
+  verifica(card.length === CONF.regioni.length, `card delle regioni: ${card.length}`);
+  for (const r of CONF.regioni) {
+    const c = card.find(x => x.includes(`href="/${r.alias}"`)) || '';
+    const prov = testo((c.match(/aa-lcn-regione-province">([^<]*)/) || [])[1] || '');
+    verifica(c && /<img\b[^>]*\balt="[^"]+"[^>]*\bwidth="\d+"/.test(c.replace(/\n/g, ' ')) || /<img\b[^>]*\bwidth="\d+"[^>]*\balt="[^"]+"/.test(c), `card ${r.nome}: immagine con alt e dimensioni, province: ${prov}`);
+    const s = await stato(`${base}/${r.alias}`);
+    verifica(s.stato === 200, `/${r.alias} 200`, String(s.stato));
+  }
+  const ld = [...h.matchAll(/application\/ld\+json/g)].length;
+  verifica(ld === 1, 'un solo JSON-LD', String(ld));
+  const src = new Set([...corpo.matchAll(/\b(?:src|srcset)="([^"]+)"/g)].flatMap(m => m[1].split(',').map(x => x.trim().split(/\s+/)[0])).filter(u => /\.(jpe?g|png|webp)(\?|$)/i.test(u)));
+  for (const u of src) { const s = await scarica(assoluto(u)); if (s.stato !== 200 || s.byte >= TETTO) esito('KO', 'immagine 200 e sotto 200.000 byte', `${s.stato} ${s.byte} ${u}`); }
   esito('OK', `immagini controllate: ${src.size}`);
 }
 console.log(`\n== ${conta.OK} OK, ${conta.KO} KO, ${conta.AVV} AVV`);

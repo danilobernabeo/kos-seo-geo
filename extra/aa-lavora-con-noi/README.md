@@ -77,6 +77,8 @@ dalle pagine rifatte).
 | `aa.lcn_arca24_token`, `aa.lcn_import_chiave` | impostazioni (nuove, area aa-lavora-con-noi) | token del feed (da incollare nel pannello), chiave dell'import pianificato |
 | `core/components/aalavoraconnoi/OssOfferte.php` | file | libreria dell'import |
 | `/assets/components/aalavoraconnoi/importa.php` | file | indirizzo dell'import pianificato (POST con intestazione `X-Chiave`) |
+| `/lavora-con-noi` (risorsa 124) | risorsa | `--lavora-con-noi`: titoli del brief (H1, H2, H3), meta title e description, immagine OSSigeno con dimensioni, intestazione dell'informativa non più titolo; dopo il video KOSplayers sezione tra i segni `aa-lavora-con-noi:inizio/fine` (figure professionali, Gruppo KOS, card delle 8 regioni con province dal database) |
+| `/assets/img/lavora-con-noi/<regione>.webp` | file | immagini delle regioni dell'agenzia (660×564, 30-40 KB) |
 | `/assets/components/aalavoraconnoi/aa-lavora-con-noi.css` | file | stili delle pagine (mappa e video ripresi dai chunk attuali), caricato dal contenuto: nessun cambio all'head |
 
 Il blocco del modulo di candidatura (`#contatti`, FormIt, destinatari, pagina di ringraziamento 267) si riprende
