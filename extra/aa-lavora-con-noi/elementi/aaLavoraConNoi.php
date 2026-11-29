@@ -10,8 +10,8 @@
  *       elenco delle residenze pubblicate della provincia (nome con link alla scheda, comune)
  *   [[aaLavoraConNoi? &type=`altre` &regione=`Piemonte` &note=`TO,CN,NO,VC,AT`]]
  *       province della regione con residenze ma senza testo nella pagina: H3 ed elenco (una provincia nuova compare da sola)
- *   [[aaLavoraConNoi? &type=`regione` &regione=`Lombardia` &alias=`oss-lombardia` &immagine=`/assets/img/…webp` &alt=`…`]]
- *       card di /lavora-con-noi: immagine, link alla pagina OSS della regione, province con residenze (senza link)
+ *   [[aaLavoraConNoi? &type=`regione` &regione=`Lombardia` &alias=`oss-lombardia`]]
+ *       voce dell'elenco di /lavora-con-noi: link alla pagina OSS della regione, province con residenze (senza link)
  *   [[aaLavoraConNoi? &type=`mappa` &regione=`Piemonte` &form=`/oss-piemonte#contatti` &titolo=`…`]]
  *       sezione della mappa (motore /js/mappa-oss-engine.js già caricato dal template), dati dal database
  *
@@ -122,11 +122,7 @@ case 'regione':
     uksort($conta, fn($a, $b) => ($conta[$b] <=> $conta[$a]) ?: strcmp($PROVINCE[$a][0], $PROVINCE[$b][0]));
     $prov = implode(', ', array_map(fn($s) => $PROVINCE[$s][0], array_keys($conta)));
     $alias = trim((string) ($alias ?? ''), '/');
-    $img = (string) ($immagine ?? '');
-    return '<div class="aa-lcn-regione">'
-        . ($img !== '' ? '[[immagine? &src=`' . $img . '` &alt=`' . str_replace('`', "'", (string) ($alt ?? '')) . '` &class=`aa-lcn-regione-img` &sizes=`(min-width: 992px) 220px, 50vw`]]' : '')
-        . '<a class="aa-lcn-regione-nome stretched-link" href="/' . $e($alias) . '">' . $e($regione) . '</a>'
-        . ($prov !== '' ? '<span class="aa-lcn-regione-province">' . $e($prov) . '</span>' : '') . '</div>';
+    return '<li><a href="/' . $e($alias) . '">' . $e($regione) . '</a>' . ($prov !== '' ? '<span class="aa-lcn-regione-province"> · ' . $e($prov) . '</span>' : '') . '</li>';
 
 case 'mappa':
     $lista = array_values(array_filter($diRegione($regione), fn($r) => $r['lat'] !== '' && $r['lng'] !== ''));

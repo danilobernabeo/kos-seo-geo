@@ -167,12 +167,12 @@ if ('lavora-con-noi' in arg) {
   verifica(pos.every((x, i) => x >= 0 && (i === 0 || x > pos[i - 1])), 'titoli nell\'ordine del brief', pos.some(x => x < 0) ? 'mancano: ' + attesi.filter((a, i) => pos[i] < 0).join(' | ') : '');
   const altri = tit.filter(t => !attesi.includes(t));
   if (altri.length) esito('AVV', 'altri titoli nel contenuto (menu e footer esclusi)', altri.join(' | '));
-  const card = [...h.matchAll(/<div class="aa-lcn-regione">([\s\S]*?)<\/div>/g)].map(m => m[1]);
-  verifica(card.length === CONF.regioni.length, `card delle regioni: ${card.length}`);
+  const lista = (h.match(/<ul class="aa-lcn-regioni"[^>]*>([\s\S]*?)<\/ul>/) || [])[1] || '';
+  const voci = [...lista.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+  verifica(voci.length === CONF.regioni.length, `regioni OSS nell'elenco: ${voci.length}`);
   for (const r of CONF.regioni) {
-    const c = card.find(x => x.includes(`href="/${r.alias}"`)) || '';
-    const prov = testo((c.match(/aa-lcn-regione-province">([^<]*)/) || [])[1] || '');
-    verifica(c && /<img\b[^>]*\balt="[^"]+"[^>]*\bwidth="\d+"/.test(c.replace(/\n/g, ' ')) || /<img\b[^>]*\bwidth="\d+"[^>]*\balt="[^"]+"/.test(c), `card ${r.nome}: immagine con alt e dimensioni, province: ${prov}`);
+    const v = voci.find(x => x.includes(`href="/${r.alias}"`)) || '';
+    verifica(v !== '', `${r.nome}: link /${r.alias}, province ${testo(v.replace(/<a[^>]*>[^<]*<\/a>/, '')).replace(/^· /, '')}`);
     const s = await stato(`${base}/${r.alias}`);
     verifica(s.stato === 200, `/${r.alias} 200`, String(s.stato));
   }

@@ -133,7 +133,7 @@ $lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS): array {
         $log[] = "~ $nome";
     }
     $ruoli = implode("\n", array_map(fn($r) => '  <li><b>' . $h($r['ruolo']) . ':</b> ' . $h($r['testo']) . '</li>', $L['ruoli']));
-    $card = implode("\n", array_map(fn($r) => "  [[aaLavoraConNoi? &type=`regione` &regione=`{$r['nome']}` &alias=`{$r['alias']}` &immagine=`{$r['immagine']}` &alt=`" . str_replace('`', "'", $r['immagine_alt']) . '`]]', $CONF['regioni']));
+    $card = implode("\n", array_map(fn($r) => "  [[aaLavoraConNoi? &type=`regione` &regione=`{$r['nome']}` &alias=`{$r['alias']}`]]", $CONF['regioni']));
     $sez = "<!-- aa-lavora-con-noi:inizio (generato da installa.php, testi in regioni.json) -->\n"
         . "<section class=\"aa-lcn-figure\" id=\"figure-professionali\">\n<h2 class=\"h3 text-primary\">Lavorare in una casa di riposo: le figure professionali</h2>\n"
         . '<p class="text-brown">' . $h($L['figure_intro']) . "</p>\n<p class=\"text-brown\">" . $h($L['figure_lead']) . "</p>\n<ul class=\"aa-lcn-ruoli text-brown\">\n$ruoli\n</ul>\n"
@@ -141,7 +141,7 @@ $lcnTrasforma = function (string $c) use ($CONF, $h, $DIR, $CSS): array {
         . "</p>\n<a class=\"btn btn-primary\" href=\"{$L['kos_link']}\" target=\"_blank\" rel=\"noopener\">Scopri le posizioni aperte</a>\n</div>\n"
         . "<div class=\"aa-lcn-oss\" id=\"lavoro-oss\">\n<h3 class=\"h5 text-primary mb-2\">Cerchi lavoro come OSS? Scopri le opportunità per regione</h3>\n"
         . implode("\n", array_map(fn($p) => '<p class="text-brown">' . $h($p) . '</p>', $L['oss_testi']))
-        . "\n<div class=\"aa-lcn-regioni\">\n$card\n</div>\n</div>\n</section>\n<!-- aa-lavora-con-noi:fine -->";
+        . "\n<ul class=\"aa-lcn-regioni\" aria-label=\"Offerte di lavoro OSS per regione\">\n$card\n</ul>\n</div>\n</section>\n<!-- aa-lavora-con-noi:fine -->";
     $reSez = '#<!-- aa-lavora-con-noi:inizio.*?<!-- aa-lavora-con-noi:fine -->#s';
     if (preg_match($reSez, $c)) { $c = preg_replace_callback($reSez, fn() => $sez, $c, 1); $log[] = '~ sezione figure professionali e regioni OSS rigenerata'; }
     elseif (substr_count($c, '[[$playlist-kosplayers]]') === 1) {
