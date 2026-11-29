@@ -13,8 +13,7 @@ $webroot = rtrim($argv[1] ?? '', '/');
 if ($webroot === '' || !is_file("$webroot/config.core.php")) { fwrite(STDERR, "Uso: php importa-offerte.php /www [--scrivi]\n"); exit(1); }
 require "$webroot/config.core.php";
 require MODX_CORE_PATH . 'vendor/autoload.php';
-$lib = MODX_CORE_PATH . 'components/aalavoraconnoi/OssOfferte.php';
-require is_file($lib) ? $lib : __DIR__ . '/files/core/components/aalavoraconnoi/OssOfferte.php';
+require __DIR__ . '/files/core/components/aalavoraconnoi/OssOfferte.php';   // la versione dell'archivio, anche se quella installata è più vecchia
 $modx = MODX\Revolution\modX::getInstance();
 $modx->initialize('mgr');
 $scrivi = in_array('--scrivi', $argv, true);
