@@ -64,10 +64,66 @@ presi ed esclusi dal filtro OSS, presenza di `net_salary`.
 
 ## Cosa tocca
 
-Da definire con la proposta (vedi la chat del 29/11). Elementi attuali rilevati: template `contatti` (`/lavora-con-noi`),
-template `oss-landing` con `head-oss-landing`, `menu-navbar-oss-landing`; chunk `campagna-oss-<regione>`,
-`mappa_landing_oss_<regione>`, `video-testimonianze-oss`, `contactLanding_form_oss`, `contactOss_email`. Il chunk
-`campagna-oss-lombardia` è nel pacchetto `aa-ttfb` del progetto (`docs/elementi-sotto-progetto.md`).
+Nessun elemento del progetto viene modificato (template `oss-landing`, `head-oss-landing`, `footer-script`, `aaSchema`,
+`numeri-landing`, `campagna-oss-*` restano come sono; i `campagna-oss-*` e `mappa_landing_oss_*` non sono più richiamati
+dalle pagine rifatte).
+
+| Elemento | Tipo | Note |
+|---|---|---|
+| `aaLavoraConNoi` | snippet (nuovo, in cache) | offerte, residenze per provincia, province senza testo, mappa |
+| `schema-<id>` delle pagine OSS | chunk (nuovi, generati) | FAQPage e ItemList delle residenze, uniti da `aaSchema` nell'unico `@graph` |
+| `/oss-<regione>` (6 esistenti, `/oss-marche` e `/oss-lazio` nuove) | risorse | contenuto da `elementi/pagina-regione.html` + `regioni.json`; pagetitle, longtitle, description, TV `regione`, `data-yext-id`; editor visuale spento |
+| `<prefisso>aa_oss_offerte` | tabella (nuova) | offerte OSS filtrate, riempita dall'import |
+| `aa.lcn_arca24_token`, `aa.lcn_import_chiave` | impostazioni (nuove, area aa-lavora-con-noi) | token del feed (da incollare nel pannello), chiave dell'import pianificato |
+| `core/components/aalavoraconnoi/OssOfferte.php` | file | libreria dell'import |
+| `/assets/components/aalavoraconnoi/importa.php` | file | indirizzo dell'import pianificato (POST con intestazione `X-Chiave`) |
+| `/assets/components/aalavoraconnoi/aa-lavora-con-noi.css` | file | stili delle pagine (mappa e video ripresi dai chunk attuali), caricato dal contenuto: nessun cambio all'head |
+
+Il blocco del modulo di candidatura (`#contatti`, FormIt, destinatari, pagina di ringraziamento 267) si riprende
+identico dalla pagina; per `/oss-marche` e `/oss-lazio` da `/oss-piemonte`.
+
+## Installazione
+
+Sempre prima la prova, poi `--scrivi`; prima lo stage, poi la produzione (dopo l'11/12).
+
+    php extra/aa-lavora-con-noi/installa.php /www --regioni=piemonte [--scrivi]
+    php extra/aa-lavora-con-noi/installa.php /www --regioni=tutte [--scrivi]
+    php extra/aa-lavora-con-noi/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
+    php extra/aa-lavora-con-noi/installa.php --test --regioni=piemonte      contenuto generato, senza MODX
+
+Ripetibile: aggiorna snippet, file, contenuti e chunk; ogni esecuzione con `--scrivi` ha il suo backup in
+`~/backup-kos-seo-geo/<data>-aa-lavora-con-noi/`. Il ripristino lascia la tabella delle offerte (dati pubblici).
+Dopo l'installazione, nel pannello: Impostazioni di sistema → area aa-lavora-con-noi → `aa.lcn_arca24_token` = token del
+feed Arca24 (lo stesso dello snippet `arca24Import` di kosgroup.com: non va nel repository).
+
+## Offerte (import)
+
+    php extra/aa-lavora-con-noi/importa-offerte.php /www [--scrivi]
+
+Filtro: titolo con «Operatore Socio Sanitario» o «OSS», `custom_sector` = Rsa, regione delle pagine. L'elenco si sostituisce
+solo se il feed risponde con un elenco valido; se cambia, si svuota la cache delle sole pagine OSS (offerta chiusa = sparisce
+al giro dopo, nessun link rotto). Senza offerte la pagina mostra un messaggio con il link al modulo.
+Pianificazione (dopo il rilascio in produzione): `pianificazione/aa-oss-offerte.yml` in `.github/workflows/`, ogni 2 ore,
+segreto `AA_OSS_IMPORT_CHIAVE` = `aa.lcn_import_chiave` della produzione (stampata una volta dall'installazione).
+
+## Collaudo
+
+    node extra/aa-lavora-con-noi/collaudo.mjs --base=https://stage.anniazzurri.it --regioni=piemonte
+
+Più `scripts/collaudo/pesi-immagini-pagine.py` sulle pagine pubblicate (tetto 200.000 byte).
+
+## Prima e dopo l'11/12
+
+Fino all'11/12 tutto solo sullo stage. In produzione dopo l'11/12: le pagine usano il foglio di stile nuovo e i chunk
+`schema-<id>` (letti da `aaSchema`). `/oss-liguria` per ultima, con i dati di Search Console salvati prima.
+
+## Da confermare
+
+- Retribuzione (testo già pubblicato, lordo mensile 1.400-1.500 €): conferma di HR chiesta da Danilo il 29/11. Il feed
+  riporta «EUR 1200 -» su tutte le offerte: non si mostra.
+- Numeri: forniti da Anni Azzurri; «61 Residenze» contro le 57 schede pubblicate.
+- Briciole: le pagine OSS sono figlie di `/landing/` (404), che compare nel `BreadcrumbList` («Anni Azzurri > landing >
+  oss-piemonte»). Proposta: spostarle sotto `/lavora-con-noi` con l'URI bloccato, oppure escludere la cartella dalle briciole.
 
 ## Rilasci
 

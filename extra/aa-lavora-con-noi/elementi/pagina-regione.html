@@ -1,0 +1,140 @@
+<link rel="stylesheet" href="/assets/components/aalavoraconnoi/aa-lavora-con-noi.css?v={{versione_css}}">
+<!-- aa-lavora-con-noi: contenuto generato da extra/aa-lavora-con-noi/installa.php (testi in regioni.json) -->
+
+<div class="bg-ice xmy-5" stripe-text="">
+  <div stripe-two-col-component="">
+    <div class="w-100 bg-cover-center pt-2 mb-3">
+      <div class="position-relative overflow-hidden container">
+        <div class="row bg-cover-center flex-column-reverse flex-lg-row-reverse themed-item">
+          <div class="col-12 d-flex flex-column text-column col-lg-6 pe-lg-4 justify-content-center">
+            <h1 class="h3 text-primary"><b>{{h1}}</b></h1>
+            <div class="d-lg-none bg-cover-center ratio ratio-4x3 rounded-4 my-4 position-relative">[[immagine? &src=`/assets/img/operatore-socio-sanitario.jpg` &alt=`Operatrice socio sanitaria accanto a un'ospite sorridente` &class=`kos-sfondo` &sizes=`100vw` &priorita=`1`]]</div>
+            <div class="description pt-3 text-brown">
+{{intro}}
+              <p class="d-flex flex-wrap gap-2 mt-4">
+                <a class="btn text-white py-3 px-4 font-weight-600" style="background:#f28041;" href="/{{alias}}#contatti">CANDIDATI ORA</a>
+                <a class="btn btn-outline-primary py-3 px-4 font-weight-600" href="/{{alias}}#offerte">VEDI LE OFFERTE</a>
+              </p>
+            </div>
+          </div>
+          <div class="d-none d-lg-block col-12 media-column d-inline-flex align-items-center col-lg-6 py-4">
+            <div class="bg-cover-center ratio ratio-16x9 py-2 mb-2 rounded-4 position-relative">[[immagine? &src=`/assets/img/operatore-socio-sanitario.jpg` &alt=`Operatrice socio sanitaria accanto a un'ospite sorridente` &class=`kos-sfondo` &sizes=`50vw` &priorita=`1`]]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="offerte" class="aa-oss-sezione" style="scroll-margin-top: 6em;">
+  <div class="container">
+    <h2 class="h3">Offerte di lavoro OSS {{prep}} {{regione}}</h2>
+    [[aaLavoraConNoi? &type=`offerte` &regione=`{{regione}}` &prep=`{{prep}}` &form=`/{{alias}}#contatti`]]
+    <div class="row mt-2 gy-3" stripe-news="">
+      <div card-news="" class="col-12 col-lg-4">
+        <div class="card border-0 rounded-4 p-3 h-100">
+          [[immagine? &src=`/assets/img/cosa-offriamo.jpg` &alt=`Due operatrici socio sanitarie` &class=`card-img rounded-4` &sizes=`(min-width: 992px) 30vw, 100vw`]]
+          <div class="py-4">
+            <h3 class="card-title text-azure mb-3">Cosa offriamo</h3>
+            <ul class="text-brown">
+{{cosa_offriamo}}
+            </ul>
+            <p class="small text-brown">{{retribuzione}}</p>
+          </div>
+        </div>
+      </div>
+      <div card-news="" class="col-12 col-lg-4">
+        <div class="card border-0 rounded-4 p-3 h-100">
+          [[immagine? &src=`/assets/img/cosa-si-richiede.jpg` &alt=`Operatrice socio sanitaria con un'anziana ospite` &class=`card-img rounded-4` &sizes=`(min-width: 992px) 30vw, 100vw`]]
+          <div class="py-4">
+            <h3 class="card-title text-azure mb-3">Requisiti per lavorare come operatore socio sanitario</h3>
+            <ul class="text-brown">
+{{requisiti}}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div card-news="" class="col-12 col-lg-4">
+        <div class="card border-0 rounded-4 p-3 h-100">
+          [[immagine? &src=`/assets/img/come-candidarsi.jpg` &alt=`Mani che scrivono su un computer portatile` &class=`card-img rounded-4` &sizes=`(min-width: 992px) 30vw, 100vw`]]
+          <div class="py-4">
+            <h3 class="card-title text-azure mb-3">Come candidarsi</h3>
+            <p class="text-brown">Puoi candidarti dall'annuncio di una delle offerte aperte, oppure compilando il <a href="/{{alias}}#contatti">modulo di questa pagina</a> con il tuo curriculum. In alternativa invia il CV, con l'autorizzazione al trattamento dei dati personali, a <a href="mailto:selezione.personale@kosgroup.com">selezione.personale@kosgroup.com</a>. Se il tuo profilo è in linea con le ricerche in corso, ti contatteremo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="video-section pt-0 pb-5 px-3 px-md-5">
+  <span class="video-eyebrow">Testimonianze</span>
+  <h2 class="h4 text-azure">La parola ai nostri operatori socio sanitari</h2>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/{{video}}" title="Testimonianze degli operatori socio sanitari Anni Azzurri" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</section>
+
+{{form}}
+
+<div id="province" class="bg-ice aa-oss-sezione">
+  <div class="container">
+    <h2 class="h3">{{h2_province}}</h2>
+{{province}}
+    [[aaLavoraConNoi? &type=`altre` &regione=`{{regione}}` &note=`{{sigle}}`]]
+  </div>
+</div>
+
+[[aaLavoraConNoi? &type=`mappa` &regione=`{{regione}}` &form=`/{{alias}}#contatti` &titolo=`Esplora le residenze Anni Azzurri {{prep}} {{regione}}`]]
+
+<div class="bg-ice" stripe-text="">
+  <div stripe-numbers="" class="container-fluid py-4 py-md-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center px-4">
+        <h2 class="h3 text-primary mt-4 mt-md-0">Anni Azzurri in numeri</h2>
+        <p class="text-brown mb-5">Anni Azzurri è un marchio del Gruppo KOS, con una rete di <strong>strutture sanitarie e socio-sanitarie private</strong> dedicata all'assistenza delle persone fragili, alle cure, alla riabilitazione e alla diagnostica.</p>
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-12 d-flex flex-wrap justify-content-center">
+{{numeri}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div stripe-two-col-component="">
+  <div class="w-100 bg-cover-center py-5 mb-3">
+    <div class="position-relative overflow-hidden container">
+      <div class="row g-4 pt-4 pb-5">
+        <div class="col-12 col-lg-6 pe-lg-5">
+          <h2 class="h3 title text-primary font-weight-600 pb-4">Il processo di selezione</h2>
+          <p><b class="text-azure">1. IL RECLUTAMENTO:</b> È la fase preliminare del processo di selezione che ha come obiettivo la ricerca organizzata di candidati tra i quali scegliere la risorsa da inserire nel contesto organizzativo.</p>
+          <p><b class="text-azure">2. LA SELEZIONE:</b> La selezione del personale è quel processo attuato dalla funzione risorse umane finalizzato all'inserimento delle risorse in azienda. Nello specifico, dopo il primo contatto preliminare telefonico con il candidato da parte degli Specialist Recruiter territoriali, i curricula vengono inviati alle strutture, con convocazione da parte del coordinatore che effettua un'intervista di selezione individuale che avviene solitamente in presenza.</p>
+        </div>
+        <div class="col-12 col-lg-6">[[immagine? &src=`/assets/img/reclutamento.jpg` &alt=`Selezionatore e candidato che si stringono la mano` &class=`img-fluid rounded-4` &sizes=`(min-width: 992px) 50vw, 100vw`]]</div>
+      </div>
+      <div class="row g-4 pt-2 pb-4">
+        <div class="col-12 col-lg-6">[[immagine? &src=`/assets/img/inserimento.jpg` &alt=`Operatrice socio sanitaria che stringe la mano di un'anziana ospite` &class=`img-fluid rounded-4` &sizes=`(min-width: 992px) 50vw, 100vw`]]</div>
+        <div class="col-12 col-lg-6 ps-lg-5">
+          <p><b class="text-azure">3. LA VALUTAZIONE:</b> È l'obiettivo valutativo dei candidati al fine di decidere in merito ad un eventuale inserimento lavorativo con scelta del candidato ritenuto idoneo dopo l'intervista di selezione individuale.</p>
+          <p><b>COSA VALUTIAMO NELL'ITER DI SELEZIONE?</b></p>
+          <ul>
+            <li>SAPERE: le conoscenze di base tecniche specialistiche;</li>
+            <li>SAPER FARE: il mettere in pratica le conoscenze tecniche acquisite;</li>
+            <li>SAPER ESSERE: l'insieme delle caratteristiche personali e relazionali;</li>
+            <li>SAPER DIVENIRE: lo sviluppo del potenziale, crescita ed evoluzione.</li>
+          </ul>
+          <p><b class="text-azure">4. L'INSERIMENTO:</b> Si tratta dell'ultima fase del processo in cui avviene l'inserimento del candidato nel contesto organizzativo tramite contratto di assunzione diretta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="domande" class="aa-oss-sezione aa-oss-faq">
+  <div class="container">
+    <h2 class="h3">Domande frequenti sul lavoro OSS {{prep}} {{regione}}</h2>
+{{faq}}
+  </div>
+</div>

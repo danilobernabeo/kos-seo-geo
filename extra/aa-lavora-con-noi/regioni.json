@@ -1,0 +1,430 @@
+{
+ "_nota": "Testi dell'agenzia (materiali/testi ricerca personale.docx, 29/11) e meta dal brief. Le residenze di ogni provincia si leggono dal database (snippet aaLavoraConNoi): qui solo i testi. Modificare qui e rilanciare installa.php.",
+ "comune": {
+  "cosa_offriamo": [
+   "<b>Assunzione a tempo indeterminato</b>",
+   "<b>Welfare</b> e <b>piattaforme di scontistica</b>",
+   "<b>Percorsi di formazione continua ECM</b> tramite KOS Academy",
+   "Ambiente <b>dinamico</b>",
+   "Team <b>multidisciplinare</b> e multiculturale"
+  ],
+  "retribuzione": "La retribuzione lorda mensile prevista per la posizione di Operatore Socio Sanitario è indicativamente compresa tra <strong>€&nbsp;1.400 e €&nbsp;1.500</strong>, in base all'inquadramento previsto dal CCNL e all'esperienza maturata.",
+  "retribuzione_nota": "Testo già pubblicato su tutte le pagine OSS (luglio 2026); conferma richiesta a HR il 29/11.",
+  "requisiti": [
+   "<b>Titolo</b> di Operatore Socio Sanitario (OSS)",
+   "<b>Residenza o domicilio in zona</b>",
+   "Essere <b>automunito</b>"
+  ],
+  "numeri": {
+   "valori": [
+    [
+     "8",
+     "Regioni",
+     "/assets/img/icon-italy.png"
+    ],
+    [
+     "61",
+     "Residenze",
+     "/assets/img/icon-residenze.png"
+    ],
+    [
+     "6600",
+     "Posti letto",
+     "/assets/img/icon-letto.png"
+    ],
+    [
+     "3800",
+     "Collaboratori",
+     "/assets/img/icon-collaboratori.png"
+    ]
+   ],
+   "fonte": "Anni Azzurri (valori del chunk numeri-landing, luglio 2026)",
+   "da_confermare": "«61 Residenze»: il sito pubblica 57 schede residenza; conferma chiesta ad Anni Azzurri"
+  },
+  "video_youtube": "Hm_m8hfwb5U"
+ },
+ "regioni": [
+  {
+   "nome": "Lombardia",
+   "prep": "in",
+   "alias": "oss-lombardia",
+   "id": 266,
+   "pagetitle": "Lavoro OSS in Lombardia",
+   "longtitle": "Offerte di Lavoro OSS in Lombardia | Anni Azzurri",
+   "description": "Cerchi lavoro come OSS in Lombardia? Esplora le opportunità professionali nelle RSA Anni Azzurri e scopri come entrare a far parte del team.",
+   "h1": "Cerchi lavoro come OSS in Lombardia?",
+   "intro": [
+    "Anni Azzurri è presente in Lombardia con una rete di residenze dedicate all'assistenza delle persone anziane, distribuite tra Milano e le province di Monza e Brianza, Como, Bergamo e Brescia.",
+    "Se cerchi lavoro come operatore sociosanitario, puoi conoscere le nostre strutture, i diversi contesti assistenziali e le modalità per candidarti."
+   ],
+   "h2_province": "Dove lavorare come OSS in Lombardia: province e residenze",
+   "province": [
+    {
+     "sigla": "MI",
+     "nome": "Milano",
+     "testo": "Milano e il suo hinterland ospitano numerose strutture Anni Azzurri, tra cui Navigli, Parco Sempione, San Faustino, San Luca, Sant'Ambrogio, San Martino a Bollate, Mirasole a Opera, Melograno a Cassina de' Pecchi e San Rocco a Segrate. Sono presenti anche i Poli Geriatrici Riabilitativi di Milano e Cinisello Balsamo, che ampliano la varietà dei contesti assistenziali del territorio."
+    },
+    {
+     "sigla": "MB",
+     "nome": "Monza e Brianza",
+     "testo": "Nella provincia di Monza e Brianza si trovano le residenze Villa Reale, a Monza, e Vico Mercati, a Vimercate."
+    },
+    {
+     "sigla": "CO",
+     "nome": "Como",
+     "testo": "A Cermenate si trova Villa Clarice, la residenza Anni Azzurri presente nella provincia di Como."
+    },
+    {
+     "sigla": "BG",
+     "nome": "Bergamo",
+     "testo": "A Bergamo sono presenti San Sisto e San Sisto 2, che offrono servizi di assistenza alle persone anziane."
+    },
+    {
+     "sigla": "BS",
+     "nome": "Brescia",
+     "testo": "Nella provincia di Brescia, Anni Azzurri è presente con le residenze Rezzato, nell'omonimo comune, e Villaggio San Francesco, a Villanuova sul Clisi."
+    }
+   ],
+   "altri_nomi_ammessi": [],
+   "faq": [
+    {
+     "domanda": "In quali province della Lombardia sono presenti le residenze Anni Azzurri?",
+     "risposta": "Anni Azzurri è presente nelle province di Milano, Monza e Brianza, Como, Bergamo e Brescia. Puoi consultare la mappa delle residenze per conoscere le strutture presenti sul territorio."
+    },
+    {
+     "domanda": "Come posso candidarmi per una residenza Anni Azzurri in Lombardia?",
+     "risposta": "Puoi consultare le offerte di lavoro disponibili e inviare la tua candidatura attraverso la sezione Lavora con Noi, seguendo le indicazioni riportate nell'annuncio della posizione che ti interessa."
+    },
+    {
+     "domanda": "Tutte le residenze Anni Azzurri in Lombardia stanno cercando operatori sociosanitari?",
+     "risposta": "Non necessariamente. Le posizioni aperte possono variare in base alle esigenze delle singole strutture. Ti consigliamo di consultare le offerte di lavoro aggiornate per conoscere le opportunità disponibili."
+    }
+   ]
+  },
+  {
+   "nome": "Piemonte",
+   "prep": "in",
+   "alias": "oss-piemonte",
+   "id": 268,
+   "pagetitle": "Lavoro OSS in Piemonte",
+   "longtitle": "Offerte di Lavoro OSS in Piemonte | Anni Azzurri",
+   "description": "Cerchi lavoro come OSS in Piemonte? Esplora le opportunità professionali nelle RSA Anni Azzurri e scopri come entrare a far parte del team.",
+   "h1": "Cerchi lavoro come OSS in Piemonte?",
+   "intro": [
+    "Dalla città di Torino ai centri delle province piemontesi, Anni Azzurri è presente con residenze dedicate all'assistenza delle persone anziane. Le strutture si trovano nelle province di Torino, Cuneo, Novara, Vercelli e Asti.",
+    "Scopri dove siamo presenti e come candidarti per lavorare come operatore sociosanitario nelle nostre residenze."
+   ],
+   "h2_province": "Dove lavorare come OSS in Piemonte: province e residenze",
+   "province": [
+    {
+     "sigla": "TO",
+     "nome": "Torino",
+     "testo": "Nella provincia di Torino, Anni Azzurri è presente con Cit Turin, nel capoluogo, e le residenze di Carmagnola, Montanaro, Santena e Volpiano."
+    },
+    {
+     "sigla": "CN",
+     "nome": "Cuneo",
+     "testo": "In provincia di Cuneo si trovano La Corte, a Marene, e Villa San Vincenzo, a Scarnafigi."
+    },
+    {
+     "sigla": "NO",
+     "nome": "Novara",
+     "testo": "Nella provincia di Novara sono presenti le residenze Borgomanero, nell'omonimo comune, e Palladio, a Dormelletto."
+    },
+    {
+     "sigla": "VC",
+     "nome": "Vercelli",
+     "testo": "A Gattinara si trova San Lorenzo, la residenza Anni Azzurri presente nella provincia di Vercelli."
+    },
+    {
+     "sigla": "AT",
+     "nome": "Asti",
+     "testo": "La presenza di Anni Azzurri nell'Astigiano comprende la residenza Tonengo d'Asti, nel comune di Tonengo."
+    }
+   ],
+   "altri_nomi_ammessi": [],
+   "faq": [
+    {
+     "domanda": "In quali province del Piemonte sono presenti le residenze Anni Azzurri?",
+     "risposta": "Le residenze Anni Azzurri si trovano nelle province di Torino, Cuneo, Novara, Vercelli e Asti. Nella mappa puoi individuare le singole strutture e i comuni in cui sono presenti."
+    },
+    {
+     "domanda": "Come posso candidarmi per una residenza Anni Azzurri in Piemonte?",
+     "risposta": "Consulta le posizioni aperte nella sezione Lavora con Noi e verifica le opportunità disponibili nelle strutture piemontesi. Per candidarti, segui le indicazioni riportate nell'annuncio di tuo interesse."
+    },
+    {
+     "domanda": "Tutte le residenze Anni Azzurri in Piemonte stanno assumendo OSS?",
+     "risposta": "Non tutte le strutture hanno necessariamente posizioni aperte nello stesso momento. Le esigenze di personale possono cambiare nel tempo: consulta le offerte di lavoro per conoscere quelle attualmente disponibili."
+    }
+   ]
+  },
+  {
+   "nome": "Liguria",
+   "prep": "in",
+   "alias": "oss-liguria",
+   "id": 286,
+   "pagetitle": "Lavoro OSS in Liguria",
+   "longtitle": "Offerte di Lavoro OSS in Liguria | Anni Azzurri",
+   "description": "Cerchi lavoro come OSS in Liguria? Esplora le opportunità professionali nelle RSA Anni Azzurri e scopri come entrare a far parte del team.",
+   "h1": "Cerchi lavoro come OSS in Liguria?",
+   "intro": [
+    "Anni Azzurri è presente in Liguria con residenze distribuite tra le province di Genova e Imperia, dal capoluogo ai comuni del Levante e del Ponente ligure.",
+    "Se desideri lavorare come operatore sociosanitario nell'assistenza alle persone anziane, puoi conoscere le nostre strutture e scoprire come inviare la tua candidatura."
+   ],
+   "h2_province": "Dove lavorare come OSS in Liguria: province e residenze",
+   "province": [
+    {
+     "sigla": "GE",
+     "nome": "Genova",
+     "testo": "La provincia di Genova ospita diverse residenze Anni Azzurri. Nel capoluogo si trovano Sestri Ponente e Sacra Famiglia, nel quartiere di Rivarolo. La presenza si estende anche al Levante ligure, con Casa Serena a Carasco, Castagnola a Chiavari, Casteldonino a Favale di Malvaro e Minerva a Rapallo."
+    },
+    {
+     "sigla": "IM",
+     "nome": "Imperia",
+     "testo": "Nella provincia di Imperia, Anni Azzurri è presente con Le Grange, a Riva Ligure, e B. Franchiolo, a Sanremo."
+    }
+   ],
+   "altri_nomi_ammessi": [],
+   "faq": [
+    {
+     "domanda": "In quali province della Liguria sono presenti le residenze Anni Azzurri?",
+     "risposta": "Anni Azzurri è presente nelle province di Genova e Imperia, con residenze distribuite tra il capoluogo e diversi comuni del Levante e del Ponente ligure. Puoi consultare la mappa per individuare le strutture."
+    },
+    {
+     "domanda": "Come posso candidarmi per una residenza Anni Azzurri in Liguria?",
+     "risposta": "Nella sezione Lavora con Noi puoi trovare le offerte di lavoro disponibili nelle nostre strutture. Se individui una posizione di tuo interesse, puoi candidarti seguendo le indicazioni dell'annuncio."
+    },
+    {
+     "domanda": "Tutte le residenze Anni Azzurri in Liguria cercano operatori sociosanitari?",
+     "risposta": "Le opportunità di lavoro dipendono dalle esigenze delle singole residenze, quindi non tutte potrebbero avere posizioni OSS aperte. Ti consigliamo di verificare le offerte disponibili nella sezione Lavora con Noi."
+    }
+   ]
+  },
+  {
+   "nome": "Marche",
+   "prep": "nelle",
+   "alias": "oss-marche",
+   "id": null,
+   "pagetitle": "Lavoro OSS nelle Marche",
+   "longtitle": "Offerte di Lavoro OSS nelle Marche | Anni Azzurri",
+   "description": "Cerchi lavoro come OSS nelle Marche? Esplora le opportunità professionali nelle RSA Anni Azzurri e scopri come entrare a far parte del team.",
+   "h1": "Cerchi lavoro come OSS nelle Marche?",
+   "intro": [
+    "Anni Azzurri è presente nelle Marche con residenze distribuite in cinque province, da Pesaro e Urbino ad Ascoli Piceno. Le strutture si trovano sia nei principali centri urbani sia in comuni della costa e dell'entroterra.",
+    "Se sei un operatore sociosanitario, scopri le nostre residenze e le modalità per candidarti."
+   ],
+   "h2_province": "Dove lavorare come OSS nelle Marche: province e residenze",
+   "province": [
+    {
+     "sigla": "AN",
+     "nome": "Ancona",
+     "testo": "Nella provincia di Ancona si trovano le residenze Conero e Dorica, nel capoluogo, e Abitare il Tempo, a Loreto."
+    },
+    {
+     "sigla": "AP",
+     "nome": "Ascoli Piceno",
+     "testo": "A San Benedetto del Tronto si trova San Giuseppe, la residenza Anni Azzurri presente nella provincia di Ascoli Piceno."
+    },
+    {
+     "sigla": "FM",
+     "nome": "Fermo",
+     "testo": "La presenza di Anni Azzurri nella provincia di Fermo comprende la residenza Valdaso, a Campofilone, lungo la costa marchigiana."
+    },
+    {
+     "sigla": "MC",
+     "nome": "Macerata",
+     "testo": "A Montecosaro si trova Santa Maria in Chienti, la residenza Anni Azzurri presente nella provincia di Macerata."
+    },
+    {
+     "sigla": "PU",
+     "nome": "Pesaro e Urbino",
+     "testo": "Nella provincia di Pesaro e Urbino, Anni Azzurri è presente con Casa Argento, a Fossombrone, nell'entroterra marchigiano."
+    }
+   ],
+   "altri_nomi_ammessi": [],
+   "faq": [
+    {
+     "domanda": "In quali province delle Marche sono presenti le residenze Anni Azzurri?",
+     "risposta": "Le residenze Anni Azzurri sono presenti nelle province di Ancona, Ascoli Piceno, Fermo, Macerata e Pesaro e Urbino. Consulta la mappa per conoscere le strutture e i comuni in cui si trovano."
+    },
+    {
+     "domanda": "Come posso candidarmi per una residenza Anni Azzurri nelle Marche?",
+     "risposta": "Puoi consultare le posizioni aperte nella sezione Lavora con Noi e verificare se ci sono opportunità nelle strutture della regione. Per inviare la candidatura, segui le indicazioni riportate nell'annuncio."
+    },
+    {
+     "domanda": "Tutte le residenze Anni Azzurri nelle Marche stanno cercando OSS?",
+     "risposta": "La disponibilità delle posizioni varia in base alle esigenze delle singole strutture. Per sapere quali residenze stanno cercando operatori sociosanitari, consulta le offerte di lavoro aggiornate."
+    }
+   ]
+  },
+  {
+   "nome": "Emilia-Romagna",
+   "prep": "in",
+   "alias": "oss-emilia-romagna",
+   "id": 270,
+   "pagetitle": "Lavoro OSS in Emilia-Romagna",
+   "longtitle": "Offerte di Lavoro OSS in Emilia-Romagna | Anni Azzurri",
+   "description": "Cerchi lavoro come OSS in Emilia-Romagna? Esplora le opportunità professionali nelle RSA Anni Azzurri e scopri come entrare a far parte del team.",
+   "h1": "Cerchi lavoro come OSS in Emilia-Romagna?",
+   "intro": [
+    "In Emilia-Romagna, Anni Azzurri è presente nelle province di Bologna, Modena e Reggio Emilia, con strutture dedicate all'assistenza delle persone anziane.",
+    "Se stai cercando lavoro come OSS, puoi conoscere le residenze del territorio e scoprire come candidarti per entrare a far parte delle nostre équipe."
+   ],
+   "h2_province": "Dove lavorare come OSS in Emilia-Romagna: province e residenze",
+   "province": [
+    {
+     "sigla": "BO",
+     "nome": "Bologna",
+     "testo": "Nella provincia di Bologna si trovano Idice, a Castenaso, e Villa dei Ciliegi, a Valsamoggia."
+    },
+    {
+     "sigla": "MO",
+     "nome": "Modena",
+     "testo": "A Modena sono presenti le residenze Ducale 1 e Ducale 2-3, mentre a Pavullo nel Frignano è presente Villa Pineta, che offre servizi di assistenza residenziale e riabilitazione."
+    },
+    {
+     "sigla": "RE",
+     "nome": "Reggio Emilia",
+     "testo": "A Bagnolo in Piano si trova Il Giardino, la residenza Anni Azzurri presente nella provincia di Reggio Emilia."
+    }
+   ],
+   "altri_nomi_ammessi": [],
+   "faq": [
+    {
+     "domanda": "In quali province dell'Emilia-Romagna sono presenti le residenze Anni Azzurri?",
+     "risposta": "Anni Azzurri è presente nelle province di Bologna, Modena e Reggio Emilia. Attraverso la mappa puoi conoscere le residenze del territorio e individuare quelle di tuo interesse."
+    },
+    {
+     "domanda": "Come posso candidarmi per una residenza Anni Azzurri in Emilia-Romagna?",
+     "risposta": "Consulta le offerte di lavoro nella sezione Lavora con Noi e verifica le posizioni disponibili nelle strutture dell'Emilia-Romagna. Puoi inviare la candidatura seguendo le indicazioni dell'annuncio."
+    },
+    {
+     "domanda": "Tutte le residenze Anni Azzurri in Emilia-Romagna stanno assumendo operatori sociosanitari?",
+     "risposta": "Non necessariamente. Ogni struttura può avere esigenze di personale differenti. Le posizioni aperte vengono aggiornate nel tempo e possono essere consultate nella sezione Lavora con Noi."
+    }
+   ]
+  },
+  {
+   "nome": "Veneto",
+   "prep": "in",
+   "alias": "oss-veneto",
+   "id": 269,
+   "pagetitle": "Lavoro OSS in Veneto",
+   "longtitle": "Offerte di Lavoro OSS in Veneto | Anni Azzurri",
+   "description": "Cerchi lavoro come OSS in Veneto? Esplora le opportunità professionali nelle RSA Anni Azzurri e scopri come entrare a far parte del team.",
+   "h1": "Cerchi lavoro come OSS in Veneto?",
+   "intro": [
+    "Le residenze Anni Azzurri in Veneto si trovano nelle province di Venezia e Rovigo. Se desideri lavorare nell'assistenza alle persone anziane, puoi scoprire le strutture presenti sul territorio e le modalità per candidarti come operatore sociosanitario."
+   ],
+   "h2_province": "Dove lavorare come OSS in Veneto: province e residenze",
+   "province": [
+    {
+     "sigla": "VE",
+     "nome": "Venezia",
+     "testo": "Nella provincia di Venezia, Anni Azzurri è presente con le residenze Mestre, a Favaro Veneto, e Quarto d'Altino, nell'omonimo comune."
+    },
+    {
+     "sigla": "RO",
+     "nome": "Rovigo",
+     "testo": "A Villadose si trova Sant'Anna, la residenza Anni Azzurri presente nella provincia di Rovigo."
+    }
+   ],
+   "altri_nomi_ammessi": [],
+   "faq": [
+    {
+     "domanda": "In quali province del Veneto sono presenti le residenze Anni Azzurri?",
+     "risposta": "Le residenze Anni Azzurri in Veneto si trovano nelle province di Venezia e Rovigo. Puoi consultare la mappa per conoscere le strutture presenti nei due territori."
+    },
+    {
+     "domanda": "Come posso candidarmi per una residenza Anni Azzurri in Veneto?",
+     "risposta": "Nella sezione Lavora con Noi puoi consultare le posizioni aperte e verificare le opportunità disponibili nelle residenze del Veneto. Per candidarti, segui le indicazioni riportate nell'offerta di lavoro."
+    },
+    {
+     "domanda": "Tutte le residenze Anni Azzurri in Veneto stanno cercando OSS?",
+     "risposta": "Le posizioni disponibili possono variare da una struttura all'altra e non tutte le residenze hanno necessariamente ricerche attive. Consulta le offerte aggiornate per conoscere le opportunità di lavoro OSS nel territorio."
+    }
+   ]
+  },
+  {
+   "nome": "Toscana",
+   "prep": "in",
+   "alias": "oss-toscana",
+   "id": 405,
+   "pagetitle": "Lavoro OSS in Toscana",
+   "longtitle": "Offerte di Lavoro OSS in Toscana | Anni Azzurri",
+   "description": "Cerchi lavoro come OSS in Toscana? Esplora le opportunità professionali nelle RSA Anni Azzurri e scopri come entrare a far parte del team.",
+   "h1": "Cerchi lavoro come OSS in Toscana?",
+   "intro": [
+    "Anni Azzurri è presente in Toscana con strutture nelle province di Firenze e Grosseto, dedicate all'assistenza e al supporto delle persone anziane.",
+    "Dalle residenze ai servizi diurni, il Gruppo opera in diversi contesti assistenziali. Scopri le strutture del territorio e come candidarti per lavorare come operatore sociosanitario."
+   ],
+   "h2_province": "Dove lavorare come OSS in Toscana: province e strutture",
+   "province": [
+    {
+     "sigla": "FI",
+     "nome": "Firenze",
+     "testo": "Nella provincia di Firenze si trovano le residenze Beato Angelico, a Borgo San Lorenzo, e Campi Bisenzio, nell'omonimo comune."
+    },
+    {
+     "sigla": "GR",
+     "nome": "Grosseto",
+     "testo": "A Grosseto, Anni Azzurri è presente con la residenza Il Poggione e il Centro Diurno Maremma, dedicato alle persone con Alzheimer e altre forme di demenza. Il Centro propone attività terapeutiche, stimolazione cognitiva e assistenza personalizzata durante la giornata, offrendo un sostegno anche alle famiglie."
+    }
+   ],
+   "altri_nomi_ammessi": [
+    "Centro Diurno Maremma"
+   ],
+   "faq": [
+    {
+     "domanda": "In quali province della Toscana sono presenti le strutture Anni Azzurri?",
+     "risposta": "Anni Azzurri è presente nelle province di Firenze e Grosseto, con residenze dedicate all'assistenza delle persone anziane e il Centro Diurno Maremma. Puoi consultare la mappa per conoscere le strutture del territorio."
+    },
+    {
+     "domanda": "Come posso candidarmi per una struttura Anni Azzurri in Toscana?",
+     "risposta": "Puoi consultare le offerte di lavoro nella sezione Lavora con Noi e verificare le posizioni disponibili nelle strutture toscane. Per inviare la candidatura, segui le indicazioni riportate nell'annuncio di tuo interesse."
+    },
+    {
+     "domanda": "Tutte le strutture Anni Azzurri in Toscana stanno cercando operatori sociosanitari?",
+     "risposta": "Non necessariamente. Le opportunità di lavoro possono variare in base alle esigenze delle singole strutture. Consulta le offerte aggiornate per verificare dove sono presenti posizioni aperte."
+    }
+   ]
+  },
+  {
+   "nome": "Lazio",
+   "prep": "nel",
+   "alias": "oss-lazio",
+   "id": null,
+   "pagetitle": "Lavoro OSS nel Lazio",
+   "longtitle": "Offerte di Lavoro OSS nel Lazio | Anni Azzurri",
+   "description": "Cerchi lavoro come OSS nel Lazio? Esplora le opportunità professionali nelle RSA Anni Azzurri e scopri come entrare a far parte del team.",
+   "h1": "Cerchi lavoro come OSS nel Lazio?",
+   "intro": [
+    "Nel Lazio, Anni Azzurri è presente a Roma con la residenza Parco di Veio, nella zona della Giustiniana.",
+    "Se desideri lavorare come operatore sociosanitario nell'assistenza alle persone anziane, puoi conoscere la struttura e scoprire come inviare la tua candidatura."
+   ],
+   "h2_province": "Dove lavorare come OSS nel Lazio: province e residenze",
+   "province": [
+    {
+     "sigla": "RM",
+     "nome": "Roma",
+     "testo": "La residenza Parco di Veio offre servizi di assistenza alle persone anziane, con un'équipe di professionisti che collabora per rispondere ai bisogni degli ospiti."
+    }
+   ],
+   "altri_nomi_ammessi": [],
+   "faq": [
+    {
+     "domanda": "In quali province del Lazio sono presenti le residenze Anni Azzurri?",
+     "risposta": "Nel Lazio, Anni Azzurri è presente nella provincia di Roma con la residenza Parco di Veio, situata nella zona della Giustiniana."
+    },
+    {
+     "domanda": "Come posso candidarmi per la residenza Anni Azzurri Parco di Veio?",
+     "risposta": "Puoi consultare la sezione Lavora con Noi per verificare le posizioni aperte presso Parco di Veio. Se trovi un'offerta di tuo interesse, segui le indicazioni riportate nell'annuncio per inviare la candidatura."
+    },
+    {
+     "domanda": "La residenza Parco di Veio sta cercando operatori sociosanitari?",
+     "risposta": "Le posizioni disponibili dipendono dalle esigenze della struttura e possono cambiare nel tempo. Per conoscere eventuali opportunità di lavoro come OSS, consulta le offerte aggiornate nella sezione Lavora con Noi."
+    }
+   ]
+  }
+ ]
+}
