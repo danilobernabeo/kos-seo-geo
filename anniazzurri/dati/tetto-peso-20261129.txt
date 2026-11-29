@@ -1,0 +1,4 @@
+# 29/11: immagini usate dalle pagine oltre 200.000 byte (controllo su tutte le 455 pagine della sitemap): news Bollino RosaArgento 2027-2028
+/assets/img/news/bollino-rosaargento-2027-2028-premiate-le-residenze-anni-azzurri-del-gruppo-kos.jpg
+/assets/cache-img/img/news/bollino-rosaargento-2027-2028-premiate-le-residenze-anni-azzurri-del-gruppo-kos-2000.jpg
+/assets/cache-img/img/news/bollino-rosaargento-2027-2028-premiate-le-residenze-anni-azzurri-del-gruppo-kos-1600.jpg

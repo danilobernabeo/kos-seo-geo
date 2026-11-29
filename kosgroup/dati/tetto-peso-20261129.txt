@@ -1,0 +1,5 @@
+# 29/11: immagini usate dalle pagine oltre 200.000 byte (controllo su tutte le 875 pagine della sitemap, srcset, data-*, sfondi)
+/assets/img/anni-azzurri.jpg
+/assets/img/citazione-img.jpg
+/assets/img/news/952/02-area-mindfulness-3.jpg
+/assets/img/bg-ospedale-san-pancrazio.jpg
