@@ -34,6 +34,20 @@ Brief dell'agenzia (29/11): `materiali/brief-agenzia.md`.
   dell'agenzia resta come testo della provincia, con un controllo che segnala nomi non più presenti o residenze nuove.
 - Le FAQ citano la mappa: serve su tutte le pagine (oggi `/oss-toscana` non ce l'ha).
 
+## Risposte di Danilo (29/11)
+
+1. Su MODX Cloud non c'è cron: l'import pianificato va avviato da fuori (vedi «Aggiornamento delle offerte»).
+2. Token: lo stesso usato per le offerte KOS Care (feed di kosgroup.com), in un'impostazione di sistema di anniazzurri.it.
+3. Filtro: `title` contiene «Operatore Socio Sanitario» oppure «OSS», e `region` della pagina.
+4. Testimonianze: liberatorie presenti per tutte.
+5. Numeri: forniti da Anni Azzurri.
+6. Retribuzione: dove il feed la riporta si mostra; dove manca, segnaposto (Danilo chiede a HR). Nessun segnaposto in produzione.
+7. Modulo: destinatario invariato (mail del personale).
+8. Marche e Lazio: confermate, una pagina per regione.
+
+`esplora-offerte.php` (sola lettura, su kos-prod) descrive la tabella `kos_jobs`: valori di `region` ed `employer`, titoli
+presi ed esclusi dal filtro OSS, presenza di `net_salary`.
+
 ## Cosa tocca
 
 Da definire con la proposta (vedi la chat del 29/11). Elementi attuali rilevati: template `contatti` (`/lavora-con-noi`),
