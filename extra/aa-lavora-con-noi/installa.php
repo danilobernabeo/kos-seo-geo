@@ -88,7 +88,7 @@ $genera = function (array $r, string $modulo) use ($CONF, $TPL_PAGINA, $h, $DIR,
     $num = '';
     foreach ($C['numeri']['valori'] as [$v, $et, $ico])
         $num .= "        <div class=\"number-container px-lg-5 d-flex flex-column justify-content-between align-items-center mb-3 mb-lg-0\">\n"
-            . "          <img alt=\"\" src=\"$ico\" width=\"64\" height=\"64\">\n"
+            . "          [[immagine? &src=`$ico` &alt=`` &sizes=`64px`]]\n"
             . "          <span class=\"h2 text-primary fw-bold\" data-countUp=\"\" data-end-val=\"$v\">$v</span>\n"
             . "          <span class=\"h4 text-azure fw-normal\">" . $h($et) . "</span>\n        </div>\n";
     $css = is_file("$DIR/files/$CSS") ? substr(md5_file("$DIR/files/$CSS"), 0, 8) : '1';
