@@ -8,12 +8,13 @@
 <script>
 /* video in una finestra sopra la pagina (aa-lavora-con-noi, Danilo 30/11): niente YouTube finché non lo si chiede.
    Con il consenso marketing di Cookiebot (o senza Cookiebot) il video parte nella finestra da youtube-nocookie; senza
-   consenso la finestra lo chiede (banner di Cookiebot) e offre il link a YouTube. Chiusura: pulsante, Esc, clic fuori;
+   consenso la finestra lo chiede e offre il link a YouTube; «Gestisci il consenso» chiude la finestra e apre il banner
+   di Cookiebot, e con il consenso la finestra si riapre con il video. Chiusura: pulsante, Esc, clic fuori;
    alla chiusura l'iframe si toglie e il video si ferma. Senza JavaScript resta il link a YouTube. */
 if (!window.aaVideoModale) {
   window.aaVideoModale = true;
   (function () {
-    var dlg, corpo, aperto = null;
+    var dlg, corpo, aperto = null, inAttesa = null;
     function consenso() { var cb = window.Cookiebot; return !cb || !cb.consent || !!cb.consent.marketing; }
     function crea() {
       dlg = document.createElement('dialog');
@@ -24,8 +25,14 @@ if (!window.aaVideoModale) {
       corpo = dlg.querySelector('.aa-video-corpo');
       dlg.querySelector('.aa-video-chiudi').addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
-      dlg.addEventListener('close', function () { corpo.innerHTML = ''; if (aperto) aperto.focus(); aperto = null; });
-      window.addEventListener('CookiebotOnAccept', function () { if (dlg.open && aperto && consenso()) video(aperto); });
+      dlg.addEventListener('close', function () {
+        if (dlg.open) return;   // l'evento arriva dopo: la finestra può essere già stata riaperta
+        corpo.innerHTML = ''; if (aperto && !inAttesa) aperto.focus(); aperto = null;
+      });
+      // il banner di Cookiebot non può stare sopra una finestra modale (top layer): la finestra si chiude, si apre il
+      // banner e, se l'utente accetta i cookie di marketing, la finestra si riapre con il video (Danilo, 30/11)
+      window.addEventListener('CookiebotOnAccept', function () { if (inAttesa && consenso()) { var a = inAttesa; inAttesa = null; apri(a); } });
+      window.addEventListener('CookiebotOnDecline', function () { if (inAttesa) { inAttesa.focus(); inAttesa = null; } });
     }
     function video(a) {
       var f = document.createElement('iframe');
@@ -40,16 +47,23 @@ if (!window.aaVideoModale) {
       corpo.innerHTML = '<div class="aa-video-consenso"><p>Il video è ospitato su YouTube, che usa cookie di marketing. Per guardarlo qui accetta questi cookie, oppure aprilo su YouTube.</p>'
         + '<p class="aa-video-azioni"><button type="button" class="aa-video-accetta">Gestisci il consenso</button> <a target="_blank" rel="noopener">Guarda su YouTube</a></p></div>';
       corpo.querySelector('a').href = a.href;
-      corpo.querySelector('.aa-video-accetta').addEventListener('click', function () { if (window.Cookiebot && Cookiebot.renew) Cookiebot.renew(); });
+      corpo.querySelector('.aa-video-accetta').addEventListener('click', function () {
+        inAttesa = a;
+        dlg.close();
+        if (window.Cookiebot && Cookiebot.renew) Cookiebot.renew();
+      });
+    }
+    function apri(a) {
+      if (!dlg) crea();
+      aperto = a;
+      if (consenso()) video(a); else chiedi(a);
+      dlg.showModal();
     }
     document.addEventListener('click', function (ev) {
       var a = ev.target.closest ? ev.target.closest('.aa-video-facciata a.aa-video-link') : null;
       if (!a || typeof HTMLDialogElement === 'undefined') return;
       ev.preventDefault();
-      if (!dlg) crea();
-      aperto = a;
-      if (consenso()) video(a); else chiedi(a);
-      dlg.showModal();
+      apri(a);
     });
   })();
 }
