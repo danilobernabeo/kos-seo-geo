@@ -6,24 +6,51 @@
   </a>
 </div>
 <script>
-/* video al clic (aa-lavora-con-noi): niente YouTube finché non lo si chiede; senza consenso marketing di Cookiebot
-   si apre YouTube in una nuova scheda (il link), con il consenso il video parte qui da youtube-nocookie */
-if (!window.aaVideoFacciata) {
-  window.aaVideoFacciata = true;
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest ? ev.target.closest('.aa-video-facciata a') : null;
-    if (!a) return;
-    var cb = window.Cookiebot;
-    if (cb && cb.consent && !cb.consent.marketing) return;
-    ev.preventDefault();
-    var box = a.parentNode, f = document.createElement('iframe');
-    f.src = box.getAttribute('data-embed');
-    f.title = a.getAttribute('data-titolo');
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.setAttribute('allowfullscreen', '');
-    box.innerHTML = '';
-    box.appendChild(f);
-    f.focus();
-  });
+/* video in una finestra sopra la pagina (aa-lavora-con-noi, Danilo 30/11): niente YouTube finché non lo si chiede.
+   Con il consenso marketing di Cookiebot (o senza Cookiebot) il video parte nella finestra da youtube-nocookie; senza
+   consenso la finestra lo chiede (banner di Cookiebot) e offre il link a YouTube. Chiusura: pulsante, Esc, clic fuori;
+   alla chiusura l'iframe si toglie e il video si ferma. Senza JavaScript resta il link a YouTube. */
+if (!window.aaVideoModale) {
+  window.aaVideoModale = true;
+  (function () {
+    var dlg, corpo, aperto = null;
+    function consenso() { var cb = window.Cookiebot; return !cb || !cb.consent || !!cb.consent.marketing; }
+    function crea() {
+      dlg = document.createElement('dialog');
+      dlg.className = 'aa-video-modale';
+      dlg.setAttribute('aria-label', 'Video');
+      dlg.innerHTML = '<button type="button" class="aa-video-chiudi" aria-label="Chiudi il video">&times;</button><div class="aa-video-corpo"></div>';
+      document.body.appendChild(dlg);
+      corpo = dlg.querySelector('.aa-video-corpo');
+      dlg.querySelector('.aa-video-chiudi').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', function () { corpo.innerHTML = ''; if (aperto) aperto.focus(); aperto = null; });
+      window.addEventListener('CookiebotOnAccept', function () { if (dlg.open && aperto && consenso()) video(aperto); });
+    }
+    function video(a) {
+      var f = document.createElement('iframe');
+      f.src = a.parentNode.getAttribute('data-embed');
+      f.title = a.getAttribute('data-titolo');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      corpo.innerHTML = '';
+      corpo.appendChild(f);
+    }
+    function chiedi(a) {
+      corpo.innerHTML = '<div class="aa-video-consenso"><p>Il video è ospitato su YouTube, che usa cookie di marketing. Per guardarlo qui accetta questi cookie, oppure aprilo su YouTube.</p>'
+        + '<p class="aa-video-azioni"><button type="button" class="aa-video-accetta">Gestisci il consenso</button> <a target="_blank" rel="noopener">Guarda su YouTube</a></p></div>';
+      corpo.querySelector('a').href = a.href;
+      corpo.querySelector('.aa-video-accetta').addEventListener('click', function () { if (window.Cookiebot && Cookiebot.renew) Cookiebot.renew(); });
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.aa-video-facciata a.aa-video-link') : null;
+      if (!a || typeof HTMLDialogElement === 'undefined') return;
+      ev.preventDefault();
+      if (!dlg) crea();
+      aperto = a;
+      if (consenso()) video(a); else chiedi(a);
+      dlg.showModal();
+    });
+  })();
 }
 </script>
