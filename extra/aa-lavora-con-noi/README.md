@@ -142,6 +142,7 @@ Fino all'11/12 tutto solo sullo stage. In produzione dopo l'11/12: le pagine usa
 | 29/11 | stage | percorsi rapidi sotto l'apertura, offerte per regione in `/lavora-con-noi`, video al clic con anteprima (KOSplayers e testimonianze OSS); collaudo 282 OK, 0 KO, 8 AVV (logo del template) | `--ripristina /paas/c0025/backup-kos-seo-geo/20261129-162400-aa-lavora-con-noi/ripristino.json` |
 | 30/11 | stage | correzione del video nelle pagine OSS (anteprima dentro `.video-wrapper`, niente riquadro bianco) | `--ripristina /paas/c0025/backup-kos-seo-geo/20261129-232156-aa-lavora-con-noi/ripristino.json` |
 | 30/11 | stage | import dal cron del cloud (`core/cron/aa-oss-offerte.php`, prova a mano: invariato, 23 offerte); tolti `importa.php` e `aa.lcn_import_chiave`; icone dei numeri non deformate | `--ripristina /paas/c0025/backup-kos-seo-geo/20261130-034915-aa-lavora-con-noi/ripristino.json` |
+| 30/11 | produzione | in eccezione al calendario: 8 pagine OSS (Marche e Lazio nuove) e `/lavora-con-noi`; token, primo import 23 offerte; collaudo dall'esterno senza KO (offerte non raggiungibili dal collaudo esterno: rete) | backup in `/paas/c0072/backup-kos-seo-geo/20261130-*-aa-lavora-con-noi/` (la prima esecuzione toglie tutto) |
 
 ## Richieste al progetto (29/11)
 
