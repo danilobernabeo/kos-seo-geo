@@ -1,7 +1,7 @@
 <?php
 /**
  * importa-offerte.php — import delle offerte OSS da riga di comando (stage, prove, emergenze).
- * In produzione l'import pianificato chiama /assets/components/aalavoraconnoi/importa.php.
+ * L'import pianificato è /core/cron/aa-oss-offerte.php, nel cron del cloud (15 5 * * *).
  *
  * Uso (SSH, dalla cartella dell'archivio del repository):
  *   php extra/aa-lavora-con-noi/importa-offerte.php /www            prova: scarica, filtra, confronta, non scrive

@@ -1,8 +1,8 @@
 <?php
 /**
  * OssOfferte — import delle offerte OSS di Arca24 per le pagine regionali di anniazzurri.it
- * (lavoro extra aa-lavora-con-noi). Usata da importa-offerte.php (riga di comando) e da
- * /assets/components/aalavoraconnoi/importa.php (chiamata pianificata dall'esterno: su MODX Cloud non c'è cron).
+ * (lavoro extra aa-lavora-con-noi). Usata da importa-offerte.php (riga di comando, a mano) e da
+ * /core/cron/aa-oss-offerte.php (cron del cloud, una volta al giorno dopo il giro delle 04:30 di kosgroup.com).
  *
  * Feed: lo stesso di kosgroup.com (snippet arca24Import), token nell'impostazione di sistema aa.lcn_arca24_token.
  * Filtro (Danilo, 29/11): titolo con «Operatore Socio Sanitario» o «OSS» (parola intera, maiuscolo),

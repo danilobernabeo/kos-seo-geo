@@ -15,7 +15,8 @@
  *   1. copia i file di files/ (libreria dell'import, indirizzo dell'import pianificato, foglio di stile); un file diverso
  *      già presente si sostituisce solo se è una versione precedente di questo lavoro (backup);
  *   2. crea la tabella <prefisso>aa_oss_offerte e le impostazioni aa.lcn_arca24_token (vuota: il token lo incolla Danilo
- *      dal pannello) e aa.lcn_import_chiave (generata, stampata una volta per il segreto di GitHub);
+ *      dal pannello); l'import giornaliero è /core/cron/aa-oss-offerte.php, lanciato dal cron del cloud;
+ *      la versione con chiamata HTTP (importa.php e aa.lcn_import_chiave, fino al 29/11) si toglie, con backup;
  *   3. crea o aggiorna lo snippet aaLavoraConNoi;
  *   4. per ogni regione: contenuto generato da elementi/pagina-regione.html e regioni.json (il blocco del modulo di
  *      candidatura #contatti si riprende identico dalla pagina, o da /oss-piemonte per le pagine nuove), pagetitle,
@@ -257,6 +258,14 @@ if (isset($opt['ripristina'])) {
         echo "  - impostazione $k\n";
         if ($scrivi && ($o = $modx->getObject(modSystemSetting::class, $k))) $o->remove();
     }
+    foreach ($R['impostazioni_tolte'] ?? [] as $x) {
+        echo "  + impostazione {$x['key']} (tolta dall'installazione)\n";
+        if ($scrivi && !$modx->getObject(modSystemSetting::class, $x['key'])) { $o = $modx->newObject(modSystemSetting::class); $o->fromArray($x, '', true, true); $o->save(); }
+    }
+    foreach ($R['file_tolti'] ?? [] as $x) {
+        echo "  + /{$x['file']} (tolto dall'installazione)\n";
+        if ($scrivi) { @mkdir(dirname("$webroot/{$x['file']}"), 0775, true); copy($x['backup'], "$webroot/{$x['file']}"); }
+    }
     foreach ($R['file'] ?? [] as $x) {
         echo ($x['backup'] ? "  ~ file {$x['file']}: versione di prima\n" : "  - file {$x['file']}\n");
         if ($scrivi) $x['backup'] ? copy($x['backup'], $dest($x['file'])) : @unlink($dest($x['file']));
@@ -279,7 +288,11 @@ $codice = trim(preg_replace('/^\s*<\?php\s*/', '', (string) file_get_contents("$
 echo $sn ? ($sn->getContent() === $codice ? "  = snippet $SNIPPET invariato\n" : "  ~ snippet $SNIPPET aggiornato\n") : "  + snippet $SNIPPET\n";
 $token = $modx->getObject(modSystemSetting::class, 'aa.lcn_arca24_token');
 echo $token ? '  = impostazione aa.lcn_arca24_token ' . ($token->get('value') === '' ? "presente, VUOTA: incollare il token dal pannello\n" : "presente, compilata\n") : "  + impostazione aa.lcn_arca24_token (vuota)\n";
-echo $modx->getObject(modSystemSetting::class, 'aa.lcn_import_chiave') ? "  = impostazione aa.lcn_import_chiave presente\n" : "  + impostazione aa.lcn_import_chiave (generata)\n";
+// non più usati dal 30/11 (import dal cron del cloud, niente chiamata HTTP): si tolgono, con backup
+$OBSOLETI_FILE = ['assets/components/aalavoraconnoi/importa.php'];
+$OBSOLETE_IMP = ['aa.lcn_import_chiave'];
+foreach ($OBSOLETE_IMP as $k) if ($modx->getObject(modSystemSetting::class, $k)) echo "  - impostazione $k (non più usata)\n";
+foreach ($OBSOLETI_FILE as $f) if (is_file("$webroot/$f")) echo "  - /$f (non più usato)\n";
 $tabella = $modx->getOption('table_prefix') . 'aa_oss_offerte';
 $haTabella = (bool) $modx->query("SHOW TABLES LIKE " . $modx->quote($tabella))->fetchColumn();
 echo $haTabella ? "  = tabella $tabella presente\n" : "  + tabella $tabella\n";
@@ -398,9 +411,20 @@ $impostazione = function (string $k, string $v, string $nome, string $descr) use
     return true;
 };
 $impostazione('aa.lcn_arca24_token', '', 'Token Arca24', 'Token Bearer del feed delle offerte (lo stesso di kosgroup.com)');
-$chiave = bin2hex(random_bytes(24));
-if ($impostazione('aa.lcn_import_chiave', $chiave, 'Chiave import offerte', 'Chiave dell\'import pianificato'))
-    echo "    chiave dell'import (da mettere nel segreto AA_OSS_IMPORT_CHIAVE di GitHub, non si ristampa): $chiave\n";
+foreach ($OBSOLETE_IMP as $k) {
+    $o = $modx->getObject(modSystemSetting::class, $k);
+    if (!$o) continue;
+    $R['impostazioni_tolte'][] = $o->toArray();
+    $o->remove();
+    echo "  - impostazione $k\n";
+}
+foreach ($OBSOLETI_FILE as $f) {
+    if (!is_file("$webroot/$f") || !str_contains((string) file_get_contents("$webroot/$f"), 'aa-lavora-con-noi')) continue;
+    $b = "$bk/file/$f"; @mkdir(dirname($b), 0775, true); copy("$webroot/$f", $b);
+    unlink("$webroot/$f");
+    $R['file_tolti'][] = ['file' => $f, 'backup' => $b];
+    echo "  - /$f\n";
+}
 $salva();
 
 $o = $modx->getObject(modSnippet::class, ['name' => $SNIPPET]);

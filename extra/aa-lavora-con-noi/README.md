@@ -4,7 +4,7 @@ Lavoro extra: sezione «Lavora con noi» orientata al recruiting OSS (SEO/GEO). 
 regionali esistenti (`/oss-piemonte`, `/oss-lombardia`, `/oss-toscana`, `/oss-veneto`, `/oss-emilia-romagna`,
 `/oss-liguria`) e due nuove (`/oss-marche`, `/oss-lazio`), con le posizioni aperte da Arca24.
 
-Stato: **stage** (29/11), collaudo 282 OK, 0 KO. Produzione dopo l'11/12. Da decidere: orario dell'import giornaliero, dopo il cron di `arca24Import` su kosgroup.com (Danilo, 30/11).
+Stato: **stage** (29/11), collaudo 282 OK, 0 KO. Produzione dopo l'11/12. Import giornaliero dal cron del cloud alle 5:15, dopo il giro delle 4:30 di kosgroup.com (30/11).
 
 ## Materiali (`materiali/`)
 
@@ -36,7 +36,7 @@ Brief dell'agenzia (29/11): `materiali/brief-agenzia.md`.
 
 ## Risposte di Danilo (29/11)
 
-1. Su MODX Cloud non c'è cron: l'import pianificato va avviato da fuori (vedi «Aggiornamento delle offerte»).
+1. Cron: c'è quello del cloud (kosgroup.com: `30 */4 * * * php /www/core/cron/update_jobs_arca24.php`, Danilo 30/11); l'import di anniazzurri.it gira una volta al giorno dopo il giro delle 4:30 (vedi «Offerte (import)»). La prima versione con chiamata HTTP da GitHub Actions è stata tolta.
 2. Token: lo stesso usato per le offerte KOS Care (feed di kosgroup.com), in un'impostazione di sistema di anniazzurri.it.
 3. Filtro: `title` contiene «Operatore Socio Sanitario» oppure «OSS», `custom_sector` = «Rsa» e `region` della pagina.
 4. Testimonianze: liberatorie presenti per tutte.
@@ -74,9 +74,9 @@ dalle pagine rifatte).
 | `schema-<id>` delle pagine OSS | chunk (nuovi, generati) | FAQPage e ItemList delle residenze, uniti da `aaSchema` nell'unico `@graph` |
 | `/oss-<regione>` (6 esistenti, `/oss-marche` e `/oss-lazio` nuove) | risorse | contenuto da `elementi/pagina-regione.html` + `regioni.json`; pagetitle, longtitle, description, TV `regione`, `data-yext-id`; editor visuale spento |
 | `<prefisso>aa_oss_offerte` | tabella (nuova) | offerte OSS filtrate, riempita dall'import |
-| `aa.lcn_arca24_token`, `aa.lcn_import_chiave` | impostazioni (nuove, area aa-lavora-con-noi) | token del feed (da incollare nel pannello), chiave dell'import pianificato |
+| `aa.lcn_arca24_token` | impostazione (nuova, area aa-lavora-con-noi) | token del feed (da incollare nel pannello) |
 | `core/components/aalavoraconnoi/OssOfferte.php` | file | libreria dell'import |
-| `/assets/components/aalavoraconnoi/importa.php` | file | indirizzo dell'import pianificato (POST con intestazione `X-Chiave`) |
+| `core/cron/aa-oss-offerte.php` | file | import giornaliero, lanciato dal cron del cloud: `15 5 * * * php /www/core/cron/aa-oss-offerte.php` |
 | `/lavora-con-noi` (risorsa 124) | risorsa | `--lavora-con-noi`: titoli del brief (H1, H2, H3), meta title e description, immagine OSSigeno con dimensioni, intestazione dell'informativa non più titolo; dopo il video KOSplayers sezione tra i segni `aa-lavora-con-noi:inizio/fine` (figure professionali dal docx, Gruppo KOS, elenco delle 8 regioni con link alla pagina OSS, numero di offerte aperte e province dal database, senza immagini); percorsi rapidi sotto l'apertura (posizioni aperte, OSS per regione, stage); video KOSplayers al clic al posto del chunk `playlist-kosplayers` (con Cookiebot l'iframe lasciava un riquadro vuoto). Immagini, impaginazione e resto del contenuto invariati |
 | `elementi/video-facciata.html` | modello | video al clic (pagine OSS e `/lavora-con-noi`): link a YouTube senza consenso marketing, `youtube-nocookie` nella pagina con il consenso |
 | `/assets/img/lavora-con-noi/video-kosplayers.jpg`, `video-testimonianze-oss.jpg` | file | anteprime dei video, fotogrammi di YouTube salvati sul sito (978×550 senza sottotitoli, 1280×720; 67 KB); persone con liberatoria (Danilo, 29/11) |
@@ -106,8 +106,13 @@ feed Arca24 (lo stesso dello snippet `arca24Import` di kosgroup.com: non va nel 
 Filtro: titolo con «Operatore Socio Sanitario» o «OSS», `custom_sector` = Rsa, regione delle pagine. L'elenco si sostituisce
 solo se il feed risponde con un elenco valido; se cambia, si svuota la cache delle sole pagine OSS (offerta chiusa = sparisce
 al giro dopo, nessun link rotto). Senza offerte la pagina mostra un messaggio con il link al modulo.
-Pianificazione (dopo il rilascio in produzione): `pianificazione/aa-oss-offerte.yml` in `.github/workflows/`, ogni 2 ore,
-segreto `AA_OSS_IMPORT_CHIAVE` = `aa.lcn_import_chiave` della produzione (stampata una volta dall'installazione).
+Pianificazione: cron del cloud di anniazzurri.it, una volta al giorno alle 5:15, dopo il giro delle 4:30 di
+`update_jobs_arca24.php` su kosgroup.com (che gira ogni 4 ore alle :30), così i due siti mostrano lo stesso elenco:
+
+    15 5 * * * php /www/core/cron/aa-oss-offerte.php
+
+Un'offerta chiusa può restare visibile fino al giro del giorno dopo; il link porta comunque alla pagina dell'offerta
+su Arca24. Esito di ogni giro nel registro di MODX (riga «[aa-lavora-con-noi] import offerte OSS»).
 
 ## Collaudo
 
