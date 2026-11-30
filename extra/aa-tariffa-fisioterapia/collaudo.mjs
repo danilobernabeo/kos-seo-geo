@@ -26,6 +26,8 @@ const faq = (h.match(/<div class="acc-item">\s*<button class="acc-trigger"[^>]*a
 v(!!box === vis, `box #tariffa-fisioterapia ${vis ? 'presente' : 'assente'}`);
 v(!!riga === vis, `riga nel modulo ${vis ? 'presente' : 'assente'}`);
 v(!!faq === vis, `FAQ «Quanto costa la fisioterapia a domicilio?» ${vis ? 'presente' : 'assente'}`);
+const hero = (h.match(/<p class="hero-note tariffa-hero"[\s\S]*?<\/p>/) || [''])[0];
+v(!!hero === vis, `riga dell'apertura ${vis ? 'presente' : 'assente'}`);
 v(/<h2 id="comuni"/.test(h), 'ancora #comuni sul titolo della copertura');
 v(!/\[\[|\]\]/.test(h), 'nessun tag MODX in pagina');
 v((h.match(/application\/ld\+json/g) || []).length === 0, 'nessun JSON-LD (come prima)');
@@ -37,7 +39,8 @@ if (vis) {
   v(box.includes('href="/cure-domiciliari-private-milano#comuni"'), 'link interno assoluto alla copertura');
   v(testo(riga) === 'Fisioterapia a domicilio: € 50 a seduta per le sedute eseguite fino al 31 gennaio 2027.', 'testo della riga del modulo');
   v(testo(faq).includes('€ 50 a seduta') && testo(faq).includes('45 minuti') && testo(faq).includes('31 gennaio 2027'), 'FAQ con tariffa, durata e periodo');
-  const tutto = testo(box + riga + faq).toLowerCase();
+  v(hero.includes('href="/cure-domiciliari-private-milano#tariffa-fisioterapia"') && !/€|50/.test(testo(hero)), 'riga dell\'apertura: link al box, senza prezzo');
+  const tutto = testo(box + riga + faq + hero).toLowerCase();
   const vietate = ['promo', 'scont', 'promozion', 'offerta', 'occasione', 'imperdibil', 'approfitta', 'solo per', 'gratis', '%', '50€', '50,00'];
   v(!vietate.some(w => tutto.includes(w)), 'nessuna parola esclusa dal cliente', vietate.filter(w => tutto.includes(w)).join(', '));
 }

@@ -9,12 +9,13 @@
  *   php extra/aa-tariffa-fisioterapia/installa.php /www --dal=2026-11-30 --scrivi    collaudo sullo stage con le date spostate
  *   php extra/aa-tariffa-fisioterapia/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
  *
- * Elementi: snippet tariffaPeriodo; chunk aa-tariffa-fisio-box, aa-tariffa-fisio-riga, aa-tariffa-fisio-faq.
+ * Elementi: snippet tariffaPeriodo; chunk aa-tariffa-fisio-box, aa-tariffa-fisio-riga, aa-tariffa-fisio-faq, aa-tariffa-fisio-hero.
  * Contenuto della risorsa (solo questo; template, head, CSS del sito e dato strutturato non si toccano):
  *   - id="comuni" sul titolo «Scopri se il servizio è attivo nel tuo comune» (destinazione del link del box);
  *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-box`]] dopo la griglia «Cosa offre Anni Azzurri a Casa»;
  *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-riga`]] dopo il testo introduttivo del modulo;
- *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-faq`]] come prima domanda delle FAQ.
+ *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-faq`]] come prima domanda delle FAQ;
+ *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-hero`]] riga con link al box sotto la nota dell'apertura (senza prezzo).
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -63,7 +64,7 @@ $c = $c0;
 
 // elementi
 $el = [['snippet', 'tariffaPeriodo', trim(preg_replace('/^\s*<\?php\s*/', '', (string) file_get_contents("$DIR/elementi/tariffaPeriodo.php")))]];
-foreach (['aa-tariffa-fisio-box', 'aa-tariffa-fisio-riga', 'aa-tariffa-fisio-faq'] as $n) $el[] = ['chunk', $n, rtrim((string) file_get_contents("$DIR/elementi/$n.html"))];
+foreach (['aa-tariffa-fisio-box', 'aa-tariffa-fisio-riga', 'aa-tariffa-fisio-faq', 'aa-tariffa-fisio-hero'] as $n) $el[] = ['chunk', $n, rtrim((string) file_get_contents("$DIR/elementi/$n.html"))];
 foreach ($el as [$tipo, $nome, $testo]) {
     $o = $modx->getObject($tipo === 'snippet' ? modSnippet::class : modChunk::class, ['name' => $nome]);
     echo '  ' . (!$o ? '+' : ($o->getContent() === $testo ? '=' : '~')) . " $tipo $nome\n";
@@ -76,6 +77,7 @@ $punti = [
     'aa-tariffa-fisio-box' => ['#(\r?\n  </div>\r?\n</section>\r?\n\r?\n\[\[- =+ TELEMEDICINA)#', 'prima', '    '],
     'aa-tariffa-fisio-riga' => ['#<p class="contatti-lead">.*?</p>#s', 'dopo', '        '],
     'aa-tariffa-fisio-faq' => ['#<div class="acc" data-acc="faq">#', 'dopo', '      '],
+    'aa-tariffa-fisio-hero' => ['#<p class="hero-note">.*?</p>#s', 'dopo', '    '],
 ];
 foreach ($punti as $ch => [$re, $dove, $rientro]) {
     $reEsiste = '#\[\[!tariffaPeriodo\?[^\]]*&chunk=`' . preg_quote($ch, '#') . '`\]\]#';
@@ -92,7 +94,7 @@ elseif (substr_count($c, '<h2>Scopri se il servizio è attivo nel tuo comune</h2
     $c = str_replace('<h2>Scopri se il servizio è attivo nel tuo comune</h2>', '<h2 id="comuni" style="scroll-margin-top:24px">Scopri se il servizio è attivo nel tuo comune</h2>', $c);
     echo "  + id=\"comuni\" sul titolo della copertura\n";
 } else $ferma('titolo «Scopri se il servizio è attivo nel tuo comune» non trovato una volta sola');
-foreach (['tariffaPeriodo' => 3] as $t => $atteso) if (substr_count($c, "[[!$t?") !== $atteso) $ferma("chiamate $t: " . substr_count($c, "[[!$t?") . ", attese $atteso");
+foreach (['tariffaPeriodo' => 4] as $t => $atteso) if (substr_count($c, "[[!$t?") !== $atteso) $ferma("chiamate $t: " . substr_count($c, "[[!$t?") . ", attese $atteso");
 echo '  contenuto: ' . ($c === $c0 ? 'invariato' : strlen($c0) . ' → ' . strlen($c) . ' byte') . "\n";
 
 if ($errori) { echo "== $errori problemi: niente scritto.\n"; exit(2); }

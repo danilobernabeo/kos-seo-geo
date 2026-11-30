@@ -2,7 +2,7 @@
 
 Tariffa della fisioterapia a domicilio sulla landing https://anniazzurri.it/cure-domiciliari-private-milano, visibile
 dal 1/12/2026 al 31/1/2027 (compresi, ora italiana): box `#tariffa-fisioterapia` (URL finale degli annunci:
-`…/cure-domiciliari-private-milano#tariffa-fisioterapia`), riga nel modulo «Richiedi un preventivo», domanda nelle FAQ.
+`…/cure-domiciliari-private-milano#tariffa-fisioterapia`), riga nel modulo «Richiedi un preventivo», domanda nelle FAQ, riga con link al box sotto la nota dell'apertura (senza prezzo, scelta di Danilo del 30/11).
 Testi: versione rettificata della chat sul copywriting (30/11), su richiesta del cliente e proposta dell'agenzia.
 Lavoro fuori dal progetto SEO/GEO.
 
@@ -17,8 +17,8 @@ Stili del box dentro il chunk (con le variabili della pagina `--blu`, `--grigio-
 | Elemento | Tipo | Note |
 |---|---|---|
 | `tariffaPeriodo` | snippet (nuovo) | mostra un chunk tra `&dal` e `&al` (AAAA-MM-GG, compresi) con il fuso Europe/Rome esplicito: PHP sul cloud è a UTC−6 |
-| `aa-tariffa-fisio-box`, `aa-tariffa-fisio-riga`, `aa-tariffa-fisio-faq` | chunk (nuovi) | box, riga del modulo, domanda FAQ |
-| risorsa `/cure-domiciliari-private-milano` | contenuto | tre chiamate `[[!tariffaPeriodo? …]]` (non in cache) dopo la griglia dei servizi, dopo il testo del modulo, prima delle FAQ; `id="comuni"` sul titolo della copertura |
+| `aa-tariffa-fisio-box`, `aa-tariffa-fisio-riga`, `aa-tariffa-fisio-faq`, `aa-tariffa-fisio-hero` | chunk (nuovi) | box, riga del modulo, domanda FAQ, riga dell'apertura |
+| risorsa `/cure-domiciliari-private-milano` | contenuto | quattro chiamate `[[!tariffaPeriodo? …]]` (non in cache) dopo la griglia dei servizi, dopo il testo del modulo, prima delle FAQ, dopo la nota dell'apertura; `id="comuni"` sul titolo della copertura |
 
 ## Installazione e collaudo
 
