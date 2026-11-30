@@ -11,7 +11,8 @@
  *   [[aaLavoraConNoi? &type=`altre` &regione=`Piemonte` &note=`TO,CN,NO,VC,AT`]]
  *       province della regione con residenze ma senza testo nella pagina: H3 ed elenco (una provincia nuova compare da sola)
  *   [[aaLavoraConNoi? &type=`retribuzione` &regione=`Liguria` &prep=`in` &predefinita=`…`]]
- *       retribuzione mensile indicata negli annunci OSS aperti della regione (campo net_salary del feed, es. «EUR 1200 -
+ *       retribuzione lorda mensile degli annunci OSS aperti della regione (campo net_salary del feed, che sul portale
+ *       Arca24 è «Salario lordo mensile», es. «EUR 1200 -
  *       EUR 1600»): un valore, un intervallo o «a partire da»; senza annunci con la retribuzione, il testo &predefinita
  *   [[aaLavoraConNoi? &type=`regione` &regione=`Lombardia` &alias=`oss-lombardia`]]
  *       voce dell'elenco di /lavora-con-noi: link alla pagina OSS della regione, numero di offerte OSS aperte (se ce ne sono),
@@ -139,8 +140,8 @@ case 'retribuzione':
     $eur = fn($x) => '€&nbsp;' . number_format($x, 0, ',', '.');
     $dove = $e(((string) ($prep ?? 'in')) . ' ' . $regione);
     return $min === $max
-        ? "Negli annunci aperti $dove la retribuzione mensile indicata è di <strong>{$eur($min)}</strong>."
-        : "Negli annunci aperti $dove la retribuzione mensile indicata va da <strong>{$eur($min)}</strong> a <strong>{$eur($max)}</strong>.";
+        ? "Negli annunci aperti $dove la retribuzione lorda mensile indicata è di <strong>{$eur($min)}</strong>."
+        : "Negli annunci aperti $dove la retribuzione lorda mensile indicata va da <strong>{$eur($min)}</strong> a <strong>{$eur($max)}</strong>.";
 
 case 'regione':
     $conta = [];
