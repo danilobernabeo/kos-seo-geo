@@ -83,8 +83,8 @@ for (const r of regioni) {
     for (const u of lo) { const s = await stato(u); esito(s.stato === 200 ? 'OK' : 'AVV', 'offerta raggiungibile', `${s.stato} ${u}`); }
   } else verifica(/aa-oss-offerte-vuoto/.test(so) && so.includes(`href="/${r.alias}#contatti"`), 'nessuna offerta: messaggio con link al modulo');
   const retr = testo((so.match(/<p class="small text-brown">([\s\S]*?)<\/p>/) || [, ''])[1]);
-  verifica(lo.length ? /^Negli annunci aperti .* la retribuzione lorda mensile indicata (è di|va da) € [\d.]+/.test(retr) : /retribuzione lorda mensile prevista/.test(retr),
-    `retribuzione ${lo.length ? 'dagli annunci' : 'predefinita (nessun annuncio)'}`, retr.slice(0, 120));
+  verifica(/^La retribuzione lorda mensile prevista per la posizione di Operatore Socio Sanitario è indicativamente (di|compresa tra) € [\d.]+.*CCNL e all'esperienza maturata\.$/.test(retr),
+    'frase di HR sulla retribuzione', retr.replace(/^.*indicativamente /, '').slice(0, 60));
 
   // province e residenze
   const ip = h.indexOf('id="province"'), fp = h.indexOf('id="mappa-residenze"');

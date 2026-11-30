@@ -128,10 +128,11 @@ Fino all'11/12 tutto solo sullo stage. In produzione dopo l'11/12: le pagine usa
 
 ## Da confermare
 
-- Retribuzione: dal 30/11 (Danilo) la cifra viene dagli annunci aperti della regione, campo `net_salary` del feed (oggi
-  «EUR 1200 - EUR 1600» su tutte le 23 offerte; nella tabella `kos_jobs` di kosgroup.com risulta troncato a «EUR 1200 -»).
-  Senza annunci resta la frase di luglio (lordo 1.400-1.500 €, conferma di HR chiesta il 29/11). Il campo si chiama
-  «net_salary», ma sul portale Arca24 è «Salario lordo mensile: EUR 1200 - 1600» (Danilo, 30/11): il testo dice «lorda».
+- Retribuzione: frase di HR («La retribuzione lorda mensile prevista … è indicativamente compresa tra € … e € …, in base
+  all'inquadramento previsto dal CCNL e all'esperienza maturata.») con le cifre degli annunci OSS aperti della regione,
+  altrimenti di tutte le regioni (oggi € 1.200-1.600: campo `net_salary` del feed, sul portale Arca24 «Salario lordo
+  mensile»); tabella vuota: la frase di luglio con 1.400-1.500 (Danilo, 30/11). Nella tabella `kos_jobs` di kosgroup.com
+  lo stesso campo risulta troncato a «EUR 1200 -».
 - Contratto: il feed ha `custom_contract` (somministrazione, tempo determinato, tempo indeterminato), mentre «Cosa offriamo»
   dice «Assunzione a tempo indeterminato» per tutti.
 - Numeri: forniti da Anni Azzurri; «61 Residenze» contro le 57 schede pubblicate.

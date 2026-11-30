@@ -122,26 +122,30 @@ case 'altre':
     return $h;
 
 case 'retribuzione':
+    // frase di HR con le cifre degli annunci OSS aperti (campo net_salary del feed, sul portale Arca24 «Salario lordo
+    // mensile»): prima quelli della regione, se non ce ne sono quelli di tutte le regioni, se la tabella è vuota il testo
+    // &predefinita (Danilo, 30/11)
     $tab = $modx->getOption('table_prefix') . 'aa_oss_offerte';
-    $min = null; $max = null;
-    try {
-        $st = $modx->prepare("SELECT retribuzione FROM `$tab` WHERE regione = ?");
-        if ($st && $st->execute([$regione])) foreach ($st->fetchAll(\PDO::FETCH_COLUMN) as $v) {
-            // «EUR 1200 - EUR 1600», «EUR 1200 -», «1.200 €»: le cifre da 3 a 5 numeri, il punto delle migliaia tolto
-            preg_match_all('/\d{1,2}[.\s]?\d{3}|\d{3,5}/', (string) $v, $m);
-            $n = array_map(fn($x) => (int) preg_replace('/\D/', '', $x), $m[0]);
-            $n = array_values(array_filter($n, fn($x) => $x >= 300 && $x <= 20000));
-            if (!$n) continue;
-            $min = $min === null ? min($n) : min($min, min($n));
-            $max = $max === null ? max($n) : max($max, max($n));
-        }
-    } catch (\Throwable $x) { $modx->log(1, '[aaLavoraConNoi] retribuzione: ' . $x->getMessage()); }
-    if ($min === null) return (string) ($predefinita ?? '');
-    $eur = fn($x) => '€&nbsp;' . number_format($x, 0, ',', '.');
-    $dove = $e(((string) ($prep ?? 'in')) . ' ' . $regione);
-    return $min === $max
-        ? "Negli annunci aperti $dove la retribuzione lorda mensile indicata è di <strong>{$eur($min)}</strong>."
-        : "Negli annunci aperti $dove la retribuzione lorda mensile indicata va da <strong>{$eur($min)}</strong> a <strong>{$eur($max)}</strong>.";
+    $intervallo = function (?string $reg) use ($modx, $tab): ?array {
+        $min = null; $max = null;
+        try {
+            $st = $reg === null ? $modx->prepare("SELECT retribuzione FROM `$tab`") : $modx->prepare("SELECT retribuzione FROM `$tab` WHERE regione = ?");
+            if ($st && $st->execute($reg === null ? [] : [$reg])) foreach ($st->fetchAll(\PDO::FETCH_COLUMN) as $v) {
+                preg_match_all('/\d{1,2}[.\s]?\d{3}|\d{3,5}/', (string) $v, $m);
+                $n = array_values(array_filter(array_map(fn($x) => (int) preg_replace('/\D/', '', $x), $m[0]), fn($x) => $x >= 300 && $x <= 20000));
+                if (!$n) continue;
+                $min = $min === null ? min($n) : min($min, min($n));
+                $max = $max === null ? max($n) : max($max, max($n));
+            }
+        } catch (\Throwable $x) { $modx->log(1, '[aaLavoraConNoi] retribuzione: ' . $x->getMessage()); }
+        return $min === null ? null : [$min, $max];
+    };
+    $r = $intervallo($regione) ?? $intervallo(null);
+    if ($r === null) return (string) ($predefinita ?? '');
+    $eur = fn($x) => '<strong>€&nbsp;' . number_format($x, 0, ',', '.') . '</strong>';
+    return 'La retribuzione lorda mensile prevista per la posizione di Operatore Socio Sanitario è indicativamente '
+        . ($r[0] === $r[1] ? 'di ' . $eur($r[0]) : 'compresa tra ' . $eur($r[0]) . ' e ' . $eur($r[1]))
+        . ", in base all'inquadramento previsto dal CCNL e all'esperienza maturata.";
 
 case 'regione':
     $conta = [];
