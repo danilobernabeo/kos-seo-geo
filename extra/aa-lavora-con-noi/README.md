@@ -4,7 +4,7 @@ Lavoro extra: sezione «Lavora con noi» orientata al recruiting OSS (SEO/GEO). 
 regionali esistenti (`/oss-piemonte`, `/oss-lombardia`, `/oss-toscana`, `/oss-veneto`, `/oss-emilia-romagna`,
 `/oss-liguria`) e due nuove (`/oss-marche`, `/oss-lazio`), con le posizioni aperte da Arca24.
 
-Stato: **stage** (29/11), collaudo 282 OK, 0 KO. Produzione dopo l'11/12. Import dal cron del cloud ogni 4 ore, 30 minuti dopo quello di kosgroup.com (30/11).
+Stato: produzione il 30/11 **in eccezione** al calendario (decisione di Danilo, vedi registro); stage collaudato 282 OK, 0 KO. Import dal cron del cloud ogni 4 ore, 30 minuti dopo quello di kosgroup.com (30/11).
 
 ## Materiali (`materiali/`)
 
