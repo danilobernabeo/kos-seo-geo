@@ -188,3 +188,7 @@
 /* pagine OSS: la facciata sta dentro .video-wrapper, che riserva già il 16:9 con ::before (padding-top 56,25%):
    la facciata occupa quello spazio invece di aggiungerne un altro sotto (riquadro bianco, Danilo 30/11) */
 .video-wrapper > .aa-video-facciata { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+
+/* icone di «Anni Azzurri in numeri»: lo snippet immagine scrive width/height reali (160×160) e il tema fissa solo la
+   larghezza ([stripe-numbers] img { width: 80px }): senza height:auto l'icona si allunga (Danilo 30/11) */
+[stripe-numbers] img { height: auto; }
