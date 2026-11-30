@@ -49,6 +49,11 @@ function table(rows){
   if(rows[0][0]==='Struttura'&&n===3) cw=[4638,2500,2500];
   if((rows[0][0]==='Situazione'||rows[0][0]==='Voce')&&n===3) cw=[5638,2000,2000];
   if(rows[0][0]==='Voce'&&n===3&&rows[0][2]==='Importo') cw=[1700,6238,1700];
+  if(rows[0][0]==='Voce'&&n===3&&rows[0][1]==='Intervento'&&rows[0][2]==='Come verificare') cw=[1600,5038,3000];
+  if(rows[0][0]==='Voce'&&n===3&&rows[0][1]==='Intervento'&&rows[0][2]==='Data') cw=[2000,6038,1600];
+  if(rows[0][0]==='Sito'&&n===3&&rows[0][2]==='Data') cw=[1700,6338,1600];
+  if(rows[0][0]==='Data'&&n===3&&rows[0][1]==='Controllo') cw=[1500,3800,4338];
+  if(n===3&&/^Prima/.test(rows[0][1]||'')&&/^Dopo/.test(rows[0][2]||'')) cw=[4038,2800,2800];
   if(rows[0][0]==='Struttura'&&n===6) cw=[2838,1300,1400,1400,1400,1300];
   const mar={top:60,left:110,bottom:60,right:110};
   const b={style:BorderStyle.SINGLE,color:LINE,size:4};
