@@ -6,6 +6,10 @@ dal 1/12/2026 al 31/1/2027 (compresi, ora italiana): box `#tariffa-fisioterapia`
 Testi: versione rettificata della chat sul copywriting (30/11), su richiesta del cliente e proposta dell'agenzia.
 Lavoro fuori dal progetto SEO/GEO.
 
+Pubblicazione anticipata al 30/11 (Danilo): box, FAQ e riga dell'apertura citano le date e sono visibili da subito, così
+agenzia e cliente li vedono in produzione; la riga del modulo («… per le sedute eseguite fino al 31 gennaio 2027») non
+dice da quando vale e compare solo dal 1/12.
+
 ## Vincoli
 
 anniazzurri.it in verifica Cerved/ProWeb fino all'11/12: solo il contenuto della risorsa (la pagina è tutta nel campo
@@ -23,7 +27,8 @@ Stili del box dentro il chunk (con le variabili della pagina `--blu`, `--grigio-
 ## Installazione e collaudo
 
     php extra/aa-tariffa-fisioterapia/installa.php /www [--scrivi]                   date vere
-    php extra/aa-tariffa-fisioterapia/installa.php /www --dal=<oggi> --scrivi        collaudo sullo stage
+    php extra/aa-tariffa-fisioterapia/installa.php /www --dal=2026-11-30 --scrivi    box, FAQ e riga dell'apertura dal 30/11 (riga del modulo dal 1/12)
+    php extra/aa-tariffa-fisioterapia/installa.php /www --dal=<oggi> --collaudo --scrivi   collaudo sullo stage, anche la riga del modulo
     php extra/aa-tariffa-fisioterapia/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
     node extra/aa-tariffa-fisioterapia/collaudo.mjs --base=https://stage.anniazzurri.it --atteso=visibile|nascosto
 

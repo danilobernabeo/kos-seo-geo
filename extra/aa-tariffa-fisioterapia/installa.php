@@ -6,7 +6,8 @@
  * Uso (SSH, dalla cartella dell'archivio del repository):
  *   php extra/aa-tariffa-fisioterapia/installa.php /www                          prova (date vere: 2026-12-01 → 2027-01-31)
  *   php extra/aa-tariffa-fisioterapia/installa.php /www --scrivi
- *   php extra/aa-tariffa-fisioterapia/installa.php /www --dal=2026-11-30 --scrivi    collaudo sullo stage con le date spostate
+ *   php extra/aa-tariffa-fisioterapia/installa.php /www --dal=2026-11-30 --scrivi    box, FAQ e riga dell'apertura dal 30/11
+ *        (la riga del modulo resta dal 1/12: non cita la data d'inizio); con --collaudo anche la riga (solo stage)
  *   php extra/aa-tariffa-fisioterapia/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
  *
  * Elementi: snippet tariffaPeriodo; chunk aa-tariffa-fisio-box, aa-tariffa-fisio-riga, aa-tariffa-fisio-faq, aa-tariffa-fisio-hero.
@@ -50,7 +51,7 @@ if (isset($opt['ripristina'])) {
 }
 
 echo ($scrivi ? '== APPLICAZIONE' : '== PROVA (nessuna scrittura; aggiungere --scrivi)') . " — periodo $DAL → $AL"
-    . (($DAL !== '2026-12-01' || $AL !== '2027-01-31') ? '  (DATE DI COLLAUDO: rilanciare poi senza --dal/--al)' : '') . "\n";
+    . (($DAL !== '2026-12-01' || $AL !== '2027-01-31') ? '  (date diverse da quelle della tariffa' . (isset($opt['collaudo']) ? ', COLLAUDO: anche la riga del modulo' : ', riga del modulo dal 2026-12-01') . ')' : '') . "\n";
 $oggi = (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Y-m-d');
 echo "  oggi a Roma $oggi (PHP: " . date_default_timezone_get() . ', ' . date('Y-m-d H:i') . '): il box ' . ($oggi >= $DAL && $oggi <= $AL ? 'COMPARE' : 'non compare') . "\n";
 $errori = 0;
@@ -71,7 +72,10 @@ foreach ($el as [$tipo, $nome, $testo]) {
 }
 
 // contenuto: ogni chiamata si aggiorna se c'è, altrimenti si inserisce dopo il suo punto di aggancio
-$chiamata = fn(string $ch) => "[[!tariffaPeriodo? &dal=`$DAL` &al=`$AL` &chunk=`$ch`]]";
+// la riga del modulo («€ 50 a seduta per le sedute eseguite fino al 31 gennaio») non dice da quando vale: non si
+// anticipa mai prima del 1/12; box, FAQ e riga dell'apertura citano le date e possono comparire prima (Danilo, 30/11)
+$dalDi = fn(string $ch) => $ch === 'aa-tariffa-fisio-riga' && $DAL < '2026-12-01' && !isset($opt['collaudo']) ? '2026-12-01' : $DAL;
+$chiamata = fn(string $ch) => "[[!tariffaPeriodo? &dal=`{$dalDi($ch)}` &al=`$AL` &chunk=`$ch`]]";
 $NL = str_contains($c, "\r\n") ? "\r\n" : "\n";
 $punti = [
     'aa-tariffa-fisio-box' => ['#(\r?\n  </div>\r?\n</section>\r?\n\r?\n\[\[- =+ TELEMEDICINA)#', 'prima', '    '],
