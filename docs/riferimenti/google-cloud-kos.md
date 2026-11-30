@@ -26,6 +26,7 @@ Stato al 20/11/2026 (aggiornato con i flussi di Diagnostica Villa Rosa, sigla `v
 | `ga4storico_vrd` | storico GA4 di villarosadiagnostica.it dalla Data API (`storico_pagine`, `storico_eventi`) | `scripts/ga4/storico-ga4.py` | 1/6/2022-19/11/2026 (54 mesi, caricato il 20/11/2026); i dati reali partono da giugno 2022 |
 | `gsc_kos`, `gsc_aa` | Search Console, esportazione in blocco | copia giornaliera con BigQuery Data Transfer dai dataset dell'agenzia in `import-gsc` (europe-west6 → europe-west3), decisa il 16/11 | 16/3/2025 |
 | `searchconsole_kos`, `searchconsole_aa` | Search Console dall'API (`storico_site_totali`, `storico_site_impression`, `storico_url_impression`) | `scripts/gsc/storico-search-console.py` (OAuth del progetto) | 14/6/2025-23/10/2026, ora solo archivio |
+| `baseline_aa` | fotografie di Search Console prima di modifiche importanti alle pagine (tabelle che non si aggiornano): `gsc_lavora_con_noi_20261130`, pagine `/lavora-con-noi` e `/oss-*` fino al 27/11/2026 | `CREATE TABLE … AS SELECT` da `gsc_aa.searchdata_url_impression` | 30/11/2026 |
 | `google_ads_kos` | Google Ads, account 8545219698 | Data Transfer di Google Ads | attivo |
 | `yext_kos` | export Yext: entità, ricerche nelle barre dei siti, clic, impressioni, azioni | caricamenti dalla console (colonne senza NOT NULL) | 2025-2026 |
 | `kos_lookup` | corrispondenze di campagne, aree e URL | tabelle mantenute a mano | — |
