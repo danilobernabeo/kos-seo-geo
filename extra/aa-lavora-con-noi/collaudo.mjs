@@ -118,6 +118,10 @@ for (const r of regioni) {
   const bcUrl = bc.map(x => x.item);
   verifica(JSON.stringify(bcUrl) === JSON.stringify(['https://anniazzurri.it/', 'https://anniazzurri.it/lavora-con-noi', canon])
     && bcNomi[2] === r.pagetitle, 'briciole del dato strutturato: Anni Azzurri > Lavora con noi > pagina', bcNomi.join(' > '));
+  // briciole visibili uguali al BreadcrumbList (regola del repository)
+  const ol = (h.match(/<ol class="breadcrumb">([\s\S]*?)<\/ol>/) || [, ''])[1];
+  const vis = [...ol.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => testo(m[1]));
+  verifica(JSON.stringify(vis) === JSON.stringify(bcNomi), 'briciole visibili uguali al BreadcrumbList', vis.join(' > ') || 'nessuna briciola visibile');
   const fq = (di('FAQPage')[0] || {}).mainEntity || [];
   verifica(fq.length === faqVis.length && fq.every((q, i) => q.name === faqVis[i][0] && testo(q.acceptedAnswer?.text) === faqVis[i][1]), 'FAQPage uguale alle FAQ visibili');
   const il = ((di('ItemList')[0] || {}).itemListElement || []).map(x => x.item?.['@id']);
