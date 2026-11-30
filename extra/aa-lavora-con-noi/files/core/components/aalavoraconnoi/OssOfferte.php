@@ -172,6 +172,10 @@ final class OssOfferte
         [$feed, $err] = $this->scarica();
         if ($feed === null) return ['esito' => 'errore', 'messaggio' => $err . ': elenco precedente lasciato com\'è'];
         if (!$feed && !$accettaVuoto) return ['esito' => 'errore', 'messaggio' => 'feed vuoto: elenco precedente lasciato com\'è'];
+        // un token sbagliato può dare una risposta 200 con un elenco che non contiene offerte (produzione 30/11: 1 elemento)
+        $valide = count(array_filter($feed, fn($j) => is_array($j) && isset($j['title'], $j['region'], $j['url'])));
+        if ($feed && $valide === 0) return ['esito' => 'errore', 'messaggio' => 'il feed non contiene offerte riconoscibili (token giusto?): '
+            . mb_substr(json_encode($feed[0], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 0, 200) . ' — elenco precedente lasciato com\'è'];
         $nuove = $this->filtra($feed);
         $per = [];
         foreach ($nuove as $r) $per[$r['regione']] = ($per[$r['regione']] ?? 0) + 1;
