@@ -36,10 +36,14 @@ if (!preg_match('~<base\b[^>]*\bhref\s*=\s*(["\'])([^"\']*)\1~i', $fh === false 
 $percorsoBase = (string) parse_url(html_entity_decode($b[2], ENT_QUOTES, 'UTF-8'), PHP_URL_PATH);
 if ($percorsoBase !== '/') return;
 
-// valore da riscrivere: inizia con lettera/cifra/_ e non ha uno schema prima del primo «/», «?» o «#»
-$relativo = static fn(string $v): bool => $v !== ''
-    && preg_match('~^[A-Za-z0-9_]~', $v)
-    && !preg_match('~^[A-Za-z][A-Za-z0-9+.\-]*:~', $v);
+// valore da riscrivere: inizia con lettera/cifra/_ e non ha uno schema prima del primo «/», «?» o «#».
+// Lo schema si cerca sul valore decodificato: il sito offusca email e link con entità casuali (href="m&#97;ilto:..."),
+// e sul valore grezzo «m&#97;ilto:» non sembrava uno schema (correzione del 30/11: link mailto rotti in «/mailto:»).
+$relativo = static function (string $v): bool {
+    if ($v === '' || !preg_match('~^[A-Za-z0-9_]~', $v)) return false;
+    $d = strpos($v, '&') === false ? $v : html_entity_decode($v, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    return !preg_match('~^[A-Za-z][A-Za-z0-9+.\-]*:~', $d);
+};
 
 // Una sola passata: i blocchi da lasciare intatti si restituiscono come sono; per il resto si cercano solo gli attributi
 // URL il cui valore inizia con lettera/cifra/«_» (i candidati), senza esaminare ogni tag della pagina.

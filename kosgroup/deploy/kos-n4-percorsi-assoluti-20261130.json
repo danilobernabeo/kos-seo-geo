@@ -1,0 +1,13 @@
+{
+ "nome": "KOS N4, correzione del 30/11: PercorsiAssoluti cercava lo schema sul valore grezzo, e i link offuscati con entità casuali che iniziano con una lettera in chiaro (href=\"m&#97;ilto:...\") diventavano «/mailto:...» (404; scansione del 30/11: email dell'ufficio stampa nel piè di pagina di 73 pagine e 11 email nei contenuti). Ora lo schema si cerca sul valore decodificato. Solo il plugin: l'impostazione kosseogeo.percorsi_assoluti resta com'è (1)",
+ "elements": [
+  {
+   "type": "plugin",
+   "name": "PercorsiAssoluti",
+   "file": "kosgroup/elements/plugins/PercorsiAssoluti.php",
+   "description": "Scansione 26/11, N4: percorsi relativi «assets/...» → «/assets/...» nell'HTML in uscita (con <base href> sulla radice); kosseogeo.percorsi_assoluti = 1 lo accende. 30/11: schema cercato sul valore decodificato (link mailto offuscati)",
+   "events": ["OnWebPagePrerender"],
+   "disabled": false
+  }
+ ]
+}
