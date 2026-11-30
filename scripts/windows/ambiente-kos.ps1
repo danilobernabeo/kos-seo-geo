@@ -36,7 +36,8 @@ if (Test-Path $global:FileAuthKos) {
 
 function global:Salva-AuthStage {
     New-Item -ItemType Directory -Force (Split-Path $global:FileAuthKos) | Out-Null
-    Get-Credential -UserName kos -Message "Password Basic Auth dello stage (utente kos)" | Export-Clixml $global:FileAuthKos
+    $pw = Read-Host -AsSecureString "Password Basic Auth dello stage (utente kos)"
+    New-Object System.Management.Automation.PSCredential("kos", $pw) | Export-Clixml $global:FileAuthKos
     $env:AUTH = (Import-Clixml $global:FileAuthKos).GetNetworkCredential().Password
     Write-Host "Salvata (cifrata per il tuo utente Windows)."
 }
