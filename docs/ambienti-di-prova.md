@@ -9,7 +9,7 @@ Dal 2/11 i domini `stage.*` sono il dominio principale dei cloud di sviluppo (at
 collaudo si usano questi; i `.modx.dev` restano come host tecnici del pannello. In Google Tag Manager l'ID GA4 si sceglie
 con una tabella di ricerca su Page Hostname e i tag di conversione hanno l'eccezione «Stage».
 
-Accesso SSH con la chiave `~/.ssh/modxcloud` (alias nel file `config` di Danilo).
+Accesso SSH con la chiave `~/.ssh/modxcloud-2026` (RSA 4096, nel profilo MODX Cloud dal 30/11/2026, quando MODX Cloud ha disattivato l'accesso SSH con password; alias nel file `config` di Danilo con `IdentityFile`). HeidiSQL e WinSCP usano la stessa chiave in `.ppk` tramite Pageant di PuTTY.
 
 ## Protezione (19 ottobre 2026)
 
