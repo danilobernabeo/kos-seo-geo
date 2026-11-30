@@ -1,7 +1,7 @@
 <?php
 /**
  * importa-offerte.php — import delle offerte OSS da riga di comando (stage, prove, emergenze).
- * L'import pianificato è /core/cron/aa-oss-offerte.php, nel cron del cloud (15 5 * * *).
+ * L'import pianificato è /core/cron/aa-oss-offerte.php, nel cron del cloud (0 1-23/4 * * *: ogni 4 ore, 30 minuti dopo kosgroup.com).
  *
  * Uso (SSH, dalla cartella dell'archivio del repository):
  *   php extra/aa-lavora-con-noi/importa-offerte.php /www            prova: scarica, filtra, confronta, non scrive
