@@ -141,6 +141,7 @@ Fino all'11/12 tutto solo sullo stage. In produzione dopo l'11/12: le pagine usa
 | 29/11 | stage | `/oss-piemonte` (prova), poi tutte le regioni e `/lavora-con-noi`; import 23 offerte; collaudo 271 OK, 0 KO, 8 AVV (logo del template senza dimensioni) | `--ripristina /paas/c0025/backup-kos-seo-geo/20261129-104415-aa-lavora-con-noi/ripristino.json` (ultima esecuzione; le precedenti in `20261129-102411-…` e `20261129-094725-…`) |
 | 29/11 | stage | percorsi rapidi sotto l'apertura, offerte per regione in `/lavora-con-noi`, video al clic con anteprima (KOSplayers e testimonianze OSS); collaudo 282 OK, 0 KO, 8 AVV (logo del template) | `--ripristina /paas/c0025/backup-kos-seo-geo/20261129-162400-aa-lavora-con-noi/ripristino.json` |
 | 30/11 | stage | correzione del video nelle pagine OSS (anteprima dentro `.video-wrapper`, niente riquadro bianco) | `--ripristina /paas/c0025/backup-kos-seo-geo/20261129-232156-aa-lavora-con-noi/ripristino.json` |
+| 30/11 | stage | import dal cron del cloud (`core/cron/aa-oss-offerte.php`, prova a mano: invariato, 23 offerte); tolti `importa.php` e `aa.lcn_import_chiave`; icone dei numeri non deformate | `--ripristina /paas/c0025/backup-kos-seo-geo/20261130-034915-aa-lavora-con-noi/ripristino.json` |
 
 ## Richieste al progetto (29/11)
 
@@ -151,4 +152,5 @@ Fino all'11/12 tutto solo sullo stage. In produzione dopo l'11/12: le pagine usa
 - Sitemap: `/oss-marche` e `/oss-lazio` nuove (ricercabili); `/lavora-con-noi` e le OSS restano ricercabili.
 - GTM: eventuale evento sui clic delle offerte (link esterni a lavoraconnoi.kosgroup.com) e sul modulo.
 - Cookiebot: il video YouTube delle testimonianze (già presente) e Google Maps (già presente) invariati.
+- Fuso orario: PHP sul cloud di anniazzurri.it (stage) lavora a UTC−6 (03:49 alle 10:49 italiane del 30/11), mentre la shell di kosgroup.com è su CET: date di MODX, nomi dei backup e date dei moduli sfasati di 7 ore; da verificare `date.timezone` (impostazione di PHP) e il fuso del crontab.
 - Privacy: pagine `report-*` (template `recruiting`) pubblicate e ricercabili; modulo OSS con copia nascosta a un indirizzo Gmail personale; CV in `/assets/doc/cv/` (voce del 29/11 del registro).
