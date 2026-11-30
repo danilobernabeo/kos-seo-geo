@@ -2,7 +2,7 @@
 /**
  * aa-oss-offerte.php — import giornaliero delle offerte OSS di anniazzurri.it (lavoro extra aa-lavora-con-noi).
  * Lanciato dal cron del cloud di anniazzurri.it ogni 4 ore, 30 minuti dopo /www/core/cron/update_jobs_arca24.php del
- * cloud di kosgroup.com (30 */4 * * *: alle 0:30, 4:30…; qui alle 1:00, 5:00…) (Danilo, 30/11). Crontab diversi:
+ * cloud di kosgroup.com (ogni 4 ore alle 0:30, 4:30…; qui alle 1:00, 5:00…) (Danilo, 30/11). Crontab diversi:
  *   0 1-23/4 * * * php /www/core/cron/aa-oss-offerte.php
  * Stesso import di importa-offerte.php: scarica il feed Arca24, filtra le offerte OSS nelle RSA, aggiorna la tabella e
  * svuota la cache delle pagine OSS e di /lavora-con-noi solo se l'elenco è cambiato; con un errore lascia l'elenco di prima.
