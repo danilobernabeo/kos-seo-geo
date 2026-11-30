@@ -184,3 +184,7 @@
 .aa-video-testo strong { display: block; font-size: 1.15rem; }
 .aa-video-testo span { display: block; font-size: .9rem; opacity: .9; }
 @media (prefers-reduced-motion: reduce) { .aa-video-play, .aa-lcn-regione { transition: none; } }
+
+/* pagine OSS: la facciata sta dentro .video-wrapper, che riserva già il 16:9 con ::before (padding-top 56,25%):
+   la facciata occupa quello spazio invece di aggiungerne un altro sotto (riquadro bianco, Danilo 30/11) */
+.video-wrapper > .aa-video-facciata { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
