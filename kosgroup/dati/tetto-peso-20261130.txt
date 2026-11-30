@@ -1,0 +1,2 @@
+# 30/11: immagine della landing rm-marche oltre 200.000 byte (225.439)
+/assets/landing/rm-tac-marche/images/rm-sedazione.jpg
