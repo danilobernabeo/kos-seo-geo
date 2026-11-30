@@ -15,7 +15,7 @@
  *   1. copia i file di files/ (libreria dell'import, indirizzo dell'import pianificato, foglio di stile); un file diverso
  *      già presente si sostituisce solo se è una versione precedente di questo lavoro (backup);
  *   2. crea la tabella <prefisso>aa_oss_offerte e le impostazioni aa.lcn_arca24_token (vuota: il token lo incolla Danilo
- *      dal pannello); l'import giornaliero è /core/cron/aa-oss-offerte.php, lanciato dal crontab del cloud di anniazzurri.it ogni 4 ore;
+ *      dal pannello); l'import pianificato è /core/cron/aa-oss-offerte.php, lanciato dal crontab del cloud di anniazzurri.it ogni 4 ore;
  *      la versione con chiamata HTTP (importa.php e aa.lcn_import_chiave, fino al 29/11) si toglie, con backup;
  *   3. crea o aggiorna lo snippet aaLavoraConNoi;
  *   4. per ogni regione: contenuto generato da elementi/pagina-regione.html e regioni.json (il blocco del modulo di

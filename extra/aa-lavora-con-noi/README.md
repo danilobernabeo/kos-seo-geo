@@ -76,7 +76,7 @@ dalle pagine rifatte).
 | `<prefisso>aa_oss_offerte` | tabella (nuova) | offerte OSS filtrate, riempita dall'import |
 | `aa.lcn_arca24_token` | impostazione (nuova, area aa-lavora-con-noi) | token del feed (da incollare nel pannello) |
 | `core/components/aalavoraconnoi/OssOfferte.php` | file | libreria dell'import |
-| `core/cron/aa-oss-offerte.php` | file | import giornaliero, lanciato dal cron del cloud: `0 1-23/4 * * * php /www/core/cron/aa-oss-offerte.php` |
+| `core/cron/aa-oss-offerte.php` | file | import ogni 4 ore, lanciato dal cron del cloud: `0 1-23/4 * * * php /www/core/cron/aa-oss-offerte.php` |
 | `/lavora-con-noi` (risorsa 124) | risorsa | `--lavora-con-noi`: titoli del brief (H1, H2, H3), meta title e description, immagine OSSigeno con dimensioni, intestazione dell'informativa non più titolo; dopo il video KOSplayers sezione tra i segni `aa-lavora-con-noi:inizio/fine` (figure professionali dal docx, Gruppo KOS, elenco delle 8 regioni con link alla pagina OSS, numero di offerte aperte e province dal database, senza immagini); percorsi rapidi sotto l'apertura (posizioni aperte, OSS per regione, stage); video KOSplayers al clic al posto del chunk `playlist-kosplayers` (con Cookiebot l'iframe lasciava un riquadro vuoto). Immagini, impaginazione e resto del contenuto invariati |
 | `elementi/video-facciata.html` | modello | video al clic (pagine OSS e `/lavora-con-noi`): link a YouTube senza consenso marketing, `youtube-nocookie` nella pagina con il consenso |
 | `/assets/img/lavora-con-noi/video-kosplayers.jpg`, `video-testimonianze-oss.jpg` | file | anteprime dei video, fotogrammi di YouTube salvati sul sito (978×550 senza sottotitoli, 1280×720; 67 KB); persone con liberatoria (Danilo, 29/11) |
