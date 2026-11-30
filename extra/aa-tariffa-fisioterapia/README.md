@@ -53,3 +53,4 @@ della prima installazione.
 
 | Data | Ambiente | Esito | Ripristino |
 |---|---|---|---|
+| 30/11 | stage | date di collaudo (dal 30/11): box, riga e FAQ visibili, collaudo 14 OK, 0 KO; controllo a vista computer e telefono ok (Danilo) | `--ripristina /paas/c0025/backup-kos-seo-geo/20261130-113912-aa-tariffa-fisioterapia/ripristino.json` (prima installazione: toglie tutto) |
