@@ -10,6 +10,9 @@
  *       elenco delle residenze pubblicate della provincia (nome con link alla scheda, comune)
  *   [[aaLavoraConNoi? &type=`altre` &regione=`Piemonte` &note=`TO,CN,NO,VC,AT`]]
  *       province della regione con residenze ma senza testo nella pagina: H3 ed elenco (una provincia nuova compare da sola)
+ *   [[aaLavoraConNoi? &type=`retribuzione` &regione=`Liguria` &prep=`in` &predefinita=`…`]]
+ *       retribuzione mensile indicata negli annunci OSS aperti della regione (campo net_salary del feed, es. «EUR 1200 -
+ *       EUR 1600»): un valore, un intervallo o «a partire da»; senza annunci con la retribuzione, il testo &predefinita
  *   [[aaLavoraConNoi? &type=`regione` &regione=`Lombardia` &alias=`oss-lombardia`]]
  *       voce dell'elenco di /lavora-con-noi: link alla pagina OSS della regione, numero di offerte OSS aperte (se ce ne sono),
  *       province con residenze (senza link); /lavora-con-noi è tra le pagine di cui l'import svuota la cache
@@ -116,6 +119,28 @@ case 'altre':
     foreach ($gruppi as $pr => $lista)
         $h .= '<div class="aa-oss-provincia"><h3>' . $e($PROVINCE[$pr][0]) . '</h3>' . $elenco($lista) . '</div>';
     return $h;
+
+case 'retribuzione':
+    $tab = $modx->getOption('table_prefix') . 'aa_oss_offerte';
+    $min = null; $max = null;
+    try {
+        $st = $modx->prepare("SELECT retribuzione FROM `$tab` WHERE regione = ?");
+        if ($st && $st->execute([$regione])) foreach ($st->fetchAll(\PDO::FETCH_COLUMN) as $v) {
+            // «EUR 1200 - EUR 1600», «EUR 1200 -», «1.200 €»: le cifre da 3 a 5 numeri, il punto delle migliaia tolto
+            preg_match_all('/\d{1,2}[.\s]?\d{3}|\d{3,5}/', (string) $v, $m);
+            $n = array_map(fn($x) => (int) preg_replace('/\D/', '', $x), $m[0]);
+            $n = array_values(array_filter($n, fn($x) => $x >= 300 && $x <= 20000));
+            if (!$n) continue;
+            $min = $min === null ? min($n) : min($min, min($n));
+            $max = $max === null ? max($n) : max($max, max($n));
+        }
+    } catch (\Throwable $x) { $modx->log(1, '[aaLavoraConNoi] retribuzione: ' . $x->getMessage()); }
+    if ($min === null) return (string) ($predefinita ?? '');
+    $eur = fn($x) => '€&nbsp;' . number_format($x, 0, ',', '.');
+    $dove = $e(((string) ($prep ?? 'in')) . ' ' . $regione);
+    return $min === $max
+        ? "Negli annunci aperti $dove la retribuzione mensile indicata è di <strong>{$eur($min)}</strong>."
+        : "Negli annunci aperti $dove la retribuzione mensile indicata va da <strong>{$eur($min)}</strong> a <strong>{$eur($max)}</strong>.";
 
 case 'regione':
     $conta = [];

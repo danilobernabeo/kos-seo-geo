@@ -109,14 +109,14 @@ final class OssOfferte
 
     public function attuali(): array
     {
-        $st = $this->modx->query('SELECT id, titolo, citta, regione, url FROM `' . $this->tabella() . '` ORDER BY id');
+        $st = $this->modx->query('SELECT id, titolo, citta, regione, url, retribuzione FROM `' . $this->tabella() . '` ORDER BY id');
         return $st ? $st->fetchAll(\PDO::FETCH_ASSOC) : [];
     }
 
-    /** Impronta di ciò che la pagina mostra: cambia solo se cambia l'elenco visibile. */
+    /** Impronta di ciò che la pagina mostra (elenco e retribuzione): cambia solo se cambia qualcosa di visibile. */
     public static function impronta(array $righe): string
     {
-        $v = array_map(fn($r) => [$r['id'], $r['titolo'], $r['citta'], $r['regione'], $r['url']], $righe);
+        $v = array_map(fn($r) => [$r['id'], $r['titolo'], $r['citta'], $r['regione'], $r['url'], $r['retribuzione'] ?? ''], $righe);
         usort($v, fn($a, $b) => strcmp($a[0], $b[0]));
         return md5(json_encode($v));
     }

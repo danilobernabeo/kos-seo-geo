@@ -107,7 +107,7 @@ $genera = function (array $r, string $modulo) use ($facciata, $CONF, $TPL_PAGINA
         '{{intro}}' => implode("\n", array_map(fn($p) => '              <p>' . $h($p) . '</p>', $r['intro'])),
         '{{alias}}' => $r['alias'], '{{prep}}' => $r['prep'], '{{regione}}' => $r['nome'],
         '{{cosa_offriamo}}' => $li($C['cosa_offriamo']), '{{requisiti}}' => $li($C['requisiti']),
-        '{{retribuzione}}' => $C['retribuzione'], '{{video_facciata}}' => $facciata('https://www.youtube-nocookie.com/embed/' . $C['video_youtube'] . '?rel=0&autoplay=1',
+        '{{retribuzione}}' => "[[aaLavoraConNoi? &type=`retribuzione` &regione=`{$r['nome']}` &prep=`{$r['prep']}` &predefinita=`" . str_replace('`', "'", $C['retribuzione']) . '`]]', '{{video_facciata}}' => $facciata('https://www.youtube-nocookie.com/embed/' . $C['video_youtube'] . '?rel=0&autoplay=1',
             'https://www.youtube.com/watch?v=' . $C['video_youtube'], 'Guarda le testimonianze degli operatori', 'Video su YouTube',
             '/assets/img/lavora-con-noi/video-testimonianze-oss.jpg'), '{{form}}' => trim($modulo),
         '{{h2_province}}' => $h($r['h2_province']), '{{province}}' => rtrim($prov),

@@ -128,8 +128,12 @@ Fino all'11/12 tutto solo sullo stage. In produzione dopo l'11/12: le pagine usa
 
 ## Da confermare
 
-- Retribuzione (testo già pubblicato, lordo mensile 1.400-1.500 €): conferma di HR chiesta da Danilo il 29/11. Il feed
-  riporta «EUR 1200 -» su tutte le offerte: non si mostra.
+- Retribuzione: dal 30/11 (Danilo) la cifra viene dagli annunci aperti della regione, campo `net_salary` del feed (oggi
+  «EUR 1200 - EUR 1600» su tutte le 23 offerte; nella tabella `kos_jobs` di kosgroup.com risulta troncato a «EUR 1200 -»).
+  Senza annunci resta la frase di luglio (lordo 1.400-1.500 €, conferma di HR chiesta il 29/11). Da chiarire: il campo si
+  chiama «net_salary», quindi la cifra potrebbe essere netta; il testo non dice «lorda» finché non è confermato.
+- Contratto: il feed ha `custom_contract` (somministrazione, tempo determinato, tempo indeterminato), mentre «Cosa offriamo»
+  dice «Assunzione a tempo indeterminato» per tutti.
 - Numeri: forniti da Anni Azzurri; «61 Residenze» contro le 57 schede pubblicate.
 - Briciole: le pagine OSS sono figlie di `/landing/` (404), che compare nel `BreadcrumbList` («Anni Azzurri > landing >
   oss-piemonte»). Proposta: spostarle sotto `/lavora-con-noi` con l'URI bloccato, oppure escludere la cartella dalle briciole.
