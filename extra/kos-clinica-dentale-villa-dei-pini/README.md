@@ -131,6 +131,7 @@ dal kit rimetterebbe `prenotaOnline` spento, il JSON-LD e niente `noindex`. Le s
 |---|---|---|---|
 | 01/12 | stage | testi della revisione del 01/12 con `--prestazioni-stage`; barra già con `&branca` (19 schede IDENTICO); collaudo OK 58, KO 5 attesi (barra senza prestazioni sullo stage, news dell'inaugurazione assente sullo stage) | backup dello script sullo stage |
 | 01/12 | produzione | prima dell'invio della nota dello sprint 4 (registro del 1/12): scheda 1213 con il link dalla 218, news 1202, 1119, 957, landing 1189, `llms.txt`, 5 immagini (tutte sotto 200 KB); barra con 2 prestazioni (VISITA ODONTOIATRICA GRATUITA, VISITA MAXILLO FACCIALE); collaudo OK 70, KO 0, AVV 1 (`place_id`) | `/paas/c0095/backup-kos-seo-geo/20261201-014434-clinica-dentale/ripristino.json` |
+| 01/12 | produzione | aggiornamento: trattamenti con le spunte standard (`lista-icone-check`, solo i nomi), foto del piè di pagina provvisoria di Villalba (TV `bgCitazione`); collaudo OK 76, KO 0, AVV 1 (`place_id`) | `/paas/c0095/backup-kos-seo-geo/20261201-015537-clinica-dentale/ripristino.json` |
 
 ## Ripristino
 
