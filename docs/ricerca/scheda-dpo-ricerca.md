@@ -1,6 +1,7 @@
 # Nuova ricerca interna dei siti: scheda tecnica per la valutazione privacy
 
-Gruppo KOS, kosgroup.com e anniazzurri.it. 25/11/2026, Danilo Bernabeo. Parere richiesto entro il 4/12/2026.
+Gruppo KOS, kosgroup.com e anniazzurri.it. 25/11/2026, aggiornata il 1/12/2026 con le precisioni chieste nella call del
+27/11, Danilo Bernabeo. Parere richiesto entro il 4/12/2026.
 
 ## 1. Scopo
 
@@ -27,11 +28,36 @@ testo della ricerca       pagina risultati       programma di K
   dai log con un filtro (paragrafo 4).
 - Il servizio intermedio toglie dal testo email, numeri di telefono, codici fiscali, codici alfanumerici (es. codici di
   accesso ai referti o di prenotazione), età e date, poi inoltra la ricerca a Vertex AI Search e restituisce i risultati
-  alla pagina.
+  alla pagina. Il funzionamento della pulizia è descritto più in dettaglio qui sotto.
 - **L'indice contiene solo contenuti pubblici dei siti**: pagine e PDF indicizzabili e collegati, letti dalle sitemap.
   Nessun dato di pazienti, ospiti o dipendenti entra nell'indice.
 - L'unico dato dell'utente che entra nel sistema è il **testo della ricerca**, già ripulito. Il contenuto sanitario resta,
   perché è la ricerca stessa (es. «riabilitazione parkinson»).
+
+### La pulizia del testo nel servizio intermedio
+
+Nella call del 27/11 mi avete chiesto se il servizio su Cloud Run usa un algoritmo di intelligenza artificiale per
+togliere i dati personali e se ne tiene traccia.
+
+- **Nessuna intelligenza artificiale nella pulizia.** Il servizio applica regole fisse scritte da me per KOS
+  (espressioni regolari): riconoscono la forma di un dato (un indirizzo email, un numero di telefono, un codice fiscale,
+  un codice con lettere e cifre, un'età, una data) e lo tolgono dal testo prima che parta la ricerca. Le regole fanno
+  sempre la stessa cosa sullo stesso testo, si possono leggere e verificare, e le decide KOS: Google non aggiunge
+  filtri propri e Cloud Run si limita a eseguire il programma.
+- **I nomi di persona non vengono tolti.** Una regola fissa non distingue in modo affidabile il nome di una persona da
+  quello di una struttura, di un luogo o di un medico con una pagina pubblica sul sito (es. «San Martino»), che sono
+  ricerche legittime e frequenti. Il nome eventualmente scritto dall'utente arriva quindi al motore di ricerca, ma non
+  viene conservato: le statistiche di ricerca di Google sono spente e i log non contengono il testo (paragrafo 4).
+- **Cosa resta registrato.** Il testo della ricerca, originale o ripulito, non viene salvato da nessuna parte. Il
+  servizio registra soltanto quante volte scatta ciascuna regola (es. «email tolte: 3»), senza il testo, come metrica di
+  Google Cloud. I log dell'applicazione (tempi, numero di risultati, conteggi) si conservano 30 giorni; le metriche, che
+  sono solo numeri, circa due anni; il registro delle attività amministrative del progetto (chi ha modificato la
+  configurazione, non le ricerche) 400 giorni, come previsto da Google Cloud.
+- **Controllo periodico dopo l'avvio.** Per verificare che le regole funzionino, un campione delle ricerche già ripulite
+  viene controllato con Google Sensitive Data Protection, in regione UE, che usa anche il riconoscimento automatico
+  dei nomi tramite AI. Il controllo non modifica le ricerche e il testo non viene salvato: si registrano solo i conteggi
+  per tipo di dato, escludendo i nomi delle strutture e dei professionisti che hanno una pagina pubblica sul sito. Se i
+  conteggi mostrano dati sfuggiti alle regole, le regole si correggono.
 
 ## 3. Componenti e ambienti
 
@@ -122,10 +148,12 @@ limitato.
 
 - **Già fatto**: progetto `kos-ricerca`, fatturazione attiva, indici nella regione UE (`eu`), che per Google garantisce
   la conservazione dei dati nell'UE.
-- **Nella console, pagina «Privacy e sicurezza»** (proprietario del progetto): conferma del Cloud Data Processing
-  Addendum. Non servono altri dati obbligatori: la dichiarazione GDPR, il
-  rappresentante locale e l'autorità di controllo riguardano solo chi ha l'indirizzo di fatturazione fuori da Europa,
-  Medio Oriente e Africa.
+- **Nella console, pagina «Privacy e sicurezza»** (proprietario del progetto): accettazione del Cloud Data Processing
+  Addendum (pulsante «Leggi e accetta»), da parte di KOS. È l'unica operazione necessaria. La dichiarazione GDPR,
+  il rappresentante locale e l'autorità di controllo riguardano solo chi ha l'indirizzo di fatturazione fuori da
+  Europa, Medio Oriente e Africa (il pulsante «Certifica se applicabile» infatti è disattivato). I contatti del
+  responsabile della protezione dei dati sono facoltativi: Google li chiede «se applicabile» e non servono per
+  attivare il servizio; se lo ritenete utile si possono aggiungere in qualunque momento.
 - **Alla messa in produzione**: servizio intermedio su Cloud Run in regione UE (proposta Milano, `europe-west8`), con
   la sua identità tecnica dedicata, senza chiavi; filtro di esclusione dei log delle richieste; app di ricerca nuove
   create con le statistiche spente; limite giornaliero di ricerche e avviso di budget; nei due stream GA4 parametro
@@ -137,7 +165,7 @@ limitato.
 
 1. Termini sulla protezione dei dati di Google Cloud. Prima della messa in produzione, il proprietario del progetto
    conferma nella console (Privacy e sicurezza) i termini sul trattamento dei dati di Google Cloud. È un'operazione di
-   pochi minuti, che preparo io; la conferma resta a KOS.
+   pochi minuti, che preparo io; la conferma resta a KOS. Nessun altro dato è richiesto (paragrafo 7).
 2. Società di riferimento. Indicare quale società del gruppo va considerata titolare per la ricerca di kosgroup.com e
    per quella di anniazzurri.it (il progetto Google Cloud è fatturato a Kos Care).
 3. Conferma della conservazione dei testi della prova fino all'11/12 (PC con disco cifrato o bucket UE, paragrafo 6).
