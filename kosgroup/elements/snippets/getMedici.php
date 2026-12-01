@@ -118,11 +118,11 @@ echo '<h3>I nostri medici <small>(' . $totalMedici . ' professionisti)</small></
 echo '</div>';
 echo '<div class="col-12 d-flex align-items-center mb-4">
 		<label for="mediciInput" class="me-2 mb-0">Cerca:</label>
-		<input class="form-control mb-0"
-		type="text" id="mediciInput"
+		<input class="form-control mb-0" 
+		type="text" id="mediciInput" 
 		name="mediciInput"
-		onkeyup="mediciFunction()"
-		placeholder="Cerca un medico, specializzazione o un centro"
+		onkeyup="mediciFunction()" 
+		placeholder="Cerca un medico, specializzazione o un centro" 
 		title="Cerca un medico">
 	</div>';
 echo '<div class="row" id="mediciGrid">';
@@ -168,11 +168,11 @@ function mediciFunction() {
     var input = document.getElementById("mediciInput");
     var filter = input.value.toUpperCase();
     var items = document.getElementsByClassName("equipe-persona");
-
+    
     for (var i = 0; i < items.length; i++) {
         var info = items[i].getElementsByClassName("equipe-info")[0];
         var txtValue = info.textContent || info.innerText;
-
+        
         if (txtValue.toUpperCase().indexOf(filter) > -1) {
             items[i].style.display = "";
         } else {

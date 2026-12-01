@@ -27,13 +27,18 @@ $modx->initialize($ctx);
 $esegui = function (string $file) use ($modx, $prop): array {
     $codice = (string) file_get_contents($file);
     $codice = preg_replace('/^\s*<\?php/', '', $codice);
-    $q0 = (int) $modx->executedQueries;
+    $domande = function () use ($modx): int {       // istruzioni SQL della sessione (conta anche le prepare dirette)
+        $st = $modx->query("SHOW SESSION STATUS LIKE 'Questions'");
+        return $st ? (int) $st->fetch(PDO::FETCH_NUM)[1] : 0;
+    };
+    $q0 = $domande();
     $t0 = microtime(true);
     ob_start();
     $ret = (function ($modx, $scriptProperties) use ($codice) { extract($scriptProperties); return eval($codice); })($modx, $prop);
     $out = (string) ob_get_clean();
     if (is_string($ret)) $out .= $ret;
-    return [$out, round((microtime(true) - $t0) * 1000), (int) $modx->executedQueries - $q0];
+    $ms = round((microtime(true) - $t0) * 1000);
+    return [$out, $ms, $domande() - $q0 - 1];
 };
 
 // Due giri: il primo scalda le cache di MODX (mappa degli URL), il secondo è il confronto dei tempi.
