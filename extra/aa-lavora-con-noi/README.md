@@ -115,6 +115,13 @@ I due cloud devono avere lo stesso fuso orario (controllo con `date` su entrambi
 Un'offerta chiusa può restare visibile fino al giro successivo (al massimo 4 ore); il link porta comunque alla pagina dell'offerta
 su Arca24. Esito di ogni giro nel registro di MODX (riga «[aa-lavora-con-noi] import offerte OSS»).
 
+Controllo in sola lettura (crontab, file installati, tabella, feed di adesso confrontato con le pagine, cache, registri):
+
+    php extra/aa-lavora-con-noi/verifica-cron.php /www
+
+Il registro di MODX contiene solo gli errori (l'esito positivo è a livello INFO e non viene scritto): per avere traccia
+di ogni giro, nel crontab l'uscita del comando va in un file, `>> /paas/c0072/aa-oss-offerte.log 2>&1` (una riga ogni 4 ore).
+
 ## Collaudo
 
     node extra/aa-lavora-con-noi/collaudo.mjs --base=https://stage.anniazzurri.it --regioni=piemonte
