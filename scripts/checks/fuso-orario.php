@@ -1,0 +1,55 @@
+<?php
+/**
+ * SOLA LETTURA — fuso orario di PHP e MODX su un sito: da dove viene, che ore segna, e quali risorse hanno una
+ * pubblicazione o una scadenza programmata nel futuro (sono quelle da ricontrollare quando si corregge il fuso:
+ * MODX salva istanti assoluti, ma nel pannello l'ora inserita è letta nel fuso di PHP).
+ *
+ * Uso: php scripts/checks/fuso-orario.php /www
+ */
+declare(strict_types=1);
+$webroot = rtrim($argv[1] ?? '', '/');
+if (!is_file("$webroot/config.core.php")) { fwrite(STDERR, "Uso: php fuso-orario.php /www\n"); exit(1); }
+$tzIni = ini_get('date.timezone');
+$tzPrima = date_default_timezone_get();
+require "$webroot/config.core.php";
+require MODX_CORE_PATH . 'vendor/autoload.php';
+use MODX\Revolution\{modX, modResource};
+$modx = modX::getInstance();
+$modx->initialize('web');
+
+echo "== PHP\n";
+echo "  php.ini date.timezone (CLI): " . var_export($tzIni, true) . "\n";
+echo "  fuso prima di MODX:          $tzPrima\n";
+echo "  fuso dopo MODX:              " . date_default_timezone_get() . "\n";
+echo "  TZ dell'ambiente:            " . var_export(getenv('TZ'), true) . "\n";
+foreach ([PHP_INI_SCAN_DIR ?: '', php_ini_loaded_file() ?: ''] as $x) if ($x) echo "  ini: $x\n";
+echo "  ora PHP:                     " . date('Y-m-d H:i:s T P') . "\n";
+echo "  ora Europe/Rome:             " . (new DateTime('now', new DateTimeZone('Europe/Rome')))->format('Y-m-d H:i:s T P') . "\n";
+echo "  ora di sistema (date):       " . trim((string) @shell_exec('date')) . "\n";
+
+echo "== MODX\n";
+foreach (['date_timezone', 'server_offset_time', 'manager_date_format', 'manager_time_format'] as $k) {
+    echo sprintf("  %-22s %s\n", $k, var_export($modx->getOption($k), true));
+}
+
+echo "== Database\n";
+$st = $modx->query("SELECT @@global.time_zone g, @@session.time_zone s, NOW() n, UTC_TIMESTAMP() u");
+if ($st) { $r = $st->fetch(PDO::FETCH_ASSOC); echo "  time_zone globale {$r['g']}, sessione {$r['s']}, NOW() {$r['n']}, UTC {$r['u']}\n"; }
+
+echo "== Risorse con data programmata nel futuro (pub_date / unpub_date)\n";
+$ora = time();
+$n = 0;
+foreach ($modx->getIterator(modResource::class, ['pub_date:>' => $ora, 'OR:unpub_date:>' => $ora]) as $r) {
+    $n++;
+    $f = fn($t) => $t ? date('Y-m-d H:i', (int) $t) . ' (PHP) = ' . (new DateTime('@' . (int) $t))->setTimezone(new DateTimeZone('Europe/Rome'))->format('Y-m-d H:i') . ' Roma' : '-';
+    printf("  %5d /%s\n        pub %s\n        unpub %s\n", $r->get('id'), $r->get('uri'), $f($r->get('pub_date')), $f($r->get('unpub_date')));
+}
+echo "  totale: $n\n";
+
+echo "== Ultime 5 modifiche (editedon)\n";
+$q = $modx->newQuery(modResource::class); $q->sortby('editedon', 'DESC'); $q->limit(5);
+foreach ($modx->getIterator(modResource::class, $q) as $r) {
+    $t = (int) $r->get('editedon');
+    printf("  %5d %s (PHP) = %s Roma  /%s\n", $r->get('id'), date('Y-m-d H:i', $t),
+        (new DateTime('@' . $t))->setTimezone(new DateTimeZone('Europe/Rome'))->format('Y-m-d H:i'), $r->get('uri'));
+}
