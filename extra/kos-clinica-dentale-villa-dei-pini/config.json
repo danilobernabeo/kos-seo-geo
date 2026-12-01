@@ -36,7 +36,8 @@
         "str.prenotazione": "",
         "indirizzo_struttura": "Viale dei Pini, 31 - 62012 Civitanova Marche (MC)",
         "translationId": "",
-        "infoImage": "assets/img/strutture/clinica-dentale-villa-dei-pini/equipe-gruppo.jpg"
+        "infoImage": "assets/img/strutture/clinica-dentale-villa-dei-pini/equipe-gruppo.jpg",
+        "bgCitazione": "assets/img/bg-clinica-dentale-villalba.jpg"
     },
     "tv_dalla_sede": [
         "istanza",
@@ -215,5 +216,6 @@
         }
     ],
     "tetto_byte": 200000,
-    "barra_nota": "Barra subito dopo l'intestazione, prima dei contatti della versione mobile, come nella scheda di Villa dei Pini (Danilo, 01/12): i pulsanti «Prenota online» portano lì con scrollToAnchor (scroll-anchors.js, comune a tutte le pagine)."
+    "barra_nota": "Barra subito dopo l'intestazione, prima dei contatti della versione mobile, come nella scheda di Villa dei Pini (Danilo, 01/12): i pulsanti «Prenota online» portano lì con scrollToAnchor (scroll-anchors.js, comune a tutte le pagine).",
+    "tv_nota": "bgCitazione: per ora la foto del piè di pagina di Villalba, più evocativa (Danilo, 01/12); quella generata dalla facciata (assets/img/bg-clinica-dentale-villa-dei-pini.jpg) resta sul server per la personalizzazione."
 }

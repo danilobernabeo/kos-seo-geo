@@ -137,7 +137,8 @@ verifica(pScheda, 'foto di gruppo: alt, width, height, lazy', /alt="L'équipe de
 verifica(pScheda, 'nessuna foto di testata della landing', !/landing\/clinica-dentale-civitanova\/hero/.test(h));
 const imgTestata = (h.match(/<img\b[^>]*header\/clinica-dentale-villa-dei-pini[^>]*>/i) || [''])[0];
 verifica(pScheda, 'testata: alt sull\'edificio (config.json → testata.alt)', ent(imgTestata).includes(`alt="${C.testata.alt}"`), ent(imgTestata).match(/alt="[^"]*"/)?.[0] || 'img di testata non trovata');
-verifica(pScheda, 'trattamenti con punti elenco (ul.lista-con-icone)', /<ul class="lista-con-icone">\s*<li><strong>Prevenzione/.test(h));
+verifica(pScheda, 'trattamenti con le spunte standard (ul.lista-con-icone.lista-icone-check)', /<ul class="lista-con-icone lista-icone-check">\s*<li>Prevenzione e igiene orale<\/li>/.test(h));
+verifica(pScheda, 'piè di pagina con la foto di Villalba (provvisoria)', /bg-clinica-dentale-villalba\.jpg/.test(h));
 // revisione del 01/12: niente richiamata, pulsanti e barra come nella scheda di Villa dei Pini, tre aree di intervento
 verifica(pScheda, 'nessun rimando alla richiamata', !/#richiamata|essere richiamato/i.test(h));
 const pulsanti = h.match(/<a\b[^>]*href="[^"]*#prenota-online"[^>]*onclick="scrollToAnchor\(event, 'prenota-online'\)"[^>]*>Prenota online<\/a>/g) || [];
