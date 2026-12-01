@@ -110,7 +110,7 @@ Pianificazione: crontab del cloud di anniazzurri.it (diverso da quello di kosgro
 cioè 30 minuti dopo `update_jobs_arca24.php` di kosgroup.com (`30 */4 * * *`), così i due siti mostrano lo stesso elenco.
 I due cloud devono avere lo stesso fuso orario (controllo con `date` su entrambi):
 
-    0 1-23/4 * * * php /www/core/cron/aa-oss-offerte.php
+    0 1-23/4 * * * php /www/core/cron/aa-oss-offerte.php >> /paas/c0072/aa-oss-offerte.log 2>&1
 
 Un'offerta chiusa può restare visibile fino al giro successivo (al massimo 4 ore); il link porta comunque alla pagina dell'offerta
 su Arca24. Esito di ogni giro nel registro di MODX (riga «[aa-lavora-con-noi] import offerte OSS»).
@@ -157,6 +157,7 @@ Fino all'11/12 tutto solo sullo stage. In produzione dopo l'11/12: le pagine usa
 | 30/11 | produzione | in eccezione al calendario: 8 pagine OSS (Marche e Lazio nuove) e `/lavora-con-noi`; token, primo import 23 offerte; collaudo dall'esterno senza KO (offerte non raggiungibili dal collaudo esterno: rete) | ultima esecuzione `--ripristina /paas/c0072/backup-kos-seo-geo/20261130-080155-aa-lavora-con-noi/ripristino.json` (torna alla prima installazione); per togliere tutto, il backup precedente della stessa mattina in `/paas/c0072/backup-kos-seo-geo/` |
 | 30/11 | produzione | retribuzione con la frase di HR e le cifre degli annunci (€ 1.200-1.600), «Gestisci il consenso» che chiude la finestra del video; collaudo 290 OK, 0 KO, 8 AVV (logo del template) | `--ripristina /paas/c0072/backup-kos-seo-geo/20261130-095404-aa-lavora-con-noi/ripristino.json` |
 | 30/11 | produzione | briciole visibili nelle pagine OSS (`[[$breadcrumb-stripe]]` nel contenuto), uguali al BreadcrumbList; collaudo 271 OK, 0 KO, 8 AVV (logo del template) | `--ripristina /paas/c0072/backup-kos-seo-geo/20261130-101401-aa-lavora-con-noi/ripristino.json` |
+| 01/12 | produzione | verifica del cron (`verifica-cron.php`): crontab presente, file uguali al repository, feed di Arca24 = tabella (23 offerte OSS: Piemonte 11, Liguria 5, Veneto 3, Emilia-Romagna 2, Toscana 2), nessun errore; crontab con l'uscita in `/paas/c0072/aa-oss-offerte.log`, primo giro registrato alle 17:00 (`2026-12-01T10:00:05-06:00 invariato — 23 offerte`, ora di PHP) | nessuna modifica alle pagine |
 
 ## Richieste al progetto (29/11)
 
