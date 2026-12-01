@@ -43,9 +43,10 @@ $elabora = function (string $s) use ($modx): string {
     $modx->parser->processElementTags('', $s, true, true, '[[', ']]', [], 10);
     return $s;
 };
-$markupA = (string) file_get_contents((string) $opt['a']);
-$markupB = isset($opt['b']) ? (string) file_get_contents((string) $opt['b']) : null;
-$codiceB = isset($opt['b-snippet']) ? preg_replace('/^\s*<\?php/', '', (string) file_get_contents((string) $opt['b-snippet'])) : null;
+$lf = fn(string $s): string => str_replace("\r\n", "\n", $s); // archivi creati su Windows: a capo CRLF
+$markupA = $lf((string) file_get_contents((string) $opt['a']));
+$markupB = isset($opt['b']) ? $lf((string) file_get_contents((string) $opt['b'])) : null;
+$codiceB = isset($opt['b-snippet']) ? preg_replace('/^\s*<\?php/', '', $lf((string) file_get_contents((string) $opt['b-snippet']))) : null;
 $versioneB = function () use ($markupB, $codiceB, $modx, $prop, $elabora): string {
     if ($markupB !== null) return $elabora($markupB);
     ob_start();

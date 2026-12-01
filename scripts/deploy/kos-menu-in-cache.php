@@ -72,7 +72,7 @@ $listaNuova = preg_replace_callback('/^([ \t]*)(&includeTVs=`1`)([ \t]*)(\r?)$/m
     fn($m) => $m[1] . $m[2] . $m[3] . $m[4] . "\n" . $m[1] . '&includeTVList=`indirizzo_struttura,regione`' . $m[4], $listaOra);
 $listaNuova = preg_replace_callback('/^([ \t]*)(&processTVs=`1`)([ \t]*)(\r?)$/m',
     fn($m) => $m[1] . $m[2] . $m[3] . $m[4] . "\n" . $m[1] . '&processTVList=`indirizzo_struttura,regione`' . $m[4], $listaNuova);
-$codiceSnippet = preg_replace('/^\s*<\?php\s*/', '', (string) file_get_contents($fileSnippet));
+$codiceSnippet = preg_replace('/^\s*<\?php\s*/', '', str_replace("\r\n", "\n", (string) file_get_contents($fileSnippet)));
 printf("menu: %d byte → menu-corpo (invariato); menu = %s\nlistaStrutture: %d → %d byte (a capo %s)\n",
     strlen($menuOra), $CHIAMATA, strlen($listaOra), strlen($listaNuova), $a_capo === "\r\n" ? 'CRLF' : 'LF');
 

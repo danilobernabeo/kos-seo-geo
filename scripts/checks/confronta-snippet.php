@@ -25,7 +25,7 @@ $modx = modX::getInstance();
 $modx->initialize($ctx);
 
 $esegui = function (string $file) use ($modx, $prop): array {
-    $codice = (string) file_get_contents($file);
+    $codice = str_replace("\r\n", "\n", (string) file_get_contents($file)); // archivi creati su Windows: a capo CRLF
     $codice = preg_replace('/^\s*<\?php/', '', $codice);
     $domande = function () use ($modx): int {       // istruzioni SQL della sessione (conta anche le prepare dirette)
         $st = $modx->query("SHOW SESSION STATUS LIKE 'Questions'");
