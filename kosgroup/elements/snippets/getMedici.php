@@ -23,11 +23,11 @@ if ($st && $st->execute()) $righe = $st->fetchAll(PDO::FETCH_ASSOC);
 
 // TV ruolo e idSedeLavoro: definizione, poi tutti i valori dei medici in una query
 $tvDef = array();   // nome => [id, default_text, grezzo utilizzabile]
-$st = $modx->prepare("SELECT `id`, `name`, `default_text`, `display` FROM $tabTv WHERE `name` IN ('ruolo', 'idSedeLavoro')");
+$st = $modx->prepare("SELECT `id`, `name`, `type`, `default_text`, `display` FROM $tabTv WHERE `name` IN ('ruolo', 'idSedeLavoro')");
 if ($st && $st->execute()) {
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $t) {
-        $resa = (string) $t['display'];
-        $tvDef[$t['name']] = array((int) $t['id'], (string) $t['default_text'], in_array($resa, array('', 'default', 'text'), true));
+        $grezzo = in_array((string) $t['display'], array('', 'default', 'text'), true) && !in_array((string) $t['type'], array('image', 'file'), true);
+        $tvDef[$t['name']] = array((int) $t['id'], (string) $t['default_text'], $grezzo);
     }
 }
 $valori = array();  // id TV => id medico => valore
