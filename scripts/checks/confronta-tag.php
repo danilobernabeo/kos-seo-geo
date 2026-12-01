@@ -74,8 +74,14 @@ foreach ($pos as $uri) {
     $ko++;
     $n = min(strlen($a), strlen($b));
     for ($i = 0; $i < $n && $a[$i] === $b[$i]; $i++);
-    printf("KO  /%s  (%d / %d byte) dal byte %d\n  A: …%s…\n  B: …%s…\n", $uri, strlen($a), strlen($b), $i,
-        preg_replace('/\s+/', ' ', substr($a, max(0, $i - 60), 160)), preg_replace('/\s+/', ' ', substr($b, max(0, $i - 60), 160)));
+    printf("KO  /%s  (%d / %d byte) dal byte %d\n  A: %s\n  B: %s\n", $uri, strlen($a), strlen($b), $i,
+        json_encode(substr($a, max(0, $i - 40), 200), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        json_encode(substr($b, max(0, $i - 40), 200), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    if ($ko <= 3) {                                   // le prime tre pagine diverse, per esaminarle per intero
+        $d = getenv('HOME') . '/confronta-tag'; @mkdir($d, 0700, true);
+        file_put_contents("$d/$ko-A.html", $a); file_put_contents("$d/$ko-B.html", $b);
+        echo "  salvate in $d/$ko-A.html e $ko-B.html\n";
+    }
 }
 printf("== %d pagine, %d diverse; totale A %.0f ms %d sql, B %.0f ms %d sql\n", count($pos), $ko, $ta, $qa, $tb, $qb);
 exit($ko ? 1 : 0);
