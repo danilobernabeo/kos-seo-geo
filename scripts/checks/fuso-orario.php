@@ -22,7 +22,11 @@ echo "  php.ini date.timezone (CLI): " . var_export($tzIni, true) . "\n";
 echo "  fuso prima di MODX:          $tzPrima\n";
 echo "  fuso dopo MODX:              " . date_default_timezone_get() . "\n";
 echo "  TZ dell'ambiente:            " . var_export(getenv('TZ'), true) . "\n";
-foreach ([PHP_INI_SCAN_DIR ?: '', php_ini_loaded_file() ?: ''] as $x) if ($x) echo "  ini: $x\n";
+echo "  php.ini caricato:            " . var_export(php_ini_loaded_file(), true) . "\n";
+foreach (array_filter(array_map('trim', explode(',', (string) php_ini_scanned_files()))) as $x) {
+    $c = (string) @file_get_contents($x);
+    if (preg_match('/^\s*date\.timezone\s*=.*$/mi', $c, $m)) echo "  $x: " . trim($m[0]) . "\n";
+}
 echo "  ora PHP:                     " . date('Y-m-d H:i:s T P') . "\n";
 echo "  ora Europe/Rome:             " . (new DateTime('now', new DateTimeZone('Europe/Rome')))->format('Y-m-d H:i:s T P') . "\n";
 echo "  ora di sistema (date):       " . trim((string) @shell_exec('date')) . "\n";
