@@ -63,12 +63,12 @@ $misura = function (callable $f) use ($modx, $domande): array {
     return [$o, (microtime(true) - $t0) * 1000, $domande() - $q0 - 1];
 };
 
-$ko = 0; $ta = $tb = 0.0; $qa = $qb = 0;
+$ko = 0; $assenti = 0; $ta = $tb = 0.0; $qa = $qb = 0;
 foreach ($pos as $uri) {
     $uri = ltrim($uri, '/');
     $id = $modx->findResource($uri, 'web');
     $r = $id ? $modx->getObject(modResource::class, $id) : null;
-    if (!$r) { echo "?? /$uri non trovata\n"; $ko++; continue; }
+    if (!$r) { echo "?? /$uri non trovata nel contesto web\n"; $assenti++; continue; }
     $modx->resource = $r; $modx->resourceIdentifier = $id;
     [$a, $ma, $sa] = $misura(fn() => $elabora($markupA));
     [$b, $mb, $sb] = $misura($versioneB);
@@ -86,5 +86,5 @@ foreach ($pos as $uri) {
         echo "  salvate in $d/$ko-A.html e $ko-B.html\n";
     }
 }
-printf("== %d pagine, %d diverse; totale A %.0f ms %d sql, B %.0f ms %d sql\n", count($pos), $ko, $ta, $qa, $tb, $qb);
+printf("== %d pagine, %d confrontate, %d diverse, %d non trovate; totale A %.0f ms %d sql, B %.0f ms %d sql\n", count($pos), count($pos) - $assenti, $ko, $assenti, $ta, $qa, $tb, $qb);
 exit($ko ? 1 : 0);
