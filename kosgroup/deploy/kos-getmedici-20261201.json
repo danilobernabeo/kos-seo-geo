@@ -1,0 +1,11 @@
+{
+ "nome": "KOS, consuntivo come KOS 2 (dopo la verifica dell'11/12): getMedici con le TV ruolo e idSedeLavoro lette in una query per tutti i medici e le sedi in un'altra; HTML identico al byte (scripts/checks/confronta-snippet.php)",
+ "elements": [
+  {
+   "type": "snippet",
+   "name": "getMedici",
+   "file": "kosgroup/elements/snippets/getMedici.php",
+   "description": "Elenco dei medici (figli della 280). 1/12/2026: TV e sedi lette in blocco, stesso HTML della versione precedente"
+  }
+ ]
+}
