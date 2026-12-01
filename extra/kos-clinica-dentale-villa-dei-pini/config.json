@@ -50,7 +50,9 @@
         "^idHubspot"
     ],
     "servizi_uri": [
-        "it/servizi-e-cure/ambulatori-e-medicina-specialistica/odontoiatria"
+        "it/servizi-e-cure/ambulatori-e-medicina-specialistica/maxillofacciale",
+        "it/servizi-e-cure/ambulatori-e-medicina-specialistica/odontoiatria",
+        "it/servizi-e-cure/ambulatori-e-medicina-specialistica/tc-cone-beam"
     ],
     "barra": "[[!barraPrenotazioneDBmedicoPrestazione? &branca=`Odontoiatria`]]",
     "barra_branca": "Odontoiatria",
@@ -146,9 +148,7 @@
         ]
     ],
     "barra_prima_di": [
-        "\\[\\[\\$box-citazione",
-        "<section\\b[^>]*\\bid=\"blocco-foto-citazione\"",
-        "<section\\b[^>]*\\bid=\"blocco-mappa\""
+        "<div\\b[^>]*\\bclass=\"sidebar-inline\\b"
     ],
     "news_uri": [
         "it/news-e-media/news/2026/villa-dei-pini-inaugurata-la-clinica-dentale-kos",
@@ -214,5 +214,6 @@
             "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/equipe-gruppo.jpg"
         }
     ],
-    "tetto_byte": 200000
+    "tetto_byte": 200000,
+    "barra_nota": "Barra subito dopo l'intestazione, prima dei contatti della versione mobile, come nella scheda di Villa dei Pini (Danilo, 01/12): i pulsanti «Prenota online» portano lì con scrollToAnchor (scroll-anchors.js, comune a tutte le pagine)."
 }

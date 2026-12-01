@@ -138,8 +138,17 @@ verifica(pScheda, 'nessuna foto di testata della landing', !/landing\/clinica-de
 const imgTestata = (h.match(/<img\b[^>]*header\/clinica-dentale-villa-dei-pini[^>]*>/i) || [''])[0];
 verifica(pScheda, 'testata: alt sull\'edificio (config.json → testata.alt)', ent(imgTestata).includes(`alt="${C.testata.alt}"`), ent(imgTestata).match(/alt="[^"]*"/)?.[0] || 'img di testata non trovata');
 verifica(pScheda, 'trattamenti con punti elenco (ul.lista-con-icone)', /<ul class="lista-con-icone">\s*<li><strong>Prevenzione/.test(h));
-verifica(pScheda, 'pulsante «Richiedi di essere richiamato» verso la landing', (h.match(/href="\/it\/landing\/clinica-dentale-civitanova#richiamata"[^>]*>Richiedi di essere richiamato/g) || []).length >= 1);
-verifica(pScheda, 'domanda sulla prenotazione con la richiamata entro 24-48 ore', /24-48 ore/.test(h));
+// revisione del 01/12: niente richiamata, pulsanti e barra come nella scheda di Villa dei Pini, tre aree di intervento
+verifica(pScheda, 'nessun rimando alla richiamata', !/#richiamata|essere richiamato/i.test(h));
+const pulsanti = h.match(/<a\b[^>]*href="[^"]*#prenota-online"[^>]*onclick="scrollToAnchor\(event, 'prenota-online'\)"[^>]*>Prenota online<\/a>/g) || [];
+verifica(pScheda, 'pulsanti «Prenota online» con scrollToAnchor (barra laterale e versione mobile)', pulsanti.length === 2, String(pulsanti.length));
+verifica(pScheda, 'pulsanti verso la scheda stessa', pulsanti.every(p => p.includes(`href="${pScheda}#prenota-online"`)), pulsanti[0]?.match(/href="[^"]*"/)?.[0] || '');
+verifica(pScheda, 'scroll-anchors.js caricato', /\/assets\/js\/scroll-anchors\.js/.test(h));
+const iBarra = h.indexOf('id="prenota-online"'), iContatti = h.indexOf('class="lista-contatti-struttura"');
+verifica(pScheda, 'barra subito dopo l\'intestazione, prima dei contatti', iBarra > h.indexOf('<h1') && iBarra < iContatti, `barra ${iBarra}, contatti ${iContatti}`);
+const aree = [...(h.match(/id="aree-intervento"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/)?.[0] || '').matchAll(/<p>([^<]+)<\/p>/g)].map(m => m[1].trim());
+verifica(pScheda, 'aree di intervento: maxillofacciale, odontoiatria, TC Cone Beam', ['Chirurgia maxillofacciale', 'Odontoiatria', 'TC Cone Beam'].every(x => aree.includes(x)), aree.join(', '));
+verifica(pScheda, 'responsabile Andrea Rapanelli', /Responsabile Cliniche dentali: Andrea Rapanelli/.test(h));
 
 // immagini: peso e alt
 const imgs = [...h.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);

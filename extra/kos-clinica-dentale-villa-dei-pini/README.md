@@ -15,7 +15,7 @@ nella documentazione del progetto.
 | Alias | `clinica-dentale-villa-dei-pini`, anche per le cartelle delle immagini |
 | Testata | a immagine unica come Porto Potenza (tratto `#intro-pagina-gallery` di quella scheda al posto della galleria). Foto reale di Villa dei Pini dalla galleria della risorsa 218 (`strutture/villa-dei-pini-civitanova/07.jpg`, la facciata con l'ingresso e l'insegna: il ritaglio centrato la tiene anche nel formato quadrato), con alt descrittivo dell'edificio (il chunk comune `imgSingola` della testata mette il titolo della pagina come alt: il suo markup si copia nella scheda con l'alt di `config.json`, il chunk non si tocca): `header/clinica-dentale-villa-dei-pini.jpg` e `-mobile.jpg` alle dimensioni di Porto Potenza; dalla stessa foto la card dell'elenco e la fascia prima del piè di pagina. La foto di testata della landing è generata o di repertorio: non si usa come foto della sede (lo script si ferma se compare). Le immagini si creano su stage e produzione se mancano; `--rifai-immagini` le ricrea (revisione del 25/11) |
 | Équipe e `image` | foto di gruppo della landing (`equipe-gruppo-1080.jpg`, reale) copiata in `assets/img/strutture/clinica-dentale-villa-dei-pini/equipe-gruppo.jpg`, sopra le card, con alt, dimensioni e `loading="lazy"`; è anche `image` del dato strutturato e `og:image` (TV `infoImage`). Card dei 9 odontoiatri e direttori nell'ordine della landing; sotto, «Con loro lavorano:» igienista, assistenti alla poltrona, infermiera e front office |
-| Prenotazione | barra delle schede (`barraPrenotazioneDBmedicoPrestazione`, Tom Select) con l'istanza di Villa dei Pini, limitata a Odontoiatria con la nuova proprietà `&branca` (2 prestazioni attese). I «Prenota online» della scheda e della landing portano alla sezione `#prenota-online` |
+| Prenotazione | barra delle schede (`barraPrenotazioneDBmedicoPrestazione`, Tom Select) con l'istanza di Villa dei Pini, limitata a Odontoiatria con la nuova proprietà `&branca` (2 prestazioni attese). Revisione del 01/12: barra subito dopo l'intestazione, prima dei contatti, e pulsante «Prenota online» con `scrollToAnchor` verso `#prenota-online`, come nella scheda di Villa dei Pini; nessuna richiamata nella scheda (né pulsante né rimando al modulo della landing). La landing resta com'è, con «Prenota online» verso la scheda |
 | Landing | è di Danilo ed entra in questo pacchetto: `noindex, follow`, via il JSON-LD scritto a mano (`MedicalClinic` senza `@id`, doppione del nodo della scheda), prenotazione online attiva verso la scheda |
 | News | la news dell'inaugurazione e i due approfondimenti dentali (sensibilità, sbiancamento, già sulla scheda di Porto Potenza) hanno l'id della scheda nella TV `idStruttura`: escono in «Le ultime news da …». Le 5 news orfane di Villa dei Pini sono già collegate dalla sua scheda (`contenutiStruttura` del 25/11) |
 | Collegamenti | Villa dei Pini Civitanova (risorsa 218): voce «Clinica Dentale» negli approfondimenti della struttura, dopo «Diagnostica e Servizi Ambulatoriali», con il link `[[~id]]`. Elenco `/it/strutture/cliniche-dentali`: automatico (pdoMenu sulla TV `tipo_struttura`, copiata dal modello). Sitemap e menu come le altre cliniche (campi copiati da Villalba); nessuna versione inglese, quindi niente hreflang |
@@ -67,14 +67,16 @@ Fonte dei dati: la landing `/it/landing/clinica-dentale-civitanova`, gestita da 
 
 | Dato | Dove | Blocca la produzione |
 |---|---|---|
-| responsabile delle cliniche dentali: probabilmente Andrea Rapanelli (responsabile a Villalba e Porto Potenza) | `elementi/contatti.html` (segnaposto visibile) | sì |
-| accesso alla clinica dentro Villa dei Pini (ingresso, piano): la landing non lo indica | `elementi/mappa.html`, «Come raggiungerci» (segnaposto visibile; le indicazioni stradali sono quelle della 218) | sì |
-| chirurgia maxillofacciale e TC Cone Beam: si fanno anche qui? Se sì, si aggiungono alle TV di mappatura dei servizi (`config.json` → `servizi_uri`) | `elementi/servizi.html` (segnaposto visibile) | sì |
+| accesso alla clinica dentro Villa dei Pini (ingresso, piano, parcheggio): la landing non lo indica; nella versione base del 01/12 «Come raggiungerci» ha solo auto e mezzi pubblici, come le altre due cliniche | `elementi/mappa.html` | no |
+| prima visita (costo), convenzioni e assicurazioni, urgenze, età dei bambini: non comunicati; la scheda dice solo «regime privato» e il finanziamento (dati della landing) | `elementi/approfondimenti.html` | no |
 | foto dello studio (oggi la scheda ha solo la foto dell'edificio e quella di gruppo) | `config.json` → `immagini` | no |
 | place_id della scheda Google (serve per `hasMap`; il collaudo lo segnala come avviso) | `config.json` → `str.place_id` | no |
 
-I segnaposto visibili `[DA COMPLETARE: …]` bloccano la produzione: lo script non installa una scheda che ne contiene,
-nemmeno con `--forza`. Si completano nel repository (`elementi/`), poi si rilancia lo script.
+Revisione del 01/12 (Danilo): versione base senza segnaposto, da aggiornare man mano. Responsabile delle cliniche
+dentali Andrea Rapanelli; chirurgia maxillofacciale e TC Cone Beam si fanno anche qui (trattamenti e TV di mappatura
+dei servizi, tre card come le altre due cliniche); direttore strategico tra le card dell'équipe; ruoli come nella
+landing approvata. Struttura del template uguale alle altre due cliniche (H3 per le sezioni). Lo script continua a
+fermarsi se ricompare un segnaposto `[DA COMPLETARE: …]`, nemmeno con `--forza`.
 
 Testi alternativi: testata e foto di gruppo hanno alt descrittivi (`config.json` → `testata.alt`, `elementi/equipe.html`).
 
@@ -151,4 +153,6 @@ Segnalati il 25/11, da correggere a parte (le schede esistenti non si toccano qu
   schema: il browser lo legge come dominio «it»); la scheda nuova lo eredita dal modello;
 - tutte e due: immagine del piè di pagina con percorso relativo (`assets/img/...`) e icone dei mezzi pubblici
   (`assets/img/icona-mezzi.png`); la scheda nuova eredita il piè di pagina (nella mappa usa il percorso assoluto);
+- indicazioni stradali di Villa dei Pini (riprese uguali nella scheda nuova): «A14, uscita Civitanova Marche Sud»;
+  l'uscita dell'A14 si chiama «Civitanova Marche-Macerata» (Civitanova Sud è sulla SS16): da verificare con KOS;
 - Villalba: nel dato strutturato (TV `str.orari`, da Yext) il giovedì apre alle «08:09», probabilmente 08:30.
