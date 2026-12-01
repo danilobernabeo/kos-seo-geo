@@ -50,10 +50,11 @@ foreach ($modx->getIterator(modResource::class, ['pub_date:>' => $ora, 'OR:unpub
 }
 echo "  totale: $n\n";
 
-echo "== Ultime 5 modifiche (editedon)\n";
-$q = $modx->newQuery(modResource::class); $q->sortby('editedon', 'DESC'); $q->limit(5);
-foreach ($modx->getIterator(modResource::class, $q) as $r) {
-    $t = (int) $r->get('editedon');
-    printf("  %5d %s (PHP) = %s Roma  /%s\n", $r->get('id'), date('Y-m-d H:i', $t),
-        (new DateTime('@' . $t))->setTimezone(new DateTimeZone('Europe/Rome'))->format('Y-m-d H:i'), $r->get('uri'));
+echo "== Ultime 5 modifiche (editedon, valore grezzo del database)\n";
+$st = $modx->query('SELECT id, uri, editedon FROM ' . $modx->getTableName(modResource::class) . ' ORDER BY editedon DESC LIMIT 5');
+foreach ($st ? $st->fetchAll(PDO::FETCH_ASSOC) : [] as $r) {
+    $v = $r['editedon'];
+    $t = ctype_digit((string) $v) ? (int) $v : null;
+    printf("  %5d grezzo %-20s %s  /%s\n", $r['id'], $v, $t === null ? '(non è un timestamp)' :
+        date('Y-m-d H:i', $t) . ' PHP = ' . (new DateTime('@' . $t))->setTimezone(new DateTimeZone('Europe/Rome'))->format('Y-m-d H:i') . ' Roma', $r['uri']);
 }

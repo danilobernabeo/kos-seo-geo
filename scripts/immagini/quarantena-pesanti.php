@@ -105,8 +105,10 @@ foreach ($radici as $r) {
         $rel = substr($f->getPathname(), strlen($web) + 1);
         if (!preg_match($estImg, $rel) || $f->getSize() <= $soglia) continue;
         $tot++;
+        if (str_contains($rel, '/vendor/')) { $esclusi['/vendor/'] = ($esclusi['/vendor/'] ?? 0) + 1; continue; } // librerie: nomi composti dal codice
         foreach ($escludi as $e) if (str_starts_with($rel, $e)) { $esclusi[$e] = ($esclusi[$e] ?? 0) + 1; continue 2; }
         $orig = $originaleDi($rel);
+        if ($orig) foreach ($escludi as $e) if (str_starts_with($orig, $e)) { $esclusi[$e . ' (varianti)'] = ($esclusi[$e . ' (varianti)'] ?? 0) + 1; continue 2; }
         if ($orig) { if ($citata($orig)) { $citate++; continue; } }      // variante di un originale citato
         elseif ($orig === null && $citata($rel)) { $citate++; continue; }
         $cand[$rel] = $f->getSize();
