@@ -8,6 +8,7 @@
  *   php scripts/checks/confronta-tag.php /www --a=<file markup> --b=<file markup> <uri> [<uri> ...]
  *   php scripts/checks/confronta-tag.php /www --a=<file markup> --b-snippet=<file php> [--prop=chiave=valore ...] <uri> ...
  *   --uri-da=<file>   legge gli uri da un file (uno per riga, senza / iniziale)
+ *   --svuota-cache    svuota la cache del sito prima del confronto (solo sullo stage)
  *   es. ... --a=kosgroup/baseline/chunks/listaStrutture.html --b=kosgroup/elements/chunks/listaStrutture.html it/servizi-e-cure/riabilitazione/trattamenti/reinserimento-sociale
  *   es. ... --a=kosgroup/baseline/chunks/menu.html --b-snippet=kosgroup/elements/snippets/kosMenuInCache.php --prop=chunk=menu --prop=cache=0 <uri...>
  * Esito: uscita 0 se tutte le pagine sono identiche; altrimenti la prima differenza per pagina.
@@ -31,6 +32,7 @@ use MODX\Revolution\{modX, modResource};
 $modx = modX::getInstance();
 $modx->initialize('web');
 $modx->getParser();
+if (isset($opt['svuota-cache'])) { $modx->cacheManager->refresh(); echo "Cache del sito svuotata.\n"; } // solo sullo stage: confronto da zero
 $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_HOST'] ?? parse_url((string) $modx->getOption('site_url'), PHP_URL_HOST);
 
 $domande = function () use ($modx): int {
