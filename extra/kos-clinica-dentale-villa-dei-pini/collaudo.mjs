@@ -93,7 +93,7 @@ if (lb) {
   verifica(pScheda, 'coordinate', !!lb.geo?.latitude && !!lb.geo?.longitude, JSON.stringify(lb.geo));
   verifica(pScheda, 'medicalSpecialty Dentistry', [].concat(lb.medicalSpecialty || []).includes('Dentistry'));
   verifica(pScheda, 'knowsAbout con Odontoiatria', (lb.knowsAbout || []).some(k => /odontoiatria$/.test(k.url || '')), (lb.knowsAbout || []).map(k => k.name).join(', '));
-  esito(pScheda, 'hasMap (place_id della scheda Google)', lb.hasMap ? 'OK' : 'AVV', lb.hasMap || 'manca str.place_id: da aggiungere quando c\'è');
+  verifica(pScheda, 'hasMap con il place_id della scheda Google', String(lb.hasMap || '').includes(C.tv['str.place_id']), lb.hasMap || 'assente');
   verifica(pScheda, 'image = foto di gruppo dell\'équipe (reale)', /equipe-gruppo/.test(lb.image?.url || ''), lb.image?.url || 'nessuna immagine');
   // parentOrganization come le altre due cliniche
   const v = await scarica(`${base}/${C.modello_uri}`);

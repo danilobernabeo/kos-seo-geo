@@ -70,7 +70,6 @@ Fonte dei dati: la landing `/it/landing/clinica-dentale-civitanova`, gestita da 
 | accesso alla clinica dentro Villa dei Pini (ingresso, piano, parcheggio): la landing non lo indica; nella versione base del 01/12 «Come raggiungerci» ha solo auto e mezzi pubblici, come le altre due cliniche | `elementi/mappa.html` | no |
 | prima visita (costo), convenzioni e assicurazioni, urgenze, età dei bambini: non comunicati; la scheda dice solo «regime privato» e il finanziamento (dati della landing) | `elementi/approfondimenti.html` | no |
 | foto dello studio (oggi la scheda ha solo la foto dell'edificio e quella di gruppo) | `config.json` → `immagini` | no |
-| place_id della scheda Google (serve per `hasMap`; il collaudo lo segnala come avviso) | `config.json` → `str.place_id` | no |
 
 Revisione del 01/12 (Danilo): versione base senza segnaposto, da aggiornare man mano. Responsabile delle cliniche
 dentali Andrea Rapanelli; chirurgia maxillofacciale e TC Cone Beam si fanno anche qui (trattamenti e TV di mappatura
