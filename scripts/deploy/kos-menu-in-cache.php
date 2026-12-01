@@ -92,18 +92,23 @@ $menuNuovo = function () use ($modx, $codiceSnippet, $elabora): string {
     $r = (function ($modx, $scriptProperties) use ($codiceSnippet) { extract($scriptProperties); return eval($codiceSnippet); })($modx, ['chunk' => 'menu', 'cache' => 0]);
     return $elabora((string) $r);
 };
-$diverse = 0; $tA = $tB = 0.0;
+$diverse = 0; $conLista = 0; $tA = $tB = 0.0;
 foreach ($uri as $u) {
     $id = $modx->findResource(ltrim($u, '/'), 'web');
     $r = $id ? $modx->getObject(modResource::class, $id) : null;
     if (!$r) { echo "  ?? /$u non trovata\n"; continue; }
     $modx->resource = $r; $modx->resourceIdentifier = $id;
-    $t0 = microtime(true); $mA = $elabora('[[$menu]]'); $lA = $elabora('[[$listaStrutture]]'); $tA += microtime(true) - $t0;
-    $t0 = microtime(true); $mB = $menuNuovo(); $lB = $elabora($listaNuova); $tB += microtime(true) - $t0;
+    // listaStrutture solo dove la pagina la usa davvero (contenuto o template): altrove, con mapServiziStrutture vuota,
+    // getResources elencherebbe i figli della pagina, un caso che sul sito non si presenta
+    $tplR = $r->getOne('Template');
+    $usaLista = str_contains((string) $r->get('content') . ($tplR ? (string) $tplR->get('content') : ''), '$listaStrutture');
+    if ($usaLista) $conLista++;
+    $t0 = microtime(true); $mA = $elabora('[[$menu]]'); $lA = $usaLista ? $elabora('[[$listaStrutture]]') : ''; $tA += microtime(true) - $t0;
+    $t0 = microtime(true); $mB = $menuNuovo(); $lB = $usaLista ? $elabora($listaNuova) : ''; $tB += microtime(true) - $t0;
     if ($mA !== $mB) { $diverse++; echo "  KO menu /$u\n"; }
     if ($lA !== $lB) { $diverse++; echo "  KO listaStrutture /$u\n"; }
 }
-printf("Confronto: %d pagine, %d differenze; attuale %.1f s, nuova %.1f s (menu senza cache)\n", count($uri), $diverse, $tA, $tB);
+printf("Confronto: %d pagine (listaStrutture su %d), %d differenze; attuale %.1f s, nuova %.1f s (menu senza cache)\n", count($uri), $conLista, $diverse, $tA, $tB);
 if ($diverse) { fwrite(STDERR, "FERMO: uscita diversa, niente scritto.\n"); exit(1); }
 if (!$scrivi) { echo "Prova: niente scritto. Rilancia con --scrivi.\n"; exit(0); }
 
