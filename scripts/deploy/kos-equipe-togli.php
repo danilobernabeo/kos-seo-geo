@@ -45,9 +45,9 @@ foreach ($ruoli as $ruolo) {
     $re = '#<div class="col-12 col-md-6 equipe-persona">\s*<img\b[^>]*>\s*<div class="equipe-info">\s*<span class="equipe-ruolo">\s*'
         . preg_quote($ruolo, '#') . '\s*</span>\s*</div>\s*</div>[ \t]*(?:\r?\n[ \t]*)?#u';
     $k = preg_match_all($re, $n);
-    if ($k !== 1) { echo "  ! «$ruolo»: trovato $k volte nel contenuto, atteso 1 — FERMO\n"; exit(2); }
+    if ($k !== 1) { echo "  ! «{$ruolo}»: trovato $k volte nel contenuto, atteso 1 — FERMO\n"; exit(2); }
     $n = preg_replace($re, '', $n, 1);
-    echo "  - «$ruolo» tolto\n";
+    echo "  - «{$ruolo}» tolto\n";
 }
 preg_match_all('#<span class="equipe-ruolo">\s*([^<]*?)\s*</span>#u', $n, $m);
 echo "  = équipe dopo: " . implode(', ', $m[1]) . "\n";

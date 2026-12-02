@@ -92,13 +92,13 @@ $ids = array_map(fn($r) => $r->get('id'), array_filter([$rif['clinica Porto Pote
 $chiavi = array_merge(['clinica-dentale', 'cliniche-dentali'], array_map(fn($i) => "[[~$i]]", $ids));
 foreach ($chiavi as $k) {
     foreach ($modx->getIterator(modResource::class, ['content:LIKE' => "%$k%"]) as $r) {
-        echo "  risorsa {$r->get('id')} /{$r->get('uri')} (tpl {$r->get('template')}) contiene «$k»\n";
+        echo "  risorsa {$r->get('id')} /{$r->get('uri')} (tpl {$r->get('template')}) contiene «{$k}»\n";
     }
     foreach ($modx->getIterator(modChunk::class, ['snippet:LIKE' => "%$k%"]) as $c) {
-        echo "  chunk {$c->get('name')} contiene «$k»\n";
+        echo "  chunk {$c->get('name')} contiene «{$k}»\n";
         $salva('chunk-' . $c->get('name') . '.html', (string) $c->get('snippet'));
     }
-    foreach ($modx->getIterator(modTemplate::class, ['content:LIKE' => "%$k%"]) as $t) echo "  template {$t->get('templatename')} contiene «$k»\n";
+    foreach ($modx->getIterator(modTemplate::class, ['content:LIKE' => "%$k%"]) as $t) echo "  template {$t->get('templatename')} contiene «{$k}»\n";
 }
 // TV con valore che cita le cliniche (es. elenchi di id nelle pagine di categoria)
 foreach ($ids as $i) {

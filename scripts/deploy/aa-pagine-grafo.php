@@ -86,11 +86,11 @@ foreach ($PAGINE as $id => $chiamata) {
     $nome = $t->get('templatename');
     $usato = (int) $modx->getCount(modResource::class, ['template' => $t->get('id'), 'deleted' => 0]);
     $tc = (string) $t->get('content');
-    if ($haSchema($tc)) { echo "       template «$nome» ($usato pagine): aaSchema già presente\n"; continue; }
-    if (isset($fatti[$t->get('id')])) { echo "       template «$nome»: già modificato in questo giro\n"; continue; }
-    if (stripos($tc, '</head>') === false) { echo "       template «$nome»: nessun </head>, FERMO\n"; continue; }
-    if ($usato > 1) echo "       ATTENZIONE: il template «$nome» è usato da $usato pagine, la chiamata vale per tutte\n";
-    echo "       template «$nome» ($usato pagine): aggiungo $chiamata prima di </head>\n";
+    if ($haSchema($tc)) { echo "       template «{$nome}» ($usato pagine): aaSchema già presente\n"; continue; }
+    if (isset($fatti[$t->get('id')])) { echo "       template «{$nome}»: già modificato in questo giro\n"; continue; }
+    if (stripos($tc, '</head>') === false) { echo "       template «{$nome}»: nessun </head>, FERMO\n"; continue; }
+    if ($usato > 1) echo "       ATTENZIONE: il template «{$nome}» è usato da $usato pagine, la chiamata vale per tutte\n";
+    echo "       template «{$nome}» ($usato pagine): aggiungo $chiamata prima di </head>\n";
     $rip['template'][] = ['id' => (int) $t->get('id'), 'nome' => $nome, 'prima' => $tc];
     $fatti[$t->get('id')] = true;
     if ($scrivi) { $t->set('content', preg_replace('~</head>~i', "  $chiamata\n</head>", $tc, 1)); $t->save(); }
