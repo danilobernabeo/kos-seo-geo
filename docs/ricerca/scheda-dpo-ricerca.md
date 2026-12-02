@@ -133,8 +133,8 @@ nuova ricerca trova la pagina giusta più spesso di quella attuale.
 
 Il 16/11, prima che le regole di pulizia fossero completate, sono arrivate a Vertex 88 ricerche con nomi di persona e
 5 con codici di accesso ai referti scritti dagli utenti nella barra. Lo stesso giorno le regole sono state corrette e
-le app di ricerca che le avevano ricevute sono state eliminate e ricreate con le statistiche spente. Google non
-documenta per quanto conserva i registri di un'app eliminata. L'app di prova di anniazzurri.it, che ha ricevuto solo
+le app di ricerca che le avevano ricevute sono state eliminate e ricreate con le statistiche spente. Per i dati
+delle risorse eliminate Google documenta la cancellazione entro circa 180 giorni, compresi i backup (paragrafo 8, punto 4). L'app di prova di anniazzurri.it, che ha ricevuto solo
 ricerche già ripulite, ha le statistiche attive; in produzione sarà sostituita da un'app nuova con le statistiche
 spente.
 
@@ -170,7 +170,11 @@ limitato.
    ricerca di kosgroup.com e per quella di anniazzurri.it (il progetto Google Cloud è già intestato e fatturato a Kos
    Care).
 3. Conferma della conservazione dei testi della prova fino all'11/12 (PC con disco cifrato o bucket UE, paragrafo 6).
-4. Viene fatta richiesta a Google della durata di conservazione dei registri delle app eliminate.
+4. Conservazione dei registri delle app eliminate. Secondo la documentazione di Google Cloud («Data deletion on Google
+   Cloud»), i dati delle risorse eliminate vengono cancellati entro un massimo di circa 180 giorni, compresi i backup:
+   per le app eliminate il 16/11/2026, entro metà maggio 2027. La verifica sugli archivi dati con la funzione di
+   eliminazione delle user events (2/12/2026) ha restituito un errore interno del servizio; resta valida la
+   cancellazione documentata.
 5. Per KOS, fuori dalla nuova ricerca: gli stessi codici di accesso ai referti sono anche nello storico delle ricerche di
    Yext, perché gli utenti li scrivono nella barra di ricerca attuale.
    Nell'esportazione Yext di kosgroup.com degli ultimi 12 mesi: 122 ricerche distinte con nomi di persona (191 ricerche),
