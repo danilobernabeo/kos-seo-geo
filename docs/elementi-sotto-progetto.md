@@ -42,6 +42,7 @@ Aggiornare l'elenco a ogni intervento.
 | contenuto della risorsa `/cure-domiciliari-private-milano` (537): quattro chiamate `[[!tariffaPeriodo?…]]` e `id="comuni"`; snippet `tariffaPeriodo`, chunk `aa-tariffa-fisio-box`, `-riga`, `-faq`, `-hero` | campo content, snippet, chunk | lavoro extra `aa-tariffa-fisioterapia`, visibili dal 30/11 (riga del modulo dal 1/12) al 31/1/2027; da togliere a febbraio 2027 | **produzione (30/11)**, `extra/aa-tariffa-fisioterapia/installa.php` |
 | contenuto della risorsa `/le-convenzioni`: solo i paragrafi dell'elenco delle convenzioni | campo content | lavoro extra `aa-convenzioni`, elenco in `convenzioni.json` (ordine alfabetico) | **produzione (2/12)**, `extra/aa-convenzioni/installa.php` |
 | file in `/assets/doc/strutture/<alias>/` delle residenze (tabella «Documenti», snippet `docList` invariato) | file | lavoro extra `aa-allegati-residenze`, `allegati.php` (aggiunge e toglie file con backup) | per residenza, vedi README |
+| contenuto della risorsa `/contatti` di anniazzurri.it: solo l'avviso sulle festività fra i segni `avviso-festivita` | campo content | lavoro extra `aa-avviso-festivita` | dal 02/12/2026 al 07/01/2027 |
 
 ## kosgroup.com
 
