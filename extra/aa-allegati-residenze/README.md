@@ -31,3 +31,5 @@ documento vuol dire aggiungere o togliere un file; non si toccano risorse, TV n�
 
 | Data | Ambiente | Residenza | Cosa | Ripristino |
 |---|---|---|---|---|
+| 02/12/2026 | stage AA | Santa Maria in Chienti | + Eventi in RSA dicembre 2026; − ottobre e novembre | backup sullo stage |
+| 02/12/2026 | produzione AA | Santa Maria in Chienti (scheda 107) | + Eventi in RSA dicembre 2026 (metadati sistemati, 448.359 byte, `noindex`); − ottobre e novembre (404); tabella con 10 documenti | `php extra/aa-allegati-residenze/allegati.php /www --ripristina /paas/c0072/backup-kos-seo-geo/20261202-153304-allegati-residenza-anni-azzurri-santa-maria-in-chienti/ripristino.json --scrivi` |
