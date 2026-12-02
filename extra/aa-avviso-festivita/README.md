@@ -6,7 +6,7 @@ form di HubSpot.
 
 Testo di KOS (02/12), con le date esplicite al posto di «dei giorni festivi» (confermato da Danilo il 02/12): i festivi
 che cadono nei giorni di servizio (lunedì-venerdì) sono il 25 dicembre, il 1° e il 6 gennaio; il 26 dicembre è sabato.
-Riquadro `card bg-ice` con bordo sinistro `border-primary` (classi del tema), titolo H3 sotto l'H2 «Vuoi essere
+Riquadro `bg-ice` con bordo sinistro `border-primary` (classi del tema; niente `.card`: nella sezione del form il tema allunga le card all'altezza della scheda blu, visto sullo stage il 02/12), titolo H3 sotto l'H2 «Vuoi essere
 ricontattato?», `role="note"`.
 
 ## Elementi toccati
