@@ -1,0 +1,21 @@
+{
+  "nome": "news Cardinal Ferrari, linee di ricerca da otto a dieci (02/12)",
+  "risorse": [
+    {
+      "uri": "it/news-e-media/news/2026/l-attivita-di-ricerca-del-centro-cardinal-ferrari-kos",
+      "campi": [
+        "content"
+      ],
+      "sostituzioni": [
+        [
+          "attive <strong>otto linee di ricerca</strong>, coordinate direttamente dal<strong> </strong>Dott. Antonio De Tanti",
+          "attive <strong>dieci linee di ricerca</strong>, coordinate direttamente dal Dott. Antonio De Tanti"
+        ],
+        [
+          "ridurre i rischi infettivi.</p>",
+          "ridurre i rischi infettivi.</p>\n<ol start=\"9\">\n<li><strong>Gestione della spasticità e delle complicanze muscolo-scheletriche associate</strong></li>\n</ol>\n<p>Studio delle complicanze a carico dell’apparato muscolo-scheletrico conseguenti a patologie neurologiche, con l’obiettivo di prevenire, ridurre e trattare i danni secondari.</p>\n<ol start=\"10\">\n<li><strong>Riabilitazione in età evolutiva</strong></li>\n</ol>\n<p>Studio dei trattamenti riabilitativi precoci in età evolutiva, attraverso metodiche tradizionali e l’utilizzo di tecnologie robotiche e di realtà virtuale. Il setting riabilitativo viene definito tenendo conto del profilo di disabilità, dell’accessibilità ai trattamenti e del contesto familiare e ambientale.</p>"
+        ]
+      ]
+    }
+  ]
+}
