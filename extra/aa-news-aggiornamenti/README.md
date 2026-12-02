@@ -16,6 +16,15 @@ identico). Backup e ripristino a ogni `--scrivi`; cache svuotata della sola pagi
 |---|---|---|
 | `bollino-rosaargento-foto.html` | `/bollino-rosaargento-2027-2028-premiate-le-residenze-anni-azzurri-del-gruppo-kos` (27/11) | «Nella foto, da sinistra:» con le otto persone della foto di apertura, in `<small>` (Danilo, 02/12) |
 
+## Regole per `scripts/deploy/sostituisci-testo.php`
+
+Inserimenti dentro il testo (non in fondo): sostituzioni esatte, con prova, backup e ripristino; lo script svuota tutta la
+cache (dopo: scaldacache).
+
+| File | News | Modifica |
+|---|---|---|
+| `grosseto-foto-20261202.json` | `/ripensare-la-vita-in-rsa-a-grosseto-un-confronto-tra-professionisti-istituzioni-e-famiglie` | foto verticale del riconoscimento a Stefano Faraldi (`/assets/img/news/grosseto-riconoscimento-faraldi.jpg`, 1000×1500, 175 KB, dall'originale 1365×2048 di 697 KB) a destra della sezione «Ripensare la quotidianità in RSA», larga `min(60%, 280px)` (foto e testo circa 470 px a 1600-1920 px; sul telefono centrata sopra il testo, circa 210 px), snippet `immagine`, didascalia; `clearfix` prima della sezione successiva |
+
 ## Rilasci
 
 | Data | Ambiente | News | Ripristino |

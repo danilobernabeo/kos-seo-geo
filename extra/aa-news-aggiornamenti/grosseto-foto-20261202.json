@@ -1,0 +1,21 @@
+{
+  "nome": "news Grosseto: foto del riconoscimento a Stefano Faraldi accanto alla sezione «Ripensare la quotidianità in RSA» (02/12)",
+  "risorse": [
+    {
+      "uri": "ripensare-la-vita-in-rsa-a-grosseto-un-confronto-tra-professionisti-istituzioni-e-famiglie",
+      "campi": [
+        "content"
+      ],
+      "sostituzioni": [
+        [
+          "<h2 class=\"h3 text-primary\">Ripensare la quotidianit&agrave; in RSA</h2>",
+          "<h2 class=\"h3 text-primary\">Ripensare la quotidianit&agrave; in RSA</h2>\n<figure class=\"float-md-end ms-md-4 mb-3 mx-auto\" style=\"width:min(60%, 280px)\">[[immagine? &src=`/assets/img/news/grosseto-riconoscimento-faraldi.jpg` &alt=`Il dott. Stefano Faraldi con la pergamena di riconoscimento della Città di Grosseto, nella sala del Consiglio comunale` &class=`img-fluid rounded-4` &sizes=`(min-width: 768px) 280px, 60vw`]]<figcaption class=\"small text-brown mt-2\">Il dott. Stefano Faraldi con il riconoscimento della Città di Grosseto</figcaption></figure>"
+        ],
+        [
+          "<h2 class=\"h3 text-primary\">Le famiglie, parte attiva del percorso di cura</h2>",
+          "<div class=\"clearfix\"></div>\n<h2 class=\"h3 text-primary\">Le famiglie, parte attiva del percorso di cura</h2>"
+        ]
+      ]
+    }
+  ]
+}
