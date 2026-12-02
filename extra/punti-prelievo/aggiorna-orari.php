@@ -5,6 +5,7 @@
  *
  *   php extra/punti-prelievo/aggiorna-orari.php /www              prova
  *   php extra/punti-prelievo/aggiorna-orari.php /www --scrivi
+ *   ... --salta-assenti   salta le risorse che non esistono (stage non allineato, es. la news)
  *   php extra/punti-prelievo/aggiorna-orari.php /www --ripristina <backup>/ripristino.json [--scrivi]
  *
  * Ogni sostituzione cerca il testo attuale nel contenuto e nelle TV non str.* della risorsa: deve trovarlo una volta
@@ -60,7 +61,10 @@ echo ($scrivi ? '== APPLICAZIONE' : '== PROVA (nessuna scrittura; aggiungere --s
 $errori = 0; $lavori = [];
 foreach ($D['risorse'] as $x) {
     $r = $modx->getObject(modResource::class, ['uri' => $x['uri'], 'context_key' => 'web']);
-    if (!$r) { echo "\n  ! /{$x['uri']} non trovata — FERMO\n"; $errori++; continue; }
+    if (!$r) {
+        if (isset($opt['salta-assenti'])) { echo "\n== /{$x['uri']}: assente, salto (--salta-assenti)\n"; continue; }
+        echo "\n  ! /{$x['uri']} non trovata — FERMO (sullo stage: --salta-assenti)\n"; $errori++; continue;
+    }
     echo "\n== /{$x['uri']} (id {$r->get('id')})\n";
     $tv = $tvDi($r);
     $parti = ['content' => (string) $r->get('content')];
@@ -84,7 +88,7 @@ foreach ($D['risorse'] as $x) {
     foreach ($x['tv'] ?? [] as $n => $atteso) {
         $v = $tv[$n] ?? '';
         if ($v === $atteso['a']) echo "  = TV $n: già «{$atteso['a']}»\n";
-        elseif ($v === $atteso['da']) { $parti["tv:$n"] = $atteso['a']; $prima["tv:$n"] = $v; echo "  ~ TV $n: «$v» → «{$atteso['a']}»\n"; }
+        elseif ($v === $atteso['da']) { $parti["tv:$n"] = $atteso['a']; $prima["tv:$n"] = $v; echo "  ~ TV $n: «{$v}» → «{$atteso['a']}»\n"; }
         else { echo "  ! TV $n: valore attuale «" . str_replace("\n", '\n', $v) . "», atteso «{$atteso['da']}» — FERMO\n"; $errori++; }
     }
     $cambiate = array_keys(array_filter($parti, fn($v, $k) => ($prima[$k] ?? null) !== $v, ARRAY_FILTER_USE_BOTH));
