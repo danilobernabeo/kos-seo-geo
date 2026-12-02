@@ -6,6 +6,7 @@
  *   php extra/aa-avviso-festivita/installa.php /www              prova
  *   php extra/aa-avviso-festivita/installa.php /www --scrivi     inserisce (o aggiorna) l'avviso
  *   php extra/aa-avviso-festivita/installa.php /www --togli [--scrivi]     toglie l'avviso (dal 7 gennaio)
+ *   php extra/aa-avviso-festivita/installa.php /www --svuota --scrivi     svuota solo la cache della pagina
  *   php extra/aa-avviso-festivita/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
  *
  * L'avviso va subito dopo la frase «Compila i tuoi dati … numero verde … dalle 17.00» e prima del form, fra i segni
@@ -30,7 +31,7 @@ use MODX\Revolution\{modX, modResource};
 $modx = modX::getInstance();
 $modx->initialize('mgr');
 $svuota = function (modResource $r) use ($modx): void {
-    $modx->cacheManager->delete($r->getCacheKey(), [xPDO\xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource')]);
+    $modx->cacheManager->delete($r->getCacheKey((string) $r->get('context_key')), [xPDO\xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource')]);
 };
 
 if (isset($opt['ripristina'])) {
@@ -74,7 +75,10 @@ if (!$togli) {
     if (!preg_match('#content-left|hbspt\.forms|<form\b|\[\[\$?\!?[a-zA-Z]#', $dopo)) { echo "  ! dopo l'avviso non c'è la colonna del form — FERMO\n"; exit(2); }
 }
 echo '  contenuto: ' . ($c === $c0 ? 'invariato' : strlen($c0) . ' → ' . strlen($c) . ' byte') . "\n";
-if ($c === $c0) { echo "== Niente da scrivere.\n"; exit(0); }
+if ($c === $c0) {
+    if (isset($opt['svuota']) && $scrivi) { $svuota($r); echo "== Niente da scrivere; cache della pagina svuotata (--svuota).\n"; exit(0); }
+    echo "== Niente da scrivere" . (isset($opt['svuota']) ? ' (con --scrivi svuota la cache della pagina)' : '') . ".\n"; exit(0);
+}
 if (!$scrivi) { echo "== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
 
 $bk = rtrim((string) (getenv('HOME') ?: $DIR), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-aa-avviso-festivita' . ($togli ? '-tolto' : '');

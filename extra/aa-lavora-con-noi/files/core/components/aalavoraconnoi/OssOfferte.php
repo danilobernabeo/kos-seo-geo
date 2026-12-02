@@ -157,7 +157,7 @@ final class OssOfferte
         foreach ($ids as $id) {
             $r = $this->modx->getObject(modResource::class, $id);
             if (!$r) continue;
-            $this->modx->cacheManager->delete($r->getCacheKey(), [\xPDO\xPDO::OPT_CACHE_KEY => $chiave]);
+            $this->modx->cacheManager->delete($r->getCacheKey((string) $r->get('context_key')), [\xPDO\xPDO::OPT_CACHE_KEY => $chiave]); // contesto della risorsa: il cron gira in mgr
             $n++;
         }
         return $n;

@@ -33,7 +33,7 @@ $modx->initialize('mgr');
 $svuota = function (string $alias) use ($modx): string {
     $r = $modx->getObject(modResource::class, ['alias' => $alias, 'context_key' => 'web', 'deleted' => 0]);
     if (!$r) return "risorsa con alias $alias non trovata: cache non svuotata";
-    $modx->cacheManager->delete($r->getCacheKey(), [xPDO\xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource')]);
+    $modx->cacheManager->delete($r->getCacheKey((string) $r->get('context_key')), [xPDO\xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource')]);
     return "cache della scheda {$r->get('id')} /{$r->get('uri')} svuotata";
 };
 
