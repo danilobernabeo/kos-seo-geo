@@ -14,16 +14,18 @@ soluzione è prevista per il 4/12/2026.
 ## 2. Come funziona
 
 ```
-Browser dell'utente  ──► Sito (MODX Cloud)  ──►  Servizio intermedio  ──►  Motore di ricerca
-testo della ricerca       pagina risultati       programma di KOS            Vertex AI Search
-                                                    ospitato su Cloud Run, UE   indice e ricerca, regione UE
-                                                    toglie contatti e codici    solo pagine pubbliche dei siti
+1. Browser ──► Sito (MODX Cloud)        apre la pagina dei risultati, es. /it/cerca?q=…
+                                        (il sito restituisce la pagina vuota e non salva la ricerca)
+2. Browser ──► Servizio intermedio      la pagina invia il testo della ricerca
+               programma di KOS su Cloud Run, regione UE
+               toglie contatti e codici ──► Vertex AI Search (regione UE, solo pagine pubbliche dei siti)
+3. Servizio intermedio ──► Browser      restituisce i risultati, che la pagina mostra all'utente
 ```
 
-- L'utente scrive una ricerca nella barra del sito. Il browser non la invia al motore di ricerca, ma a un **servizio
-  intermedio**: un programma scritto da me per KOS, ospitato su Google Cloud Run (regione UE) nel progetto di KOS. Il
-  testo originale
-  passa da qui solo per il tempo dell'elaborazione e non viene salvato: viaggia nel corpo della richiesta, che i log di
+- L'utente scrive una ricerca nella barra del sito e si apre la pagina dei risultati del sito, che all'inizio non
+  contiene risultati: il sito non interroga il motore di ricerca. È la pagina, nel browser dell'utente, a inviare il
+  testo a un **servizio intermedio**: un programma scritto da me per KOS, ospitato su Google Cloud Run (regione UE) nel
+  progetto di KOS. Il testo originale passa da qui solo per il tempo dell'elaborazione e non viene salvato: viaggia nel corpo della richiesta, che i log di
   Cloud Run non registrano. I dati tecnici della richiesta (indirizzo IP, browser, pagina di provenienza) sono esclusi
   dai log con un filtro (paragrafo 4).
 - Il servizio intermedio toglie dal testo email, numeri di telefono, codici fiscali, codici alfanumerici (es. codici di
