@@ -38,3 +38,5 @@ stage si rilancia. Per aggiornamenti futuri si modifica `convenzioni.json` e si 
 
 | Data | Ambiente | Cosa | Ripristino |
 |---|---|---|---|
+| 02/12 | stage | elenco aggiornato (42 voci) | backup dello script sullo stage |
+| 02/12 | produzione | elenco aggiornato: 42 voci in ordine alfabetico (29 invariate, 8 modificate, 5 nuove, 1 tolta); controllo sulla pagina pubblica: Guardia di Finanza assente, voci nuove presenti, ordine corretto | `--ripristina /paas/c0072/backup-kos-seo-geo/20261202-072243-aa-convenzioni/ripristino.json --scrivi` |
