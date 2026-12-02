@@ -22,13 +22,13 @@ soluzione è prevista per il 4/12/2026.
 3. Servizio intermedio ──► Browser      restituisce i risultati, che la pagina mostra all'utente
 ```
 
-- L'utente scrive una ricerca nella barra del sito e si apre la pagina dei risultati del sito, che all'inizio non
-  contiene risultati: il sito non interroga il motore di ricerca. È la pagina, nel browser dell'utente, a inviare il
+- L'utente scrive una ricerca nella barra del sito e si apre la pagina dei risultati, che all'inizio non
+  mostra nulla: il sito non interroga il motore di ricerca. È la pagina, nel browser dell'utente, a inviare il
   testo a un **servizio intermedio**: un programma scritto da me per KOS, ospitato su Google Cloud Run (regione UE) nel
   progetto di KOS. Il testo originale passa da qui solo per il tempo dell'elaborazione e non viene salvato: viaggia nel corpo della richiesta, che i log di
   Cloud Run non registrano. I dati tecnici della richiesta (indirizzo IP, browser, pagina di provenienza) sono esclusi
   dai log con un filtro (paragrafo 4).
-- Il servizio intermedio toglie dal testo email, numeri di telefono, codici fiscali, codici alfanumerici (es. codici di
+- Il servizio intermedio toglie dal testo: email, numeri di telefono, codici fiscali, codici alfanumerici (es. codici di
   accesso ai referti o di prenotazione), età e date, poi inoltra la ricerca a Vertex AI Search e restituisce i risultati
   alla pagina. Il funzionamento della pulizia è descritto più in dettaglio qui sotto.
 - **L'indice contiene solo contenuti pubblici dei siti**: pagine e PDF indicizzabili e collegati, letti dalle sitemap.
@@ -38,8 +38,7 @@ soluzione è prevista per il 4/12/2026.
 
 ### La pulizia del testo nel servizio intermedio
 
-Nella call del 27/11 mi avete chiesto se il servizio su Cloud Run usa un algoritmo di intelligenza artificiale per
-togliere i dati personali e se ne tiene traccia.
+Funzionamento del servizio Cloud Run:
 
 - **Nessuna intelligenza artificiale nella pulizia.** Il servizio applica regole fisse scritte da me per KOS
   (espressioni regolari): riconoscono la forma di un dato (un indirizzo email, un numero di telefono, un codice fiscale,
@@ -72,8 +71,8 @@ togliere i dati personali e se ne tiene traccia.
 | Statistiche del sito (GA4) | Account GA4 di KOS, già in uso | Evento di ricerca con il numero di risultati, **senza il testo**: il testo è oscurato anche nell'indirizzo della pagina dei risultati (paragrafo 4) |
 
 Il progetto Google Cloud `kos-ricerca` è sull'account Google di KOS marketing.kos2019@gmail.com («KOS group») ed è
-collegato all'account di fatturazione «Kos Care». Accesso alla console: io e gli
-amministratori indicati da KOS.
+collegato all'account di fatturazione «Kos Care». Accesso alla console: io ed eventualmente gli amministratori che mi
+indicherà KOS.
 
 ## 4. Misure sui dati
 
@@ -90,9 +89,8 @@ amministratori indicati da KOS.
   parametro della ricerca è oscurato (funzione «Oscura dati») e la rilevazione automatica delle ricerche nel sito della
   misurazione avanzata è spenta; verifica in DebugView prima della messa in produzione. GA4 riceve solo l'evento di
   ricerca con il numero di risultati.
-- **Risposte generate dall'AI**: solo su anniazzurri.it e solo per domande pratiche (ricovero, costi, moduli, contatti),
-  da un elenco chiuso di pagine, escluse le domande su sintomi, diagnosi, farmaci e terapie. Su kosgroup.com nessuna
-  risposta generata, salvo diversa decisione di KOS.
+- **Risposte generate dall'AI**: su anniazzurri.it e su kosgroup.com, solo per domande pratiche (ricovero, costi,
+  moduli, contatti), da un elenco chiuso di pagine, escluse le domande su sintomi, diagnosi, farmaci e terapie.
 - **Domande di crisi** (es. autolesionismo): riquadro fisso con il 112 e i numeri di emergenza sopra i risultati, nessuna
   risposta generata.
 - **«Vicino a me»**: posizione dal browser solo con il consenso dell'utente, usata per ordinare i risultati e non
@@ -168,10 +166,11 @@ limitato.
 1. Termini sulla protezione dei dati di Google Cloud. Prima della messa in produzione, il proprietario del progetto
    conferma nella console (Privacy e sicurezza) i termini sul trattamento dei dati di Google Cloud. È un'operazione di
    pochi minuti, che preparo io; la conferma resta a KOS. Nessun altro dato è richiesto (paragrafo 7).
-2. Società di riferimento. Indicare quale società del gruppo va considerata titolare per la ricerca di kosgroup.com e
-   per quella di anniazzurri.it (il progetto Google Cloud è fatturato a Kos Care).
+2. Società di riferimento. Salvo diversa indicazione, viene indicata KOS Care quale società del gruppo titolare per la
+   ricerca di kosgroup.com e per quella di anniazzurri.it (il progetto Google Cloud è già intestato e fatturato a Kos
+   Care).
 3. Conferma della conservazione dei testi della prova fino all'11/12 (PC con disco cifrato o bucket UE, paragrafo 6).
-4. Se ritenete necessario chiedere a Google la durata di conservazione dei registri delle app eliminate.
+4. Viene fatta richiesta a Google della durata di conservazione dei registri delle app eliminate.
 5. Per KOS, fuori dalla nuova ricerca: gli stessi codici di accesso ai referti sono anche nello storico delle ricerche di
    Yext, perché gli utenti li scrivono nella barra di ricerca attuale.
    Nell'esportazione Yext di kosgroup.com degli ultimi 12 mesi: 122 ricerche distinte con nomi di persona (191 ricerche),
@@ -181,3 +180,7 @@ limitato.
    «XXXXX:XXX999», «[cognome]», «[nome] [cognome]». Per lo stesso motivo il testo delle ricerche Yext arriva
    probabilmente anche in GA4, nell'indirizzo delle pagine dei risultati attuali: si può verificare con un conteggio
    aggregato, senza leggere i testi, e oscurare subito il parametro nello stream GA4, senza aspettare la nuova ricerca.
+6. Si propone che KOS chieda formalmente a Yext, come titolare del trattamento, di cancellare lo storico delle ricerche
+   e qualsiasi registro che possa contenere dati personali degli utenti, comprese le copie di backup nei tempi previsti
+   dal contratto, e di darne conferma scritta. La richiesta si può fare al termine del contratto (art. 28, par. 3,
+   lett. g del GDPR) oppure già ora per lo storico esistente, che contiene anche codici di accesso ai referti.
