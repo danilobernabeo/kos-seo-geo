@@ -13,7 +13,7 @@ registrata in `docs/registro-decisioni.md` (voce del 26/11).
 |---|---|---|
 | Prelievi | lunedì-venerdì 7:00-9:30 | lunedì-venerdì 7:00-9:30 |
 | Esami | prelievi ed esami ematochimici, in collaborazione con MeticaLab; percorsi di prevenzione | idem |
-| Ritiro referti in sede | lunedì-venerdì 8:00-18:00 | lunedì-venerdì 8:30-19:30 (conferma di KOS del 27/11, come i pieghevoli v6; la news del 26/11 li aveva invertiti) |
+| Ritiro referti in sede | lunedì-venerdì 8:00-18:00 | lunedì-venerdì 8:30-19:00 (KOS, 02/12; fino al 02/12 8:30-19:30, come nei pieghevoli v6) |
 | Accesso | libero, senza prenotazione; solo in regime privato (KOS, 27/11) | idem |
 | Informazioni | Tel. 02 38306561 | Tel. 02 9737941 (il CUP non esiste più: niente «CUP» nella sezione, KOS 27/11) |
 | Referti online | sul sito di MeticaLab, `https://www.meticalab.it/ritiro-referti` (servizio di MeticaLab, link chiesto da KOS il 27/11) | idem |
@@ -25,6 +25,28 @@ autore, lingua it-IT) aggiunti con `scripts/pdf/pdf-metadati.php` e `pdf-metadat
 i byte originali restano un prefisso del file). Copertine: pannello destro della prima pagina, 600 × 857, JPG 82, circa
 77 KB, con il riquadro di indirizzo e orari coperto di bianco (gli orari sono nel testo della sezione; decisione del 27/11),
 generate con `sh prepara-copertine.sh` (da rilanciare a ogni nuova versione dei PDF) (`files/assets/img/pieghevole-punto-prelievi-*.jpg`). Le locandine A3 dell'Open Day non sono usate.
+
+## Aggiornamento orari del 02/12 (campagna territoriale pre-natalizia)
+
+Orari comunicati da KOS il 02/12:
+
+| | Bollate (San Martino) | Cinisello (Centro Medico Riabilitativo) |
+|---|---|---|
+| Prelievi | lunedì-venerdì 7:00-9:30, accesso libero | idem |
+| Ritiro referti in sede (prelievi) | lunedì-venerdì 8:00-18:00 (invariato) | lunedì-venerdì **8:30-19:00** (era 8:30-19:30) |
+| Orari Poliambulatorio (diagnostica, poliambulatorio, ritiro referti) | lunedì-venerdì **7:00-19:00** (era 8:00-20:00) | idem |
+| Telefono | 02 38306561 (invariato) | 02 9737941 (invariato) |
+
+- Sezione «Punto prelievi»: `config.json` (`REFERTI_SEDE` di Cinisello) e rilancio di `installa.php`.
+- Blocco «Orari Poliambulatorio» (`#orari-struttura`), TV `str.orari` del dato strutturato (`Mo-Fr 08:00-20:00` →
+  `Mo-Fr 07:00-19:00`) e news «Nuovi punti prelievi KOS a Cinisello Balsamo e Bollate» (ritiro referti: Cinisello
+  8.30-19.00, Bollate 8.00-18.00; la news aveva Bollate 8.00-19.00): `aggiorna-orari.php` con `orari-20261202.json`
+  (prova, `--scrivi`, `--ripristina`; ogni sostituzione cerca il testo attuale una volta sola e riconosce il «già fatto»).
+- Segno d'inizio della sezione: nelle pagine pubblicate era diventato `<!-- inizio punto-prelievi -->` (modifica dal
+  pannello, contenuto salvato con fine riga CRLF): `installa.php` riconosce entrambi i segni e si ferma se trova la fine
+  senza l'inizio (prima avrebbe inserito una seconda sezione); il modello usa ora il segno corto, senza percorsi interni.
+- Restano fuori: il pieghevole di Cinisello (PDF v6) riporta ancora il ritiro referti 8:30-19:30 (serve una versione
+  nuova da KOS); orari dei profili Google delle due strutture (RetailTune).
 
 ## Cosa tocca
 
