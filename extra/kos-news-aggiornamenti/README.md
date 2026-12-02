@@ -17,3 +17,4 @@ esatte, prova, backup, ripristino; svuota tutta la cache: dopo, scaldacache).
 
 | Data | Ambiente | News | Ripristino |
 |---|---|---|---|
+| 02/12/2026 | produzione KOS | `/it/news-e-media/news/2026/l-attivita-di-ricerca-del-centro-cardinal-ferrari-kos`: dieci linee di ricerca, punti 9 e 10 in fondo; controllo sulla pagina pubblica; scaldacache lanciato | `php scripts/deploy/sostituisci-testo.php /www --ripristina=/paas/c0095/backup-kos-seo-geo/20261202-094825-testo/ripristino.json --scrivi` |
