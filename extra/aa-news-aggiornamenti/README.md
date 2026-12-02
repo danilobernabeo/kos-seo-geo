@@ -20,3 +20,4 @@ identico). Backup e ripristino a ogni `--scrivi`; cache svuotata della sola pagi
 
 | Data | Ambiente | News | Ripristino |
 |---|---|---|---|
+| 02/12/2026 | produzione AA | `/bollino-rosaargento-2027-2028-premiate-le-residenze-anni-azzurri-del-gruppo-kos` (risorsa 602): didascalia della foto in fondo (news assente sullo stage); controllo sulla pagina pubblica | `php extra/aa-news-aggiornamenti/aggiungi.php /www --ripristina /paas/c0072/backup-kos-seo-geo/20261202-164238-news-foto-didascalia/ripristino.json --scrivi` |
