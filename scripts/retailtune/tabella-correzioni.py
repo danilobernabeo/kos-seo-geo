@@ -27,7 +27,7 @@ testo=[('Gruppo KOS · Store locator: correzioni ai dati delle strutture',True),
 ('Correzioni dati: solo i campi diversi dal sito (nome, indirizzo, CAP, comune, telefono, email, coordinate oltre 150 m, orari).',False),
 ('Nuova struttura: Clinica Dentale Villa dei Pini (Civitanova Marche), da aggiungere con status open. La scheda sul sito è pubblicata ma non ancora nel menu: il link si può inserire subito.',False),
 ('',False),
-('Righe evidenziate in giallo: dati da confermare con KOS prima di applicarli.',False),
+
 ('Danilo Bernabeo · 2/12/2026',False)]
 for i,(t,b) in enumerate(testo,1):
     c=ws.cell(row=i,column=1,value=t); c.font=Font(name=F,size=12 if i==1 else 10,bold=b,color='1F5C6E' if i==1 else '000000'); c.alignment=Alignment(wrap_text=True,vertical='top')
@@ -54,7 +54,7 @@ for i in gialli:
     for c in ws[i]: c.fill=GIALLO
 # Correzioni
 rows=[]; gialli=[]
-NOTE={('Punto Prelievi Salus Villalba','Telefono'):'Da confermare con KOS: il numero di RetailTune è quello del Poliambulatorio Villalba.',
+NOTE={('Punto Prelievi Salus Villalba','Telefono'):'Numero confermato da KOS (il numero attuale è quello del Poliambulatorio Villalba).',
       ('Residenza Anni Azzurri Villa Pineta','Telefono'):'Numero indicato sul sito (lo 0536 1803620 è quello del vecchio profilo).',
       ('Poliambulatorio Valdaso','Orari'):'Orario del sito e del pieghevole della struttura.'}
 for x in sorted(r['righe'],key=lambda x:(x['nome'],x['campo'])):
@@ -64,7 +64,6 @@ for x in sorted(r['righe'],key=lambda x:(x['nome'],x['campo'])):
     if x['campo']=='Email' and ',' in (x['rt'] or ''): nota='Sul sito un solo indirizzo.'
     if x['campo']=='Coordinate' and not nota.startswith('distanza'): pass
     rows.append([x['codice'],x['nome'],x['campo'],x['rt'] or '(vuoto)',x['sito'],nota])
-    if (x['nome'],x['campo'])==('Punto Prelievi Salus Villalba','Telefono'): gialli.append(len(rows)+1)
 ws=wb.create_sheet('Correzioni dati'); foglio(ws,['Codice','Nome','Campo','Valore RetailTune','Valore corretto (sito)','Note'],rows,[13,40,12,46,46,50])
 for i in gialli:
     for c in ws[i]: c.fill=GIALLO
