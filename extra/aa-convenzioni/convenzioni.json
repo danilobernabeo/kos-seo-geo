@@ -1,0 +1,145 @@
+{
+  "_nota": "Elenco delle convenzioni di /le-convenzioni in ordine alfabetico crescente (senza accenti né maiuscole). 'prima' = testo attuale sulla pagina quando la voce cambia nome. Fonte: «aggiornamento convenzioni sito anni azzurri.docx» (Danilo, 02/12/2026).",
+  "voci": [
+    {
+      "nome": "ACLI Marche"
+    },
+    {
+      "nome": "Agoal - Dipendenti e Pensionati Intesa Sanpaolo",
+      "prima": "Agoal (Dipendenti e Pensionati Intesa Sanpaolo)"
+    },
+    {
+      "nome": "Allianz Health"
+    },
+    {
+      "nome": "AMATI.M"
+    },
+    {
+      "nome": "APE - Associazione Pensionati Cariplo e Gruppo Intesa Sanpaolo",
+      "prima": "APE Associazione Pensionati Cariplo e Gruppo Intesa Sanpaolo"
+    },
+    {
+      "nome": "AQCF (Cral Fiat Quadri e Dirigenti)"
+    },
+    {
+      "nome": "ASP Ambito 9 Servizi alla Persona (Regione Marche)"
+    },
+    {
+      "nome": "Associazione Italiana Celiachia Marche APS"
+    },
+    {
+      "nome": "Associazione Italiana Informatori Scientifici del Farmaco (Regione Marche)"
+    },
+    {
+      "nome": "Assolombarda"
+    },
+    {
+      "nome": "Axa Caring"
+    },
+    {
+      "nome": "Banco BPM Assicurazioni (Vera Assicurazioni - Vera Protezione)",
+      "prima": "Banco BPM Asssicurazioni (Vera Assicurazioni - Vera Protezione)"
+    },
+    {
+      "nome": "Barilla - CRAL (Sede di Parma)",
+      "prima": "Barilla- CRAL (Sede di Parma)"
+    },
+    {
+      "nome": "Bonatti SpA"
+    },
+    {
+      "nome": "Caspie - Caspie Servizi"
+    },
+    {
+      "nome": "Centro Accessori SPA"
+    },
+    {
+      "nome": "COMIPA - Carta Mutuasalus"
+    },
+    {
+      "nome": "Confartigianato Imprese Ancona-pesaro-urbino"
+    },
+    {
+      "nome": "Confartigianato Imprese Macerata-Ascoli Piceno-Fermo"
+    },
+    {
+      "nome": "Cooperazione Salute"
+    },
+    {
+      "nome": "Crédit Agricole Assicurazioni - Crédit Agricole Vita (Regione Lombardia)"
+    },
+    {
+      "nome": "Enpap"
+    },
+    {
+      "nome": "Ente Mutuo"
+    },
+    {
+      "nome": "Fasdac Forma diretta"
+    },
+    {
+      "nome": "Fasdip"
+    },
+    {
+      "nome": "Federmanager Como (Residenza Villa Clarice)"
+    },
+    {
+      "nome": "Generali Welion"
+    },
+    {
+      "nome": "ICC - International Care Company"
+    },
+    {
+      "nome": "Insieme Salute - Consorzio Musa"
+    },
+    {
+      "nome": "Ipazia Service"
+    },
+    {
+      "nome": "Iws - Industria Welfare Salute (Fasi E Assidai)"
+    },
+    {
+      "nome": "L'Oréal",
+      "prima": "L'Oreal"
+    },
+    {
+      "nome": "Lions Club Cinisello Balsamo",
+      "prima": "Lions"
+    },
+    {
+      "nome": "Mutua Nuova Sanità"
+    },
+    {
+      "nome": "MyAssistance",
+      "prima": "Myassistance"
+    },
+    {
+      "nome": "Poste Network Welfare Servizi"
+    },
+    {
+      "nome": "Previmedical"
+    },
+    {
+      "nome": "Santoni S.P.A."
+    },
+    {
+      "nome": "Sorriso e Salute"
+    },
+    {
+      "nome": "Stelvio Assicurazioni (Regione Lombardia)"
+    },
+    {
+      "nome": "Valtellina SpA"
+    },
+    {
+      "nome": "We Care (RSA Sestri Ponente)",
+      "prima": "We Care"
+    }
+  ],
+  "rimosse": [
+    "Guardia di Finanza"
+  ],
+  "speciali": {
+    "Fasdac Forma diretta": "si conserva il paragrafo attuale (riquadro azzurro con il link «Leggi di più»)"
+  }
+}
