@@ -1,0 +1,46 @@
+{
+    "nota": "Orari comunicati da KOS il 02/12 per la campagna territoriale pre-natalizia dei punti prelievo. Letto da aggiorna-orari.php. 'cerca' = espressione regolare (con il testo attuale), 'fatto' = espressione regolare dello stato dopo la modifica (rilancio: già fatto). Le TV si confrontano per valore esatto.",
+    "risorse": [
+        {
+            "uri": "it/centri/centro-medico-riabilitativo",
+            "sostituzioni": [
+                {
+                    "cosa": "Orari Poliambulatorio: 8:00-20:00 → 7:00-19:00",
+                    "cerca": "(id=\"orari-struttura\".*?DIAGNOSTICA - POLIAMBULATORIO - RITIRO REFERTI</small>\\s*<p>dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;):\\s*<b>)8:00 - 20:00(</b>)",
+                    "sostituisci": "${1}7:00 - 19:00${2}",
+                    "fatto": "id=\"orari-struttura\".*?DIAGNOSTICA - POLIAMBULATORIO - RITIRO REFERTI</small>\\s*<p>dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;):\\s*<b>7:00 - 19:00</b>"
+                }
+            ],
+            "tv": { "str.orari": { "da": "Mo-Fr 08:00-20:00", "a": "Mo-Fr 07:00-19:00" } }
+        },
+        {
+            "uri": "it/centri/poliambulatorio-san-martino",
+            "sostituzioni": [
+                {
+                    "cosa": "Orari Poliambulatorio: 8:00-20:00 → 7:00-19:00",
+                    "cerca": "(id=\"orari-struttura\".*?DIAGNOSTICA - POLIAMBULATORIO - RITIRO REFERTI</small>\\s*<p>dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;):\\s*<b>)8:00 - 20:00(</b>)",
+                    "sostituisci": "${1}7:00 - 19:00${2}",
+                    "fatto": "id=\"orari-struttura\".*?DIAGNOSTICA - POLIAMBULATORIO - RITIRO REFERTI</small>\\s*<p>dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;):\\s*<b>7:00 - 19:00</b>"
+                }
+            ],
+            "tv": { "str.orari": { "da": "Mo-Fr 08:00-20:00", "a": "Mo-Fr 07:00-19:00" } }
+        },
+        {
+            "uri": "it/news-e-media/news/2026/nuovi-punti-prelievi-kos-a-cinisello-balsamo-e-bollate",
+            "sostituzioni": [
+                {
+                    "cosa": "News, ritiro referti Cinisello: 8.30-19.30 → 8.30-19.00",
+                    "cerca": "(<strong>Cinisello Balsamo:</strong> dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;), dalle 8\\.30 alle )19\\.30\\.",
+                    "sostituisci": "${1}19.00.",
+                    "fatto": "<strong>Cinisello Balsamo:</strong> dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;), dalle 8\\.30 alle 19\\.00\\."
+                },
+                {
+                    "cosa": "News, ritiro referti Bollate: 8.00-19.00 → 8.00-18.00",
+                    "cerca": "(<strong>Bollate:</strong> dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;), dalle 8\\.00 alle )19\\.00\\.",
+                    "sostituisci": "${1}18.00.",
+                    "fatto": "<strong>Bollate:</strong> dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;), dalle 8\\.00 alle 18\\.00\\."
+                }
+            ]
+        }
+    ]
+}

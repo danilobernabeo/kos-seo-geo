@@ -84,8 +84,12 @@ function controlla(string $s, array $sede): array
 function applica(array $parti, string $sez, string $prima): array
 {
     foreach ($parti as $k => $p) {                       // rilancio: sostituisce la sezione esistente
-        $i = strpos($p, INIZIO);
-        if ($i === false) continue;
+        // segno d'inizio: quello del modello o quello accorciato dal pannello (<!-- inizio punto-prelievi -->, visto il 2/12)
+        if (!preg_match('#<!--\s*(?:punto-prelievi:inizio\b[^>]*|inizio punto-prelievi\s*)-->#', $p, $m, PREG_OFFSET_CAPTURE)) {
+            if (str_contains($p, FINE)) return [null, "$k: segno di fine senza segno di inizio riconoscibile"];
+            continue;
+        }
+        $i = $m[0][1];
         $f = strpos($p, FINE, $i);
         if ($f === false) return [null, "$k: segno di inizio senza fine"];
         $parti[$k] = substr($p, 0, $i) . $sez . substr($p, $f + strlen(FINE));

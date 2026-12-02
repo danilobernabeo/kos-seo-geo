@@ -68,7 +68,7 @@ for (const sede of C.sedi) {
     continue;
   }
   verifica((p.html.match(/<h1\b/gi) || []).length === 1, 'un solo H1 nella pagina');
-  const i = p.html.indexOf('<!-- punto-prelievi:inizio'), f = p.html.indexOf('<!-- punto-prelievi:fine -->');
+  const i = p.html.search(/<!--\s*(?:punto-prelievi:inizio|inizio punto-prelievi)/), f = p.html.indexOf('<!-- punto-prelievi:fine -->');
   verifica(i >= 0 && f > i, 'sezione presente (segni di inizio e fine)');
   if (i < 0 || f < i) continue;
   const s = p.html.slice(i, f);
@@ -101,18 +101,34 @@ for (const sede of C.sedi) {
     const rv = await scarica(`${base}/assets/cache-img/img/${sede.IMG}-${l}.webp`);
     esito(rv.stato === 200 ? 'OK' : 'AVV', `variante WebP ${l}`, rv.stato === 200 ? `${Math.round(rv.byte / 1024)} KB` : `${rv.stato}: generarla con ottimizza-immagini.php`);
   }
+  // orari del poliambulatorio e dato strutturato (02/12: 7:00-19:00)
+  const os = p.html.slice(p.html.indexOf('id="orari-struttura"'), p.html.indexOf('id="orari-struttura"') + 900);
+  verifica(/DIAGNOSTICA - POLIAMBULATORIO - RITIRO REFERTI<\/small>\s*<p>dal lunedì al venerdì: <b>7:00 - 19:00<\/b>/.test(os), 'Orari Poliambulatorio 7:00 - 19:00');
+  const nodi = ld.flatMap(j => { try { const o = JSON.parse(j); return o['@graph'] || [o]; } catch { return []; } });
+  const oh = nodi.flatMap(n => n.openingHoursSpecification || []);
+  verifica(oh.length > 0 && oh.every(o => o.opens === '07:00' && o.closes === '19:00'), 'JSON-LD: openingHours 07:00-19:00', JSON.stringify(oh).slice(0, 200));
   if (!fs.existsSync(fileLd)) { esito('AVV', 'JSON-LD', `nessun salvataggio di prima (${path.basename(fileLd)}): lanciare --salva prima dell'installazione`); continue; }
   const prima = JSON.parse(fs.readFileSync(fileLd, 'utf8'));
   const uguale = JSON.stringify(prima) === JSON.stringify(ld);
   const ugualeSenzaData = JSON.stringify(prima.map(senzaData)) === JSON.stringify(ld.map(senzaData));
   const ugualeContenuto = insieme(prima) === insieme(ld);
+  const senzaOrari = arr => arr.map(j => { try { return JSON.stringify(JSON.parse(j), (k, v) => k === 'openingHoursSpecification' || k === 'dateModified' ? undefined : v); } catch { return j; } });
+  const ugualeSalvoOrari = insieme(senzaOrari(prima)) === insieme(senzaOrari(ld));
   if (uguale) esito('OK', 'JSON-LD identico a prima');
   else if (ugualeSenzaData) esito('AVV', 'JSON-LD identico a prima tranne dateModified', 'la risorsa è stata salvata: data di modifica aggiornata');
+  else if (ugualeSalvoOrari && !ugualeContenuto) esito('OK', 'JSON-LD uguale a prima salvo gli orari (aggiornati il 02/12)');
   else if (ugualeContenuto) esito('AVV', 'JSON-LD con lo stesso contenuto di prima, elementi in ordine diverso', 'ordine delle Offer del catalogo: non dipende dalla sezione');
   else {
     esito('KO', 'JSON-LD diverso da prima');
     fs.writeFileSync(path.join(cartella, `jsonld-${host}-${nome}-dopo.json`), JSON.stringify(ld, null, 1));
   }
+}
+{
+  const url = `${base}/it/news-e-media/news/2026/nuovi-punti-prelievi-kos-a-cinisello-balsamo-e-bollate`;
+  console.log(`\n== ${url}`);
+  const p = await scarica(url);
+  verifica(/Cinisello Balsamo:<\/strong> dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;), dalle 8\.30 alle 19\.00\./.test(p.html), 'news: referti Cinisello 8.30-19.00');
+  verifica(/Bollate:<\/strong> dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;), dalle 8\.00 alle 18\.00\./.test(p.html), 'news: referti Bollate 8.00-18.00');
 }
 console.log(`\n== ${conta.OK} OK, ${conta.KO} KO, ${conta.AVV} AVV`);
 console.log('A mano, da computer e da telefono: dopo 2 s compare lo slide-in in basso; sparisce sulla sezione e ricompare fuori, sopra o sotto;\n'

@@ -21,7 +21,7 @@
                 "45409465",
                 "9737941",
                 "Centro Medico Riabilitativo",
-                "8:30 - 19:30",
+                "8:30 - 19:00",
                 "CUP",
                 "prenotazioni"
             ],
@@ -32,7 +32,7 @@
         {
             "uri": "it/centri/centro-medico-riabilitativo",
             "FRASE_INIZIALE": "Al Centro Medico Riabilitativo di Cinisello Balsamo puoi fare prelievi ed esami ematochimici <strong>dal lunedì al venerdì, dalle 7:00 alle 9:30</strong>, ad <strong>accesso libero, senza prenotazione</strong>, in collaborazione con MeticaLab.",
-            "REFERTI_SEDE": "8:30 - 19:30",
+            "REFERTI_SEDE": "8:30 - 19:00",
             "PDF": "punto-prelievi-centro-medico-riabilitativo-cinisello.pdf",
             "IMG": "pieghevole-punto-prelievi-centro-medico-riabilitativo",
             "ALT": "Copertina del pieghevole del punto prelievi del Centro Medico Riabilitativo di Cinisello Balsamo",
