@@ -91,10 +91,10 @@ if (!$sede || $fermi) exit("== $fermi FERMO: nessuna scrittura.\n");
 
 $tplSede = $nomeTpl($sede);
 $nuovoTplStr = in_array($tplSede, $tplStr, true) ? null : implode(',', array_merge($tplStr, [$tplSede]));
-echo '  kos.tpl_struttura: ' . ($nuovoTplStr ? "«" . implode(',', $tplStr) . "» → «$nuovoTplStr»" : 'contiene già il template della landing') . "\n";
+echo '  kos.tpl_struttura: ' . ($nuovoTplStr ? "«" . implode(',', $tplStr) . "» → «{$nuovoTplStr}»" : 'contiene già il template della landing') . "\n";
 $repartiAttuale = (string) $modx->getOption('kos.reparti', null, '');
 $repartiNuovo = implode(',', array_unique(array_merge(array_filter(array_map('trim', explode(',', $repartiAttuale))), $coppie)));
-echo "  kos.reparti: «$repartiAttuale» → «$repartiNuovo»\n";
+echo "  kos.reparti: «{$repartiAttuale}» → «{$repartiNuovo}»\n";
 echo '  kos.struttura_attiva = ' . $modx->getOption('kos.struttura_attiva', null, '(assente)') . "\n";
 
 $collegare = []; $valori = [];

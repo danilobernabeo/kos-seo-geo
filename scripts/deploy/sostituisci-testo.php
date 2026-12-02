@@ -66,7 +66,7 @@ foreach ($d['risorse'] as $voce) {
                 return '[[~' . $d->get('id') . ']]';
             }, (string) $a);
             $n = substr_count($nv, $da);
-            if ($n) { echo "  {$r->get('id')} /$uri · $c: «$da» → «$a» ($n)\n"; $cambi += $n; }
+            if ($n) { echo "  {$r->get('id')} /$uri · $c: «{$da}» → «{$a}» ($n)\n"; $cambi += $n; }
             $nv = str_replace($da, $a, $nv);
         }
         if ($nv !== $v) { $prima[$c] = $v; $r->set($c, $nv); }
