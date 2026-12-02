@@ -36,12 +36,12 @@ $q = function (string $sql, array $par = []) use ($modx) {
 
 // --- 1. sorgente e TV ------------------------------------------------------------------------
 $src = $q("SELECT id, name, properties FROM {$p}media_sources WHERE name = ?", [$nomeSorgente]);
-if (!$src) { fwrite(STDERR, "Sorgente «$nomeSorgente» non trovata\n"); exit(1); }
+if (!$src) { fwrite(STDERR, "Sorgente «{$nomeSorgente}» non trovata\n"); exit(1); }
 $srcId = (int) $src[0]['id'];
 $prop = @unserialize($src[0]['properties']) ?: [];
 $val = fn($k) => is_array($prop[$k] ?? null) ? var_export($prop[$k]['value'] ?? '', true) : var_export($prop[$k] ?? '(predefinito)', true);
 $default = (int) $modx->getOption('default_media_source', null, 1);
-echo "== Sorgente «$nomeSorgente» id $srcId (predefinita di sistema: $default)\n";
+echo "== Sorgente «{$nomeSorgente}» id $srcId (predefinita di sistema: $default)\n";
 foreach (['basePath', 'basePathRelative', 'baseUrl', 'baseUrlRelative'] as $k) echo "   $k = {$val($k)}\n";
 
 // TV usate come immagine negli elementi: src="[[*nome", src="[[+tv.nome", url([[*nome ... (qualsiasi tipo)

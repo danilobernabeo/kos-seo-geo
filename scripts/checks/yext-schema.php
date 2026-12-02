@@ -134,9 +134,9 @@ foreach ($righe as $k => $r) {
 
     // Tipo
     foreach ($lista($s['@type'] ?? null) as $t) {
-        if (in_array($t, $SPECIALITA, true)) $segnala($r, 'specialita-come-tipo', "«$t» è una specialità (medicalSpecialty), non un tipo");
+        if (in_array($t, $SPECIALITA, true)) $segnala($r, 'specialita-come-tipo', "«{$t}» è una specialità (medicalSpecialty), non un tipo");
         elseif ($t === 'NursingHome') $segnala($r, 'tipo-inesistente', '«NursingHome» non esiste in schema.org');
-        elseif (!in_array($t, $TIPI_OK, true)) $segnala($r, 'tipo-da-verificare', "tipo «$t» non previsto per una struttura");
+        elseif (!in_array($t, $TIPI_OK, true)) $segnala($r, 'tipo-da-verificare', "tipo «{$t}» non previsto per una struttura");
     }
     if (!$lista($s['@type'] ?? null)) $segnala($r, 'tipo-assente', 'manca @type');
 

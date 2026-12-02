@@ -54,7 +54,7 @@ foreach ($termini as $t) {
         $st->execute(['%' . $t . '%', '%sstefano.it/' . $t . '%']);
     }
     $r2 = $st->fetchAll(PDO::FETCH_ASSOC);
-    echo "== «$t»: " . count($r2) . "\n";
+    echo "== «{$t}»: " . count($r2) . "\n";
     foreach ($r2 as $x) $riga($x);
 }
 // Chiamate a pdoSitemap (risorse, chunk, template), per intero

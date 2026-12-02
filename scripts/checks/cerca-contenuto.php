@@ -24,7 +24,7 @@ $st = $db->prepare("SELECT c.id, c.uri, c.published, t.templatename, c.content F
                     LEFT JOIN {$p}site_templates t ON t.id = c.template WHERE c.deleted = 0 AND c.content LIKE ? ORDER BY t.templatename, c.uri");
 $st->execute(['%' . $cerca . '%']);
 $r = $st->fetchAll(PDO::FETCH_ASSOC);
-echo "== Contenuto delle risorse: " . count($r) . " con «$cerca»\n";
+echo "== Contenuto delle risorse: " . count($r) . " con «{$cerca}»\n";
 foreach ($r as $x) printf("  %5d  %-18s %s/%s%s\n        %s\n", $x['id'], $x['templatename'] ?? '-', '', $x['uri'],
     $x['published'] ? '' : '  (non pubblicata)', $riga((string) $x['content']));
 if ($tutto) {

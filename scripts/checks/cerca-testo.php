@@ -13,7 +13,7 @@ use MODX\Revolution\modX;
 $modx = modX::getInstance(); $modx->initialize('web');
 $pdo = $modx->getConnection()->pdo ?? $modx->pdo; $p = $modx->getOption('table_prefix');
 foreach ($a as $t) {
-    echo "== «$t»\n"; $like = '%' . $t . '%';
+    echo "== «{$t}»\n"; $like = '%' . $t . '%';
     $q = $pdo->prepare("SELECT id, uri, published, 'content' AS dove FROM {$p}site_content WHERE deleted = 0 AND (content LIKE ? OR introtext LIKE ?)
         UNION SELECT c.id, c.uri, c.published, CONCAT('TV ', v.name) FROM {$p}site_tmplvar_contentvalues tv
         JOIN {$p}site_tmplvars v ON v.id = tv.tmplvarid JOIN {$p}site_content c ON c.id = tv.contentid

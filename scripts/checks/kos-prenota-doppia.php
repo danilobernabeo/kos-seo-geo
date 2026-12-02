@@ -35,7 +35,7 @@ while ($r = $q->fetch(PDO::FETCH_ASSOC)) {
     $condizionata = (bool) preg_match('/\[\[\*istanza:notempty=`\[\[\$prenotaOnline/', $c);
     $vecchiaVisibile = $vecchia && (!$condizionata || $i !== '');
     $righe[] = [$r['id'], $t['templatename'], $r['uri'], $r['published'] ? '' : ' (non pubblicata)',
-                implode(',', $vecchia) ?: '-', $i === '' ? 'vuota' : "«$i»", $vecchiaVisibile ? 'SÌ' : 'no',
+                implode(',', $vecchia) ?: '-', $i === '' ? 'vuota' : "«{$i}»", $vecchiaVisibile ? 'SÌ' : 'no',
                 implode(',', $nuova) ?: '-', $vecchiaVisibile && $nuova ? 'DOPPIA' : ''];
 }
 usort($righe, fn($a, $b) => [$b[8], $a[1], $a[2]] <=> [$a[8], $b[1], $b[2]]);
