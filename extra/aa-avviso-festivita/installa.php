@@ -67,7 +67,12 @@ if ($togli) {
     $c = substr($c0, 0, $fine) . $NL . $avviso . substr($c0, $fine);
     echo "  + avviso inserito dopo la frase con numero verde e orari, prima del form\n";
 }
-if (preg_match('#<!-- fine avviso-festivita -->.*?hbspt\.forms\.create#s', $c) !== 1 && !$togli) { echo "  ! il form non segue l'avviso — FERMO\n"; exit(2); }
+if (!$togli) {
+    // dopo l'avviso deve venire la colonna del form (div.content-left con lo script di HubSpot, un chunk o un <form>)
+    $dopo = substr($c, strpos($c, '<!-- fine avviso-festivita -->') + 30, 600);
+    echo '  dopo l\'avviso: ' . mb_substr(trim(preg_replace('/\s+/', ' ', $dopo)), 0, 160) . " …\n";
+    if (!preg_match('#content-left|hbspt\.forms|<form\b|\[\[\$?\!?[a-zA-Z]#', $dopo)) { echo "  ! dopo l'avviso non c'è la colonna del form — FERMO\n"; exit(2); }
+}
 echo '  contenuto: ' . ($c === $c0 ? 'invariato' : strlen($c0) . ' → ' . strlen($c) . ' byte') . "\n";
 if ($c === $c0) { echo "== Niente da scrivere.\n"; exit(0); }
 if (!$scrivi) { echo "== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
