@@ -23,7 +23,7 @@ cache (dopo: scaldacache).
 
 | File | News | Modifica |
 |---|---|---|
-| `grosseto-foto-20261202.json` | `/ripensare-la-vita-in-rsa-a-grosseto-un-confronto-tra-professionisti-istituzioni-e-famiglie` | foto verticale del riconoscimento a Stefano Faraldi (`/assets/img/news/grosseto-riconoscimento-faraldi.jpg`, 1000×1500, 175 KB, dall'originale 1365×2048 di 697 KB) a destra della sezione «Ripensare la quotidianità in RSA», larga `min(60%, 280px)` (foto e testo circa 470 px a 1600-1920 px; sul telefono centrata sopra il testo, circa 210 px), snippet `immagine`, didascalia; `clearfix` prima della sezione successiva |
+| `grosseto-foto-20261202.json` | `/ripensare-la-vita-in-rsa-a-grosseto-un-confronto-tra-professionisti-istituzioni-e-famiglie` | foto verticale del riconoscimento a Stefano Faraldi (`/assets/img/news/grosseto-riconoscimento-faraldi.jpg`, 1000×1500, 175 KB, dall'originale 1365×2048 di 697 KB) a destra della sezione «Ripensare la quotidianità in RSA», didascalia dell'encomio di Fausto Turbanti (testo di KOS), larga `min(60%, 280px)` (foto e testo circa 470 px a 1600-1920 px; sul telefono centrata sopra il testo, circa 210 px), snippet `immagine`, didascalia; `clearfix` prima della sezione successiva; didascalia della foto di copertina («Nella foto, da sinistra: …», testo di KOS) come prima riga piccola del testo, subito sotto la foto. Editor visuale da spegnere sulla risorsa prima di applicare: toglie `<figure>`, la chiamata `immagine` e il `clearfix` (successo il 02/12) |
 
 ## Rilasci
 
