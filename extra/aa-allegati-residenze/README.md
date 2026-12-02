@@ -21,8 +21,10 @@ documento vuol dire aggiungere o togliere un file; non si toccano risorse, TV n�
 - Svuota la cache della sola scheda (non serve lo scaldacache del sito).
 - Il nome del file è il testo della riga: per i calendari «Eventi in RSA <mese> <anno>.pdf», come quelli già pubblicati.
 - Prima del caricamento, nei PDF si sistemano i metadati (titolo «Eventi in RSA <mese> <anno> – Residenza Anni Azzurri
-  <nome>», autore «Anni Azzurri», lingua it-IT): il titolo è quello che Google mostra nei risultati, e i PDF esportati da
-  PowerPoint hanno «Presentazione standard di PowerPoint» e il nome di chi li ha preparati. Il contenuto non cambia.
+  <nome>», autore «Anni Azzurri», lingua it-IT, titolo mostrato dal browser): i PDF esportati da PowerPoint hanno
+  «Presentazione standard di PowerPoint» e il nome di chi li ha preparati. Il contenuto non cambia. I PDF delle residenze
+  non sono nella sitemap e sono serviti con `X-Robots-Tag: noindex` (verificato il 02/12): Google non li indicizza, il
+  titolo serve al browser, ai lettori di schermo e agli assistenti AI.
 - I PDF non vanno nel repository: si copiano sul server con `scp` dalla cartella Download.
 
 ## Rilasci
