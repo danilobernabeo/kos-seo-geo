@@ -23,7 +23,7 @@ testo=[('Gruppo KOS · Store locator: correzioni ai dati delle strutture',True),
 ('Il valore corretto è quello delle schede del sito, che KOS mantiene. Le coordinate del sito coincidono con quelle dei profili Google (verificato sulle quattro differenze maggiori).',False),
 ('',False),
 ('Fogli',True),
-('Collegamenti: per ogni codice RetailTune, il link alla scheda (campo link) e, per le residenze di anniazzurri.it, il link «Richiedi informazioni» (campo info_request_link, modulo «Vuoi essere ricontattato?» della scheda). Colonna Esito: OK, da aggiungere, in attesa di KOS, doppione.',False),
+('Collegamenti: per ogni codice RetailTune, il link alla pagina della struttura (campo link) e, per anniazzurri.it, il link «Richiedi informazioni» (campo info_request_link: modulo «Vuoi essere ricontattato?» della scheda; per centri diurni e hospice la pagina Contatti). Colonna Esito: OK, da aggiungere, doppione.',False),
 ('Correzioni dati: solo i campi diversi dal sito (nome, indirizzo, CAP, comune, telefono, email, coordinate oltre 150 m, orari).',False),
 ('Nuova struttura: Clinica Dentale Villa dei Pini (Civitanova Marche), da aggiungere con status open. La scheda sul sito è pubblicata ma non ancora nel menu: il link si può inserire subito.',False),
 ('',False),
@@ -33,12 +33,19 @@ for i,(t,b) in enumerate(testo,1):
     c=ws.cell(row=i,column=1,value=t); c.font=Font(name=F,size=12 if i==1 else 10,bold=b,color='1F5C6E' if i==1 else '000000'); c.alignment=Alignment(wrap_text=True,vertical='top')
 ws.column_dimensions['A'].width=110
 # Collegamenti
+EXTRA={'KOS123':'hospice-beati-coniugi-martin','KOS124':'hospice-san-giorgio-a-colonica','KOS125':'centro-diurno-anni-azzurri-la-limonaia','KOS126':'centro-diurno-anni-azzurri-la-maremma','KOS127':'centro-diurno-integrato-anni-azzurri-san-rocco','KOS128':'centro-diurno-alzheimer-san-giuseppe','KOS129':'centro-diurno-integrato-anni-azzurri-biancospino','KOS130':'appartamenti-anziani-bergamo'}
+for c in r['coll']:
+    if c['codice'] in EXTRA:
+        c['link']='https://anniazzurri.it/'+EXTRA[c['codice']]; c['esito']='da aggiungere'
+        c['info']=c['link']+'#contatti' if c['codice']=='KOS130' else 'https://anniazzurri.it/contatti'
+        c['nota']='Pagina del servizio (centro diurno, hospice o alloggi): «Vuoi essere ricontattato?» porta a /contatti.' if c['codice']!='KOS130' else 'Pagina di Anni Azzurri Senior Living, con il modulo nella pagina.'
 rows=[]; gialli=[]
 for c in r['coll']:
     esito=c['esito']; nota=''; link=c['link'] or ''; info=c['info'] or ''
     if c['codice']=='Villalba': esito='doppione'; nota='Stessa struttura di VPI00_VPM (Poliambulatorio Villalba): da eliminare.'; link=''; info=''
     elif esito=='senza scheda sui siti': esito='in attesa di KOS'; nota='Nessuna scheda sui siti: KOS indica se la struttura va mostrata e verso quale pagina.'
     elif c['codice']=='VMA00_OAR': nota='Una struttura con due schede sul sito (riabilitazione e psichiatria): resta la pagina generale di Villa Margherita.'
+    elif c.get('nota'): nota=c['nota']
     elif esito=='da aggiungere': nota='Scheda esistente sul sito, link mancante.'
     rows.append([c['codice'],c['nome'],c['link_rt'],link,esito,info,nota])
     if esito=='in attesa di KOS': gialli.append(len(rows)+1)
