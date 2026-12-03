@@ -20,19 +20,18 @@ La fase di prova e di verifica è a mio carico e non è compresa nella quotazion
 - Protezione dei dati: regole di pulizia del testo, controlli con Google Sensitive Data Protection, scheda per il DPO
   e sue revisioni.
 
-## 3. Attività da svolgere e quotazione
+## 3. Attività da svolgere
 
-| Attività | Contenuto | Importo |
-| --- | --- | ---: |
-| Servizio intermedio | Programma su Google Cloud Run (regione UE) che riceve la ricerca, toglie contatti e codici, interroga il motore e restituisce i risultati; limiti di utilizzo, registri senza testo, conteggi per regola | € 700 |
-| Pagina dei risultati | Pagina dei risultati su kosgroup.com e su anniazzurri.it, nello stile dei siti, con la barra di ricerca collegata; parametro della ricerca oscurato in Google Analytics | € 700 |
-| Residenze e nomi delle strutture | Schede delle residenze Anni Azzurri trovabili anche dalla ricerca di kosgroup.com; scheda della struttura al primo posto quando la ricerca ne contiene il nome, anche scritto male o con un marchio storico | € 350 |
-| Riconoscimento dei luoghi | Comuni, province e regioni dall'elenco ISTAT in vigore; strutture della zona o, se non ce ne sono, le più vicine, con la distanza; collegamento allo store locator RetailTune | € 600 |
-| Risposte generate dall'AI | Su entrambi i siti, solo per domande pratiche (ricovero, costi, moduli, contatti) e da un elenco chiuso di pagine; escluse sintomi, diagnosi, farmaci e terapie | € 300 |
-| Collaudo e messa online | Collaudo con KOS sugli ambienti di prova, messa online, dismissione della barra Yext, avvio del controllo periodico sulla pulizia dei testi | € 350 |
-| **Totale** | Sviluppo e messa online | **€ 3.000** |
+| Attività | Contenuto |
+| --- | --- |
+| Servizio intermedio | Programma su Google Cloud Run (regione UE) che riceve la ricerca, toglie contatti e codici, interroga il motore e restituisce i risultati; limiti di utilizzo, registri senza testo, conteggi per regola |
+| Pagina dei risultati | Pagina dei risultati su kosgroup.com e su anniazzurri.it, nello stile dei siti, con la barra di ricerca collegata; parametro della ricerca oscurato in Google Analytics |
+| Residenze e nomi delle strutture | Schede delle residenze Anni Azzurri trovabili anche dalla ricerca di kosgroup.com; scheda della struttura al primo posto quando la ricerca ne contiene il nome, anche scritto male o con un marchio storico |
+| Riconoscimento dei luoghi | Comuni, province e regioni dall'elenco ISTAT in vigore; strutture della zona o, se non ce ne sono, le più vicine, con la distanza; collegamento allo store locator RetailTune |
+| Risposte generate dall'AI | Su entrambi i siti, solo per domande pratiche (ricovero, costi, moduli, contatti) e da un elenco chiuso di pagine; escluse sintomi, diagnosi, farmaci e terapie |
+| Collaudo e messa online | Collaudo con KOS sugli ambienti di prova, messa online, dismissione della barra Yext, avvio del controllo periodico sulla pulizia dei testi |
 
-Importi IVA esclusa.
+**Quotazione a corpo** per lo sviluppo e la messa online descritti sopra: **€ 3.000**, IVA esclusa.
 
 ## 4. Costi di utilizzo di Google Cloud
 
@@ -55,9 +54,3 @@ euro al mese. Sul progetto è attivo un avviso di spesa a 20 € al mese.
 2. Accettazione del Cloud Data Processing Addendum nella console di Google Cloud (pagina «Privacy e sicurezza»).
 3. Richiesta a Yext di cancellare lo storico delle ricerche (scheda per il DPO, punto 8.6).
 4. Collaudo sugli ambienti di prova prima della messa online.
-
-## 7. Non compreso
-
-- Mappa con le strutture nella pagina dei risultati: la mappa resta nello store locator RetailTune.
-- Modifiche ai contenuti delle pagine dei siti.
-- Costi di utilizzo di Google Cloud (paragrafo 4).

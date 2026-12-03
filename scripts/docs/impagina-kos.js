@@ -55,6 +55,7 @@ function table(rows){
   if(rows[0][0]==='Data'&&n===3&&rows[0][1]==='Controllo') cw=[1500,3800,4338];
   if(n===3&&/^Prima/.test(rows[0][1]||'')&&/^Dopo/.test(rows[0][2]||'')) cw=[4038,2800,2800];
   if(rows[0][0]==='Attività'&&n===3&&rows[0][2]==='Importo') cw=[2300,6138,1200];
+  if(rows[0][0]==='Attività'&&n===2&&rows[0][1]==='Contenuto') cw=[2400,7238];
   if(rows[0][0]==='Struttura'&&n===6) cw=[2838,1300,1400,1400,1400,1300];
   const mar={top:60,left:110,bottom:60,right:110};
   const b={style:BorderStyle.SINGLE,color:LINE,size:4};
