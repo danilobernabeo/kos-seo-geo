@@ -42,11 +42,13 @@ euro al mese. Sul progetto è attivo un avviso di spesa a 20 € al mese.
 
 ## 5. Tempi
 
-- Sviluppo e collaudo sugli ambienti di prova entro il 18/12/2026.
-- Messa online a metà gennaio 2027, insieme al nuovo store locator RetailTune. La barra Yext resta attiva fino a quella
-  data.
-- Se lo store locator non fosse pronto, la ricerca va online lo stesso con l'elenco delle strutture per distanza, e il
-  collegamento allo store locator si aggiunge dopo.
+- Pagina di prova sugli ambienti di test entro il 14/12/2026, con il via libera alla quotazione entro il 9/12.
+- Sviluppo completo sugli ambienti di test entro il 18/12/2026.
+- Collaudo di KOS nella prima metà di gennaio 2027.
+- Messa online a metà gennaio 2027, prima della dismissione di Yext a fine gennaio. La barra Yext resta attiva fino a
+  quella data.
+- Se lo store locator RetailTune non fosse ancora online, la ricerca va online lo stesso con l'elenco delle strutture
+  per distanza, e il collegamento allo store locator si aggiunge dopo.
 
 ## 6. Cosa serve da KOS
 
