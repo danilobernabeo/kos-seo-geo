@@ -29,7 +29,7 @@ La fase di prova e di verifica è a mio carico e non è compresa nella quotazion
 | Residenze e nomi delle strutture | Schede delle residenze Anni Azzurri trovabili anche dalla ricerca di kosgroup.com; scheda della struttura al primo posto quando la ricerca ne contiene il nome, anche scritto male o con un marchio storico |
 | Riconoscimento dei luoghi | Comuni, province e regioni dall'elenco ISTAT in vigore; strutture della zona o, se non ce ne sono, le più vicine, con la distanza; collegamento allo store locator RetailTune |
 | Risposte generate dall'AI | Su entrambi i siti, solo per domande pratiche (ricovero, costi, moduli, contatti) e da un elenco chiuso di pagine; escluse sintomi, diagnosi, farmaci e terapie |
-| Collaudo e messa online | Collaudo con KOS sugli ambienti di prova, messa online, dismissione della barra Yext, avvio del controllo periodico sulla pulizia dei testi |
+| Collaudo e messa online | Collaudo sugli ambienti di prova con il referente del progetto e le persone che indicherà, messa online, dismissione della barra Yext, avvio del controllo periodico sulla pulizia dei testi |
 
 **Quotazione a corpo** per lo sviluppo e la messa online descritti sopra: **€ 3.000**, IVA esclusa.
 
@@ -44,7 +44,7 @@ euro al mese. Sul progetto è attivo un avviso di spesa a 20 € al mese.
 
 - Pagina di prova sugli ambienti di test entro il 14/12/2026, con il via libera alla quotazione entro il 9/12.
 - Sviluppo completo sugli ambienti di test entro il 18/12/2026.
-- Collaudo di KOS nella prima metà di gennaio 2027.
+- Collaudo del referente del progetto e delle persone che indicherà nella prima metà di gennaio 2027.
 - Messa online a metà gennaio 2027, prima della dismissione di Yext a fine gennaio. La barra Yext resta attiva fino a
   quella data.
 - Se lo store locator RetailTune non fosse ancora online, la ricerca va online lo stesso con l'elenco delle strutture
@@ -55,4 +55,4 @@ euro al mese. Sul progetto è attivo un avviso di spesa a 20 € al mese.
 1. Conferma della quotazione.
 2. Accettazione del Cloud Data Processing Addendum nella console di Google Cloud (pagina «Privacy e sicurezza»).
 3. Richiesta a Yext di cancellare lo storico delle ricerche (scheda per il DPO, punto 8.6).
-4. Collaudo sugli ambienti di prova prima della messa online.
+4. Collaudo sugli ambienti di prova prima della messa online, con l'indicazione delle persone da coinvolgere.
