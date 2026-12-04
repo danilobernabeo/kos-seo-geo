@@ -28,3 +28,4 @@ di abbinamento in `kosgroup/dati/pdf/`; gli originali arrivano da KOS e non vann
 
 | Data | Ambiente | Esito | Ripristino |
 |---|---|---|---|
+| 04/12/2026 | stage (c0044) | PDF sostituiti (3) e tolto Fiocchetto Lilla (404), metadati scritti, 7 modifiche di testo; verificato con Chrome: box contatti delle tre schede, 0444 1585150 (8 volte, contatti doppi desktop/mobile), orari 10:00-13:00 (4), nessun 1585888 né «Strutttura», dimensioni dei PDF aggiornate in `docList` | PDF: `php scripts/pdf/sostituisci-pdf.php /www --ripristina=/paas/c0044/backup-kos-seo-geo/20261204-111921-pdf-sostituiti --scrivi`; metadati: `/paas/c0044/backup-pdf-metadati-20261204`; testi: `php extra/kos-schede-aggiornamenti/aggiorna.php /www --ripristina /paas/c0044/backup-kos-seo-geo/20261204-181933-kos-schede/ripristino.json --scrivi` |
