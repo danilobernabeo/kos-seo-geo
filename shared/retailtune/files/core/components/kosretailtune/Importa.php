@@ -10,6 +10,8 @@
  *    scartato (contenitore della scheda Google); solo status open;
  *  - campi: nome, via (abbreviazioni per esteso), CAP, comune, provincia, telefono (+39), email, coordinate, orari;
  *    fax non importato (numero verde nel campo fax, 4/12); un campo vuoto in RetailTune non svuota la TV;
+ *  - schede con le TV anagrafiche vuote (nome e via: centri diurni, hospice, Senior Living senza nodo struttura) non si
+ *    importano: il nodo si decide nel progetto, non lo crea l'import;
  *  - coordinate: si tengono quelle della scheda se RetailTune dista meno di 150 m (coincidono con i profili Google);
  *  - non si toccano tipo, specialità, marchio, sameAs, prenotazione, servizi, place_id (li decide il progetto);
  *  - prudenza: con meno di 100 strutture nella risposta, o una risposta non valida, non si scrive nulla;
@@ -91,6 +93,13 @@ final class Importa
         return implode("\n", $out);
     }
 
+    /** Coordinata con al più 7 decimali (l'API a volte restituisce 45.47582370000001). */
+    public static function coord($v): string
+    {
+        $v = trim((string) $v);
+        return is_numeric($v) ? rtrim(rtrim(number_format((float) $v, 7, '.', ''), '0'), '.') : '';
+    }
+
     public static function distanza(float $la1, float $lo1, float $la2, float $lo2): float
     {
         return hypot(($la1 - $la2) * 111.0, ($lo1 - $lo2) * 111.0 * cos(deg2rad($la1)));
@@ -130,7 +139,7 @@ final class Importa
         $tv = ['str.nome' => trim((string) ($s['name'] ?? '')), 'str.via' => self::viaEstesa((string) ($s['address_1'] ?? '')),
             'str.cap' => trim((string) ($s['zipcode'] ?? '')), 'str.citta' => trim((string) ($s['city'] ?? '')),
             'str.provincia' => strtoupper(trim((string) ($s['province'] ?? ''))), 'str.telefono' => self::telefono((string) ($s['phone'] ?? '')),
-            'str.email' => $email, 'str.lat' => trim((string) ($s['lat'] ?? '')), 'str.lng' => trim((string) ($s['lon'] ?? '')),
+            'str.email' => $email, 'str.lat' => self::coord($s['lat'] ?? ''), 'str.lng' => self::coord($s['lon'] ?? ''),
             'str.orari' => self::orari(is_array($s['hours'] ?? null) ? $s['hours'] : [])];
         return [['uri' => $m[1], 'tv' => array_filter($tv, fn($v) => $v !== '')], null];
     }
@@ -177,6 +186,11 @@ final class Importa
             $id = (int) $r->get('id');
             $att = [];
             foreach (self::CAMPI as $n) $att[$n] = str_replace("\r\n", "\n", (string) $tvObj[$n]->getValue($id));
+            if ($att['str.nome'] === '' && $att['str.via'] === '') {
+                $this->righe[] = "  - $chi: /{$v['uri']} con le TV anagrafiche vuote (scheda senza nodo struttura): non importata";
+                $schede--;
+                continue;
+            }
             if (isset($v['tv']['str.lat'], $v['tv']['str.lng']) && is_numeric($att['str.lat']) && is_numeric($att['str.lng'])
                 && self::distanza((float) $att['str.lat'], (float) $att['str.lng'], (float) $v['tv']['str.lat'], (float) $v['tv']['str.lng']) < 0.15) {
                 unset($v['tv']['str.lat'], $v['tv']['str.lng']);
