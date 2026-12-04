@@ -76,6 +76,8 @@ $NL = str_contains($c0, "\r\n") ? "\r\n" : "\n";
 $re = '#\R?<!-- inizio gallery-news -->.*?<!-- fine gallery-news -->#s';
 $n = preg_match_all($re, $c0);
 if ($n > 1) { echo "  ! gallery presente $n volte nel contenuto — FERMO\n"; exit(2); }
+$fuori = preg_replace($re, '', $c0);
+if (!$togli && preg_match('#\[\[!?galleryStruttura\b[^\]]*\]\]#', $fuori, $g)) { echo "  ! nel contenuto c'è già una chiamata alla gallery fuori dai segni (l'editor visuale toglie i commenti?): " . mb_substr($g[0], 0, 120) . " — FERMO\n"; exit(2); }
 $chiamata = '[[galleryStruttura? &path=`' . $cartella . '/` &nome=`' . str_replace('`', "'", $G['nome']) . '` &priorita=`0` &subito=`1`]]';
 $blocco = "<!-- inizio gallery-news -->$NL$chiamata$NL<!-- fine gallery-news -->";
 if ($togli) {
