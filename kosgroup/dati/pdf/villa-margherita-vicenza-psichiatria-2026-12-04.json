@@ -1,0 +1,37 @@
+{
+ "sito": "kos",
+ "descrizione": "Villa Margherita Vicenza – Psichiatria: carte dei servizi CTRP e SRP (edizione dicembre 2026, numero della segreteria 0444 1585150, orari 10:00-13:00) e pieghevole aggiornato, stesso percorso dei file pubblicati; tolta la locandina Fiocchetto Lilla 2026. Consegnati da KOS il 04/12 (Danilo).",
+ "pdf": [
+  {
+   "s": "CDS Villa Margherita Vicenza CTRP - Dic2026.pdf",
+   "p": "/assets/doc/strutture/villa-margherita-vicenza-psichiatria/carta-dei-servizi-CTRP.pdf",
+   "t": "Carta dei servizi CTRP – Villa Margherita Psichiatria",
+   "d": "Carta dei servizi della Comunità Terapeutica Riabilitativa Protetta (CTRP) di Villa Margherita ad Arcugnano (Vicenza), edizione di dicembre 2026.",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  },
+  {
+   "s": "CDS Villa Margherita Vicenza SRP - Dic2026.pdf",
+   "p": "/assets/doc/strutture/villa-margherita-vicenza-psichiatria/carta-dei-servizi-psichiatria.pdf",
+   "t": "Carta dei servizi psichiatria – Villa Margherita Psichiatria",
+   "d": "Carta dei servizi della Struttura Residenziale Psichiatrica di Villa Margherita ad Arcugnano (Vicenza), edizione di dicembre 2026.",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  },
+  {
+   "s": "pieghevole-informativo.psi.pdf",
+   "p": "/assets/doc/strutture/villa-margherita-vicenza-psichiatria/pieghevole-informativo.pdf",
+   "t": "Pieghevole informativo – Villa Margherita Psichiatria",
+   "d": "Pieghevole di Villa Margherita Vicenza: percorsi di psichiatria, neurologia e riabilitazione, contatti e prenotazioni.",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  }
+ ],
+ "sospesi": [],
+ "rimuovi": [
+  {
+   "p": "/assets/doc/strutture/villa-margherita-vicenza-psichiatria/Fiocchetto Lilla 2026.pdf",
+   "motivo": "richiesta di KOS del 04/12 (evento concluso)"
+  }
+ ]
+}

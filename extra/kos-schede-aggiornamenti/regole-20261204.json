@@ -1,0 +1,63 @@
+{
+  "nome": "schede KOS, contatti e orari (04/12)",
+  "nota": "Richieste di Danilo del 04/12. 'cerca' = espressione regolare sul testo attuale (contenuto e TV non str.*, una sola occorrenza), 'fatto' = stato dopo la modifica (rilancio: già fatto).",
+  "risorse": [
+    {
+      "uri": "it/centri/santo-stefano-casorate",
+      "sostituzioni": [
+        {
+          "cosa": "Box contatti: Direttore di Struttura Eti Maria Giulia Di Vincenzo dopo il telefono (e chiusura dell'elenco, oggi senza </ul>)",
+          "cerca": "(<a href=\"tel:\\+3902900401\">02 900401</a></li>)\\s*\\z",
+          "sostituisci": "${1}\n                                        <li><img src=\"/assets/img/medical-card.png\" width=\"24\" height=\"24\" alt=\"icona idcarta\"/>Direttore di Struttura: Eti Maria Giulia Di Vincenzo</li>\n                                    </ul>",
+          "fatto": "Direttore di Struttura: Eti Maria Giulia Di Vincenzo</li>"
+        }
+      ]
+    },
+    {
+      "uri": "it/centri/villa-margherita-benevento",
+      "sostituzioni": [
+        {
+          "cosa": "Box contatti: «Strutttura» → «Struttura»",
+          "cerca": "Direttore di Strutttura:",
+          "sostituisci": "Direttore di Struttura:",
+          "fatto": "Direttore di Struttura: Lorenzo Cicatiello"
+        }
+      ]
+    },
+    {
+      "uri": "it/centri/villa-margherita-vicenza-psichiatria",
+      "sostituzioni": [
+        {
+          "cosa": "Box contatti: telefono 0444 1585888 → 0444 1585150",
+          "cerca": "<a href=\"tel:\\+3904441585888\">0444 1585888</a>",
+          "sostituisci": "<a href=\"tel:+3904441585150\">0444 1585150</a>",
+          "fatto": "<a href=\"tel:\\+3904441585150\">0444 1585150</a>"
+        },
+        {
+          "cosa": "Accesso, Accoglienza: numero e orari (10:00-13:00)",
+          "cerca": "(<strong>)0444 1585888(</strong> \\(dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle )8:00 alle 12:00\\)",
+          "sostituisci": "${1}0444 1585150${2}10:00 alle 13:00)",
+          "fatto": "<strong>0444 1585150</strong> \\(dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle 10:00 alle 13:00\\)"
+        },
+        {
+          "cosa": "Accoglienza Terapia Psichiatrica: numero e orari",
+          "cerca": "(Terapia Psichiatrica</strong>: chiamare il numero )0444 1585888( dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle )8:00 alle 12:00",
+          "sostituisci": "${1}0444 1585150${2}10:00 alle 13:00",
+          "fatto": "Terapia Psichiatrica</strong>: chiamare il numero 0444 1585150 dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle 10:00 alle 13:00"
+        },
+        {
+          "cosa": "Disturbi della nutrizione, Segreteria: numero e orari (e «8:00:» corretto)",
+          "cerca": "(<strong>)0444 1585888(</strong> dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle )8:00: alle 12:00",
+          "sostituisci": "${1}0444 1585150${2}10:00 alle 13:00",
+          "fatto": "<strong>0444 1585150</strong> dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle 10:00 alle 13:00"
+        },
+        {
+          "cosa": "Accoglienza disturbi dell'alimentazione: numero e orari",
+          "cerca": "(chiamare il numero )0444 1585888( dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle )08:00 alle 12:00",
+          "sostituisci": "${1}0444 1585150${2}10:00 alle 13:00",
+          "fatto": "alimentazione:? chiamare il numero 0444 1585150 dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle 10:00 alle 13:00"
+        }
+      ]
+    }
+  ]
+}
