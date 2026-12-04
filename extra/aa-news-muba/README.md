@@ -49,10 +49,10 @@ della galleria e dei video.
 - **Testata** (TV `newsImage`): `testata.jpg`, dell'agenzia (29/10), **980 × 551 px** come le altre news; originale
   in `foto-sorgenti/Testata/`, fuori da git. `--aggiorna` riallinea anche la TV. La testata è anche l'immagine
   dell'elenco delle news e della condivisione social.
-- **Foto della galleria**: oggi 82 in 5 gruppi: Navigli 27 (7 più 8 da WhatsApp del 29/10, 1200 × 1600, più 12 del laboratorio al MUBA del 18/11, cartella `RSA Navigli 2`), San Luca 7, San Rocco 19 (7 più 3 ingrandimenti scattati
+- **Foto della galleria**: oggi 100 in 6 gruppi: Navigli 27 (7 più 8 da WhatsApp del 29/10, 1200 × 1600, più 12 del laboratorio al MUBA del 18/11, cartella `RSA Navigli 2`), San Luca 7, San Rocco 19 (7 più 3 ingrandimenti scattati
   lì, più 9 del 18/11, cartella `RSA San Rocco 2`; una con una banda nera in basso già nell'originale, tagliata con `ritagli`), San Faustino e PGR Milano 21 (evento unico con gli ospiti delle due strutture insieme, non distinguibili: un
   gruppo solo, con il link a entrambe le pagine; 3 scatti quasi doppi esclusi in `escluse`), Mirasole 8 (Noverasco di Opera, 5/11:
-  foto da telefono senza data di scatto, quindi in ordine di nome; 6 verticali, rotazione EXIF applicata). Ne arriveranno altre.
+  foto da telefono senza data di scatto, quindi in ordine di nome; 6 verticali, rotazione EXIF applicata), Sant'Ambrogio 18 (3/12 al MUBA: 15 della fotocamera e 3 da WhatsApp senza data, in ordine di nome, che coincide con l'orario; intervista TGR, totem e alberi decorati in `fuori_mosaico` perché senza ospiti; tutte orizzontali tranne il totem, quindi su smartphone non entrano nel mosaico). Ne arriveranno altre.
   Liberatorie presenti. San Luca è a 1200 × 1600: se ci sono gli originali dal telefono, meglio quelli. Testi
   alternativi in `foto.json`; nel primo gruppo di foto al tavolo ci sono solo operatrici della residenza; nelle foto
   di San Faustino e PGR alcune persone indossano la maglietta del MUBA: i testi dicono «operatore/operatrice».
@@ -63,7 +63,7 @@ della galleria e dei video.
 2. Una residenza nuova: si aggiunge in `foto.json` → `gruppi` (etichetta del pulsante del visore, `etichetta_mosaico` per la targhetta blu sulle foto del mosaico — «Residenza …», «Residenze …» se il gruppo riunisce più strutture, deciso il 30/10 —, nome, luogo, slug, cartelle,
    `collegamenti`: uno per struttura, con nome e indirizzo). L'ordine dei gruppi è quello dell'elenco. La frase del
    mosaico (`mosaico.invito`, oggi «Oltre 50 ospiti, un solo laboratorio», dal testo del 29/10) si cambia a mano. Scatti doppi: nome del file in
-   `escluse`. Con un gruppo in più va rimisurato sullo stage il punto (oggi 1024 px, con il titolo del visore nascosto fino a 1279) da cui i pulsanti sostituiscono il menu. Misura del 5/11 («Tutte» + 5 gruppi, carattere del sito): pulsanti 906 px, su una riga da 996 px senza titolo e da circa 1220 con il titolo (in anteprima, con il carattere di ripiego, solo 810 px: la misura vale solo sullo stage). Prima era 992 / 1199, con 5 pulsanti.
+   `escluse`. Con un gruppo in più va rimisurato sullo stage il punto (oggi 1200 px, con il titolo del visore nascosto fino a 1439) da cui i pulsanti sostituiscono il menu. Misura del 5/11 («Tutte» + 5 gruppi, carattere del sito): pulsanti 906 px, su una riga da 996 px senza titolo e da circa 1220 con il titolo (in anteprima, con il carattere di ripiego, solo 810 px: la misura vale solo sullo stage). Prima era 992 / 1199, con 5 pulsanti. Misura del 4/12 in produzione («Tutte» + 6 gruppi, con Sant'Ambrogio): pulsanti 1103 px, riga da circa 1185 px senza titolo e da circa 1410 con il titolo: soglie 1200 / 1439 in `news-muba.css`.
 3. Testi alternativi in `foto.json` → `alt`, con il nome del file come chiave (lo script avvisa di quelli mancanti).
 4. `python prepara-foto.py` (serve Pillow). Prepara solo le foto nuove o cambiate (`--forza` le rifà tutte), porta
    ogni file sotto 194.000 byte (97% del tetto di 200.000, a gradini di qualità come `tetto-peso.php`, dal 29/11), toglie
@@ -124,7 +124,7 @@ Ripristino: il comando è stampato alla fine di ogni scrittura
 - Mosaico: griglia della home da 1200 px, sotto foto grande + due verticali + frase; ricaricando cambiano le
   caselle piccole (mai due volte la stessa foto, mai la grande).
 - Visore: clic su una casella (si apre su quella foto) o su «Guarda tutte» (dalla prima); frecce, tasti
-  sinistra/destra, scorrimento con il dito, miniature; pulsanti per residenza da 1024 px (titolo del visore nascosto fino a 1279), menu sotto; contatore e
+  sinistra/destra, scorrimento con il dito, miniature; pulsanti per residenza da 1200 px (titolo del visore nascosto fino a 1439), menu sotto; contatore e
   link alla residenza; Esc chiude e il focus torna dove si era.
 - Video: niente richieste a YouTube prima del clic (pannello Rete del browser); al clic si apre la finestra e parte
   il video; chiudendo (X, Esc, clic fuori) l'audio si ferma e il focus torna sul pulsante; aprendo un altro video

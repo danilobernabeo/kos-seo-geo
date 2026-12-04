@@ -88,13 +88,32 @@
           "url": "https://anniazzurri.it/residenza-anni-azzurri-mirasole"
         }
       ]
+    },
+    {
+      "etichetta": "Sant'Ambrogio",
+      "etichetta_mosaico": "Residenza Sant'Ambrogio",
+      "nome": "Residenza Anni Azzurri Sant'Ambrogio",
+      "luogo": "Milano",
+      "slug": "sant-ambrogio",
+      "cartelle": [
+        "RSA Sant'Ambrogio"
+      ],
+      "collegamenti": [
+        {
+          "nome": "Residenza Anni Azzurri Sant'Ambrogio",
+          "url": "https://anniazzurri.it/residenza-anni-azzurri-santambrogio"
+        }
+      ]
     }
   ],
   "_nota_generiche": "Le generiche sono ingrandimenti scattati a San Rocco (stessa fotocamera, stesso giorno): stanno nel gruppo San Rocco, in ordine di scatto, e restano fuori dal sorteggio del mosaico.",
   "fuori_mosaico": [
     "Foto generica.JPG",
     "Foto generica 2.JPG",
-    "Foto generica 3.JPG"
+    "Foto generica 3.JPG",
+    "WhatsApp Image 2026-12-03 at 14.24.10.jpeg",
+    "WhatsApp Image 2026-12-03 at 14.38.47.jpeg",
+    "XC4A9241.JPG"
   ],
   "mosaico": {
     "grande": "RSA San Rocco 5.JPG",
@@ -188,7 +207,25 @@
     "XC4A9052.JPG": "Un'ospite sorridente mostra una stella di carta appesa al nastro",
     "XC4A9059.JPG": "Un'ospite strappa i ritagli di rivista per il suo collage",
     "XC4A9066.JPG": "Ospiti al tavolo piegano le stelle con l'aiuto di un'operatrice",
-    "XC4A9068.JPG": "Un'ospite incolla i ritagli di rivista sul cartoncino"
+    "XC4A9068.JPG": "Un'ospite incolla i ritagli di rivista sul cartoncino",
+    "WhatsApp Image 2026-12-03 at 14.24.10.jpeg": "Intervista per il TGR davanti al totem «Un Natale alla portata di tutti»",
+    "WhatsApp Image 2026-12-03 at 14.38.47.jpeg": "Il totem «Un Natale alla portata di tutti» accanto agli alberi bianchi decorati, nella sala del MUBA",
+    "WhatsApp Image 2026-12-03 at 15.17.46.jpeg": "Una bambina appende una decorazione a un albero bianco",
+    "XC4A9126.JPG": "Un'ospite ritaglia una stella di carta rosa al tavolo con i bambini",
+    "XC4A9129.JPG": "Ospiti e bambini al lungo tavolo ritagliano carta e pagine di rivista",
+    "XC4A9130.JPG": "Un ospite sorride mentre un'ospite piega una stella gialla accanto ai bambini",
+    "XC4A9132.JPG": "Un'ospite con lo scialle lavora al tavolo, con una bambina appoggiata alla spalla",
+    "XC4A9135.JPG": "Bambini ritagliano stelle di carta davanti a un'ospite e a un'operatrice",
+    "XC4A9146.JPG": "Un'ospite con il foulard colorato chiacchiera con un bambino al tavolo",
+    "XC4A9157.JPG": "Un'ospite con gli occhiali rossi sorride accanto a un altro ospite",
+    "XC4A9181.JPG": "Un'ospite appende una stella dorata a un albero bianco",
+    "XC4A9192.JPG": "Una bambina e un'ospite sorridenti, guancia a guancia",
+    "XC4A9199.JPG": "Una bambina abbraccia un'ospite",
+    "XC4A9212.JPG": "Una bambina si stringe a un'ospite con la sciarpa",
+    "XC4A9225.JPG": "Una bambina in posa accanto a un'ospite",
+    "XC4A9231.JPG": "Un'ospite con il deambulatore guarda due bambine appendere le decorazioni",
+    "XC4A9234.JPG": "Un'ospite con il deambulatore appende una decorazione all'albero",
+    "XC4A9241.JPG": "Gli alberi bianchi decorati con stelle e palline di carta, nella sala del MUBA"
   },
   "escluse": [
     "XC4A8875.JPG",
@@ -204,5 +241,6 @@
       3800
     ]
   },
-  "_nota_ritagli": "XC4A9045.JPG ha in basso una banda quasi nera (circa il 18% dell'altezza) già nell'originale: si taglia a 6960 × 3800 (29/11)."
+  "_nota_ritagli": "XC4A9045.JPG ha in basso una banda quasi nera (circa il 18% dell'altezza) già nell'originale: si taglia a 6960 × 3800 (29/11).",
+  "_nota_sant_ambrogio": "Sant'Ambrogio (3/12): 15 foto della fotocamera e 3 da WhatsApp senza data di scatto, quindi in ordine di nome (che coincide con l'orario). Intervista TGR, totem e alberi fuori dal sorteggio del mosaico: non mostrano ospiti della residenza (4/12)."
 }
