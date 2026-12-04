@@ -1,0 +1,866 @@
+{
+ "nome": "Linea C: TV anagrafiche str.* dalla Stores API RetailTune del 20261204 (62 schede kosgroup.com)",
+ "risorse": [
+  {
+   "uri": "it/centri/casa-cima",
+   "tv": {
+    "str.nome": "Casa Cima",
+    "str.via": "Via Simone Stratico 10",
+    "str.cap": "20148",
+    "str.citta": "Milano",
+    "str.provincia": "MI",
+    "str.telefono": "+390248712273",
+    "str.email": "casacima@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/casa-mioglia",
+   "tv": {
+    "str.nome": "Casa Mioglia",
+    "str.via": "Via Battaglia 55",
+    "str.cap": "17040",
+    "str.citta": "Mioglia",
+    "str.provincia": "SV",
+    "str.telefono": "+39019732252",
+    "str.email": "casamioglia@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/casa-pero",
+   "tv": {
+    "str.nome": "Casa Pero",
+    "str.via": "Via Pero 148",
+    "str.cap": "17019",
+    "str.citta": "Pero",
+    "str.provincia": "SV",
+    "str.telefono": "+39019918675",
+    "str.email": "casapero@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/casa-sampeyre",
+   "tv": {
+    "str.nome": "Casa Sampeyre",
+    "str.via": "Via Silvio Pellico 32",
+    "str.cap": "12020",
+    "str.citta": "Sampeyre",
+    "str.provincia": "CN",
+    "str.telefono": "+390175977143",
+    "str.email": "casasampeyre@kosgroup.com",
+    "str.orari": "Mo-Su 10:00-16:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/casa-sanremo",
+   "tv": {
+    "str.nome": "Casa Sanremo",
+    "str.via": "Strada Sant'Antonio 25",
+    "str.cap": "18038",
+    "str.citta": "Sanremo",
+    "str.provincia": "IM",
+    "str.telefono": "+390184559508",
+    "str.email": "casasanremo@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/casa-varazze",
+   "tv": {
+    "str.nome": "Casa Varazze",
+    "str.via": "Via Piave 72",
+    "str.cap": "17019",
+    "str.citta": "Varazze",
+    "str.provincia": "SV",
+    "str.telefono": "+39019727104",
+    "str.email": "casavarazze@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/casa-villa-maura",
+   "tv": {
+    "str.nome": "Casa Villa Maura",
+    "str.via": "Via Bolzano 5",
+    "str.cap": "27100",
+    "str.citta": "Pavia",
+    "str.provincia": "PV",
+    "str.telefono": "+390382560119",
+    "str.email": "casavillamaura@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-ascoli-piceno",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Ascoli Piceno",
+    "str.via": "Via Dei Narcisi 5",
+    "str.cap": "63100",
+    "str.citta": "Ascoli Piceno",
+    "str.provincia": "AP",
+    "str.telefono": "+390736689601",
+    "str.email": "ascoli.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 08:30-12:30,14:30-18:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-camerino",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Camerino",
+    "str.via": "Via Andrea D'Accorso 2",
+    "str.cap": "62032",
+    "str.citta": "Camerino",
+    "str.provincia": "MC",
+    "str.telefono": "+390737637394",
+    "str.email": "camerino.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-12:30,14:00-17:30\nSa 09:00-12:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-civitanova-marche",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Civitanova Marche",
+    "str.via": "Viale dei Pini, 31",
+    "str.cap": "62012",
+    "str.citta": "Civitanova Marche",
+    "str.provincia": "MC",
+    "str.telefono": "+390733812772",
+    "str.email": "civitanova.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-12:30,15:00-18:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-fabriano",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Fabriano",
+    "str.via": "Via Don Giovanni Minzoni 98",
+    "str.cap": "60044",
+    "str.citta": "Fabriano",
+    "str.provincia": "AN",
+    "str.telefono": "+390732627871",
+    "str.email": "fabriano.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 08:30-12:30,14:30-17:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-filottrano",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Filottrano",
+    "str.via": "Via Don Giovanni Minzoni 16",
+    "str.cap": "60024",
+    "str.citta": "Filottrano",
+    "str.provincia": "AN",
+    "str.telefono": "+390717221677",
+    "str.email": "filottrano.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 08:00-13:00,15:00-18:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-jesi",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Jesi",
+    "str.via": "Viale Don Giovanni Minzoni 29",
+    "str.cap": "60035",
+    "str.citta": "Jesi",
+    "str.provincia": "AN",
+    "str.telefono": "+390731200217",
+    "str.email": "jesi.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 08:15-13:15,14:00-19:30\nSa 08:00-13:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-macerata",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Macerata",
+    "str.via": "Via Jacopo Robusti, 37",
+    "str.cap": "62100",
+    "str.citta": "Macerata",
+    "str.provincia": "MC",
+    "str.telefono": "+39073330885",
+    "str.email": "macerata.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-12:30,15:00-18:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-matelica",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Matelica",
+    "str.via": "Via Ottone IV di Brunswik 12",
+    "str.cap": "62024",
+    "str.citta": "Matelica",
+    "str.provincia": "MC",
+    "str.telefono": "+390737787387",
+    "str.email": "matelica.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-12:30,14:00-17:30\nSa 09:00-12:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-pesaro",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Pesaro",
+    "str.via": "Via Palmiro Togliatti 11",
+    "str.cap": "61122",
+    "str.citta": "Pesaro",
+    "str.provincia": "PU",
+    "str.telefono": "+390721400869",
+    "str.email": "pesaro.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 08:30-13:00,13:30-19:30\nSa 09:30-13:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-porto-potenza-picena",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Porto Potenza Picena",
+    "str.via": "Viale Regina Margherita 133",
+    "str.cap": "62018",
+    "str.citta": "Porto Potenza Picena",
+    "str.provincia": "MC",
+    "str.telefono": "+390733881249",
+    "str.email": "ppotenza.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-12:30,15:00-18:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-san-benedetto-del-tronto",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano San Benedetto del Tronto",
+    "str.via": "Via Nazario Sauro 162",
+    "str.cap": "63074",
+    "str.citta": "San Benedetto del Tronto",
+    "str.provincia": "AP",
+    "str.telefono": "+390735432462",
+    "str.email": "sbt.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 08:00-12:30,14:00-18:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-san-severino",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano San Severino",
+    "str.via": "Via Ferrante Ferranti 41",
+    "str.cap": "62027",
+    "str.citta": "Taccoli",
+    "str.provincia": "MC",
+    "str.telefono": "+390733639339",
+    "str.email": "sanseverino.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-13:00,15:00-19:00\nSa 09:00-12:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-ambulatoriale-santo-stefano-tolentino",
+   "tv": {
+    "str.nome": "Centro Ambulatoriale Santo Stefano Tolentino",
+    "str.via": "Viale XXX Giugno 84",
+    "str.cap": "62029",
+    "str.citta": "Tolentino",
+    "str.provincia": "MC",
+    "str.telefono": "+390733969533",
+    "str.email": "tolentino.ca@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-12:30,15:00-18:00\nSa 09:00-12:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-cardinal-ferrari",
+   "tv": {
+    "str.nome": "Centro Cardinal Ferrari",
+    "str.via": "Via IV Novembre 21",
+    "str.cap": "43012",
+    "str.citta": "Fontanellato",
+    "str.provincia": "PR",
+    "str.telefono": "+390521820211",
+    "str.email": "cardinalferrari@kosgroup.com",
+    "str.orari": "Mo-Sa 07:30-20:30\nSu 09:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-medico-riabilitativo",
+   "tv": {
+    "str.nome": "Centro Medico Riabilitativo",
+    "str.via": "Via dei Lavoratori, 133",
+    "str.cap": "20092",
+    "str.citta": "Cinisello Balsamo",
+    "str.provincia": "MI",
+    "str.telefono": "+39029737941",
+    "str.orari": "Mo-Fr 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-residenziale-santo-stefano-foligno",
+   "tv": {
+    "str.nome": "Centro Residenziale Santo Stefano Foligno",
+    "str.via": "Via Dell'Ospedale 6",
+    "str.cap": "06034",
+    "str.citta": "Foligno",
+    "str.provincia": "PG",
+    "str.telefono": "+390742453200",
+    "str.email": "foligno@kosgroup.com",
+    "str.orari": "Mo-Th 09:00-16:30\nFr 09:00-13:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-santo-stefano-cagli",
+   "tv": {
+    "str.nome": "Centro Santo Stefano Cagli",
+    "str.via": "Via Atanagi 66",
+    "str.cap": "61043",
+    "str.citta": "Cagli",
+    "str.provincia": "PU",
+    "str.telefono": "+390721786712",
+    "str.email": "cagli@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-15:30\nSa 09:00-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-santo-stefano-macerata-feltria",
+   "tv": {
+    "str.nome": "Centro Santo Stefano Macerata Feltria",
+    "str.via": "Via Francesco Penserini 9",
+    "str.cap": "61023",
+    "str.citta": "Macerata Feltria",
+    "str.provincia": "PU",
+    "str.telefono": "+39072273220",
+    "str.email": "maceratafeltria@kosgroup.com",
+    "str.orari": "Mo-Fr 08:30-18:30\nSa 08:30-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/centro-venerabile-marcucci",
+   "tv": {
+    "str.nome": "Centro Venerabile Marcucci",
+    "str.via": "Via dei Narcisi 5",
+    "str.cap": "63100",
+    "str.citta": "Ascoli Piceno",
+    "str.provincia": "AP",
+    "str.telefono": "+3907366891",
+    "str.orari": "Mo-Fr 08:30-18:30\nSa 08:30-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/clinica-dentale-porto-potenza-picena",
+   "tv": {
+    "str.nome": "Clinica Dentale Porto Potenza Picena",
+    "str.via": "Via Aprutina, 194",
+    "str.cap": "62018",
+    "str.citta": "Porto Potenza Picena",
+    "str.provincia": "MC",
+    "str.telefono": "+3907331930310",
+    "str.orari": "Mo-Fr 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/clinica-dentale-villa-dei-pini",
+   "tv": {
+    "str.nome": "Clinica Dentale Villa dei Pini",
+    "str.via": "Viale dei Pini, 31",
+    "str.cap": "62012",
+    "str.citta": "Civitanova Marche",
+    "str.provincia": "MC",
+    "str.telefono": "+393456026346",
+    "str.orari": "Mo-Fr 08:30-19:00\nSa 08:30-13:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/clinica-dentale-villalba",
+   "tv": {
+    "str.nome": "Clinica Dentale Villalba",
+    "str.via": "Via Jacopo Robusti, 37",
+    "str.cap": "62100",
+    "str.citta": "Macerata",
+    "str.provincia": "MC",
+    "str.telefono": "+3907331930310",
+    "str.orari": "Mo 09:00-19:00\nTu 08:30-19:00\nWe 09:00-19:00\nTh 08:09-19:00\nFr 09:00-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/corte-carcare",
+   "tv": {
+    "str.nome": "Corte Carcare",
+    "str.via": "Via Roma 5",
+    "str.cap": "17043",
+    "str.citta": "Carcare",
+    "str.provincia": "SV",
+    "str.telefono": "+39019511394",
+    "str.email": "cortecarcare@kosgroup.com",
+    "str.orari": "Mo-Su 09:00-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/corte-orero",
+   "tv": {
+    "str.nome": "Corte Orero",
+    "str.via": "Via Per Isolona 3",
+    "str.cap": "16040",
+    "str.citta": "Orero",
+    "str.provincia": "GE",
+    "str.telefono": "+390185354959",
+    "str.email": "corteorero@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/fidia",
+   "tv": {
+    "str.nome": "Fidia",
+    "str.via": "Viale Dei Pini 31",
+    "str.cap": "62012",
+    "str.citta": "Civitanova Marche",
+    "str.provincia": "MC",
+    "str.telefono": "+390733812466",
+    "str.email": "fidia@kosgroup.com",
+    "str.orari": "Mo-Fr 08:30-19:00\nSa 08:30-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/istituto-santo-stefano",
+   "tv": {
+    "str.nome": "Istituto Santo Stefano",
+    "str.via": "Via Aprutina 194",
+    "str.cap": "62018",
+    "str.citta": "Porto Potenza Picena",
+    "str.provincia": "MC",
+    "str.telefono": "+3907336891",
+    "str.email": "urp.santostefano@kosgroup.com",
+    "str.orari": "Mo-Fr 08:00-17:00\nSa 08:00-15:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/punto-prelievi-gamma",
+   "tv": {
+    "str.nome": "Laboratorio Analisi Gamma",
+    "str.via": "Via Gabrielli Gabrielangelo, 46",
+    "str.cap": "61032",
+    "str.citta": "Fano",
+    "str.provincia": "PU",
+    "str.telefono": "+390721805501",
+    "str.email": "gamma@kosgroup.com",
+    "str.orari": "Mo 07:30-12:30,15:00-16:30\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:30\nTh 07:30-12:30\nFr 07:30-12:30,15:00-16:30\nSa 07:30-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/myolab",
+   "tv": {
+    "str.nome": "Myolab",
+    "str.via": "Viale Don Giovanni Minzoni 29/A",
+    "str.cap": "60035",
+    "str.citta": "Jesi",
+    "str.provincia": "AN",
+    "str.telefono": "+390731202037",
+    "str.email": "myolab@kosgroup.com",
+    "str.orari": "Mo-Fr 08:00-20:30\nSa 07:30-13:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/ospedale-san-pancrazio",
+   "tv": {
+    "str.nome": "Ospedale San Pancrazio",
+    "str.via": "Via Damiano Chiesa 2",
+    "str.cap": "38062",
+    "str.citta": "Arco di Trento",
+    "str.provincia": "TN",
+    "str.telefono": "+390464586200",
+    "str.email": "sanpancrazio@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/poliambulatorio-parco-di-veio",
+   "tv": {
+    "str.nome": "Poliambulatorio Parco di Veio",
+    "str.via": "Via Barbarano Romano, 41",
+    "str.cap": "00189",
+    "str.citta": "Roma",
+    "str.provincia": "RM",
+    "str.telefono": "+390697610608",
+    "str.email": "poliambulatorio.parcodiveio@kosgroup.com",
+    "str.orari": "Mo-Sa 09:00-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/poliambulatorio-san-martino",
+   "tv": {
+    "str.nome": "Poliambulatorio San Martino",
+    "str.via": "Via Don Luigi Uboldi, 40/42",
+    "str.cap": "20021",
+    "str.citta": "Bollate",
+    "str.provincia": "MI",
+    "str.telefono": "+390238306561",
+    "str.orari": "Mo-Fr 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/poliambulatorio-santo-stefano",
+   "tv": {
+    "str.nome": "Poliambulatorio Santo Stefano",
+    "str.via": "Via Aprutina 217",
+    "str.cap": "62018",
+    "str.citta": "Porto Potenza Picena",
+    "str.provincia": "MC",
+    "str.telefono": "+3907331930310",
+    "str.email": "poliambulatorio.santostefano@kosgroup.com",
+    "str.orari": "Mo-Fr 07:45-19:00\nSa 08:00-13:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/poliambulatorio-valdaso",
+   "tv": {
+    "str.nome": "Poliambulatorio Valdaso",
+    "str.via": "Contrada Valdaso, 53a",
+    "str.cap": "63828",
+    "str.citta": "Campofilone",
+    "str.provincia": "FM",
+    "str.telefono": "+390734448400",
+    "str.orari": "Mo-Fr 10:00-18:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/poliambulatorio-villa-pineta",
+   "tv": {
+    "str.nome": "Poliambulatorio Villa Pineta",
+    "str.via": "Strada Scaglia Est, 27",
+    "str.cap": "41126",
+    "str.citta": "Modena",
+    "str.provincia": "MO",
+    "str.telefono": "+39059357460",
+    "str.email": "poliambulatorio.modena@kosgroup.com",
+    "str.orari": "Tu 08:00-13:00,13:30-15:30\nTh-Fr 08:00-13:00,13:30-15:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/poliambulatorio-villalba",
+   "tv": {
+    "str.nome": "Poliambulatorio Villalba",
+    "str.via": "Via Jacopo Robusti, 37",
+    "str.cap": "62100",
+    "str.citta": "Macerata",
+    "str.provincia": "MC",
+    "str.telefono": "+3907331930310",
+    "str.email": "poliambulatorio.villalba@kosgroup.com",
+    "str.lat": "43.2923937",
+    "str.lng": "13.4331851",
+    "str.orari": "Mo-Fr 07:30-18:30\nSa 07:30-11:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/punto-prelievi-biemme",
+   "tv": {
+    "str.nome": "Punto Prelievi Biemme",
+    "str.via": "Via Giacomo Matteotti 9",
+    "str.cap": "62022",
+    "str.citta": "Castelraimondo",
+    "str.provincia": "MC",
+    "str.telefono": "+390737641578",
+    "str.email": "biemme@kosgroup.com",
+    "str.orari": "Mo 07:30-12:30,15:00-16:00\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:00\nTh-Sa 07:30-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/punto-prelievi-delta",
+   "tv": {
+    "str.nome": "Punto Prelievi Delta",
+    "str.via": "Via degli Orti, 24",
+    "str.cap": "62017",
+    "str.citta": "Porto Recanati",
+    "str.provincia": "MC",
+    "str.telefono": "+390719798989",
+    "str.email": "delta@kosgroup.com",
+    "str.orari": "Mo 07:30-12:30,15:00-16:00\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:00\nTh-Sa 07:30-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/punto-prelievi-salus-villalba",
+   "tv": {
+    "str.nome": "Punto Prelievi Salus Villalba",
+    "str.via": "Viale Piave 36",
+    "str.cap": "62100",
+    "str.citta": "Macerata",
+    "str.provincia": "MC",
+    "str.telefono": "+390733184841",
+    "str.email": "salus@kosgroup.com",
+    "str.orari": "Mo 07:30-12:30,15:00-16:00\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:00\nTh-Sa 07:30-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/punto-prelievi-selemar",
+   "tv": {
+    "str.nome": "Punto Prelievi Selemar",
+    "str.via": "2, Via Bocca Trabaria Sud",
+    "str.cap": "61029",
+    "str.citta": "Urbino",
+    "str.provincia": "PU",
+    "str.telefono": "+390722911401",
+    "str.email": "selemar@kosgroup.com",
+    "str.orari": "Mo 07:30-12:30,15:00-16:30\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:30\nTh 07:30-12:30\nFr 07:30-12:30,15:00-16:30\nSa 07:30-12:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/santo-stefano-casorate",
+   "tv": {
+    "str.nome": "Santo Stefano Casorate",
+    "str.via": "Via Volontari del Sangue, 1",
+    "str.cap": "27022",
+    "str.citta": "Casorate Primo",
+    "str.provincia": "PV",
+    "str.telefono": "+3902900401",
+    "str.lat": "45.3088445",
+    "str.lng": "9.0147678",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/santo-stefano-mede",
+   "tv": {
+    "str.nome": "Santo Stefano Mede",
+    "str.via": "Viale dei Mille, 23",
+    "str.cap": "27035",
+    "str.citta": "Mede",
+    "str.provincia": "PV",
+    "str.telefono": "+3903848081",
+    "str.lat": "45.0914796",
+    "str.lng": "8.7307367",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-adria",
+   "tv": {
+    "str.nome": "Villa Adria",
+    "str.via": "Via Flaminia, 324",
+    "str.cap": "60126",
+    "str.citta": "Torrette di Ancona",
+    "str.provincia": "AN",
+    "str.telefono": "+39071218951",
+    "str.email": "villaadria@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-armonia",
+   "tv": {
+    "str.nome": "Villa Armonia",
+    "str.via": "Via dei Bevilacqua, 43",
+    "str.cap": "00165",
+    "str.citta": "Roma",
+    "str.provincia": "RM",
+    "str.telefono": "+390666419000",
+    "str.email": "villaarmonia@kosgroup.com",
+    "str.orari": "Mo-Fr 09:00-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-azzurra",
+   "tv": {
+    "str.nome": "Villa Azzurra",
+    "str.via": "Via Cavina 9",
+    "str.cap": "48025",
+    "str.citta": "Riolo Terme",
+    "str.provincia": "RA",
+    "str.telefono": "+390546978911",
+    "str.email": "villaazzurra@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-18:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-fastiggi",
+   "tv": {
+    "str.nome": "Villa Fastiggi",
+    "str.via": "Piazza Tarquinio Provini, 2",
+    "str.cap": "61122",
+    "str.citta": "Pesaro",
+    "str.provincia": "PU",
+    "str.telefono": "+390721437501",
+    "str.orari": "Mo-Su 07:30-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-jolanda",
+   "tv": {
+    "str.nome": "Villa Jolanda",
+    "str.via": "Via Scisciano Nord 11",
+    "str.cap": "60030",
+    "str.citta": "Maiolati Spontini",
+    "str.provincia": "AN",
+    "str.telefono": "+390731780684",
+    "str.email": "villajolanda@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-margherita-benevento",
+   "tv": {
+    "str.nome": "Villa Margherita Benevento",
+    "str.via": "Contrada Piano Cappelle 55",
+    "str.cap": "82100",
+    "str.citta": "Benevento",
+    "str.provincia": "BN",
+    "str.telefono": "+390824354111",
+    "str.email": "villamargherita.bn@kosgroup.com",
+    "str.orari": "Mo-Su 08:30-17:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-pineta",
+   "tv": {
+    "str.nome": "Villa Pineta",
+    "str.via": "Via Gaiato, 127",
+    "str.cap": "41026",
+    "str.citta": "Pavullo nel Frignano",
+    "str.provincia": "MO",
+    "str.telefono": "+39053618031",
+    "str.email": "villapineta@kosgroup.com",
+    "str.orari": "Mo-Su 07:00-21:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-rosa",
+   "tv": {
+    "str.nome": "Villa Rosa",
+    "str.via": "Via Fratelli Rosselli 83",
+    "str.cap": "41125",
+    "str.citta": "Modena",
+    "str.provincia": "MO",
+    "str.telefono": "+39059303034",
+    "str.email": "villarosa@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-rosa-diagnostica",
+   "tv": {
+    "str.nome": "Villa Rosa Diagnostica",
+    "str.via": "Via f.lli Rosselli, 83",
+    "str.cap": "41125",
+    "str.citta": "Modena",
+    "str.provincia": "MO",
+    "str.telefono": "+39059306335",
+    "str.orari": "Mo-Fr 07:30-19:30\nSa 07:30-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-san-giuseppe",
+   "tv": {
+    "str.nome": "Villa San Giuseppe",
+    "str.via": "Via Villa San Giuseppe 1",
+    "str.cap": "22040",
+    "str.citta": "Anzano del Parco",
+    "str.provincia": "CO",
+    "str.telefono": "+390316340555",
+    "str.email": "villasangiuseppe@kosgroup.com",
+    "str.orari": "Mo-Fr 08:30-18:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-sant-alessandro",
+   "tv": {
+    "str.nome": "Villa Sant'Alessandro",
+    "str.via": "Via Nomentana 1362",
+    "str.cap": "00137",
+    "str.citta": "Roma",
+    "str.provincia": "RM",
+    "str.telefono": "+390641400356",
+    "str.email": "villasantalessandro@kosgroup.com",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-dei-pini-firenze",
+   "tv": {
+    "str.nome": "Villa dei Pini",
+    "str.via": "Via Ugo Foscolo 78",
+    "str.cap": "50124",
+    "str.citta": "Firenze",
+    "str.provincia": "FI",
+    "str.telefono": "+39055221691",
+    "str.email": "villadeipini.fi@kosgroup.com",
+    "str.orari": "Mo-Su 00:00-23:59",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/villa-dei-pini-civitanova",
+   "tv": {
+    "str.nome": "Villa dei Pini Civitanova Marche",
+    "str.via": "Viale Dei Pini 31",
+    "str.cap": "62012",
+    "str.citta": "Civitanova Marche",
+    "str.provincia": "MC",
+    "str.telefono": "+3907337861",
+    "str.email": "villapini@kosgroup.com",
+    "str.orari": "Mo-Fr 08:00-19:00\nSa 08:00-13:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "it/centri/ville-di-nozzano",
+   "tv": {
+    "str.nome": "Ville di Nozzano",
+    "str.via": "Via Della Bordogna 144/154",
+    "str.cap": "55100",
+    "str.citta": "Nozzano San Pietro",
+    "str.provincia": "LU",
+    "str.telefono": "+39058354911",
+    "str.email": "villedinozzano@kosgroup.com",
+    "str.orari": "Mo-Su 09:00-18:30",
+    "str.orari_speciali": ""
+   }
+  }
+ ]
+}

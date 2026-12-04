@@ -1,0 +1,801 @@
+{
+ "nome": "Linea C: TV anagrafiche str.* dalla Stores API RetailTune del 20261204 (57 schede anniazzurri.it)",
+ "risorse": [
+  {
+   "uri": "residenza-anni-azzurri-abitare-il-tempo",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Abitare il Tempo",
+    "str.via": "Via San Francesco D'Assisi 56",
+    "str.cap": "60025",
+    "str.citta": "Loreto",
+    "str.provincia": "AN",
+    "str.telefono": "+3907175066",
+    "str.email": "residenzaabitareiltempo@anniazzurri.it",
+    "str.orari": "Mo-Su 07:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-b-franchiolo",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri B. Franchiolo",
+    "str.via": "Deviazione Aurelia Bis San Martino 6",
+    "str.cap": "18038",
+    "str.citta": "Sanremo",
+    "str.provincia": "IM",
+    "str.telefono": "+390184661666",
+    "str.email": "residenzabfranchiolo@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-beato-angelico",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Beato Angelico",
+    "str.via": "Via Faentina 63/A",
+    "str.cap": "50032",
+    "str.citta": "Borgo San Lorenzo",
+    "str.provincia": "FI",
+    "str.telefono": "+390558408721",
+    "str.email": "residenzabeatoangelico@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-borgomanero",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Borgomanero",
+    "str.via": "Via Cureggio, 10",
+    "str.cap": "28021",
+    "str.citta": "Borgomanero",
+    "str.provincia": "NO",
+    "str.telefono": "+39032219821",
+    "str.email": "residenzaborgomanero@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-campi-bisenzio",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Campi Bisenzio",
+    "str.via": "1 AC, Via delle Miccine",
+    "str.cap": "50013",
+    "str.citta": "Campi Bisenzio",
+    "str.provincia": "FI",
+    "str.telefono": "+39055199751",
+    "str.email": "residenzacampibisenzio@anniazzurri.it",
+    "str.orari": "Mo-Fr 09:00-17:30\nSa 08:30-13:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-carmagnola",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Carmagnola",
+    "str.via": "Via Bornaresio 22",
+    "str.cap": "10022",
+    "str.citta": "Carmagnola",
+    "str.provincia": "TO",
+    "str.telefono": "+390119722540",
+    "str.email": "residenzacarmagnola@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-casa-argento",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Casa Argento",
+    "str.via": "Via Aurelio Saffi 12",
+    "str.cap": "61034",
+    "str.citta": "Fossombrone",
+    "str.provincia": "PU",
+    "str.telefono": "+390721716161",
+    "str.email": "residenzacasaargento@anniazzurri.it",
+    "str.orari": "Mo-Su 08:30-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-casa-serena",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Casa Serena",
+    "str.via": "Via Disma Montanaro, 90",
+    "str.cap": "16042",
+    "str.citta": "Carasco",
+    "str.provincia": "GE",
+    "str.telefono": "+3901851871770",
+    "str.email": "residenzacasaserena@anniazzurri.it",
+    "str.orari": "Mo-Su 10:00-16:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-castagnola",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Castagnola",
+    "str.via": "Via Colonnello Enrico Franceschi 87",
+    "str.cap": "16043",
+    "str.citta": "Chiavari",
+    "str.provincia": "GE",
+    "str.telefono": "+390185370914",
+    "str.email": "residenzacastagnola@anniazzurri.it",
+    "str.orari": "Mo-Fr 08:30-18:30\nSa-Su 11:00-18:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-casteldonino",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Casteldonino",
+    "str.via": "Via Piano di Castello 1",
+    "str.cap": "16040",
+    "str.citta": "Favale Di Malvaro",
+    "str.provincia": "GE",
+    "str.telefono": "+390185975033",
+    "str.email": "residenzacasteldonino@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-cit-turin",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Cit Turin",
+    "str.via": "Via Lorenzo Delleani 19",
+    "str.cap": "10141",
+    "str.citta": "Torino",
+    "str.provincia": "TO",
+    "str.telefono": "+39011196851",
+    "str.email": "residenzacitturin@anniazzurri.it",
+    "str.orari": "Mo-Su 08:30-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-conero",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Conero",
+    "str.via": "Strada Statale 16 Flaminia km 293, 326/A",
+    "str.cap": "60020",
+    "str.citta": "Ancona",
+    "str.provincia": "AN",
+    "str.telefono": "+390712180111",
+    "str.email": "residenzaconero@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-dorica",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Dorica",
+    "str.via": "Via Primo Maggio 152, Loc. Baraccola Sud",
+    "str.cap": "60131",
+    "str.citta": "Ancona",
+    "str.provincia": "AN",
+    "str.telefono": "+390712902601",
+    "str.email": "residenzadorica@anniazzurri.it",
+    "str.orari": "Mo-Fr 08:30-19:30\nSa-Su 09:00-19:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-ducale-1",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Ducale 1",
+    "str.via": "Via Del Pozzo 6",
+    "str.cap": "41124",
+    "str.citta": "Modena",
+    "str.provincia": "MO",
+    "str.telefono": "+39059361384",
+    "str.email": "residenzaducale1@anniazzurri.it",
+    "str.orari": "Mo-Su 08:30-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-ducale-2-3",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Ducale 2 - 3",
+    "str.via": "Via Dell'Ariete 145",
+    "str.cap": "41126",
+    "str.citta": "Modena",
+    "str.provincia": "MO",
+    "str.telefono": "+39059341323",
+    "str.email": "residenzaducale2@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-idice",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Idice",
+    "str.via": "Via Bruno Bottau, 9",
+    "str.cap": "40055",
+    "str.citta": "Castenaso",
+    "str.provincia": "BO",
+    "str.telefono": "+39051199201",
+    "str.email": "residenzaidice@anniazzurri.it",
+    "str.orari": "Mo-Su 09:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-il-giardino",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Il Giardino",
+    "str.via": "Via Giovan Battista Borri 5",
+    "str.cap": "42011",
+    "str.citta": "Bagnolo In Piano",
+    "str.provincia": "RE",
+    "str.telefono": "+390522953888",
+    "str.email": "residenzailgiardino@anniazzurri.it",
+    "str.orari": "Mo-Su 09:00-20:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-il-poggione",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Il Poggione",
+    "str.via": "Via Genova, 17",
+    "str.cap": "58100",
+    "str.citta": "Grosseto",
+    "str.provincia": "GR",
+    "str.telefono": "+39056418211",
+    "str.email": "residenzailpoggione@anniazzurri.it",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-la-corte",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri La Corte",
+    "str.via": "Via Guglielmo Marconi 163",
+    "str.cap": "12030",
+    "str.citta": "Marene",
+    "str.provincia": "CN",
+    "str.telefono": "+390172743175",
+    "str.email": "residenzalacorte@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-le-grange",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Le Grange",
+    "str.via": "Via Castello 6",
+    "str.cap": "18015",
+    "str.citta": "Riva Ligure",
+    "str.provincia": "IM",
+    "str.telefono": "+390184480069",
+    "str.email": "residenzalegrange@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-melograno",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Melograno",
+    "str.via": "Via Napoli 2",
+    "str.cap": "20051",
+    "str.citta": "Cassina De' Pecchi",
+    "str.provincia": "MI",
+    "str.telefono": "+390295341410",
+    "str.email": "residenzamelograno@anniazzurri.it",
+    "str.orari": "Mo-Fr 07:00-21:00\nSa-Su 07:00-22:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-mestre",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Mestre",
+    "str.via": "Via Morosini 11",
+    "str.cap": "30173",
+    "str.citta": "Favaro Veneto",
+    "str.provincia": "VE",
+    "str.telefono": "+390415017111",
+    "str.email": "residenzamestre@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-minerva",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Minerva",
+    "str.via": "Corso Cristoforo Colombo 5",
+    "str.cap": "16035",
+    "str.citta": "Rapallo",
+    "str.provincia": "GE",
+    "str.telefono": "+390185234472",
+    "str.email": "residenzaminerva@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-mirasole",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Mirasole",
+    "str.via": "Via Paolo Borsellino 6",
+    "str.cap": "20090",
+    "str.citta": "Noverasco - Opera",
+    "str.provincia": "MI",
+    "str.telefono": "+3902576911",
+    "str.email": "residenzamirasole@anniazzurri.it",
+    "str.orari": "Mo-Su 07:15-21:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-montanaro",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Montanaro",
+    "str.via": "Strada Crosa 32",
+    "str.cap": "10017",
+    "str.citta": "Montanaro",
+    "str.provincia": "TO",
+    "str.telefono": "+390119193656",
+    "str.email": "residenzamontanaro@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-navigli",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Navigli",
+    "str.via": "Via Carlo Darwin 17",
+    "str.cap": "20143",
+    "str.citta": "Milano",
+    "str.provincia": "MI",
+    "str.telefono": "+3902833051",
+    "str.email": "residenzanavigli@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-palladio",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Palladio",
+    "str.via": "Via Giovanni Pascoli 19",
+    "str.cap": "28040",
+    "str.citta": "Dormelletto",
+    "str.provincia": "NO",
+    "str.telefono": "+390322498820",
+    "str.email": "residenzapalladio@anniazzurri.it",
+    "str.orari": "Mo-Sa 09:00-18:00\nSu 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-parco-sempione",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Parco Sempione",
+    "str.via": "Piazza Dei Volontari 3",
+    "str.cap": "20145",
+    "str.citta": "Milano",
+    "str.provincia": "MI",
+    "str.telefono": "+390231826001",
+    "str.email": "residenzasempione@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-parco-di-veio",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Parco di Veio",
+    "str.via": "Via Barbarano Romano 43",
+    "str.cap": "00189",
+    "str.citta": "Roma",
+    "str.provincia": "RM",
+    "str.telefono": "+3906995071",
+    "str.email": "residenzaparcodiveio@anniazzurri.it",
+    "str.orari": "Mo-Fr 09:00-19:00\nSa-Su 10:00-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-pgr-cinisello",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Polo Geriatrico Riabilitativo Cinisello",
+    "str.via": "Via Dei Lavoratori 133",
+    "str.cap": "20092",
+    "str.citta": "Cinisello Balsamo",
+    "str.provincia": "MI",
+    "str.telefono": "+3902618371",
+    "str.email": "residenzapologeriatricoriabilitativocb@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-19:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-pgr-milano",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Polo Geriatrico Riabilitativo Milano",
+    "str.via": "Via San Faustino 27",
+    "str.cap": "20134",
+    "str.citta": "Milano",
+    "str.provincia": "MI",
+    "str.telefono": "+3902210861",
+    "str.email": "residenzapologeriatricoriabilitativomilano@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-quarto-d-altino",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Quarto d'Altino",
+    "str.via": "Via Giovanni Pascoli 3",
+    "str.cap": "30020",
+    "str.citta": "Quarto D'Altino",
+    "str.provincia": "VE",
+    "str.telefono": "+390422780692",
+    "str.email": "residenzaquarto@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-rezzato",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Rezzato",
+    "str.via": "Via Vaifro Sberna 4/6",
+    "str.cap": "25086",
+    "str.citta": "Rezzato",
+    "str.provincia": "BS",
+    "str.telefono": "+3903025971",
+    "str.email": "residenzarezzato@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-sacra-famiglia",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Sacra Famiglia",
+    "str.via": "Via Carlo Linneo 2",
+    "str.cap": "16159",
+    "str.citta": "Rivarolo",
+    "str.provincia": "GE",
+    "str.telefono": "+390109857111",
+    "str.email": "residenzasacrafamiglia@anniazzurri.it",
+    "str.orari": "Mo-Su 11:00-18:30",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-san-faustino",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri San Faustino",
+    "str.via": "Via San Faustino 21",
+    "str.cap": "20134",
+    "str.citta": "Milano",
+    "str.provincia": "MI",
+    "str.telefono": "+390221095200",
+    "str.email": "residenzasanfaustino@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-san-giuseppe",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri San Giuseppe",
+    "str.via": "Via Luigi Luciani 81",
+    "str.cap": "63074",
+    "str.citta": "San Benedetto Del Tronto",
+    "str.provincia": "AP",
+    "str.telefono": "+390735780549",
+    "str.email": "residenzasangiuseppe@anniazzurri.it",
+    "str.orari": "Mo-Fr 08:30-19:00\nSa-Su 09:00-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-san-lorenzo",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri San Lorenzo",
+    "str.via": "Via Rovasenda 42",
+    "str.cap": "13045",
+    "str.citta": "Gattinara",
+    "str.provincia": "VC",
+    "str.telefono": "+390163835048",
+    "str.email": "residenzasanlorenzo@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-san-luca",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri San Luca",
+    "str.via": "Via San Luca 4",
+    "str.cap": "20122",
+    "str.citta": "Milano",
+    "str.provincia": "MI",
+    "str.telefono": "+3902582871",
+    "str.email": "residenzasanluca@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-san-martino",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri San Martino",
+    "str.via": "Via Don Luigi Uboldi 40/42",
+    "str.cap": "20021",
+    "str.citta": "Bollate",
+    "str.provincia": "MI",
+    "str.telefono": "+390238305297",
+    "str.email": "residenzasanmartino@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-san-rocco",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri San Rocco",
+    "str.via": "Via Monviso 87",
+    "str.cap": "20054",
+    "str.citta": "Segrate",
+    "str.provincia": "MI",
+    "str.telefono": "+3902945641",
+    "str.email": "residenzasanrocco@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-san-sisto",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri San Sisto",
+    "str.via": "Via Colognola Ai Colli 8",
+    "str.cap": "24126",
+    "str.citta": "Bergamo",
+    "str.provincia": "BG",
+    "str.telefono": "+3903508641",
+    "str.email": "residenzasansisto@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-san-sisto-2",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri San Sisto 2",
+    "str.via": "Via Colognola ai Colli, 9",
+    "str.cap": "24126",
+    "str.citta": "Bergamo",
+    "str.provincia": "BG",
+    "str.telefono": "+3903501151",
+    "str.email": "residenzasansisto2@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-santambrogio",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Sant'Ambrogio",
+    "str.via": "Via Felice Lope De Vega 2",
+    "str.cap": "20143",
+    "str.citta": "Milano",
+    "str.provincia": "MI",
+    "str.telefono": "+39028134696",
+    "str.email": "residenzasantambrogio@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-sant-anna",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Sant'Anna",
+    "str.via": "Via Alcide De Gasperi 1",
+    "str.cap": "45010",
+    "str.citta": "Villadose",
+    "str.provincia": "RO",
+    "str.telefono": "+390425908121",
+    "str.email": "residenzasantanna@anniazzurri.it",
+    "str.orari": "Mo-Su 09:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-santa-maria-in-chienti",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Santa Maria in Chienti",
+    "str.via": "Contrada Cavallino 79",
+    "str.cap": "62010",
+    "str.citta": "Montecosaro Scalo",
+    "str.provincia": "MC",
+    "str.telefono": "+3907338681",
+    "str.email": "residenzasantamariainchienti@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-santena",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Santena",
+    "str.via": "Via Vecchia Chieri 10",
+    "str.cap": "10026",
+    "str.citta": "Santena",
+    "str.provincia": "TO",
+    "str.telefono": "+3901194969111",
+    "str.email": "residenzasantena@anniazzurri.it",
+    "str.orari": "Mo-Su 08:30-13:30,14:00-19:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-sestri-ponente",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Sestri Ponente",
+    "str.via": "Via Angelo Siffredi, 81",
+    "str.cap": "16153",
+    "str.citta": "Genova",
+    "str.provincia": "GE",
+    "str.telefono": "+390106420105",
+    "str.email": "residenzasestriponente@anniazzurri.it",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-tonengo",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Tonengo D'Asti",
+    "str.via": "Frazione Mariano 6",
+    "str.cap": "14027",
+    "str.citta": "Tonengo D'Asti",
+    "str.provincia": "AT",
+    "str.telefono": "+390141908181",
+    "str.email": "residenzatonengodasti@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-valdaso",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Valdaso",
+    "str.via": "Contrada Valdaso, 53/A",
+    "str.cap": "63828",
+    "str.citta": "Campofilone",
+    "str.provincia": "FM",
+    "str.telefono": "+3907344481",
+    "str.email": "residenzavaldaso@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-vico-mercati",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Vico Mercati",
+    "str.via": "Via Rossino, 1",
+    "str.cap": "20871",
+    "str.citta": "Vimercate",
+    "str.provincia": "MB",
+    "str.telefono": "+3903990171",
+    "str.email": "residenza.vicomercati@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-villa-clarice",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Villa Clarice",
+    "str.via": "Via Giuseppe Negrini 40",
+    "str.cap": "22072",
+    "str.citta": "Cermenate",
+    "str.provincia": "CO",
+    "str.telefono": "+390317769601",
+    "str.email": "residenzavillaclarice@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-villa-pineta",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Villa Pineta",
+    "str.via": "Via Gaiato, 127",
+    "str.cap": "41026",
+    "str.citta": "Pavullo nel Frignano",
+    "str.provincia": "MO",
+    "str.telefono": "+39053618031",
+    "str.email": "anziani.villapineta@kosgroup.com",
+    "str.orari": "Mo-Su 07:00-21:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-villa-reale",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Villa Reale",
+    "str.via": "Via Della Taccona 24",
+    "str.cap": "20900",
+    "str.citta": "Monza",
+    "str.provincia": "MB",
+    "str.telefono": "+390392722545",
+    "str.email": "residenzavillareale@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-villa-san-vincenzo",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Villa San Vincenzo",
+    "str.via": "Vicolo Campagna 5",
+    "str.cap": "12030",
+    "str.citta": "Scarnafigi",
+    "str.provincia": "CN",
+    "str.telefono": "+390175274852",
+    "str.email": "residenzavillasanvincenzo@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-villa-dei-ciliegi",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Villa dei Ciliegi",
+    "str.via": "Via Cassola 13/A",
+    "str.cap": "40053",
+    "str.citta": "Valsamoggia",
+    "str.provincia": "BO",
+    "str.telefono": "+390516701066",
+    "str.email": "residenzavilladeiciliegi@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-villaggio-san-francesco",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Villaggio San Francesco",
+    "str.via": "Via Del Marinaio 2",
+    "str.cap": "25089",
+    "str.citta": "Villanuova Sul Clisi",
+    "str.provincia": "BS",
+    "str.telefono": "+390365336111",
+    "str.email": "residenzasanfrancesco@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  },
+  {
+   "uri": "residenza-anni-azzurri-volpiano",
+   "tv": {
+    "str.nome": "Residenza Anni Azzurri Volpiano",
+    "str.via": "Via Giacomino Gabriele Michele Bertetti 22",
+    "str.cap": "10088",
+    "str.citta": "Volpiano",
+    "str.provincia": "TO",
+    "str.telefono": "+390119826100",
+    "str.email": "residenzavolpiano@anniazzurri.it",
+    "str.orari": "Mo-Su 08:00-20:00",
+    "str.orari_speciali": ""
+   }
+  }
+ ]
+}
