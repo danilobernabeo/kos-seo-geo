@@ -7,6 +7,7 @@
  *   php extra/kos-gallery/installa.php /www extra/kos-gallery/<gallery>.json             prova
  *   php extra/kos-gallery/installa.php /www extra/kos-gallery/<gallery>.json --scrivi
  *   php extra/kos-gallery/installa.php /www extra/kos-gallery/<gallery>.json --togli --scrivi
+ *   ... --varianti --scrivi     rigenera le varianti WebP anche delle foto già presenti
  *   php extra/kos-gallery/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
  *
  * Copia le foto da extra/kos-gallery/files/<cartella>/ in /www/<cartella>/ (le foto già presenti e uguali restano; una
@@ -94,7 +95,12 @@ if ($togli) {
     $c = rtrim($c0) . $NL . $blocco . $NL; echo "  + gallery in fondo al contenuto\n";
 }
 echo "  chiamata: $chiamata\n";
-if ($c === $c0 && !$aggiunte && !$sostituite) { echo "== Niente da scrivere.\n"; exit(0); }
+// varianti WebP e larghezze dello srcset (libreria comune del sito, come il plugin ImmaginiCaricamento al caricamento
+// dal pannello): senza, il filtro ImmaginiDifferite non avvolge le foto in <picture>. --varianti: anche per le foto già presenti.
+$lib = MODX_CORE_PATH . 'components/kosseogeo/Immagini.php';
+$perVarianti = $togli ? [] : (isset($opt['varianti']) ? array_map(fn($f) => "$cartella/" . basename($f), $foto) : array_merge($aggiunte, $sostituite));
+if ($perVarianti) echo is_file($lib) ? '  varianti WebP da generare: ' . count($perVarianti) . " foto\n" : "  ! libreria Immagini non installata: niente varianti WebP\n";
+if ($c === $c0 && !$aggiunte && !$sostituite && !(isset($opt['varianti']) && $perVarianti)) { echo "== Niente da scrivere.\n"; exit(0); }
 if (!$scrivi) { echo "== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
 
 $bk = rtrim((string) (getenv('HOME') ?: $DIR), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-gallery-' . basename($cartella);
@@ -104,5 +110,14 @@ foreach ($sostituite as $f) copy("$webroot/$f", "$bk/foto/" . basename($f));
 foreach (array_merge($aggiunte, $sostituite) as $f) { if (!copy("$DIR/files/$f", "$webroot/$f")) { echo "  ! copia fallita: $f\n"; exit(2); } @chmod("$webroot/$f", 0644); }
 file_put_contents("$bk/ripristino.json", json_encode(['id' => (int) $r->get('id'), 'content' => $c0, 'foto_aggiunte' => $aggiunte, 'foto_sostituite' => $sostituite], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 if ($c !== $c0) { $r->set('content', $c); $r->save(); }
+if ($perVarianti && is_file($lib)) {
+    require_once $lib;
+    $im = new \KosSeoGeo\Immagini(MODX_BASE_PATH, ['solo_webp' => (string) $modx->getOption('kosseogeo.img_solo_webp', null, '0') === '1']);
+    foreach ($perVarianti as $f) {
+        @touch("$webroot/$f", time() - 1);   // data nuova: il filtro WebP rilegge le varianti (le tiene in cache per file e data); le varianti restano più recenti
+        $v = $im->varianti("$webroot/$f", true);
+        echo "  varianti $f: " . implode(', ', array_map(fn($x) => $x['w'], $v)) . "\n";
+    }
+}
 $svuota($r);
 echo "== Scritto, cache della news svuotata.\n== Ripristino: php extra/kos-gallery/installa.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
