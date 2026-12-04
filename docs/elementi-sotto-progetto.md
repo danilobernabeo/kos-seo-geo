@@ -44,6 +44,7 @@ Aggiornare l'elenco a ogni intervento.
 | file in `/assets/doc/strutture/<alias>/` delle residenze (tabella «Documenti», snippet `docList` invariato) | file | lavoro extra `aa-allegati-residenze`, `allegati.php` (aggiunge e toglie file con backup) | per residenza, vedi README |
 | contenuto della risorsa `/contatti` di anniazzurri.it: solo l'avviso sulle festività fra i segni `avviso-festivita` | campo content | lavoro extra `aa-avviso-festivita` | dal 02/12/2026 al 07/01/2027 |
 | contenuto delle news di anniazzurri.it: solo i blocchi aggiunti in fondo fra i segni `<!-- inizio <nome> -->` e `<!-- fine <nome> -->` | campo content | lavoro extra `aa-news-aggiornamenti` | dal 02/12/2026 (didascalia della foto del Bollino RosaArgento) |
+| contenuto delle news di kosgroup.com: solo la chiamata `galleryStruttura` fra i segni `gallery-news`; foto in `/assets/img/news/<gallery>/` (snippet `galleryStruttura` invariato) | campo content, file | lavoro extra `kos-gallery` | dal 04/12/2026 (Best Italian Healthcare Awards 2026) |
 
 ## kosgroup.com
 
