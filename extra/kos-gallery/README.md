@@ -30,3 +30,4 @@ Se la news si modifica con l'editor visuale e la chiamata dello snippet sparisce
 
 | Data | Ambiente | Gallery | Ripristino |
 |---|---|---|---|
+| 04/12/2026 | produzione KOS | Best Italian Healthcare Awards 2026 (news 1215): 6 foto, gallery prima del link «Scopri tutti i vincitori…»; prima scrittura persa per un salvataggio dal pannello con il contenuto vecchio (flag «Nascondi dal menu»), rilanciata; varianti WebP con `--varianti` (480-1600); controllo con Chrome: 6 foto, 6 `<source>` WebP, «Vedi tutte» 6 | `php extra/kos-gallery/installa.php /www --ripristina /paas/c0095/backup-kos-seo-geo/20261204-161412-gallery-best-italian-healthcare-awards-2026/ripristino.json --scrivi` (contenuto senza gallery; le foto restano) |
