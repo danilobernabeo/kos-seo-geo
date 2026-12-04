@@ -53,7 +53,7 @@ della galleria e dei video.
   lì, più 9 del 18/11, cartella `RSA San Rocco 2`; una con una banda nera in basso già nell'originale, tagliata con `ritagli`), San Faustino e PGR Milano 21 (evento unico con gli ospiti delle due strutture insieme, non distinguibili: un
   gruppo solo, con il link a entrambe le pagine; 3 scatti quasi doppi esclusi in `escluse`), Mirasole 8 (Noverasco di Opera, 5/11:
   foto da telefono senza data di scatto, quindi in ordine di nome; 6 verticali, rotazione EXIF applicata), Sant'Ambrogio 18 (3/12 al MUBA: 15 della fotocamera e 3 da WhatsApp senza data, in ordine di nome, che coincide con l'orario; intervista TGR, totem e alberi decorati in `fuori_mosaico` perché senza ospiti; tutte orizzontali tranne il totem, quindi su smartphone non entrano nel mosaico). Ne arriveranno altre.
-  Liberatorie presenti. San Luca è a 1200 × 1600: se ci sono gli originali dal telefono, meglio quelli. Testi
+  Liberatorie presenti (per Sant'Ambrogio, con i bambini in primo piano, confermate da Danilo il 4/12). San Luca è a 1200 × 1600: se ci sono gli originali dal telefono, meglio quelli. Testi
   alternativi in `foto.json`; nel primo gruppo di foto al tavolo ci sono solo operatrici della residenza; nelle foto
   di San Faustino e PGR alcune persone indossano la maglietta del MUBA: i testi dicono «operatore/operatrice».
 
