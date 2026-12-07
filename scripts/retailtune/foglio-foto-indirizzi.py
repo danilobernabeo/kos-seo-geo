@@ -40,6 +40,8 @@ def foglio(ws, intest, righe, larg, evidenzia=None):
     for i, w in enumerate(larg, 1): ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = 'A2'; ws.auto_filter.ref = ws.dimensions
 
+NEUTRA = {False: 'https://kosgroup.com/assets/img/kos-condivisione-social.jpg',
+          True: 'https://anniazzurri.it/assets/img/anni-azzurri-condivisione-social.jpg'}   # 1200x630, logo al centro
 righe_foto, righe_ind = [], []
 for s in sorted(st, key=lambda s: s['name']):
     cod, nome, link = s['id'], s['name'].strip(), (s.get('link') or '').rstrip('/')
@@ -49,13 +51,15 @@ for s in sorted(st, key=lambda s: s['name']):
     url = dim = ''; nota = ''
     if r is None:
         nota = 'pagina generale, senza foto propria' if link else 'senza link'
+        if link:
+            url, dim, nota = NEUTRA['anniazzurri.it' in link], '1200x630', 'immagine neutra del sito: la struttura non ha una foto propria'
     elif 'anniazzurri.it' in link:
         url, dim = r['og'], r['og_dim']
     elif r.get('gallery'):
         url, dim = r['gallery'], r['gallery_dim']
     else:
-        nota = 'nessuna foto della struttura sul sito: immagine predefinita'
-    if url and 'x' in dim:
+        url, dim, nota = NEUTRA[False], '1200x630', 'immagine neutra del sito: la struttura non ha una foto propria'
+    if url and 'x' in dim and url not in NEUTRA.values():
         w, h = map(int, dim.split('x'))
         if w < 1000:
             nota = f'foto piccola ({w} px di larghezza): se possibile ve ne mandiamo una più grande'
@@ -70,12 +74,13 @@ for s in sorted(st, key=lambda s: s['name']):
         righe_ind.append([cod, nome, a1, est])
 
 ws = wb.active; ws.title = 'Leggimi'
-n_foto = sum(1 for r in righe_foto if r[3])
+n_foto = sum(1 for r in righe_foto if r[3] and r[3] not in NEUTRA.values())
+n_neutra = sum(1 for r in righe_foto if r[3] in NEUTRA.values())
 testo = [('Gruppo KOS · Store locator: correzioni dei dati, foto delle strutture e indirizzi per esteso', True),
          ('Dati RetailTune letti dalla Stores API il 4/12/2026; foto dalle schede pubblicate su kosgroup.com e anniazzurri.it il 7/12/2026.', False),
          ('', False),
          ('Fogli', True),
-         (f'Foto: per ogni struttura l\'indirizzo di una foto della sua scheda sul sito ({n_foto} strutture), da caricare come prima foto aggiuntiva. Anni Azzurri: immagine di intestazione della scheda; KOS: prima foto della galleria. Le foto sono orizzontali e adatte al riquadro del widget (larghezza 100%, altezza fino a 270 px, ritaglio al centro). Le righe evidenziate hanno una nota; senza foto resta l\'immagine predefinita, che chiediamo sia neutra (marchio o illustrazione) e non la foto di un edificio.', False),
+         (f'Foto: per ogni struttura l\'indirizzo di una foto della sua scheda sul sito ({n_foto} strutture), da caricare come prima foto aggiuntiva. Anni Azzurri: immagine di intestazione della scheda; KOS: prima foto della galleria. Le foto sono orizzontali e adatte al riquadro del widget (larghezza 100%, altezza fino a 270 px, ritaglio al centro). Le righe evidenziate hanno una nota. Per le {n_neutra} strutture senza una foto propria è indicata l\'immagine neutra del sito (1200×630, logo al centro): https://kosgroup.com/assets/img/kos-condivisione-social.jpg e https://anniazzurri.it/assets/img/anni-azzurri-condivisione-social.jpg. Le stesse due immagini vanno bene anche come immagine predefinita del widget al posto della foto di un edificio.', False),
          ('Correzioni dati: orari di Poliambulatorio San Martino e Centro Medico Riabilitativo (dal 2/12), nome, indirizzo, telefoni e orari delle unità nelle residenze (KOS123-KOS130; orari di KOS123 e KOS126 da confermare), campo fax con il numero verde.', False),
          (f'Indirizzi: le {len(righe_ind)} strutture con l\'indirizzo abbreviato («V.», «V.le», «P.za»...), con la forma per esteso usata sui siti.', False),
          ('', False),
