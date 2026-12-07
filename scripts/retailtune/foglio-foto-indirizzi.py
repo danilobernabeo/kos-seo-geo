@@ -1,4 +1,4 @@
-# Excel per RetailTune con le foto delle strutture e gli indirizzi per esteso; 7/12/2026.
+# Excel per RetailTune: correzioni dei dati, foto delle strutture e indirizzi per esteso; 7/12/2026.
 # Uso: python3 scripts/retailtune/foglio-foto-indirizzi.py <strutture-it.json> <foto-kos.tsv> <foto-aa.tsv> <uscita.xlsx> [sito.json ...]
 # (sito.json: JSON-LD delle schede da schede-dal-sito.py; l'indirizzo per esteso è quello della scheda, altrimenti
 # l'espansione delle abbreviazioni). Mai foto di persone (es. l'équipe della Clinica Dentale): solo la struttura.
@@ -71,20 +71,48 @@ for s in sorted(st, key=lambda s: s['name']):
 
 ws = wb.active; ws.title = 'Leggimi'
 n_foto = sum(1 for r in righe_foto if r[3])
-testo = [('Gruppo KOS · Store locator: foto delle strutture e indirizzi per esteso', True),
+testo = [('Gruppo KOS · Store locator: correzioni dei dati, foto delle strutture e indirizzi per esteso', True),
          ('Dati RetailTune letti dalla Stores API il 4/12/2026; foto dalle schede pubblicate su kosgroup.com e anniazzurri.it il 7/12/2026.', False),
          ('', False),
          ('Fogli', True),
          (f'Foto: per ogni struttura l\'indirizzo di una foto della sua scheda sul sito ({n_foto} strutture), da caricare come prima foto aggiuntiva. Anni Azzurri: immagine di intestazione della scheda; KOS: prima foto della galleria. Le foto sono orizzontali e adatte al riquadro del widget (larghezza 100%, altezza fino a 270 px, ritaglio al centro). Le righe evidenziate hanno una nota; senza foto resta l\'immagine predefinita, che chiediamo sia neutra (marchio o illustrazione) e non la foto di un edificio.', False),
+         ('Correzioni dati: orari di Poliambulatorio San Martino e Centro Medico Riabilitativo (dal 2/12), nome, indirizzo, telefoni e orari delle unità nelle residenze (KOS123-KOS130; orari di KOS123 e KOS126 da confermare), campo fax con il numero verde.', False),
          (f'Indirizzi: le {len(righe_ind)} strutture con l\'indirizzo abbreviato («V.», «V.le», «P.za»...), con la forma per esteso usata sui siti.', False),
          ('', False),
          ('Danilo Bernabeo · 7/12/2026', False)]
 for i, (t, b) in enumerate(testo, 1):
     c = ws.cell(row=i, column=1, value=t); c.font = Font(name=F, size=12 if i == 1 else 10, bold=b, color='1F5C6E' if i == 1 else '000000'); c.alignment = Alignment(wrap_text=True, vertical='top')
 ws.column_dimensions['A'].width = 110
+# Correzioni dati del 6-7/12 (Bollate e Cinisello dal 2/12, unità nelle residenze, fax), registro delle decisioni
+naz = lambda t: re.sub(r'^\+39', '', t or '')
+fax_sito = {}
+for fj in sys.argv[5:]:
+    d = json.load(open(fj, encoding='utf-8'))
+    for n in d if isinstance(d, list) else [d]:
+        if n.get('faxNumber'): fax_sito[n['_pagina'].rstrip('/')] = naz(n['faxNumber'])
+TEL = {'KOS123': '02210861', 'KOS124': '055199751', 'KOS125': '0558408720', 'KOS126': '056418211', 'KOS127': '0226952323',
+       'KOS128': '0735780549', 'KOS129': '0522953888', 'KOS130': '0350867487'}
+ORARI = {'KOS124': 'aperto 24 ore', 'KOS125': 'lunedì-venerdì 8:30-16:00', 'KOS127': 'lunedì-venerdì 9:00-17:00',
+         'KOS128': 'lunedì-venerdì 9:00-17:00', 'KOS129': 'lunedì-domenica 7:00-19:00'}
+per_id = {x['id']: x for x in st}
+corr = [['107', per_id['107']['name'], 'hours', 'lunedì-venerdì 8:00-20:00', 'lunedì-venerdì 7:00-19:00', 'nuovo orario dal 2/12/2026'],
+        ['108', per_id['108']['name'], 'hours', 'lunedì-venerdì 8:00-20:00', 'lunedì-venerdì 7:00-19:00', 'nuovo orario dal 2/12/2026'],
+        ['KOS126', per_id['KOS126']['name'], 'name', per_id['KOS126']['name'], 'Centro Diurno Anni Azzurri Maremma', 'nome della carta dei servizi e del sito'],
+        ['KOS124', per_id['KOS124']['name'], 'address_1', per_id['KOS124']['address_1'], 'Via delle Miccine 1 AC', 'carta dei servizi (via e civico invertiti)']]
+for c in sorted(TEL):
+    corr.append([c, per_id[c]['name'], 'phone', per_id[c]['phone'] or '(vuoto)', TEL[c], 'telefono della scheda sul sito'])
+for c in sorted(ORARI):
+    corr.append([c, per_id[c]['name'], 'hours', '(vuoto)', ORARI[c], 'carta dei servizi' if c != 'KOS124' else 'carta dei servizi e profilo Google'])
+for x in sorted(st, key=lambda s: s['name']):
+    fx = (x.get('fax') or '').replace(' ', '')
+    if '800131851' in fx:
+        giusto = fax_sito.get((x.get('link') or '').rstrip('/'), '')
+        corr.append([x['id'], x['name'].strip(), 'fax', x['fax'], giusto or '(vuoto)', 'il numero verde non è un fax' + ('; fax della scheda sul sito' if giusto else '')])
+foglio(wb.create_sheet('Correzioni dati'), ['Codice', 'Nome (RetailTune)', 'Campo', 'Valore RetailTune', 'Valore corretto', 'Note'],
+       corr, [11, 44, 12, 34, 34, 40])
 foglio(wb.create_sheet('Foto'), ['Codice', 'Nome (RetailTune)', 'Scheda sul sito', 'Foto', 'Dimensioni (px)', 'Note'],
        righe_foto, [11, 40, 52, 70, 14, 46], evidenzia=lambda row: bool(row[5].value))
 foglio(wb.create_sheet('Indirizzi'), ['Codice', 'Nome (RetailTune)', 'Indirizzo attuale (address_1)', 'Indirizzo per esteso'],
        righe_ind, [11, 44, 40, 44])
 wb.save(out)
-print('foto', n_foto, 'senza', len(righe_foto) - n_foto, 'indirizzi', len(righe_ind), '→', out)
+print('correzioni', len(corr), 'foto', n_foto, 'senza', len(righe_foto) - n_foto, 'indirizzi', len(righe_ind), '→', out)
