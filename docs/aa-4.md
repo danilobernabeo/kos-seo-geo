@@ -116,7 +116,7 @@ Via libera del referente l'11/11. Strumento: tag `scripts/collaudo/monitor/gtm-c
 |---|---|---|
 | A | dalla pubblicazione del tag (12/11) al 20/11 | attuale: «Mostra il messaggio di benvenuto, quindi apri il widget della chat al momento dell'attivazione» (7 s) |
 | B | 21/11-6/12 | «Mostra l'utilità di avvio della chat al caricamento della pagina, quindi mostra il messaggio di benvenuto quando si verifica la condizione di attivazione» |
-| A | 7/12-13/12 | di nuovo l'attuale |
+| A | 12/12-18/12 (spostata dal 7-13/12, vedi sotto) | di nuovo l'attuale |
 
 A e B hanno 16 giorni ciascuna e la fase B sta in mezzo alle due A: l'andamento del periodo (avvicinamento a dicembre,
 ponte del 7-8/12, che cade in A) si divide fra le due impostazioni. Il telefono, che non cambia, fa da controllo.
@@ -189,3 +189,11 @@ Da computer i contatti calano del 29% (33% al netto del telefono, che cresce del
 regola di decisione. Il calo viene dalle conversazioni in chat (-80%) e dai clic sul telefono (1,94 → 1,16 ogni 100
 sessioni); moduli ed email stabili o in crescita. Il CLS da computer passa da 0,077 a 0,013 (p75) e le pagine sopra
 0,1 dal 20,4% all'1,4%. Valori `metric_value` del tag Web Vitals in millesimi.
+
+### Seconda fase A spostata (decisione del 7/12)
+
+Danilo, 7/12: il cambio B→A previsto per il 7/12 non si fa durante la verifica di Cerved/ProWeb (30/11-11/12), perché
+con l'apertura automatica il CLS da computer torna a peggiorare su una voce già consegnata. B resta fino all'11/12; la
+seconda fase A va dal **12/12 mattina al 18/12** (una settimana, per separare la stagionalità dall'effetto della chat:
+conversazioni e clic sul telefono devono risalire insieme se il calo è della chat). Analisi il **19/12**, poi la scelta
+fra CLS e conversazioni si porta a KOS con i numeri. Dopo la fase A si torna all'impostazione decisa.
