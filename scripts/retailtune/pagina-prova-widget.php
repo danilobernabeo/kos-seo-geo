@@ -12,7 +12,7 @@
  * Uso (dalla cartella dell'archivio, sullo stage):
  *   php scripts/retailtune/pagina-prova-widget.php /www --sito=kosgroup.com --chiave=<chiave> [--scrivi]
  *   php scripts/retailtune/pagina-prova-widget.php /www --sito=kosgroup.com --togli --scrivi      cancella le due pagine
- * Si ferma se il sito non è uno stage (site_url senza «stage.»).
+ * Si ferma sui cloud di produzione (c0095 kosgroup.com, c0072 anniazzurri.it).
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -40,8 +40,10 @@ require MODX_CORE_PATH . 'vendor/autoload.php';
 use MODX\Revolution\{modX, modResource, modDocument, modSystemSetting};
 $modx = modX::getInstance();
 $modx->initialize('mgr');
-$siteUrl = (string) $modx->getOption('site_url');
-if (!str_contains($siteUrl, 'stage.')) { fwrite(STDERR, "FERMO: site_url «$siteUrl» non è uno stage.\n"); exit(1); }
+// da riga di comando site_url è vuoto: lo stage si riconosce dall'utente del cloud (produzione c0095 e c0072)
+$casa = (string) (getenv('HOME') ?: '');
+if ($casa === '' || preg_match('#/(c0095|c0072)(/|$)#', $casa)) { fwrite(STDERR, "FERMO: «$casa» non è uno stage.\n"); exit(1); }
+$siteUrl = "https://stage.$sito/";
 echo ($scrivi ? '== SCRITTURA' : '== PROVA (aggiungere --scrivi)') . " — $sito, $siteUrl\n";
 
 $padre = null;
