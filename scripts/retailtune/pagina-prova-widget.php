@@ -1,0 +1,105 @@
+<?php
+/**
+ * pagina-prova-widget.php — pagine di prova del widget store locator RetailTune, SOLO sugli stage (linea C).
+ *
+ * Crea (o aggiorna) due risorse nascoste, fuori dal menu e non ricercabili, figlie della pagina indicata:
+ *   - prova-store-locator           mappa generale (nessun filtro, tutto modificabile)
+ *   - prova-store-locator-filtri    pagina di tipologia (kosgroup.com: punti prelievo; anniazzurri.it: centri diurni)
+ * Il contenuto è il codice del widget scritto a mano (prova provvisoria: l'elemento definitivo, in cache e comune
+ * alle pagine, si fa dopo). La chiave del widget (pubblica, legata ai domini) sta nell'impostazione
+ * retailtune.widget_apikey e il contenuto la legge con [[++retailtune.widget_apikey]].
+ *
+ * Uso (dalla cartella dell'archivio, sullo stage):
+ *   php scripts/retailtune/pagina-prova-widget.php /www --sito=kosgroup.com --chiave=<chiave> [--scrivi]
+ *   php scripts/retailtune/pagina-prova-widget.php /www --sito=kosgroup.com --togli --scrivi      cancella le due pagine
+ * Si ferma se il sito non è uno stage (site_url senza «stage.»).
+ */
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') exit(1);
+$opt = []; $pos = [];
+foreach (array_slice($argv, 1) as $a) {
+    if (preg_match('/^--([a-z-]+)(?:=(.*))?$/s', $a, $m)) $opt[$m[1]] = $m[2] ?? true; else $pos[] = $a;
+}
+$web = rtrim((string) ($pos[0] ?? ''), '/');
+$sito = (string) ($opt['sito'] ?? '');
+$scrivi = isset($opt['scrivi']);
+$CONF = [
+    'kosgroup.com' => ['padre' => ['it/strutture', 'it/strutture/', 'it/centri', 'it/centri/'],
+        'filtri' => 'filters: { types: ["Ambulatori_e_medicina_specialistica"], attributes: { "2": ["3"] } }',
+        'titolo_filtri' => 'Prova store locator: punti prelievo'],
+    'anniazzurri.it' => ['padre' => ['residenze', 'residenze/'],
+        'filtri' => 'filters: { attributes: { "9": ["74"] } }',
+        'titolo_filtri' => 'Prova store locator: centri diurni'],
+];
+if ($web === '' || !is_file("$web/config.core.php") || !isset($CONF[$sito])) {
+    fwrite(STDERR, "Uso: php pagina-prova-widget.php /www --sito=kosgroup.com|anniazzurri.it --chiave=<chiave> [--scrivi] | --togli --scrivi\n");
+    exit(1);
+}
+require "$web/config.core.php";
+require MODX_CORE_PATH . 'vendor/autoload.php';
+use MODX\Revolution\{modX, modResource, modDocument, modSystemSetting};
+$modx = modX::getInstance();
+$modx->initialize('mgr');
+$siteUrl = (string) $modx->getOption('site_url');
+if (!str_contains($siteUrl, 'stage.')) { fwrite(STDERR, "FERMO: site_url «$siteUrl» non è uno stage.\n"); exit(1); }
+echo ($scrivi ? '== SCRITTURA' : '== PROVA (aggiungere --scrivi)') . " — $sito, $siteUrl\n";
+
+$padre = null;
+foreach ($CONF[$sito]['padre'] as $u) if ($padre = $modx->getObject(modResource::class, ['uri' => $u, 'deleted' => 0])) break;
+if (!$padre) { fwrite(STDERR, "FERMO: pagina padre non trovata (" . implode(', ', $CONF[$sito]['padre']) . ")\n"); exit(1); }
+echo "  padre: {$padre->get('id')} /{$padre->get('uri')} (template {$padre->get('template')}, contesto {$padre->get('context_key')})\n";
+
+$codice = function (string $config) use ($sito): string {
+    return "<p>Pagina di prova del widget store locator RetailTune (solo stage).</p>\n"
+        . "<div id=\"rt-store-locator\" style=\"min-height:720px\"></div>\n"
+        . "<script>\n const retailtune = {\n  apiKey: \"[[++retailtune.widget_apikey]]\", lang: \"it\", anchorId: \"rt-store-locator\",\n"
+        . "  assetHostname: \"https://mappe.$sito\"" . ($config ? ",\n  $config" : '') . "\n };\n</script>\n"
+        . "<script src=\"https://mappe.$sito/dist/storelocator.bundle.js\" defer></script>\n";
+};
+$pagine = [
+    'prova-store-locator' => ['Prova store locator: mappa generale', $codice('')],
+    'prova-store-locator-filtri' => [$CONF[$sito]['titolo_filtri'], $codice($CONF[$sito]['filtri'])],
+];
+
+if (isset($opt['togli'])) {
+    foreach ($pagine as $alias => $_) {
+        $r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => $alias]);
+        echo $r ? "  - {$r->get('id')} /{$r->get('uri')}\n" : "  = $alias non c'è\n";
+        if ($r && $scrivi) $r->remove();
+    }
+    if ($scrivi) $modx->cacheManager->refresh();
+    exit(0);
+}
+
+$chiave = (string) ($opt['chiave'] ?? '');
+$s = $modx->getObject(modSystemSetting::class, 'retailtune.widget_apikey');
+if ($chiave !== '' && (!$s || $s->get('value') !== $chiave)) {
+    echo '  ' . ($s ? '~' : '+') . ' retailtune.widget_apikey = ' . substr($chiave, 0, 8) . "…\n";
+    if ($scrivi) {
+        if (!$s) {
+            $s = $modx->newObject(modSystemSetting::class);
+            $s->set('key', 'retailtune.widget_apikey'); $s->set('namespace', 'core'); $s->set('area', 'retailtune'); $s->set('xtype', 'textfield');
+        }
+        $s->set('value', $chiave);
+        $s->save();
+    }
+} elseif (!$s && $chiave === '') { fwrite(STDERR, "FERMO: manca --chiave=<chiave del widget>\n"); exit(1); }
+
+foreach ($pagine as $alias => [$titolo, $contenuto]) {
+    $r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => $alias]);
+    if ($r && $r->get('content') === $contenuto && $r->get('pagetitle') === $titolo) { echo "  = /{$r->get('uri')} già aggiornata\n"; continue; }
+    echo '  ' . ($r ? '~' : '+') . " $alias ($titolo)\n";
+    if (!$scrivi) continue;
+    if (!$r) {
+        $r = $modx->newObject(modDocument::class);
+        $r->fromArray(['parent' => $padre->get('id'), 'alias' => $alias, 'context_key' => $padre->get('context_key'),
+            'template' => $padre->get('template'), 'published' => 1, 'hidemenu' => 1, 'searchable' => 0,
+            'richtext' => 0, 'cacheable' => 1, 'class_key' => modDocument::class]);
+    }
+    $r->set('pagetitle', $titolo);
+    $r->set('content', $contenuto);
+    $r->set('uri', $r->getAliasPath($alias));
+    $r->save();
+    echo "    → {$r->get('id')} {$siteUrl}{$r->get('uri')}\n";
+}
+if ($scrivi) $modx->cacheManager->refresh();
