@@ -42,6 +42,9 @@ def foglio(ws, intest, righe, larg, evidenzia=None):
 
 NEUTRA = {False: 'https://kosgroup.com/assets/img/kos-condivisione-social.jpg',
           True: 'https://anniazzurri.it/assets/img/anni-azzurri-condivisione-social.jpg'}   # 1200x630, logo al centro
+# scelte di Danilo: codice -> (foto, dimensioni, nota)
+SCELTE = {'VMA00_OAR': ('https://kosgroup.com/assets/img/strutture/villa-margherita-vicenza-psichiatria/01.jpg', '1200x800',
+                        'foto della scheda Villa Margherita Vicenza - Psichiatria (la struttura ha due schede e una pagina generale)')}
 righe_foto, righe_ind = [], []
 for s in sorted(st, key=lambda s: s['name']):
     cod, nome, link = s['id'], s['name'].strip(), (s.get('link') or '').rstrip('/')
@@ -59,7 +62,9 @@ for s in sorted(st, key=lambda s: s['name']):
         url, dim = r['gallery'], r['gallery_dim']
     else:
         url, dim, nota = NEUTRA[False], '1200x630', 'immagine neutra del sito: la struttura non ha una foto propria'
-    if url and 'x' in dim and url not in NEUTRA.values():
+    if cod in SCELTE:
+        url, dim, nota = SCELTE[cod]
+    elif url and 'x' in dim and url not in NEUTRA.values():
         w, h = map(int, dim.split('x'))
         if w < 1000:
             nota = f'foto piccola ({w} px di larghezza): se possibile ve ne mandiamo una più grande'
