@@ -175,3 +175,17 @@ Deciso da Danilo il 23/11: fase B = dal 23/11 alle 9:12 al 6/12 (fumetto); i gio
 alle 9:20 al 23/11 alle 9:12 (solo pulsante, con fine incerta) restano fuori dal confronto principale e si riportano a
 parte. Il rilascio dello sprint 4 del 22/11 cade in quei giorni esclusi.
 Nella query (`chat-hubspot-bigquery.sql`) i giorni esclusi escono come fase `B-solo-pulsante`. Segnalazione al referente HubSpot non più necessaria.
+
+### Dati al 6/12 (fasi A 12-21/11 e B 23/11-6/12, BigQuery il 7/12)
+
+| Dispositivo | Fase | Sessioni | Contatti per 100 sessioni | di cui conversazioni in chat | CLS p75 | Pagine con CLS > 0,1 (di cui chat) |
+|---|---|---|---|---|---|---|
+| computer | A | 5.459 | 5,46 | 1,08 (59) | 0,077 | 20,4% (18,5%) |
+| computer | B | 7.153 | 3,90 | 0,21 (15) | 0,013 | 1,4% (0,3%) |
+| telefono | A | 15.735 | 3,38 | 0,04 | 0 | 2,2% |
+| telefono | B | 20.464 | 3,58 | 0,03 | 0 | 1,4% |
+
+Da computer i contatti calano del 29% (33% al netto del telefono, che cresce del 6%): oltre la soglia del 15% della
+regola di decisione. Il calo viene dalle conversazioni in chat (-80%) e dai clic sul telefono (1,94 → 1,16 ogni 100
+sessioni); moduli ed email stabili o in crescita. Il CLS da computer passa da 0,077 a 0,013 (p75) e le pagine sopra
+0,1 dal 20,4% all'1,4%. Valori `metric_value` del tag Web Vitals in millesimi.
