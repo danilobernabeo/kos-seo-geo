@@ -1,0 +1,6 @@
+{
+ "nome": "Linea C: indirizzo del Punto Prelievi Selemar con via e civico nell'ordine giusto",
+ "risorse": [
+  {"uri": "it/centri/punto-prelievi-selemar", "tv": {"str.via": "Via Bocca Trabaria Sud 2"}}
+ ]
+}
