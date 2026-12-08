@@ -22,7 +22,7 @@ for f, base in (('kosgroup/dati/retailtune/strutture-rt-20261204.json', 'https:/
         nuovo = re.sub(r'\bf\.lli\b', 'Fratelli', nuovo, flags=re.I)
         nuovo = re.sub(r'(\d+)([a-zA-Z])$', lambda m: f'{m.group(1)}/{m.group(2).upper()}', nuovo)   # 53a -> 53/A
         if 'Gabrielangelo' in nuovo:
-            nota = 'da verificare: probabile «Via Gabrielangelo Gabrielli» (nome prima del cognome)'
+            nota = ''   # forma degli stradari e di Google Maps (cognome prima del nome): si lascia (verifica dell'8/12)
         if nuovo != v or nota:
             righe.append([s['id'], s['name'].strip(), v, nuovo, nota])
 righe.sort(key=lambda r: r[1])
