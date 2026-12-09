@@ -41,6 +41,29 @@ printf 'Password per lo stage: '; stty -echo; read -r P; stty echo; echo; printf
 
 (Una sola riga: incollata su più righe, `read` prende la riga successiva come password.)
 
+## Accessi temporanei di terzi (9 dicembre 2026)
+
+Per i fornitori che devono provare qualcosa sullo stage (primo caso: RetailTune, widget dello store locator con
+Cookiebot) si aggiunge un utente della Basic Auth **separato** da `kos`, con una password generata sul cloud e
+mostrata una volta sola, e lo si toglie a prove finite:
+
+```sh
+php scripts/stage/utente-stage.php /www --aggiungi=retailtune --scrivi   # stampa la password
+php scripts/stage/utente-stage.php /www --togli=retailtune --scrivi
+php scripts/stage/utente-stage.php /www --elenco
+```
+
+Lo script copia il file in `~/backup-kos-seo-geo/<data>-htpasswd/` prima di scriverlo e non tocca `kos`.
+Username e password si mandano al fornitore per canali diversi (per esempio la password per SMS).
+
+Prima di dare l'accesso allo stage di anniazzurri.it: i curriculum dei candidati in `/assets/doc/cv/` arrivano
+sullo stage con i riallineamenti. Regola `anniazzurri/files/web-rules/aa-stage-cv-404.conf` in cima alle Web Rules
+dello stage (404 per tutta la cartella).
+
+Cookiebot sugli stage: `stage.anniazzurri.it` e `stage.kosgroup.com` vanno aggiunti come alias nei gruppi di
+dominio di Anni Azzurri e KOS, altrimenti lo script si carica ma il banner non compare (verificato il 9/12 su
+`stage.anniazzurri.it`: impostazioni scaricate, nessun banner). Sugli alias il banner mostra «TEST».
+
 ## Attenzione
 
 - Le regole web di produzione **non** vanno copiate così come sono sugli stage: quelle di anniazzurri

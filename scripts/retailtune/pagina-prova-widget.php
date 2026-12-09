@@ -44,7 +44,7 @@ $modx = modX::getInstance();
 $modx->initialize('mgr');
 // da riga di comando site_url è vuoto: lo stage si riconosce dall'utente del cloud (produzione c0095 e c0072)
 $casa = (string) (getenv('HOME') ?: '');
-if ($casa === '' || preg_match('#/(c0095|c0072)(/|$)#', $casa)) { fwrite(STDERR, "FERMO: «$casa» non è uno stage.\n"); exit(1); }
+if ($casa === '' || preg_match('#/(c0095|c0072)(/|$)#', $casa)) { fwrite(STDERR, "FERMO: «{$casa}» non è uno stage.\n"); exit(1); }
 $siteUrl = "https://stage.$sito/";
 echo ($scrivi ? '== SCRITTURA' : '== PROVA (aggiungere --scrivi)') . " — $sito, $siteUrl\n";
 
