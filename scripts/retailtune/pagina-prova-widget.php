@@ -29,7 +29,9 @@ $CONF = [
         'titolo_filtri' => 'Prova store locator: punti prelievo'],
     'anniazzurri.it' => ['padre' => ['residenze', 'residenze/'],
         'filtri' => 'filters: { attributes: { "9": ["74"] } }',
-        'titolo_filtri' => 'Prova store locator: centri diurni'],
+        'titolo_filtri' => 'Prova store locator: centri diurni',
+        // template senza immagine di testata (solo menu e briciole), come le pagine di kosgroup.com (9/12)
+        'template' => 'contatti'],
 ];
 if ($web === '' || !is_file("$web/config.core.php") || !isset($CONF[$sito])) {
     fwrite(STDERR, "Uso: php pagina-prova-widget.php /www --sito=kosgroup.com|anniazzurri.it --chiave=<chiave> [--scrivi] | --togli --scrivi\n");
@@ -37,7 +39,7 @@ if ($web === '' || !is_file("$web/config.core.php") || !isset($CONF[$sito])) {
 }
 require "$web/config.core.php";
 require MODX_CORE_PATH . 'vendor/autoload.php';
-use MODX\Revolution\{modX, modResource, modDocument, modSystemSetting};
+use MODX\Revolution\{modX, modResource, modDocument, modSystemSetting, modTemplate};
 $modx = modX::getInstance();
 $modx->initialize('mgr');
 // da riga di comando site_url è vuoto: lo stage si riconosce dall'utente del cloud (produzione c0095 e c0072)
@@ -50,6 +52,13 @@ $padre = null;
 foreach ($CONF[$sito]['padre'] as $u) if ($padre = $modx->getObject(modResource::class, ['uri' => $u, 'deleted' => 0])) break;
 if (!$padre) { fwrite(STDERR, "FERMO: pagina padre non trovata (" . implode(', ', $CONF[$sito]['padre']) . ")\n"); exit(1); }
 echo "  padre: {$padre->get('id')} /{$padre->get('uri')} (template {$padre->get('template')}, contesto {$padre->get('context_key')})\n";
+$tpl = (int) $padre->get('template');
+if (!empty($CONF[$sito]['template'])) {
+    $t = $modx->getObject(modTemplate::class, ['templatename' => $CONF[$sito]['template']]);
+    if (!$t) { fwrite(STDERR, "FERMO: template «{$CONF[$sito]['template']}» non trovato\n"); exit(1); }
+    $tpl = (int) $t->get('id');
+    echo "  template delle pagine: $tpl {$CONF[$sito]['template']}\n";
+}
 
 // Altezza (9/12): il widget prende l'altezza intera della finestra e la testata fissa del sito ne copre la parte alta.
 // La mappa occupa la finestra meno la testata, misurata dalla pagina (elementi fixed/sticky in alto, larghi almeno
@@ -124,15 +133,16 @@ if ($chiave !== '' && (!$s || $s->get('value') !== $chiave)) {
 
 foreach ($pagine as $alias => [$titolo, $contenuto]) {
     $r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => $alias]);
-    if ($r && $r->get('content') === $contenuto && $r->get('pagetitle') === $titolo) { echo "  = /{$r->get('uri')} già aggiornata\n"; continue; }
+    if ($r && $r->get('content') === $contenuto && $r->get('pagetitle') === $titolo && (int) $r->get('template') === $tpl) { echo "  = /{$r->get('uri')} già aggiornata\n"; continue; }
     echo '  ' . ($r ? '~' : '+') . " $alias ($titolo)\n";
     if (!$scrivi) continue;
     if (!$r) {
         $r = $modx->newObject(modDocument::class);
         $r->fromArray(['parent' => $padre->get('id'), 'alias' => $alias, 'context_key' => $padre->get('context_key'),
-            'template' => $padre->get('template'), 'published' => 1, 'hidemenu' => 1, 'searchable' => 0,
+            'published' => 1, 'hidemenu' => 1, 'searchable' => 0,
             'richtext' => 0, 'cacheable' => 1, 'class_key' => modDocument::class]);
     }
+    $r->set('template', $tpl);
     $r->set('pagetitle', $titolo);
     $r->set('content', $contenuto);
     $r->set('uri', $r->getAliasPath($alias));
