@@ -51,9 +51,44 @@ foreach ($CONF[$sito]['padre'] as $u) if ($padre = $modx->getObject(modResource:
 if (!$padre) { fwrite(STDERR, "FERMO: pagina padre non trovata (" . implode(', ', $CONF[$sito]['padre']) . ")\n"); exit(1); }
 echo "  padre: {$padre->get('id')} /{$padre->get('uri')} (template {$padre->get('template')}, contesto {$padre->get('context_key')})\n";
 
-$codice = function (string $config) use ($sito): string {
+// Altezza (9/12): il widget prende l'altezza intera della finestra e la testata fissa del sito ne copre la parte alta.
+// La mappa occupa la finestra meno la testata, misurata dalla pagina (elementi fixed/sticky in alto, larghi almeno
+// metà finestra) e messa nella variabile --altezza-testata. Finché il widget non rispetta l'altezza del contenitore
+// (chiesto a RetailTune il 9/12) la regola punta alla classe interna .rt-map-list-container.
+$altezza = "<style>\n"
+    . "#rt-store-locator{min-height:520px}\n"
+    . "#rt-store-locator .rt-map-list-container{height:calc(100svh - var(--altezza-testata, 140px));min-height:520px;max-height:860px}\n"
+    . "</style>\n"
+    . "<script>\n(function () {\n"
+    . " var cand = null, ora = -1;\n"
+    . " function trova() { cand = [].filter.call(document.querySelectorAll('body *'), function (e) {\n"
+    . "   var p = getComputedStyle(e).position; return (p === 'fixed' || p === 'sticky') && !e.closest('#rt-store-locator'); }); }\n"
+    . " function misura() {\n"
+    . "  if (!cand) trova();\n"
+    . "  var h = 0;\n"
+    . "  cand.forEach(function (e) {\n"
+    . "   var cs = getComputedStyle(e), r = e.getBoundingClientRect();\n"
+    . "   if (cs.display === 'none' || cs.visibility === 'hidden' || r.height === 0 || r.width < innerWidth / 2 || r.height > innerHeight * 0.4) return;\n"
+    . "   if (cs.position === 'sticky' && cs.top === 'auto') return;\n"
+    . "   var cima = cs.position === 'sticky' ? (parseFloat(cs.top) || 0) : r.top;\n"
+    . "   if (cima < 0 || cima > 5 && cs.position === 'fixed') return;\n"
+    . "   h = Math.max(h, cima + r.height);\n"
+    . "  });\n"
+    . "  h = Math.round(h);\n"
+    . "  if (h !== ora) { ora = h; document.documentElement.style.setProperty('--altezza-testata', h + 'px'); }\n"
+    . " }\n"
+    . " var att = false;\n"
+    . " function presto() { if (att) return; att = true; requestAnimationFrame(function () { att = false; misura(); }); }\n"
+    . " addEventListener('resize', function () { cand = null; presto(); });\n"
+    . " addEventListener('scroll', presto, { passive: true });\n"
+    . " if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', misura); else misura();\n"
+    . " addEventListener('load', function () { cand = null; misura(); });\n"
+    . "})();\n</script>\n";
+
+$codice = function (string $config) use ($sito, $altezza): string {
     return "<p>Pagina di prova del widget store locator RetailTune (solo stage).</p>\n"
-        . "<div id=\"rt-store-locator\" style=\"min-height:720px\"></div>\n"
+        . $altezza
+        . "<div id=\"rt-store-locator\"></div>\n"
         . "<script>\n const retailtune = {\n  apiKey: \"[[++retailtune.widget_apikey]]\", lang: \"it\", anchorId: \"rt-store-locator\",\n"
         . "  assetHostname: \"https://mappe.$sito\"" . ($config ? ",\n  $config" : '') . "\n };\n</script>\n"
         . "<script src=\"https://mappe.$sito/dist/storelocator.bundle.js\" defer></script>\n";
