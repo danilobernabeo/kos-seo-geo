@@ -66,8 +66,11 @@ if (!empty($CONF[$sito]['template'])) {
 // (chiesto a RetailTune il 9/12) la regola punta alla classe interna .rt-map-list-container. Solo da 960 px in su,
 // il punto in cui il widget affianca elenco e mappa: sotto, con le viste Elenco/Mappa separate, l'elenco deve
 // scorrere con la pagina (con l'altezza fissa usciva dal contenitore e copriva il piè di pagina).
+// Sotto i 960 px i dettagli sono un pannello fisso a tutto schermo (.rt-sidebar, z-index 1000) e la testata del sito
+// (z-index 1020) copriva la barra «← Elenco»: il pannello va sopra la testata (9/12).
 $altezza = "<style>\n"
     . "#rt-store-locator{min-height:520px}\n"
+    . "@media (max-width:959.98px){#rt-store-locator .rt-sidebar{z-index:1100}}\n"
     . "@media (min-width:960px){#rt-store-locator .rt-map-list-container{height:calc(100svh - var(--altezza-testata, 140px));min-height:520px;max-height:860px}}\n"
     . "</style>\n"
     . "<script>\n(function () {\n"
