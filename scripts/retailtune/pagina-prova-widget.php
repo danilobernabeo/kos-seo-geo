@@ -63,10 +63,12 @@ if (!empty($CONF[$sito]['template'])) {
 // Altezza (9/12): il widget prende l'altezza intera della finestra e la testata fissa del sito ne copre la parte alta.
 // La mappa occupa la finestra meno la testata, misurata dalla pagina (elementi fixed/sticky in alto, larghi almeno
 // metà finestra) e messa nella variabile --altezza-testata. Finché il widget non rispetta l'altezza del contenitore
-// (chiesto a RetailTune il 9/12) la regola punta alla classe interna .rt-map-list-container.
+// (chiesto a RetailTune il 9/12) la regola punta alla classe interna .rt-map-list-container. Solo da 960 px in su,
+// il punto in cui il widget affianca elenco e mappa: sotto, con le viste Elenco/Mappa separate, l'elenco deve
+// scorrere con la pagina (con l'altezza fissa usciva dal contenitore e copriva il piè di pagina).
 $altezza = "<style>\n"
     . "#rt-store-locator{min-height:520px}\n"
-    . "#rt-store-locator .rt-map-list-container{height:calc(100svh - var(--altezza-testata, 140px));min-height:520px;max-height:860px}\n"
+    . "@media (min-width:960px){#rt-store-locator .rt-map-list-container{height:calc(100svh - var(--altezza-testata, 140px));min-height:520px;max-height:860px}}\n"
     . "</style>\n"
     . "<script>\n(function () {\n"
     . " var cand = null, ora = -1;\n"
