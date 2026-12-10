@@ -15,6 +15,7 @@ Variabili d'ambiente:
 """
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -35,6 +36,9 @@ ORIGINI = {o.strip().rstrip('/') for o in os.environ.get('ORIGINI', '').split(',
 LIMITE_GIORNO = int(os.environ.get('LIMITE_GIORNO', '3000'))
 RISULTATI_PER_PAGINA = 10
 PAGINE_MASSIME = 5
+# sezioni dei pulsanti di filtro: pattern di indirizzo dei due siti, al massimo 6, filtro fatto da Vertex (siteSearch)
+PERCORSO = re.compile(r'^https://(kosgroup\.com|anniazzurri\.it)/[A-Za-z0-9/_.\-]*\*?$')
+PERCORSI_MASSIMI = 6
 HOST = 'https://eu-discoveryengine.googleapis.com' if LOCALITA == 'eu' else 'https://discoveryengine.googleapis.com'
 
 app = Flask(__name__)
@@ -85,12 +89,14 @@ def intestazioni_cors(risposta):
 app.after_request(intestazioni_cors)
 
 
-def cerca_vertex(sito, testo, pagina):
+def cerca_vertex(sito, testo, pagina, percorsi=()):
     servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
                 f'{APP[sito]}/servingConfigs/default_search:search')
     corpo = {'query': testo, 'pageSize': RISULTATI_PER_PAGINA, 'offset': (pagina - 1) * RISULTATI_PER_PAGINA,
              'languageCode': 'it', 'spellCorrectionSpec': {'mode': 'AUTO'},
              'contentSearchSpec': {'snippetSpec': {'returnSnippet': True}}}
+    if percorsi:
+        corpo['filter'] = ' OR '.join(f'siteSearch:"{p}"' for p in percorsi)
     r = _sessione.post(servizio, json=corpo, timeout=10,
                        headers={'Authorization': 'Bearer ' + credenziali(), 'x-goog-user-project': PROGETTO})
     if r.status_code != 200:
@@ -127,6 +133,10 @@ def cerca():
         pagina = max(1, min(PAGINE_MASSIME, int(dati.get('pagina', 1))))
     except (TypeError, ValueError):
         pagina = 1
+    percorsi = dati.get('percorsi') or []
+    if not isinstance(percorsi, list) or len(percorsi) > PERCORSI_MASSIMI or \
+            not all(isinstance(p, str) and PERCORSO.match(p) for p in percorsi):
+        return jsonify(errore='sezione non valida'), 400
     originale = str(dati.get('q', ''))
     testo, regole = pulisci(originale)
     crisi = e_crisi(originale)
@@ -140,11 +150,11 @@ def cerca():
         return jsonify(errore='servizio momentaneamente non disponibile'), 429
     t0 = time.time()
     try:
-        esito.update(cerca_vertex(sito, testo, pagina))
+        esito.update(cerca_vertex(sito, testo, pagina, percorsi))
     except Exception as e:  # noqa: BLE001 - nessun dettaglio verso il browser, nessun testo nei log
         registra(severity='ERROR', evento='errore_motore', sito=sito, tipo=type(e).__name__, dettaglio=str(e)[:40])
         return jsonify(errore='ricerca non disponibile'), 502
-    registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina,
+    registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=len(percorsi),
              crisi=crisi, ms=round((time.time() - t0) * 1000))
     return jsonify(esito)
 
