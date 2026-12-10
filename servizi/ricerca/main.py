@@ -15,7 +15,6 @@ Variabili d'ambiente:
 """
 import json
 import os
-import re
 import sys
 import threading
 import time
@@ -36,9 +35,34 @@ ORIGINI = {o.strip().rstrip('/') for o in os.environ.get('ORIGINI', '').split(',
 LIMITE_GIORNO = int(os.environ.get('LIMITE_GIORNO', '3000'))
 RISULTATI_PER_PAGINA = 10
 PAGINE_MASSIME = 5
-# sezioni dei pulsanti di filtro: pattern di indirizzo dei due siti, al massimo 6, filtro fatto da Vertex (siteSearch)
-PERCORSO = re.compile(r'^https://(kosgroup\.com|anniazzurri\.it)/[A-Za-z0-9/_.\-]*\*?$')
-PERCORSI_MASSIMI = 6
+# Pulsanti di filtro (solo kosgroup.com, decisione del 10/12; anniazzurri.it resta senza): sezioni dell'albero delle
+# risorse e loro pattern di indirizzo. Il filtro lo fa Vertex (siteSearch), quindi è completo e non limitato ai primi
+# risultati. Sezioni verificate sull'albero di produzione il 10/12 (scripts/ricerca/sezioni-albero.php).
+K = 'https://kosgroup.com/it/'
+SEZIONI = {
+    'kosgroup': [
+        ('strutture', 'Strutture', [K + 'centri/*', K + 'strutture/*', 'https://anniazzurri.it/residenza-anni-azzurri-*',
+                                    'https://anniazzurri.it/centro-diurno-*']),
+        ('servizi', 'Servizi e cure', [K + 'servizi-e-cure/*']),
+        ('medici', 'Medici', [K + 'chi-siamo/qualita-delle-cure/medici/*']),
+        ('news', 'News', [K + 'news-e-media/news/*', K + 'news-e-media/comunicati-stampa/*',
+                          K + 'news-e-media/eventi-e-convegni/*']),
+        ('approfondimenti', 'Approfondimenti', [K + 'news-e-media/approfondimenti/*']),
+        ('video', 'Video', [K + 'news-e-media/video/*']),
+        ('convenzioni', 'Convenzioni', [K + 'convenzioni/*']),
+        ('documenti', 'Documenti', ['https://kosgroup.com/assets/*']),
+    ],
+    'anniazzurri': [],
+}
+# per decidere quali pulsanti mostrare: sezioni presenti tra i primi risultati di «Tutti» (una sola chiamata)
+RISULTATI_PER_SEZIONI = 25
+
+
+def sezione_di(url, sito):
+    for chiave, _, pattern in SEZIONI.get(sito, []):
+        if any(url.startswith(p.rstrip('*')) for p in pattern):
+            return chiave
+    return None
 HOST = 'https://eu-discoveryengine.googleapis.com' if LOCALITA == 'eu' else 'https://discoveryengine.googleapis.com'
 
 app = Flask(__name__)
@@ -89,10 +113,10 @@ def intestazioni_cors(risposta):
 app.after_request(intestazioni_cors)
 
 
-def cerca_vertex(sito, testo, pagina, percorsi=()):
+def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA):
     servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
                 f'{APP[sito]}/servingConfigs/default_search:search')
-    corpo = {'query': testo, 'pageSize': RISULTATI_PER_PAGINA, 'offset': (pagina - 1) * RISULTATI_PER_PAGINA,
+    corpo = {'query': testo, 'pageSize': quanti, 'offset': (pagina - 1) * RISULTATI_PER_PAGINA,
              'languageCode': 'it', 'spellCorrectionSpec': {'mode': 'AUTO'},
              'contentSearchSpec': {'snippetSpec': {'returnSnippet': True}}}
     if percorsi:
@@ -133,15 +157,20 @@ def cerca():
         pagina = max(1, min(PAGINE_MASSIME, int(dati.get('pagina', 1))))
     except (TypeError, ValueError):
         pagina = 1
-    percorsi = dati.get('percorsi') or []
-    if not isinstance(percorsi, list) or len(percorsi) > PERCORSI_MASSIMI or \
-            not all(isinstance(p, str) and PERCORSO.match(p) for p in percorsi):
+    sezioni = {c: pat for c, _, pat in SEZIONI.get(sito, [])}
+    sezione = dati.get('sezione') or ''
+    if sezione and sezione not in sezioni:
         return jsonify(errore='sezione non valida'), 400
+    percorsi = sezioni.get(sezione, [])
     originale = str(dati.get('q', ''))
     testo, regole = pulisci(originale)
     crisi = e_crisi(originale)
-    esito = {'q': testo, 'tolto': bool(regole), 'crisi': crisi, 'pagina': pagina,
+    esito = {'q': testo, 'tolto': bool(regole), 'crisi': crisi, 'pagina': pagina, 'sezione': sezione,
+             'tutte_le_sezioni': [{'chiave': c, 'nome': n} for c, n, _ in SEZIONI.get(sito, [])],
              'risultati': [], 'totale': 0, 'correzione': ''}
+    # alla prima pagina di «Tutti» si chiedono più risultati per sapere quali sezioni compaiono: la pagina mostra solo
+    # quei pulsanti (elenco dei primi RISULTATI_PER_SEZIONI, non dell'intera ricerca)
+    con_sezioni = bool(SEZIONI.get(sito)) and not sezione and pagina == 1
     if not testo:
         registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=0, vuota=True)
         return jsonify(esito)
@@ -150,11 +179,20 @@ def cerca():
         return jsonify(errore='servizio momentaneamente non disponibile'), 429
     t0 = time.time()
     try:
-        esito.update(cerca_vertex(sito, testo, pagina, percorsi))
+        if con_sezioni:
+            try:
+                esito.update(cerca_vertex(sito, testo, 1, (), RISULTATI_PER_SEZIONI))
+            except RuntimeError:
+                esito.update(cerca_vertex(sito, testo, 1))
+            presenti = {sezione_di(r['url'], sito) for r in esito['risultati']}
+            esito['sezioni'] = [{'chiave': c, 'nome': n} for c, n, _ in SEZIONI[sito] if c in presenti]
+            esito['risultati'] = esito['risultati'][:RISULTATI_PER_PAGINA]
+        else:
+            esito.update(cerca_vertex(sito, testo, pagina, percorsi))
     except Exception as e:  # noqa: BLE001 - nessun dettaglio verso il browser, nessun testo nei log
         registra(severity='ERROR', evento='errore_motore', sito=sito, tipo=type(e).__name__, dettaglio=str(e)[:40])
         return jsonify(errore='ricerca non disponibile'), 502
-    registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=len(percorsi),
+    registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione,
              crisi=crisi, ms=round((time.time() - t0) * 1000))
     return jsonify(esito)
 
