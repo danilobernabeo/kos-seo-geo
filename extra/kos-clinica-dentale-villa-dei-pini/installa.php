@@ -27,7 +27,7 @@
  *   5. landing /it/landing/clinica-dentale-civitanova: noindex, follow; via il JSON-LD scritto a mano; prenotazione
  *      online attiva verso la sezione #prenota-online della scheda (CD_CONFIG e href dei link);
  *   6. llms.txt (se c'è, cioè in produzione): riga della clinica dopo quella di Villalba;
- *   7. svuota la cache. Backup di tutto in ~/backup-kos-seo-geo/<data>-clinica-dentale/ con ripristino.json.
+ *   7. svuota la cache (tutto il sito alla creazione, solo le pagine coinvolte negli aggiornamenti). Backup di tutto in ~/backup-kos-seo-geo/<data>-clinica-dentale/ con ripristino.json.
  */
 if (PHP_SAPI !== 'cli') { fwrite(STDERR, "Solo da riga di comando.\n"); exit(1); }
 
@@ -824,8 +824,17 @@ elseif ($perVarianti) {
 }
 
 $salvaR();
-$modx->cacheManager->refresh();
-echo "== Cache svuotata.\n";
+// Cache: alla creazione (risorsa nuova, URI, menu) tutto il sito; negli aggiornamenti solo le pagine coinvolte (scheda,
+// risorse toccate, elenco delle cliniche, news collegate: il loro JSON-LD riporta telefono e orari della scheda), così
+// non serve lo scaldacache di tutto il sito (Danilo, 10/12).
+if (!empty($R['creata'])) { $modx->cacheManager->refresh(); echo "== Cache svuotata (tutto il sito: scheda nuova; poi lo scaldacache).\n"; }
+else {
+    $ids = array_merge([(int) $o->get('id')], array_map(fn($x) => (int) $x['id'], $R['risorse']));
+    foreach (array_merge([$C['elenco_uri']], $C['news_uri']) as $u) if ($x = $perUri($u)) $ids[] = (int) $x->get('id');
+    $ids = array_values(array_unique($ids)); $n = 0;
+    foreach ($ids as $id) foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/$id.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/$id.cache.php") ?: [])) as $f) $n += (int) @unlink($f);
+    echo '== Cache delle sole pagine coinvolte (' . implode(', ', $ids) . "): $n file cancellati; niente scaldacache.\n";
+}
 echo "== Scheda: {$siteUrl}{$o->get('uri')}\n";
 echo "== Ripristino: php extra/kos-clinica-dentale-villa-dei-pini/installa.php /www --ripristina $bk/ripristino.json --scrivi\n";
 echo $errori ? "== $errori problemi: vedi sopra.\n" : "== Nessun problema.\n";

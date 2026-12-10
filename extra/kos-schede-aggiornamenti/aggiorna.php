@@ -41,7 +41,10 @@ $tvDi = function (modResource $r) use ($modx): array {
     return $out;
 };
 $svuota = function (modResource $r) use ($modx): void {
-    $modx->cacheManager->delete($r->getCacheKey((string) $r->get('context_key')), [xPDO\xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource')]);
+    // file di cache della risorsa in ogni contesto (come scripts/deploy/cache-risorsa.php: da riga di comando la chiave
+    // di getCacheKey() non sempre corrisponde al file servito)
+    $id = (int) $r->get('id');
+    foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/$id.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/$id.cache.php") ?: [])) as $f) @unlink($f);
 };
 $salva = function (modResource $r, string $k, string $v): bool {
     if (!str_starts_with($k, 'tv:')) { $r->set($k, $v); return (bool) $r->save(); }
