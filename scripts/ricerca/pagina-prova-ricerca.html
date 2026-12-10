@@ -38,8 +38,14 @@
   var prec = document.getElementById('kr-prec'), succ = document.getElementById('kr-succ');
   var ammessi = /^https:\/\/(kosgroup\.com|anniazzurri\.it)\//;
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  // l'estratto di Vertex contiene <b>…</b> attorno alle parole trovate: si tiene solo quello
-  function estratto(s) { return esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>').replace(/&amp;nbsp;/g, ' '); }
+  // l'estratto di Vertex è HTML: entità («all&#39;interno», «&middot;») e <b>…</b> attorno alle parole trovate.
+  // Si decodificano le entità, si toglie ogni altro tag e si rimettono solo i <b>.
+  var dec = document.createElement('textarea');
+  function estratto(s) {
+    var t = String(s || '').replace(/<b>/gi, '\u0001').replace(/<\/b>/gi, '\u0002').replace(/<[^>]*>/g, '');
+    dec.innerHTML = t;
+    return esc(dec.value).replace(/\u0001/g, '<b>').replace(/\u0002/g, '</b>');
+  }
   // percorso completo: con <base href="/"> (anniazzurri.it) un «#…» da solo porterebbe alla home
   function indirizzo(q, pagina) { return location.pathname + location.search + '#' + new URLSearchParams({ q: q, p: String(pagina) }).toString(); }
   function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = true; }
