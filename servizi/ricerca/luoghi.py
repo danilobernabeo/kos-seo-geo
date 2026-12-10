@@ -58,8 +58,11 @@ def _indice():
                 nomi.setdefault(normalizza(parte), []).append(('comune', c))
     province, regioni = {}, {}
     for c in _COMUNI:
-        province.setdefault(normalizza(c['p']), []).append(c)
-        regioni.setdefault(normalizza(c['r']), []).append(c)
+        # nomi bilingui («Bolzano/Bozen», «Trentino-Alto Adige/Südtirol»): ogni parte vale come nome
+        for parte in c['p'].split('/'):
+            province.setdefault(normalizza(parte), []).append(c)
+        for parte in c['r'].split('/'):
+            regioni.setdefault(normalizza(parte), []).append(c)
     for k, cc in province.items():
         nomi.setdefault(k, []).append(('provincia', cc))
     for k, cc in regioni.items():
