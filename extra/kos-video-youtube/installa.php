@@ -13,7 +13,9 @@
  *      kos.youtube_api_key (chiave della YouTube Data API), kos.youtube_canale (@KOSGroupIT),
  *      kos.youtube_playlist_esclusi (id della playlist «Non in elenco» dei video da non importare),
  *      kos.youtube_attiva (0: il cron non fa nulla finché non vale 1);
- *   3. snippet syncYoutubeVideos (carosello «Parola ai nostri esperti» di Villa dei Pini): la chiave scritta nel codice
+ *   3. TV videoTrascrizione (area di testo, senza editor visuale) assegnata al template video, e nel template la riga
+ *      [[*videoTrascrizione]] subito dopo [[*content]]: il blocco richiudibile «Trascrizione del video»;
+ *   4. snippet syncYoutubeVideos (carosello «Parola ai nostri esperti» di Villa dei Pini): la chiave scritta nel codice
  *      passa in kos.youtube_api_key (se l'impostazione è vuota) e lo snippet la legge da lì. La chiave non si stampa.
  * La riga del crontab la aggiunge Danilo (vedi README).
  */
@@ -31,18 +33,28 @@ $webroot = rtrim($pos[0] ?? '', '/');
 if ($webroot === '' || !is_file("$webroot/config.core.php")) { fwrite(STDERR, "Uso: php installa.php /www [--scrivi]\n"); exit(1); }
 require "$webroot/config.core.php";
 require MODX_CORE_PATH . 'vendor/autoload.php';
-use MODX\Revolution\{modX, modSnippet, modSystemSetting};
+use MODX\Revolution\{modX, modSnippet, modSystemSetting, modTemplate, modTemplateVar, modTemplateVarTemplate};
 $modx = modX::getInstance();
 $modx->initialize('mgr');
 $dest = fn(string $rel) => MODX_CORE_PATH . substr($rel, 5);   // files/core/... → cartella core di MODX
 
-$FILE = ['core/components/kosvideoyoutube/Sincronizza.php', 'core/cron/kos-video-youtube.php'];
+$FILE = ['core/components/kosvideoyoutube/Sincronizza.php', 'core/components/kosvideoyoutube/Trascrizioni.php', 'core/cron/kos-video-youtube.php'];
+$TV = 'videoTrascrizione';
+$RIGA_TPL = '[[*videoTrascrizione]]';
 $IMP = [
     'kos.youtube_api_key'         => ['', 'text-password', 'Chiave della YouTube Data API (sola lettura dei dati pubblici). Usata dalla sincronizzazione dei video e dallo snippet syncYoutubeVideos. Mai nel codice.'],
     'kos.youtube_canale'          => ['@KOSGroupIT', 'textfield', 'Canale YouTube da sincronizzare con la sezione Video: handle (@...) o id (UC...).'],
     'kos.youtube_playlist_esclusi'=> ['', 'textfield', 'Id della playlist (Non in elenco, non Privata) con i video da NON importare nella sezione Video.'],
     'kos.youtube_attiva'          => ['0', 'combo-boolean', 'Sincronizzazione pianificata accesa (1) o spenta (0). Il cron crea solo bozze da rivedere.'],
+    'kos.youtube_oauth_client_id' => ['', 'textfield', 'Client OAuth (progetto Google Cloud kos-ricerca) per leggere i sottotitoli come proprietario del canale.'],
+    'kos.youtube_oauth_client_secret' => ['', 'text-password', 'Segreto del client OAuth. Mai nel codice.'],
+    'kos.youtube_oauth_refresh'   => ['', 'text-password', 'Token di aggiornamento del proprietario del canale (da extra/kos-video-youtube/autorizza.mjs). Mai nel codice.'],
+    'kos.vertex_account'          => ['', 'text-password', 'JSON della chiave dell\'account di servizio con il ruolo Vertex AI User (trascrizioni con Gemini). Mai nel codice.'],
+    'kos.vertex_progetto'         => ['kos-ricerca', 'textfield', 'Progetto Google Cloud di Vertex AI.'],
+    'kos.vertex_regione'          => ['europe-west8', 'textfield', 'Regione UE di Vertex AI (europe-west8 = Milano).'],
+    'kos.vertex_modello'          => ['gemini-2.5-flash', 'textfield', 'Modello Gemini per ripulire le trascrizioni.'],
 ];
+$SEGRETI = ['kos.youtube_api_key', 'kos.youtube_oauth_client_secret', 'kos.youtube_oauth_refresh', 'kos.vertex_account'];
 
 if (isset($opt['ripristina'])) {
     $R = json_decode((string) @file_get_contents((string) $opt['ripristina']), true);
@@ -56,11 +68,23 @@ if (isset($opt['ripristina'])) {
         echo "  - impostazione $k\n";
         if ($scrivi && ($o = $modx->getObject(modSystemSetting::class, $k))) $o->remove();
     }
+    if (isset($R['template'])) {
+        echo "  ~ template video: versione di prima (senza la trascrizione)\n";
+        if ($scrivi && ($t = $modx->getObject(modTemplate::class, $R['template']['id']))) { $t->set('content', (string) file_get_contents($R['template']['file'])); $t->save(); }
+    }
+    if (isset($R['tv_assegnata'])) {
+        echo "  - assegnazione della TV al template video\n";
+        if ($scrivi && ($a = $modx->getObject(modTemplateVarTemplate::class, ['tmplvarid' => $R['tv_assegnata'][0], 'templateid' => $R['tv_assegnata'][1]]))) $a->remove();
+    }
+    if (isset($R['tv'])) {
+        echo "  - TV videoTrascrizione (con i valori salvati nelle pagine)\n";
+        if ($scrivi && ($t = $modx->getObject(modTemplateVar::class, $R['tv']))) $t->remove();
+    }
     if (isset($R['snippet'])) {
         echo "  ~ snippet syncYoutubeVideos: versione di prima (con la chiave nel codice)\n";
         if ($scrivi && ($sn = $modx->getObject(modSnippet::class, ['name' => 'syncYoutubeVideos']))) { $sn->set('snippet', (string) file_get_contents($R['snippet'])); $sn->save(); }
     }
-    if ($scrivi) { $modx->cacheManager->refresh(['system_settings' => [], 'scripts' => []]); echo "== Fatto.\n"; }
+    if ($scrivi) { $modx->cacheManager->refresh(); echo "== Fatto, cache svuotata (poi lo scaldacache).\n"; }
     exit(0);
 }
 
@@ -75,10 +99,26 @@ foreach ($FILE as $f) {
 }
 foreach ($IMP as $k => [$v, $xtype]) {
     $o = $modx->getObject(modSystemSetting::class, $k);
-    if ($o) { echo "  = impostazione $k " . ($k === 'kos.youtube_api_key' ? ($o->get('value') === '' ? 'presente, VUOTA' : 'presente, compilata') : "= «{$o->get('value')}»") . "\n"; continue; }
-    echo "  + impostazione $k" . ($k === 'kos.youtube_api_key' ? '' : " = «{$v}»") . "\n";
+    if ($o) { echo "  = impostazione $k " . (in_array($k, $SEGRETI, true) || $o->get('value') === '' ? ($o->get('value') === '' ? 'presente, VUOTA' : 'presente, compilata') : "= «{$o->get('value')}»") . "\n"; continue; }
+    echo "  + impostazione $k" . ($v === '' ? ' (vuota: da compilare dal pannello)' : " = «{$v}»") . "\n";
     $lavori['impostazioni'][] = $k;
 }
+// TV della trascrizione (area di testo, senza editor visuale) e riga nel template video, dopo il testo della pagina
+$tplVideo = $modx->getObject(modTemplate::class, ['templatename' => 'video']);
+if (!$tplVideo) { echo "  ! template video non trovato — FERMO\n"; exit(2); }
+$tvObj = $modx->getObject(modTemplateVar::class, ['name' => $TV]);
+echo $tvObj ? "  = TV $TV\n" : "  + TV $TV (area di testo, assegnata al template video)\n";
+$lavori['tv'] = !$tvObj;
+$tvAssegnata = $tvObj && $modx->getCount(modTemplateVarTemplate::class, ['tmplvarid' => $tvObj->get('id'), 'templateid' => $tplVideo->get('id')]);
+if ($tvObj && !$tvAssegnata) echo "  + TV $TV assegnata al template video\n";
+$codTpl = (string) $tplVideo->get('content');
+$lavori['template'] = null;
+if (str_contains($codTpl, $RIGA_TPL)) echo "  = template video: mostra già la trascrizione\n";
+elseif (substr_count($codTpl, '[[*content]]') === 1) {
+    $lavori['template'] = str_replace('[[*content]]', "[[*content]]\n                                $RIGA_TPL", $codTpl);
+    echo "  ~ template video: $RIGA_TPL dopo [[*content]] (blocco richiudibile «Trascrizione del video»)\n";
+} else { echo '  ! template video: [[*content]] trovato ' . substr_count($codTpl, '[[*content]]') . " volte — FERMO\n"; exit(2); }
+
 // snippet syncYoutubeVideos: chiave nel codice → impostazione
 $sn = $modx->getObject(modSnippet::class, ['name' => 'syncYoutubeVideos']);
 $chiaveSnippet = '';
@@ -96,7 +136,7 @@ $chiave = $modx->getObject(modSystemSetting::class, 'kos.youtube_api_key');
 if ((!$chiave || $chiave->get('value') === '') && $chiaveSnippet !== '') echo "  ~ kos.youtube_api_key: compilata con la chiave dello snippet (da rigenerare con KOS: è stata nel codice)\n";
 elseif (!$chiave || $chiave->get('value') === '') echo "  ! kos.youtube_api_key vuota: incollare la chiave dal pannello (Impostazioni di sistema) prima della prova di sincronizzazione\n";
 
-if (!$lavori['file'] && !$lavori['impostazioni'] && $lavori['snippet'] === null && !((!$chiave || $chiave->get('value') === '') && $chiaveSnippet !== '')) { echo "== Niente da fare.\n"; exit(0); }
+if (!$lavori['file'] && !$lavori['impostazioni'] && $lavori['snippet'] === null && !$lavori['tv'] && $tvAssegnata && $lavori['template'] === null && !((!$chiave || $chiave->get('value') === '') && $chiaveSnippet !== '')) { echo "== Niente da fare.\n"; exit(0); }
 if (!$scrivi) { echo "== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
 
 $bk = rtrim((string) (getenv('HOME') ?: $DIR), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-youtube-installa';
@@ -116,6 +156,24 @@ foreach ($lavori['impostazioni'] as $k) {
     $o->save();
     $R['impostazioni'][] = $k; $salva();
 }
+if ($lavori['tv']) {
+    $tvObj = $modx->newObject(modTemplateVar::class);
+    $tvObj->fromArray(['name' => $TV, 'caption' => 'Trascrizione del video', 'description' => 'Compilata dalla sincronizzazione YouTube (sottotitoli ripuliti da Gemini). HTML del blocco richiudibile: modificare solo il testo dei paragrafi.',
+        'type' => 'textarea', 'default_text' => '', 'rank' => 0]);
+    $tvObj->save();
+    $R['tv'] = (int) $tvObj->get('id'); $salva();
+}
+if (!$tvAssegnata) {
+    $a = $modx->newObject(modTemplateVarTemplate::class);
+    $a->fromArray(['tmplvarid' => $tvObj->get('id'), 'templateid' => $tplVideo->get('id'), 'rank' => 0], '', true, true);
+    $a->save();
+    $R['tv_assegnata'] = [(int) $tvObj->get('id'), (int) $tplVideo->get('id')]; $salva();
+}
+if ($lavori['template'] !== null) {
+    file_put_contents("$bk/template-video.html", $codTpl);
+    $R['template'] = ['id' => (int) $tplVideo->get('id'), 'file' => "$bk/template-video.html"]; $salva();
+    $tplVideo->set('content', $lavori['template']); $tplVideo->save();
+}
 $chiave = $modx->getObject(modSystemSetting::class, 'kos.youtube_api_key');
 if ($chiave && $chiave->get('value') === '' && $chiaveSnippet !== '') { $chiave->set('value', $chiaveSnippet); $chiave->save(); }
 if ($lavori['snippet'] !== null) {
@@ -124,6 +182,8 @@ if ($lavori['snippet'] !== null) {
     $R['snippet'] = "$bk/syncYoutubeVideos.php"; $salva();
     $sn->set('snippet', $lavori['snippet']); $sn->save();
 }
-$modx->cacheManager->refresh(['system_settings' => [], 'scripts' => []]);
+// il template cambia l'HTML delle pagine video: cache di tutto il sito solo se è cambiato il template
+if ($lavori['template'] !== null) { $modx->cacheManager->refresh(); echo "== Cache svuotata (template video cambiato): poi lo scaldacache.\n"; }
+else $modx->cacheManager->refresh(['system_settings' => [], 'scripts' => []]);
 echo "== Installato. Ripristino: php extra/kos-video-youtube/installa.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
 echo "== Poi: prova di sincronizzazione con php extra/kos-video-youtube/sincronizza.php $webroot\n";

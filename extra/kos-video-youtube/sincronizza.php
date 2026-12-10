@@ -6,8 +6,11 @@
  *   php extra/kos-video-youtube/sincronizza.php /www                 prova: elenco dei video nuovi, scartati e da controllare
  *   php extra/kos-video-youtube/sincronizza.php /www --scrivi        crea le bozze dei video nuovi (fermo oltre 10, salvo --forza)
  *   php extra/kos-video-youtube/sincronizza.php /www --scrivi --forza
+ *   php extra/kos-video-youtube/sincronizza.php /www --trascrizioni [--max=10] [--id=<risorsa>] [--rifai] [--scrivi]
+ *        trascrizione (TV videoTrascrizione) delle pagine video che non l'hanno, dai sottotitoli via Gemini
  *   php extra/kos-video-youtube/sincronizza.php /www --ripristina <backup>/ripristino.json [--scrivi]
- *        toglie le bozze create in quel giro (solo se ancora non pubblicate), le miniature e le cartelle rimaste vuote
+ *        toglie le bozze create in quel giro (solo se ancora non pubblicate), le miniature e le cartelle rimaste vuote;
+ *        rimette testo, description, introtext e trascrizione delle pagine toccate dal giro delle trascrizioni
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -33,6 +36,15 @@ if (isset($opt['ripristina'])) {
     $R = json_decode((string) @file_get_contents((string) $opt['ripristina']), true);
     if (!is_array($R)) { fwrite(STDERR, "Manifest non leggibile\n"); exit(1); }
     echo ($scrivi ? '== RIPRISTINO' : '== PROVA DI RIPRISTINO (aggiungere --scrivi)') . "\n";
+    foreach ($R['pagine'] ?? [] as [$id, $prima]) {
+        $r = $modx->getObject(modResource::class, (int) $id);
+        if (!$r) { echo "  ! $id: non trovata\n"; continue; }
+        echo "  ~ $id /{$r->get('uri')}: testo e trascrizione di prima\n";
+        if (!$scrivi) continue;
+        $r->set('content', $prima['content']); $r->set('description', $prima['description']); $r->set('introtext', $prima['introtext']); $r->save();
+        $r->setTVValue(KosVideoYoutube\Trascrizioni::TV, $prima['tv']);
+        foreach (glob(MODX_CORE_PATH . "cache/*/*/resources/$id.cache.php") ?: [] as $f) @unlink($f);
+    }
     foreach ($R['risorse'] ?? [] as $id) {
         $r = $modx->getObject(modResource::class, (int) $id);
         if (!$r) { echo "  = $id: già assente\n"; continue; }
@@ -55,6 +67,20 @@ if (isset($opt['ripristina'])) {
 }
 
 $s = new KosVideoYoutube\Sincronizza($modx);
+$salvaManifest = function (array $c) use ($webroot): string {
+    $bk = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-youtube';
+    @mkdir($bk, 0700, true);
+    file_put_contents("$bk/ripristino.json", json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    return "php extra/kos-video-youtube/sincronizza.php $webroot --ripristina $bk/ripristino.json --scrivi";
+};
+if (isset($opt['trascrizioni'])) {
+    echo ($scrivi ? '== TRASCRIZIONI' : '== PROVA DELLE TRASCRIZIONI (aggiungere --scrivi; la prova non chiama YouTube né Gemini)') . ' — ' . $modx->getOption('site_url') . "\n";
+    try { $fatte = $s->trascriviPagine($scrivi, (int) ($opt['max'] ?? 10), (int) ($opt['id'] ?? 0), isset($opt['rifai'])); }
+    catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
+    echo implode('', array_map(fn($x) => "  $x\n", $s->righe));
+    if ($fatte) echo '== ' . count($fatte) . " pagine con la trascrizione.\n== Ripristino: " . $salvaManifest(['pagine' => $fatte]) . "\n";
+    exit(0);
+}
 echo ($scrivi ? '== SINCRONIZZAZIONE' : '== PROVA (nessuna scrittura; aggiungere --scrivi)') . ' — ' . $modx->getOption('site_url') . "\n";
 try {
     $r = $s->esegui($scrivi, isset($opt['forza']));
@@ -64,9 +90,6 @@ try {
 echo implode('', array_map(fn($x) => "  $x\n", $s->righe));
 $c = $r['creati'];
 if ($scrivi && ($c['risorse'] || $c['file'] || $c['cartelle'])) {
-    $bk = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-youtube';
-    @mkdir($bk, 0700, true);
-    file_put_contents("$bk/ripristino.json", json_encode($c, JSON_PRETTY_PRINT));
-    echo '== ' . count($c['risorse']) . " bozze create (da rivedere e pubblicare dal pannello).\n== Ripristino: php extra/kos-video-youtube/sincronizza.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
+    echo '== ' . count($c['risorse']) . " bozze create (da rivedere e pubblicare dal pannello).\n== Ripristino: " . $salvaManifest($c) . "\n";
 } elseif (!$scrivi) echo $r['fermo'] ? "== Con --scrivi si fermerebbe: vedi FERMO.\n" : "== Prova riuscita. Rilanciare con --scrivi per creare le bozze.\n";
 exit($r['fermo'] ? 2 : 0);

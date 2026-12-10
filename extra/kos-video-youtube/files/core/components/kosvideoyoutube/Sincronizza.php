@@ -23,6 +23,8 @@ namespace KosVideoYoutube;
 
 use MODX\Revolution\{modX, modResource, modTemplate, modTemplateVarResource, modTemplateVar};
 
+require_once __DIR__ . '/Trascrizioni.php';
+
 class Sincronizza
 {
     public const API = 'https://www.googleapis.com/youtube/v3/';
@@ -31,6 +33,7 @@ class Sincronizza
     private array $opz;
     /** @var string[] registro della sincronizzazione (righe leggibili) */
     public array $righe = [];
+    public Trascrizioni $tr;
 
     public function __construct(modX $modx, array $opz = [])
     {
@@ -49,6 +52,7 @@ class Sincronizza
             'tetto_byte'      => 200000,
             'fuso'            => 'Europe/Rome',
         ], $opz);
+        $this->tr = new Trascrizioni($modx);
     }
 
     /* ------------------------------------------------------------------------------------------- YouTube */
@@ -329,8 +333,21 @@ class Sincronizza
         while ($cartella && $this->modx->getCount(modResource::class, ['parent' => $cartella->get('id'), 'alias' => $alias])) $alias = $base . '-' . $n++;
         $lungo = $titolo . ' (video) | KOS';
         $desc = self::frase($par[0] ?? $titolo, 155);
-        $this->righe[] = sprintf('+ %s  %s  «%s»  → /%s/%s/%s (bozza)', $v['id'], $data->format('d/m/Y'), $titolo, $this->opz['radice_uri'], $anno, $alias);
+        $pronta = !$this->tr->mancanti();
+        $this->righe[] = sprintf('+ %s  %s  «%s»  → /%s/%s/%s (bozza%s%s)', $v['id'], $data->format('d/m/Y'), $titolo, $this->opz['radice_uri'], $anno, $alias,
+            $par ? '' : ', senza descrizione su YouTube', $pronta ? ', con trascrizione' : '');
         if (!$scrivi) return 0;
+        // trascrizione dai sottotitoli (e testi generati se su YouTube non c'è descrizione); se non riesce, la bozza nasce
+        // senza e il giro delle trascrizioni la completa più tardi (i sottotitoli automatici arrivano dopo qualche ora)
+        $blocco = ''; $gen = null;
+        if ($pronta) {
+            try {
+                $grezzo = $this->tr->sottotitoli($v['id']);
+                if ($grezzo) { $gen = $this->tr->rielabora($grezzo, $titolo, $v['descrizione']); $blocco = Trascrizioni::blocco($gen['trascrizione']); }
+                else $this->righe[] = '  i sottotitoli non ancora disponibili: trascrizione al prossimo giro';
+            } catch (\Throwable $e) { $this->righe[] = "  ! trascrizione: {$e->getMessage()}"; }
+        }
+        if (!$par && $gen) { $par = [trim((string) $gen['descrizione'])]; $desc = $gen['description']; }
         $mini = $this->miniatura($v, $alias, true, $creati);
         // impostazioni copiate dall'ultima pagina video pubblicata (template, cache, ricerca, editor)
         $modello = $this->modx->getObject(modResource::class, $this->modx->newQuery(modResource::class, ['template' => $this->idTemplate(), 'published' => 1, 'deleted' => 0])->sortby('publishedon', 'DESC'));
@@ -341,8 +358,8 @@ class Sincronizza
             'pagetitle'   => $titolo,
             'longtitle'   => mb_strlen($lungo) <= 65 ? $lungo : '',
             'description' => $desc,
-            'introtext'   => '',
-            'content'     => implode("\n", array_map(fn($p) => '<p>' . htmlspecialchars($p, ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>', $par)),
+            'introtext'   => $gen && !self::testo($v['descrizione']) ? (string) $gen['introduzione'] : '',
+            'content'     => implode("\n", array_map(fn($p) => '<p>' . Trascrizioni::html($p) . '</p>', $par)),
             'alias'       => $alias,
             'parent'      => (int) $cartella->get('id'),
             'published'   => 0,
@@ -355,9 +372,54 @@ class Sincronizza
         $r->setTVValue('embedCode', $v['id']);
         $r->setTVValue('videoData', $data->format('Y-m-d H:i:s'));
         if ($mini !== '') $r->setTVValue('infoImage', $mini);
+        if ($blocco !== '') $r->setTVValue(Trascrizioni::TV, $blocco);
         $creati['risorse'][] = (int) $r->get('id');
         $this->righe[] = "  creata la bozza {$r->get('id')}" . ($mini !== '' ? ", miniatura /$mini" : '');
         return (int) $r->get('id');
+    }
+
+    /* ------------------------------------------------------------------------------------------- trascrizioni */
+
+    /**
+     * Compila la TV videoTrascrizione delle pagine video del sito che non l'hanno (pubblicate e bozze; solo video del
+     * canale autorizzato). Se la pagina non ha testo, compila anche testo, description e introtext vuoti; i campi già
+     * scritti non si toccano. $soloId: una pagina sola; $rifai: riscrive anche i blocchi esistenti.
+     * Restituisce [[id, campi di prima], ...] per il ripristino.
+     */
+    public function trascriviPagine(bool $scrivi, int $max = 10, int $soloId = 0, bool $rifai = false): array
+    {
+        if ($m = $this->tr->mancanti()) { $this->righe[] = 'trascrizioni: mancano le impostazioni ' . implode(', ', $m); return []; }
+        $fatte = []; $n = 0;
+        foreach ($this->videoSito() as $yt => $pagine) {
+            foreach ($pagine as $p) {
+                if ($p['cestino'] || ($soloId && $p['id'] !== $soloId)) continue;
+                $r = $this->modx->getObject(modResource::class, $p['id']);
+                $c = (string) $r->get('content');
+                $tvPrima = $this->tv($p['id'], Trascrizioni::TV);
+                if (trim($tvPrima) !== '' && !$rifai) continue;
+                if ($n >= $max) { $this->righe[] = "trascrizioni: limite di $max pagine per giro raggiunto"; break 2; }
+                $n++;
+                if (!$scrivi) { $this->righe[] = "~ {$p['id']} /{$p['uri']}: trascrizione da aggiungere ($yt)"; continue; }
+                try {
+                    $grezzo = $this->tr->sottotitoli($yt);
+                    if ($grezzo === null) { $this->righe[] = "= {$p['id']} /{$p['uri']}: video di un altro canale, niente sottotitoli"; continue; }
+                    if ($grezzo === '') { $this->righe[] = "= {$p['id']} /{$p['uri']}: sottotitoli italiani non (ancora) disponibili"; continue; }
+                    $gen = $this->tr->rielabora($grezzo, (string) $r->get('pagetitle'), trim(html_entity_decode(strip_tags((string) $r->get('introtext') . ' ' . $c), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+                } catch (\Throwable $e) { $this->righe[] = "! {$p['id']} /{$p['uri']}: {$e->getMessage()}"; continue; }
+                $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
+                $senzaTesto = trim(strip_tags($c)) === '';
+                if ($senzaTesto) $r->set('content', '<p>' . Trascrizioni::html((string) $gen['descrizione']) . '</p>');
+                if (trim((string) $r->get('description')) === '') $r->set('description', $gen['description']);
+                if (trim((string) $r->get('introtext')) === '') $r->set('introtext', $gen['introduzione']);
+                $r->save();
+                $r->setTVValue(Trascrizioni::TV, Trascrizioni::blocco($gen['trascrizione']));
+                foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
+                $fatte[] = [$p['id'], $prima];
+                $this->righe[] = "~ {$p['id']} /{$p['uri']}: trascrizione aggiunta (" . count($gen['trascrizione']) . ' paragrafi)' . ($senzaTesto ? ', con testo generato' : '');
+            }
+        }
+        if (!$n) $this->righe[] = 'trascrizioni: tutte le pagine video hanno già la trascrizione';
+        return $fatte;
     }
 
     /* ------------------------------------------------------------------------------------------- giro completo */

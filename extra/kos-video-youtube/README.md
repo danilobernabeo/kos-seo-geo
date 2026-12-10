@@ -18,6 +18,8 @@ aggiorna a mano. La sincronizzazione legge il canale YouTube di KOS e prepara le
 | Pagine già sul sito | mai modificate. Se il video non è più pubblico, non esiste più o finisce nella playlist di esclusione, la sincronizzazione lo **segnala** soltanto (registro del cron e registro di MODX) |
 | Storico | il primo giro è solo una prova: elenco dei video del canale che non sono sul sito; quelli da non importare vanno nella playlist di esclusione, poi `--scrivi` |
 | Sicurezza | oltre 10 video nuovi in un giro non si crea niente (`FERMO`), salvo `--forza` nel giro manuale |
+| Trascrizione | **su tutte le pagine video**, nuove ed esistenti, per SEO/GEO (Danilo, 10/12): blocco richiudibile «Trascrizione del video» dopo il testo della pagina, dai sottotitoli italiani di YouTube ripuliti da Gemini su Vertex AI |
+| Video senza descrizione | la redazione non ha tempo di scriverle: per le bozze dei video senza descrizione su YouTube, testo della pagina, `description` e `introtext` li scrive Gemini dalla trascrizione (solo fatti detti nel video). Danilo raccomanda a KOS di mettere sempre la descrizione quando pubblica un video nuovo |
 
 Contenuto della bozza: `pagetitle` = titolo YouTube; `longtitle` = «<titolo> (video) | KOS» se sta in 65 caratteri,
 altrimenti vuoto; `description` = prima frase della descrizione (massimo 155 caratteri); contenuto = descrizione YouTube
@@ -27,14 +29,48 @@ miniatura YouTube ritagliata 980×551 in `/assets/img/video/<alias>.jpg` (sotto 
 Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima pagina video pubblicata. Tag di
 Tagger: nessuno (li mette la redazione). Il dato strutturato `VideoObject` lo emette già `kosSchema` (KOS-10) da queste TV.
 
+## Trascrizioni
+
+- **Sottotitoli**: API YouTube come proprietario del canale (OAuth, scope `youtube.force-ssl`; la chiave API non basta).
+  Prima la traccia italiana caricata da KOS, poi quella automatica. Quota: 250 punti a video (lista e download) sui
+  10.000 giornalieri. Video di altri canali (es. Anni Azzurri) e video senza sottotitoli italiani: saltati, con nota.
+  Niente download dell'audio con strumenti esterni (vietato dalle condizioni di YouTube).
+- **Gemini** (Vertex AI, progetto `kos-ricerca`, regione `europe-west8` Milano, modello `gemini-2.5-flash`,
+  temperatura 0,2, risposta JSON): punteggiatura, maiuscole e paragrafi senza riassumere né aggiungere; correzione dei
+  soli errori evidenti di riconoscimento; più descrizione, `description` (≤ 155) e introduzione. Controllo di fedeltà:
+  se la trascrizione ripulita ha il 25% di parole in più o in meno dei sottotitoli, si scarta.
+- **Pagina**: TV `videoTrascrizione` (area di testo, senza editor visuale, che toglierebbe `<details>`), mostrata dal
+  template `video` con `[[*videoTrascrizione]]` dopo `[[*content]]` (riga coordinata con il progetto: stessa modifica in
+  `kosgroup/elements/templates/video.html`). Il blocco dice «Trascrizione automatica dall'audio del video».
+  Testo con caratteri speciali e tag MODX neutralizzati.
+- **Pagine esistenti**: si compila solo la TV; testo, `description` e `introtext` solo se vuoti. Il cron ne fa al massimo 5
+  al giorno (prima le bozze nuove, i cui sottotitoli automatici arrivano qualche ora dopo la pubblicazione); a mano:
+  `sincronizza.php /www --trascrizioni --max=25 --scrivi`, una pagina con `--id=<risorsa>`, di nuovo con `--rifai`.
+- **Proposta (progetto, da coordinare)**: proprietà `transcript` del `VideoObject` in `kosSchema` dalla TV
+  `videoTrascrizione` (testo senza HTML), per i motori AI.
+
+### Configurazione su Google Cloud (una tantum, progetto `kos-ricerca`)
+
+1. API: abilitare **YouTube Data API v3** e **Vertex AI API**.
+2. Schermata di consenso OAuth: tipo **Interno** se l'account del canale è nel Google Workspace di KOS (nessuna verifica,
+   il token non scade); se è esterno, l'app va pubblicata («In produzione»): in «Test» il token scade dopo 7 giorni.
+3. Credenziali → client OAuth di tipo **App desktop**: id e segreto nelle impostazioni `kos.youtube_oauth_client_id` e
+   `kos.youtube_oauth_client_secret`.
+4. Sul PC: `node extra/kos-video-youtube/autorizza.mjs` con `$env:YT_CLIENT_ID` e `$env:YT_CLIENT_SECRET`; entra chi
+   gestisce il canale KOS (proprietario o gestore dell'account Brand); il token stampato va in `kos.youtube_oauth_refresh`.
+5. Account di servizio dedicato (es. `video-trascrizioni`) con il solo ruolo **Vertex AI User**; chiave JSON
+   incollata in `kos.vertex_account` (stage e produzione), poi cancellata dal PC.
+
 ## File
 
 | File | Cosa fa |
 |---|---|
-| `files/core/components/kosvideoyoutube/Sincronizza.php` | libreria: API YouTube (canale, playlist, video), confronto con il sito, creazione delle bozze |
+| `files/core/components/kosvideoyoutube/Sincronizza.php` | libreria: API YouTube (canale, playlist, video), confronto con il sito, creazione delle bozze, giro delle trascrizioni |
+| `files/core/components/kosvideoyoutube/Trascrizioni.php` | sottotitoli (OAuth del proprietario), Gemini su Vertex, blocco HTML della trascrizione |
+| `autorizza.mjs` | una tantum, sul PC: token del proprietario del canale per i sottotitoli |
 | `files/core/cron/kos-video-youtube.php` | giro pianificato (spento finché `kos.youtube_attiva` ≠ 1) |
-| `installa.php` | copia i due file, crea le impostazioni mancanti, toglie la chiave dal codice di `syncYoutubeVideos` (prova, `--scrivi`, `--ripristina`) |
-| `sincronizza.php` | giro manuale: prova (elenco), `--scrivi`, `--forza`, `--ripristina` (toglie le bozze di un giro, se ancora non pubblicate) |
+| `installa.php` | copia i file, crea le impostazioni mancanti, la TV `videoTrascrizione` e la riga nel template `video`, toglie la chiave dal codice di `syncYoutubeVideos` (prova, `--scrivi`, `--ripristina`) |
+| `sincronizza.php` | giro manuale: prova (elenco), `--scrivi`, `--forza`, `--trascrizioni`, `--ripristina` (toglie le bozze di un giro se ancora non pubblicate, rimette i testi delle pagine trascritte) |
 
 ## Impostazioni di sistema (area `kosvideoyoutube`)
 
@@ -45,10 +81,17 @@ Tagger: nessuno (li mette la redazione). Il dato strutturato `VideoObject` lo em
 - `kos.youtube_canale` — `@KOSGroupIT`.
 - `kos.youtube_playlist_esclusi` — id della playlist (es. `PL…`) dei video da non importare.
 - `kos.youtube_attiva` — `0` finché non si accende il cron.
+- `kos.youtube_oauth_client_id`, `kos.youtube_oauth_client_secret`, `kos.youtube_oauth_refresh` — accesso come
+  proprietario del canale per i sottotitoli (segreti: mai nel codice).
+- `kos.vertex_account` (JSON della chiave dell'account di servizio, segreto), `kos.vertex_progetto` (`kos-ricerca`),
+  `kos.vertex_regione` (`europe-west8`), `kos.vertex_modello` (`gemini-2.5-flash`).
 
 Quota dell'API: un giro costa pochi punti (1 per ogni 50 video letti) sui 10.000 giornalieri della chiave.
 
 ## Installazione e primo giro
+
+La sincronizzazione dei video funziona da subito con la sola chiave API; le trascrizioni partono quando sono compilate le
+impostazioni OAuth e Vertex (fino ad allora il giro dice quali mancano e crea le bozze senza trascrizione).
 
 Prima lo stage, poi la produzione; prima la prova, poi `--scrivi` (comandi pronti nella chat):
 
@@ -66,11 +109,13 @@ produzione si rilancia `installa.php`.
 ## Elementi toccati
 
 - snippet `syncYoutubeVideos` (solo la riga della chiave);
-- impostazioni `kos.youtube_*`;
-- file `core/components/kosvideoyoutube/Sincronizza.php`, `core/cron/kos-video-youtube.php`;
-- risorse nuove (bozze) sotto `/it/news-e-media/video/` e miniature in `/assets/img/video/`.
+- impostazioni `kos.youtube_*`, `kos.vertex_*`;
+- TV `videoTrascrizione` e, nel template `video` (del progetto), la sola riga `[[*videoTrascrizione]]`, coordinata;
+- file `core/components/kosvideoyoutube/`, `core/cron/kos-video-youtube.php`;
+- risorse nuove (bozze) sotto `/it/news-e-media/video/`, miniature in `/assets/img/video/`, TV `videoTrascrizione`
+  delle pagine video.
 
-Template `video`, `head-video` e `kosSchema` sono del progetto e non si toccano.
+`head-video` e `kosSchema` sono del progetto e non si toccano.
 
 ## Rilasci
 

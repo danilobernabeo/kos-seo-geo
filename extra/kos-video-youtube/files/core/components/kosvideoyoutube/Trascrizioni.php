@@ -1,0 +1,186 @@
+<?php
+/**
+ * Trascrizioni.php — trascrizione dei video di kosgroup.com dai sottotitoli di YouTube, ripulita da Gemini su Vertex AI
+ * (lavoro extra kos-video-youtube, Danilo 10/12).
+ *
+ *  - sottotitoli: API YouTube come proprietario del canale (OAuth, scope youtube.force-ssl): captions.list (50 punti di
+ *    quota) e captions.download (200 punti). Prima la traccia italiana caricata da KOS, poi quella automatica (ASR);
+ *  - Gemini (Vertex AI, regione UE, account di servizio): punteggiatura e paragrafi senza cambiare le parole, più
+ *    descrizione, description e introduzione quando il video su YouTube non ha descrizione. Nessun fatto aggiunto;
+ *  - pagina: blocco richiudibile «Trascrizione del video» nella TV videoTrascrizione (area di testo senza editor
+ *    visuale, che toglierebbe <details>), mostrata dal template video dopo il testo della pagina.
+ *
+ * Impostazioni (mai nel codice): kos.youtube_oauth_client_id, kos.youtube_oauth_client_secret,
+ * kos.youtube_oauth_refresh (token del proprietario, da autorizza.mjs), kos.vertex_account (JSON della chiave
+ * dell'account di servizio), kos.vertex_progetto, kos.vertex_regione, kos.vertex_modello.
+ */
+declare(strict_types=1);
+
+namespace KosVideoYoutube;
+
+use MODX\Revolution\modX;
+
+class Trascrizioni
+{
+    public const TV = 'videoTrascrizione';
+    private modX $modx;
+    private array $token = [];
+
+    public function __construct(modX $modx)
+    {
+        $this->modx = $modx;
+    }
+
+    private function o(string $k, string $def = ''): string
+    {
+        return trim((string) $this->modx->getOption($k, null, $def));
+    }
+
+    /** pronta se ci sono le credenziali di YouTube (proprietario) e di Vertex */
+    public function mancanti(): array
+    {
+        $m = [];
+        foreach (['kos.youtube_oauth_client_id', 'kos.youtube_oauth_client_secret', 'kos.youtube_oauth_refresh', 'kos.vertex_account', 'kos.vertex_progetto'] as $k) if ($this->o($k) === '') $m[] = $k;
+        return $m;
+    }
+
+    private function http(string $metodo, string $url, array $intestazioni = [], ?string $corpo = null, int $attesa = 120): array
+    {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $attesa, CURLOPT_CUSTOMREQUEST => $metodo,
+            CURLOPT_HTTPHEADER => $intestazioni, CURLOPT_USERAGENT => 'kosgroup.com trascrizioni video']);
+        if ($corpo !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, $corpo);
+        $r = curl_exec($ch);
+        $stato = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        return [$stato, $r === false ? '' : (string) $r];
+    }
+
+    /* ------------------------------------------------------------------ token */
+
+    private function tokenYoutube(): string
+    {
+        if (isset($this->token['yt'])) return $this->token['yt'];
+        [$s, $c] = $this->http('POST', 'https://oauth2.googleapis.com/token', ['Content-Type: application/x-www-form-urlencoded'], http_build_query([
+            'client_id' => $this->o('kos.youtube_oauth_client_id'), 'client_secret' => $this->o('kos.youtube_oauth_client_secret'),
+            'refresh_token' => $this->o('kos.youtube_oauth_refresh'), 'grant_type' => 'refresh_token']), 30);
+        $d = json_decode($c, true);
+        if ($s !== 200 || empty($d['access_token'])) throw new \RuntimeException('accesso a YouTube come proprietario non riuscito (HTTP ' . $s . ': ' . ($d['error_description'] ?? $d['error'] ?? '') . '): rifare l\'autorizzazione con autorizza.mjs');
+        return $this->token['yt'] = $d['access_token'];
+    }
+
+    private function tokenVertex(): string
+    {
+        if (isset($this->token['vx'])) return $this->token['vx'];
+        $sa = json_decode($this->o('kos.vertex_account'), true);
+        if (!is_array($sa) || empty($sa['private_key']) || empty($sa['client_email'])) throw new \RuntimeException('kos.vertex_account non è il JSON di una chiave di account di servizio');
+        $b64 = fn(string $x) => rtrim(strtr(base64_encode($x), '+/', '-_'), '=');
+        $ora = time();
+        $testa = $b64(json_encode(['alg' => 'RS256', 'typ' => 'JWT']));
+        $dati = $b64(json_encode(['iss' => $sa['client_email'], 'scope' => 'https://www.googleapis.com/auth/cloud-platform',
+            'aud' => 'https://oauth2.googleapis.com/token', 'iat' => $ora, 'exp' => $ora + 3300]));
+        if (!openssl_sign("$testa.$dati", $firma, $sa['private_key'], OPENSSL_ALGO_SHA256)) throw new \RuntimeException('firma del token di Vertex non riuscita');
+        [$s, $c] = $this->http('POST', 'https://oauth2.googleapis.com/token', ['Content-Type: application/x-www-form-urlencoded'],
+            http_build_query(['grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion' => "$testa.$dati." . $b64($firma)]), 30);
+        $d = json_decode($c, true);
+        if ($s !== 200 || empty($d['access_token'])) throw new \RuntimeException("accesso a Vertex AI non riuscito (HTTP $s)");
+        return $this->token['vx'] = $d['access_token'];
+    }
+
+    /* ------------------------------------------------------------------ sottotitoli */
+
+    /** testo dei sottotitoli italiani del video ('' se non ce ne sono); null se il video non è del canale autorizzato */
+    public function sottotitoli(string $videoId): ?string
+    {
+        $h = ['Authorization: Bearer ' . $this->tokenYoutube()];
+        [$s, $c] = $this->http('GET', 'https://www.googleapis.com/youtube/v3/captions?' . http_build_query(['part' => 'snippet', 'videoId' => $videoId]), $h, null, 30);
+        if ($s === 403) return null;   // video di un altro canale: i sottotitoli li legge solo il proprietario
+        $d = json_decode($c, true);
+        if ($s !== 200) throw new \RuntimeException("sottotitoli di $videoId: HTTP $s " . ($d['error']['message'] ?? ''));
+        $scelta = null; $punti = -1;
+        foreach ($d['items'] ?? [] as $t) {
+            $lingua = strtolower((string) ($t['snippet']['language'] ?? ''));
+            if (!str_starts_with($lingua, 'it')) continue;
+            $p = ($t['snippet']['trackKind'] ?? '') === 'asr' ? 1 : 2;   // traccia caricata da KOS prima di quella automatica
+            if ($p > $punti) { $scelta = $t['id']; $punti = $p; }
+        }
+        if (!$scelta) return '';
+        [$s, $vtt] = $this->http('GET', 'https://www.googleapis.com/youtube/v3/captions/' . rawurlencode($scelta) . '?tfmt=vtt', $h, null, 60);
+        if ($s !== 200) throw new \RuntimeException("download dei sottotitoli di $videoId: HTTP $s");
+        return self::testoVtt($vtt);
+    }
+
+    /** VTT → testo continuo (via tempi, tag e le righe ripetute dei sottotitoli automatici) */
+    public static function testoVtt(string $vtt): string
+    {
+        $out = []; $ultima = '';
+        foreach (preg_split('/\R/u', $vtt) as $r) {
+            $r = trim($r);
+            if ($r === '' || $r === 'WEBVTT' || str_contains($r, '-->') || preg_match('/^(Kind|Language|NOTE|STYLE)\b|^\d+$/', $r)) continue;
+            $r = trim(html_entity_decode(strip_tags(preg_replace('/<\d{2}:\d{2}:\d{2}\.\d{3}>/', '', $r)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            if ($r === '' || $r === $ultima || preg_match('/^\[(musica|applausi|music|applause)\]$/iu', $r)) continue;
+            // i sottotitoli automatici ripetono la riga precedente all'inizio della successiva
+            if ($ultima !== '' && str_starts_with($r, $ultima)) { $out[count($out) - 1] = $r; $ultima = $r; continue; }
+            $out[] = $r; $ultima = $r;
+        }
+        return trim(preg_replace('/\s+/u', ' ', implode(' ', $out)));
+    }
+
+    /* ------------------------------------------------------------------ Gemini */
+
+    /**
+     * Gemini su Vertex: ['trascrizione' => [paragrafi], 'descrizione' => testo, 'description' => ≤155, 'introduzione' => frase].
+     * $contesto: titolo e descrizione YouTube (se c'è) per nomi e termini.
+     */
+    public function rielabora(string $grezzo, string $titolo, string $descrizioneYoutube): array
+    {
+        $prog = $this->o('kos.vertex_progetto'); $reg = $this->o('kos.vertex_regione', 'europe-west8'); $mod = $this->o('kos.vertex_modello', 'gemini-2.5-flash');
+        $url = "https://$reg-aiplatform.googleapis.com/v1/projects/" . rawurlencode($prog) . "/locations/$reg/publishers/google/models/" . rawurlencode($mod) . ':generateContent';
+        $istruzioni = <<<TXT
+Sei un redattore del Gruppo KOS (sanità: riabilitazione, psichiatria, RSA, diagnostica). Ricevi la trascrizione automatica (sottotitoli di YouTube, senza punteggiatura e con errori di riconoscimento) di un video pubblicato da KOS.
+Compiti:
+1. "trascrizione": la stessa trascrizione in italiano corretto, divisa in paragrafi brevi (3-5 frasi). Aggiungi punteggiatura e maiuscole, correggi solo gli errori evidenti di riconoscimento (usa titolo e descrizione per nomi propri, strutture e termini medici). Non riassumere, non aggiungere, non togliere contenuti; togli solo esitazioni e ripetizioni del parlato ("ehm", parole ripetute). Se un passaggio è incomprensibile, lascialo com'è.
+2. "descrizione": 2-4 frasi che dicono di cosa parla il video, chi parla (nome e ruolo solo se detti nel video, nel titolo o nella descrizione) e dove. Solo fatti presenti nella trascrizione: niente promesse, niente consigli medici aggiunti, niente superlativi.
+3. "description": una frase per Google, al massimo 150 caratteri, stessi vincoli.
+4. "introduzione": una frase di apertura per la pagina (massimo 200 caratteri), stessi vincoli.
+Rispondi solo con il JSON richiesto.
+TXT;
+        $corpo = json_encode([
+            'systemInstruction' => ['parts' => [['text' => $istruzioni]]],
+            'contents' => [['role' => 'user', 'parts' => [['text' => "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)') . "\n\nTrascrizione automatica:\n$grezzo"]]]],
+            'generationConfig' => [
+                'temperature' => 0.2, 'maxOutputTokens' => 32768, 'responseMimeType' => 'application/json',
+                'responseSchema' => ['type' => 'OBJECT', 'required' => ['trascrizione', 'descrizione', 'description', 'introduzione'], 'properties' => [
+                    'trascrizione' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']],
+                    'descrizione' => ['type' => 'STRING'], 'description' => ['type' => 'STRING'], 'introduzione' => ['type' => 'STRING']]],
+            ],
+        ], JSON_UNESCAPED_UNICODE);
+        [$s, $c] = $this->http('POST', $url, ['Authorization: Bearer ' . $this->tokenVertex(), 'Content-Type: application/json'], $corpo, 300);
+        $d = json_decode($c, true);
+        if ($s !== 200) throw new \RuntimeException("Gemini: HTTP $s " . ($d['error']['message'] ?? ''));
+        $testo = $d['candidates'][0]['content']['parts'][0]['text'] ?? '';
+        $j = json_decode($testo, true);
+        if (!is_array($j) || empty($j['trascrizione'])) throw new \RuntimeException('Gemini: risposta senza trascrizione (' . ($d['candidates'][0]['finishReason'] ?? '?') . ')');
+        // controllo di fedeltà: la versione ripulita non deve perdere o inventare testo (± 25% di parole)
+        $n0 = str_word_count($grezzo, 0, 'àèéìòùÀÈÉÌÒÙ’\''); $n1 = str_word_count(implode(' ', $j['trascrizione']), 0, 'àèéìòùÀÈÉÌÒÙ’\'');
+        if ($n0 > 0 && ($n1 < $n0 * 0.75 || $n1 > $n0 * 1.25)) throw new \RuntimeException("Gemini: trascrizione di $n1 parole contro $n0 dei sottotitoli, scartata");
+        $j['description'] = Sincronizza::frase((string) $j['description'], 155);
+        return $j;
+    }
+
+    /* ------------------------------------------------------------------ pagina */
+
+    /** testo → HTML sicuro anche per MODX (niente tag [[...]] eseguiti dal parser) */
+    public static function html(string $t): string
+    {
+        return str_replace(['[[', ']]', '{{', '}}'], ['&#91;&#91;', '&#93;&#93;', '&#123;&#123;', '&#125;&#125;'], htmlspecialchars(trim($t), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    }
+
+    /** HTML del blocco richiudibile, salvato nella TV videoTrascrizione (il template video lo mostra dopo il testo) */
+    public static function blocco(array $paragrafi): string
+    {
+        $p = implode("\n", array_map(fn($x) => '        <p>' . self::html((string) $x) . '</p>', array_filter($paragrafi, fn($x) => trim((string) $x) !== '')));
+        return "<details class=\"trascrizione-video\">\n    <summary>Trascrizione del video</summary>\n    <div class=\"trascrizione-video-testo\">\n"
+            . "        <p><em>Trascrizione automatica dall'audio del video.</em></p>\n$p\n    </div>\n</details>";
+    }
+}

@@ -1,7 +1,8 @@
 <?php
 /**
  * kos-video-youtube.php — sincronizzazione pianificata del canale YouTube di KOS con la sezione Video di kosgroup.com
- * (lavoro extra kos-video-youtube). Crea le bozze dei video nuovi (mai pubblicate, mai modifiche alle pagine esistenti).
+ * (lavoro extra kos-video-youtube). Crea le bozze dei video nuovi (mai pubblicate) e compila la trascrizione (TV
+ * videoTrascrizione) delle pagine video che non l'hanno; le altre parti delle pagine esistenti non si toccano.
  * Crontab del cloud di kosgroup.com (una volta al giorno):
  *   17 6 * * * php /www/core/cron/kos-video-youtube.php >> $HOME/kos-video-youtube.log 2>&1
  * Spenta finché l'impostazione kos.youtube_attiva non vale 1. Manifest di ogni giro con bozze create in
@@ -24,11 +25,14 @@ try {
     echo $ora->format('c') . " errore: {$e->getMessage()}\n";
     exit(2);
 }
+// trascrizioni mancanti (al massimo 5 pagine per giro: i sottotitoli automatici dei video nuovi arrivano dopo qualche ora)
+$pagine = [];
+try { $pagine = $s->trascriviPagine(true, 5); } catch (Throwable $e) { $s->righe[] = "! trascrizioni: {$e->getMessage()}"; }
 $n = count($r['creati']['risorse']);
-if ($n || $r['creati']['file'] || $r['creati']['cartelle']) {
+if ($n || $r['creati']['file'] || $r['creati']['cartelle'] || $pagine) {
     $bk = rtrim((string) (getenv('HOME') ?: sys_get_temp_dir()), '/') . '/backup-kos-seo-geo/' . $ora->format('Ymd-His') . '-video-youtube';
     @mkdir($bk, 0700, true);
-    file_put_contents("$bk/ripristino.json", json_encode($r['creati'], JSON_PRETTY_PRINT));
+    file_put_contents("$bk/ripristino.json", json_encode($r['creati'] + ['pagine' => $pagine], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     $s->righe[] = "manifest: $bk/ripristino.json";
 }
 echo $ora->format('c') . " $n bozze create" . ($r['fermo'] ? ' (FERMO)' : '') . "\n" . implode('', array_map(fn($x) => "  $x\n", $s->righe));
