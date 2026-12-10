@@ -1,0 +1,29 @@
+{
+  "nome": "aa-nosnippet-menu: data-nosnippet su menu e piè di pagina (estratti della nuova ricerca interna e di Google senza il testo del menu, 10/12)",
+  "elements": [
+    {
+      "type": "chunk",
+      "name": "menu-sticky",
+      "file": "anniazzurri/elements/chunks/menu-sticky.html",
+      "baseline": "anniazzurri/baseline/chunks/menu-sticky.html"
+    },
+    {
+      "type": "chunk",
+      "name": "menu-navbar",
+      "file": "anniazzurri/elements/chunks/menu-navbar.html",
+      "baseline": "anniazzurri/baseline/chunks/menu-navbar.html"
+    },
+    {
+      "type": "chunk",
+      "name": "menu-side-navbar",
+      "file": "anniazzurri/elements/chunks/menu-side-navbar.html",
+      "baseline": "anniazzurri/baseline/chunks/menu-side-navbar.html"
+    },
+    {
+      "type": "chunk",
+      "name": "footer",
+      "file": "anniazzurri/elements/chunks/footer.html",
+      "baseline": "anniazzurri/baseline/chunks/footer.html"
+    }
+  ]
+}

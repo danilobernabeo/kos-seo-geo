@@ -1,0 +1,29 @@
+{
+  "nome": "kos-nosnippet-menu: data-nosnippet su menu e piè di pagina (estratti della nuova ricerca interna e di Google senza il testo del menu, 10/12)",
+  "elements": [
+    {
+      "type": "chunk",
+      "name": "menu",
+      "file": "kosgroup/elements/chunks/menu.html",
+      "baseline": "kosgroup/baseline/chunks/menu.html"
+    },
+    {
+      "type": "chunk",
+      "name": "menu-en",
+      "file": "kosgroup/elements/chunks/menu-en.html",
+      "baseline": "kosgroup/baseline/chunks/menu-en.html"
+    },
+    {
+      "type": "chunk",
+      "name": "footer",
+      "file": "kosgroup/elements/chunks/footer.html",
+      "baseline": "kosgroup/baseline/chunks/footer.html"
+    },
+    {
+      "type": "chunk",
+      "name": "footer-en",
+      "file": "kosgroup/elements/chunks/footer-en.html",
+      "baseline": "kosgroup/baseline/chunks/footer-en.html"
+    }
+  ]
+}
