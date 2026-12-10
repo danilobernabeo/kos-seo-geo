@@ -71,7 +71,7 @@ Risposte di KOS del 10/12 (Danilo), applicate nella revisione del 10/12:
 | convenzioni e assicurazioni | se ne riparla nel 2027: tolto il rimando nella FAQ sul pagamento | `elementi/approfondimenti.html` |
 | accesso | dal cancello principale, Blocco C (Ingresso C), secondo piano con scale e ascensore, parcheggio gratuito esterno, accessibile in carrozzina | `elementi/mappa.html` («Dentro Villa dei Pini»), FAQ, «La struttura» |
 | urgenze e bambini | bambini dai 3 anni; urgenze da non citare | FAQ, «La struttura» |
-| foto | 4 foto di KOS (ingresso C e tre studi) più la foto di gruppo: galleria di testata a 5 foto come le altre schede, al posto della testata a immagine unica; foto di gruppo tolta dalla sezione équipe | `config.json` → `galleria`, `immagini`, `files/` |
+| foto | 4 foto di KOS (ingresso C e tre studi) più la foto di gruppo: galleria di testata a 5 foto come le altre schede, al posto della testata a immagine unica, nell'ordine esterno, tre studi, gruppo (Danilo, 10/12); foto di gruppo tolta dalla sezione équipe | `config.json` → `galleria`, `immagini`, `files/` |
 | indicazioni stradali | uscita dell'A14 «Civitanova Marche-Macerata» (non «Civitanova Marche Sud»), su questa scheda e su Villa dei Pini | `elementi/mappa.html`, `extra/kos-schede-aggiornamenti/regole-20261210.json` |
 | telefono e orari | 342 1819594; lunedì-venerdì 8:30-19:00 (sabato chiuso); anche nella landing | contatti, FAQ, «La struttura», TV `str.telefono`, `str.orari` |
 | responsabile delle cliniche dentali | Paola Castricini (non più Andrea Rapanelli) | `elementi/contatti.html` |

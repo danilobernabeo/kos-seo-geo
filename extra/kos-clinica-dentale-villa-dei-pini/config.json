@@ -36,7 +36,7 @@
         "str.prenotazione": "",
         "indirizzo_struttura": "Viale dei Pini, 31 - 62012 Civitanova Marche (MC)",
         "translationId": "",
-        "infoImage": "assets/img/strutture/clinica-dentale-villa-dei-pini/01.jpg",
+        "infoImage": "assets/img/strutture/clinica-dentale-villa-dei-pini/05.jpg",
         "bgCitazione": "assets/img/bg-clinica-dentale-villalba.jpg"
     },
     "tv_dalla_sede": [
@@ -167,7 +167,7 @@
         "dopo_riga_con": "(https://kosgroup.com/it/centri/clinica-dentale-villalba)",
         "riga": "- [Clinica Dentale Villa dei Pini](https://kosgroup.com/it/centri/clinica-dentale-villa-dei-pini): clinica dentale, Civitanova Marche (MC)"
     },
-    "immagini_nota": "Testata (con la versione mobile), card dell'elenco e fascia prima del piè di pagina dalla foto reale di Villa dei Pini (galleria della risorsa 218), alle dimensioni delle immagini indicate in «come»; foto di gruppo dell'équipe dalla landing, copiata senza ridimensionare come prima foto della galleria (01.jpg, anche «image» del dato strutturato, TV infoImage); 02-05 dal pacchetto (files/). Tetto di peso tetto_byte.",
+    "immagini_nota": "Testata (con la versione mobile), card dell'elenco e fascia prima del piè di pagina dalla foto reale di Villa dei Pini (galleria della risorsa 218), alle dimensioni delle immagini indicate in «come»; foto di gruppo dell'équipe dalla landing, copiata senza ridimensionare come ultima foto della galleria (05.jpg, anche «image» del dato strutturato, TV infoImage); 01-04 dal pacchetto (files/). Tetto di peso tetto_byte.",
     "immagini": [
         {
             "da": "assets/img/strutture/villa-dei-pini-civitanova/07.jpg",
@@ -191,6 +191,10 @@
         },
         {
             "da": "assets/img/landing/clinica-dentale-civitanova/equipe-gruppo-1080.jpg",
+            "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/05.jpg"
+        },
+        {
+            "da_pacchetto": "files/assets/img/strutture/clinica-dentale-villa-dei-pini/01.jpg",
             "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/01.jpg"
         },
         {
@@ -204,10 +208,6 @@
         {
             "da_pacchetto": "files/assets/img/strutture/clinica-dentale-villa-dei-pini/04.jpg",
             "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/04.jpg"
-        },
-        {
-            "da_pacchetto": "files/assets/img/strutture/clinica-dentale-villa-dei-pini/05.jpg",
-            "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/05.jpg"
         }
     ],
     "tetto_byte": 200000,
@@ -234,7 +234,7 @@
         "prima_di": "<div\\b[^>]*\\bid=\"intro-pagina-foto-content-txt\""
     },
     "galleria": {
-        "nota": "Galleria di testata come le altre schede (snippet galleryStruttura del modello Villalba, cartella della scheda): foto di gruppo dell'équipe come prima foto (tolta dalla sezione équipe), ingresso C di Villa dei Pini e tre studi (foto di KOS del 02/12, da Downloads\\clinica dentale VDP, preparate 1200×800 sotto 200 KB in files/). Danilo, 10/12.",
+        "nota": "Galleria di testata come le altre schede (snippet galleryStruttura del modello Villalba, cartella della scheda), nell'ordine chiesto da Danilo il 10/12: 01 esterno (Ingresso C di Villa dei Pini), 02-04 i tre studi (foto di KOS del 02/12, da Downloads\\clinica dentale VDP, preparate 1200×800 sotto 200 KB in files/), 05 la foto di gruppo dell'équipe (dalla landing, tolta dalla sezione équipe; resta l'immagine del dato strutturato, TV infoImage).",
         "cartella": "assets/img/strutture/clinica-dentale-villa-dei-pini",
         "foto": [
             "01.jpg",

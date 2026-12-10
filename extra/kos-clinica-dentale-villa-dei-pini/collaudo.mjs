@@ -94,7 +94,7 @@ if (lb) {
   verifica(pScheda, 'medicalSpecialty Dentistry', [].concat(lb.medicalSpecialty || []).includes('Dentistry'));
   verifica(pScheda, 'knowsAbout con Odontoiatria', (lb.knowsAbout || []).some(k => /odontoiatria$/.test(k.url || '')), (lb.knowsAbout || []).map(k => k.name).join(', '));
   verifica(pScheda, 'hasMap con il place_id della scheda Google', String(lb.hasMap || '').includes(C.tv['str.place_id']), lb.hasMap || 'assente');
-  verifica(pScheda, 'image = foto di gruppo dell\'équipe, prima della galleria (01.jpg)', /clinica-dentale-villa-dei-pini\/01\.jpg$/.test(lb.image?.url || ''), lb.image?.url || 'nessuna immagine');
+  verifica(pScheda, 'image = foto di gruppo dell\'équipe, ultima della galleria (05.jpg)', /clinica-dentale-villa-dei-pini\/05\.jpg$/.test(lb.image?.url || ''), lb.image?.url || 'nessuna immagine');
   // parentOrganization come le altre due cliniche
   const v = await scarica(`${base}/${C.modello_uri}`);
   const lbV = (JSON.parse(grafi(v.html)[0] || '{}')['@graph'] || []).find(n => String(n['@id']).endsWith('#localbusiness'));
@@ -132,7 +132,7 @@ if (b64) {
 verifica(pScheda, 'news dell\'inaugurazione nel blocco «Le ultime news da …»', /Le ultime news da[\s\S]*villa-dei-pini-inaugurata-la-clinica-dentale-kos/.test(h));
 
 // revisione del 25/11: foto, elenco dei trattamenti, richiamata
-// revisione del 10/12: galleria di testata a 5 foto (gruppo, ingresso C, tre studi), foto di gruppo fuori dall'équipe
+// revisione del 10/12: galleria di testata a 5 foto (esterno, tre studi, gruppo), foto di gruppo fuori dall'équipe
 verifica(pScheda, 'nessuna foto di testata della landing', !/landing\/clinica-dentale-civitanova\/hero/.test(h));
 const galleria = (h.match(/<div class="gallery-struttura">[\s\S]*?<\/div>\s*<\/div>/) || [''])[0];
 const fotoG = [...galleria.matchAll(/data-pswp-src="([^"]+)"/g)].map(m => m[1]);
