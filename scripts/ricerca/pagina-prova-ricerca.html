@@ -11,6 +11,7 @@
 .kr__sezioni{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .kr__sezioni button{padding:6px 14px;border-radius:18px;background:#fff;color:%COLORE%;border:1px solid #b8c3cc;font-weight:500;font-size:14px}
 .kr__sezioni button[aria-pressed=true]{background:%COLORE%;color:#fff;border-color:%COLORE%}
+.kr .kr__link{padding:0;border:0;background:none;color:%COLORE%;text-decoration:underline;font:inherit;cursor:pointer}
 .kr__nota{font-size:14px;color:#555;margin:0 0 12px}
 .kr__stato{font-size:14px;color:#555;margin:0 0 8px}
 .kr ol{list-style:none;padding:0;margin:0}
@@ -78,6 +79,13 @@
     lista.innerHTML = '';
     var r = (j.risultati || []).filter(function (x) { return ammessi.test(x.url); });
     if (!j.q) { stato.textContent = j.tolto ? 'Dopo aver tolto i dati personali la ricerca è vuota: prova con altre parole.' : ''; }
+    else if (!r.length && j.sezione) {
+      stato.textContent = 'Nessun risultato per «' + j.q + '» in questa sezione. ';
+      var tutti = document.createElement('button');
+      tutti.type = 'button'; tutti.className = 'kr__link'; tutti.textContent = 'Vedi tutti i risultati';
+      tutti.addEventListener('click', function () { cerca(j.q, 1, true, ''); });
+      stato.appendChild(tutti);
+    }
     else if (!r.length) { stato.textContent = 'Nessun risultato per «' + j.q + '». Prova con parole diverse o con il nome di una città.'; }
     else {
       stato.textContent = (j.correzione ? 'Risultati per «' + j.correzione + '». ' : '') + 'Pagina ' + pagina + ', circa ' + j.totale + ' risultati.';
