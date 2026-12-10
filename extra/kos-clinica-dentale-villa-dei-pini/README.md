@@ -133,6 +133,7 @@ dal kit rimetterebbe `prenotaOnline` spento, il JSON-LD e niente `noindex`. Le s
 | 01/12 | produzione | aggiornamento: trattamenti con le spunte standard (`lista-icone-check`, solo i nomi), foto del piè di pagina provvisoria di Villalba (TV `bgCitazione`); collaudo OK 76, KO 0, AVV 1 (`place_id`) | `/paas/c0095/backup-kos-seo-geo/20261201-015537-clinica-dentale/ripristino.json` |
 | 01/12 | produzione | `str.place_id` ChIJmyvTCjFzMhMRZqcNTYumIyA (Place ID Finder, Danilo): `hasMap` nel dato strutturato; collaudo OK 77, KO 0, AVV 0 | `/paas/c0095/backup-kos-seo-geo/20261201-020943-clinica-dentale/ripristino.json` |
 | 10/12 | stage | revisione del 10/12 (risposte di KOS, galleria a 5 foto con WebP) con `--prestazioni-stage`; landing e uscita A14 di Villa dei Pini con `extra/kos-schede-aggiornamenti/regole-20261210.json`; collaudo OK 93, KO 5 attesi (barra senza prestazioni sullo stage: H2, ancora, dati e posizione; news dell'inaugurazione assente sullo stage); controllo visivo della galleria | backup degli script sullo stage |
+| 10/12 | stage | galleria nell'ordine esterno, tre studi, gruppo (le cinque foto sostituite, varianti WebP rigenerate); collaudo OK 93, KO 5 attesi come sopra | backup dello script sullo stage |
 
 ## Ripristino
 
