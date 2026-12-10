@@ -12,6 +12,12 @@
 .kr__sezioni button{padding:6px 14px;border-radius:18px;background:#fff;color:%COLORE%;border:1px solid #b8c3cc;font-weight:500;font-size:14px}
 .kr__sezioni button[aria-pressed=true]{background:%COLORE%;color:#fff;border-color:%COLORE%}
 .kr .kr__link{padding:0;border:0;background:none;color:%COLORE%;text-decoration:underline;font:inherit;cursor:pointer}
+.kr__luogo{border:1px solid #cfe3ea;border-radius:8px;padding:14px 18px;margin:0 0 20px;background:#f3f9fb}
+.kr__luogo h2{font-size:17px;margin:0 0 8px}
+.kr__luogo ul{list-style:none;margin:0;padding:0}
+.kr__luogo li{padding:4px 0}
+.kr__luogo .kr__km{color:#555;font-size:14px}
+.kr__luogo p{margin:8px 0 0;font-size:14px}
 .kr__nota{font-size:14px;color:#555;margin:0 0 12px}
 .kr__stato{font-size:14px;color:#555;margin:0 0 8px}
 .kr ol{list-style:none;padding:0;margin:0}
@@ -31,6 +37,7 @@
 </form>
 <div id="kr-crisi" class="kr__crisi" role="alert" hidden><strong>Se tu o una persona vicina a te siete in pericolo, chiama subito il 112.</strong>Se senti il bisogno di parlare con qualcuno: Telefono Amico Italia, 02 2327 2327 (tutti i giorni, dalle 9 alle 24).</div>
 <div id="kr-sezioni" class="kr__sezioni" role="group" aria-label="Filtra per sezione" hidden></div>
+<section id="kr-luogo" class="kr__luogo" aria-labelledby="kr-luogo-titolo" hidden></section>
 <p id="kr-nota" class="kr__nota" hidden>Per proteggere la tua privacy abbiamo tolto dalla ricerca alcuni dati personali (come numeri di telefono, email o codici).</p>
 <p id="kr-stato" class="kr__stato" aria-live="polite"></p>
 <ol id="kr-risultati"></ol>
@@ -72,7 +79,26 @@
     });
     barra.hidden = false;
   }
-  function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = true; }
+  // luogo nominato: strutture della zona o, se non ce ne sono, le più vicine con la distanza; collegamento alla mappa
+  // (per la prova le pagine dello store locator sugli stage; la mappa non si carica in questa pagina)
+  var riquadro = document.getElementById('kr-luogo');
+  var mappa = sito === 'kosgroup' ? '/it/strutture/prova-store-locator' : '/residenze/prova-store-locator';
+  function luogo(j) {
+    var l = j.luogo;
+    if (!l || !l.strutture || !l.strutture.length) { riquadro.hidden = true; riquadro.innerHTML = ''; return; }
+    var dove = l.tipo === 'comune' ? 'a ' + l.nome + ' e dintorni' : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : 'in ' + l.nome;
+    var titolo = l.zona ? 'Le nostre strutture ' + dove : 'Non abbiamo strutture ' + dove + ': ecco le più vicine';
+    var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2><ul>';
+    l.strutture.filter(function (s) { return ammessi.test(s.url); }).forEach(function (s) {
+      h += '<li><a href="' + esc(s.url) + '">' + esc(s.nome) + '</a> <span class="kr__km">' + esc(s.citta) +
+        (l.tipo === 'comune' || !l.zona ? ' · ' + s.km + ' km' : '') + '</span></li>';
+    });
+    h += '</ul>';
+    if (l.totale_zona > l.strutture.length) h += '<p>Altre ' + (l.totale_zona - l.strutture.length) + ' strutture nella zona.</p>';
+    h += '<p><a href="' + esc(mappa) + '">Vedi tutte le strutture sulla mappa</a></p>';
+    riquadro.innerHTML = h; riquadro.hidden = false;
+  }
+  function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = riquadro.hidden = true; }
   function mostra(j, pagina) {
     crisi.hidden = !j.crisi;
     nota.hidden = !j.tolto;
@@ -116,6 +142,7 @@
       .then(function (j) {
         mostra(j, pagina);
         pulsanti(j);
+        if (pagina === 1 && !j.sezione) luogo(j); else riquadro.hidden = true;
         campo.value = j.q; ultima = j.q;
         var dest = indirizzo(j.q, pagina, j.sezione);
         if (nuova) history.pushState(null, '', dest); else history.replaceState(null, '', dest);

@@ -28,6 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
+from luoghi import strutture_vicine
 from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
@@ -286,6 +287,12 @@ def cerca():
                     esito['scorciatoia'] = True
                     if sola_frase:
                         esito['sezioni'] = []
+                # Luogo nominato (offerta del 10/12): strutture della zona o le più vicine, sopra i risultati. Non per
+                # le ricerche di crisi né per le scorciatoie di sola frase. Nel log solo il tipo di luogo.
+                if not crisi and not (in_cima and sola_frase):
+                    luogo = strutture_vicine(sito, esito.get('correzione') or testo)
+                    if luogo:
+                        esito['luogo'] = luogo
                 # Risultati deboli (terza valutazione, 10/12): ricerca di una o due parole, nessuna scorciatoia e
                 # nessuno dei risultati (né dei 25 HIGH, per kosgroup) con le parole nel titolo, nell'indirizzo o
                 # nell'estratto: la pagina avvisa che sono solo i risultati più vicini («unisalute», «medicina del
@@ -304,7 +311,7 @@ def cerca():
         return jsonify(errore='ricerca non disponibile'), 502
     esito.pop('pertinenti', None)
     registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione, soglia=esito.get('soglia', ''),
-             deboli=bool(esito.get('deboli')), pesi=pesi, crisi=crisi, ms=round((time.time() - t0) * 1000))
+             deboli=bool(esito.get('deboli')), luogo=(esito.get('luogo') or {}).get('tipo', ''), pesi=pesi, crisi=crisi, ms=round((time.time() - t0) * 1000))
     return jsonify(esito)
 
 

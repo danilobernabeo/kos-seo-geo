@@ -1,0 +1,172 @@
+"""Riconoscimento dei luoghi nella ricerca e strutture vicine (linea C, offerta del 10/12).
+
+Luoghi: comuni, province (unità territoriali sovracomunali) e regioni dall'elenco ISTAT (dati/comuni.json, generato da
+scripts/ricerca/comuni-istat.py). Strutture: schede con coordinate dei due siti (dati/strutture.json, dalle TV str.*
+aggiornate ogni notte dall'importazione RetailTune; scripts/ricerca/strutture-luoghi.php).
+
+Regole:
+- si cerca il nome più lungo (fino a 4 parole); i comuni che sono anche parole comuni (NON_LUOGHI) non contano, salvo
+  dopo «a», «in», «di», «vicino», «provincia di»...;
+- un nome che nella ricerca fa parte di un nome di struttura («santo stefano porto potenza» → non Potenza) non conta;
+- comune: strutture entro RAGGIO_KM dal comune; se non ce ne sono, le PIU_VICINE più vicine con la distanza;
+- provincia e regione: strutture della provincia o della regione; se non ce ne sono, le più vicine al loro centro;
+- kosgroup.com mostra tutte le strutture (anche le residenze Anni Azzurri), anniazzurri.it solo le residenze.
+Il nome del luogo non va nei log (si registra solo il tipo).
+"""
+import json
+import math
+import re
+from pathlib import Path
+
+from testo import normalizza
+
+DATI = Path(__file__).parent / 'dati'
+RAGGIO_KM = 30
+MASSIMO = 6
+PIU_VICINE = 3
+
+# comuni che sono anche parole comuni nelle ricerche (dalla prova di novembre, scripts/ricerca/misura.py, più altri)
+NON_LUOGHI = set('salve mese parenti posta carbone varsi sono cento fondi lavoro villa casa santa centro bella vita '
+                 'monte piano valle porto calcio cane ponte pace sole nove mare colle cervo ospedaletto arco pero bra '
+                 'campo campi fiume lago scala forno capo prato rocca torre pieve corte castello medicina dello minori '
+                 'front monti opera piscina viale piatto venosa dolce bono stella alto quarto mele falcone paola '
+                 'tortorella ginestra cura cure lettere rose mezzane vita albi fara tre ville sale nus lu '
+                 'fisioterapia pace orta'.split())
+# parole che, subito prima, rendono un nome ambiguo comunque un luogo («rsa a prato», «residenze in provincia di cuneo»)
+INDICATORI = {'a', 'ad', 'in', 'di', 'da', 'vicino', 'presso', 'zona', 'provincia', 'regione', 'comune'}
+
+
+ALIAS = {'reggio emilia': "Reggio nell'Emilia", 'reggio calabria': 'Reggio di Calabria',
+         'bolzano bozen': 'Bolzano', 'forli': 'Forlì', 'pesaro urbino': 'Pesaro'}
+
+
+def _carica():
+    comuni = json.loads((DATI / 'comuni.json').read_text(encoding='utf-8'))
+    strutture = json.loads((DATI / 'strutture.json').read_text(encoding='utf-8'))
+    return comuni, strutture
+
+
+_COMUNI, _STRUTTURE = _carica()
+_REGIONE_DI_SIGLA = {c['sp']: c['r'] for c in _COMUNI}
+
+
+def _indice():
+    nomi = {}
+    for c in _COMUNI:
+        for n in {c['n'], c['alt']} - {''}:
+            for parte in n.split('/'):
+                nomi.setdefault(normalizza(parte), []).append(('comune', c))
+    province, regioni = {}, {}
+    for c in _COMUNI:
+        province.setdefault(normalizza(c['p']), []).append(c)
+        regioni.setdefault(normalizza(c['r']), []).append(c)
+    for k, cc in province.items():
+        nomi.setdefault(k, []).append(('provincia', cc))
+    for k, cc in regioni.items():
+        nomi.setdefault(k, []).append(('regione', cc))
+    # forma breve dei comuni di più parole («civitanova» → Civitanova Marche), solo se la prima parola è lunga,
+    # identifica un solo comune e non è già un nome
+    brevi = {}
+    for c in _COMUNI:
+        w = normalizza(c['n']).split()
+        if len(w) > 1 and len(w[0]) >= 6:
+            brevi.setdefault(w[0], []).append(c)
+    for k, cc in brevi.items():
+        if k not in nomi and k not in NON_LUOGHI:
+            nomi[k] = [('comune', c) for c in cc]
+    # nomi d'uso diversi dalla denominazione ISTAT
+    for alias, ufficiale in ALIAS.items():
+        nomi[alias] = [('comune', c) for c in _COMUNI if c['n'] == ufficiale]
+    for k in list(nomi):
+        if len(k) < 3:
+            del nomi[k]
+    return nomi
+
+
+_NOMI = _indice()
+# frasi dei nomi e degli indirizzi delle strutture: un luogo dentro una di queste, insieme alla parola vicina, non conta
+_FRASI_STRUTTURE = {normalizza(s['nome']) for s in _STRUTTURE} | \
+                   {normalizza(s['url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' ')) for s in _STRUTTURE}
+
+
+def _km(a_lat, a_lon, b_lat, b_lon):
+    r = math.radians
+    d = math.sin(r(b_lat - a_lat) / 2) ** 2 + math.cos(r(a_lat)) * math.cos(r(b_lat)) * math.sin(r(b_lon - a_lon) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(d))
+
+
+def _dentro_nome_struttura(parole, i, j):
+    """Il luogo parole[i:j] fa parte, con la parola prima o dopo, del nome di una struttura nella ricerca."""
+    for a, b in ((i - 1, j), (i, j + 1)):
+        if a < 0 or b > len(parole):
+            continue
+        frase = ' '.join(parole[a:b])
+        if any(re.search(r'(^| )' + re.escape(frase) + r'( |$)', f) for f in _FRASI_STRUTTURE):
+            return True
+    return False
+
+
+def trova_luogo(q):
+    """(tipo, nome, voci) del luogo nominato nella ricerca, o None. voci: per un comune l'elenco degli omonimi."""
+    parole = normalizza(q).split()
+    for n in (4, 3, 2, 1):
+        for i in range(len(parole) - n + 1):
+            chiave = ' '.join(parole[i:i + n])
+            voci = _NOMI.get(chiave)
+            if not voci:
+                continue
+            prima = parole[i - 1] if i else ''
+            indicato = prima in INDICATORI
+            if n == 1 and (chiave in NON_LUOGHI or len(chiave) < 4) and not indicato:
+                continue
+            if _dentro_nome_struttura(parole, i, i + n):
+                continue
+            # «provincia di X» e «regione X» scelgono il livello; altrimenti il comune ha la precedenza
+            preferito = 'provincia' if prima == 'provincia' or 'provincia' in parole[max(0, i - 3):i] else \
+                'regione' if prima == 'regione' else 'comune'
+            per_tipo = {}
+            for tipo, v in voci:
+                per_tipo.setdefault(tipo, []).append(v)
+            for tipo in (preferito, 'comune', 'provincia', 'regione'):
+                if tipo in per_tipo:
+                    v = per_tipo[tipo]
+                    if tipo == 'comune':
+                        return 'comune', v[0]['n'], v
+                    return tipo, v[0][0]['p'] if tipo == 'provincia' else v[0][0]['r'], v[0]
+    return None
+
+
+def _centro(comuni):
+    capo = [c for c in comuni if c['cap']]
+    if len(capo) == 1:
+        return capo[0]['lat'], capo[0]['lon']
+    return sum(c['lat'] for c in comuni) / len(comuni), sum(c['lon'] for c in comuni) / len(comuni)
+
+
+def strutture_vicine(sito, q):
+    """{'nome', 'tipo', 'zona', 'strutture': [{nome, url, citta, km}]} oppure None."""
+    trovato = trova_luogo(q)
+    if not trovato:
+        return None
+    tipo, nome, voci = trovato
+    elenco = [s for s in _STRUTTURE if sito == 'kosgroup' or s['sito'] == sito]
+    if tipo == 'comune':
+        # omonimi («Calliano», «Castelfranco», «Civitanova»): quello con la sigla di provincia nella ricerca, poi il
+        # capoluogo, poi quello più vicino a una struttura del sito
+        sigle = set(normalizza(q).split())
+        c = next((x for x in voci if x['sp'].lower() in sigle), None) or next((x for x in voci if x['cap']), None) or \
+            min(voci, key=lambda x: min(_km(x['lat'], x['lon'], s['lat'], s['lon']) for s in elenco))
+        lat, lon = c['lat'], c['lon']
+        nome = f"{c['n']} ({c['sp']})" if len(voci) > 1 else c['n']
+        dentro = None
+    else:
+        lat, lon = _centro(voci)
+        sigle = {c['sp'] for c in voci}
+        dentro = (lambda s: s['sp'] in sigle) if tipo == 'provincia' else \
+            (lambda s: _REGIONE_DI_SIGLA.get(s['sp']) == nome)
+    con_km = sorted(({**s, 'km': _km(lat, lon, s['lat'], s['lon'])} for s in elenco), key=lambda s: s['km'])
+    zona = [s for s in con_km if (dentro(s) if dentro else s['km'] <= RAGGIO_KM)]
+    scelte = zona[:MASSIMO] if zona else con_km[:PIU_VICINE]
+    return {'nome': nome, 'tipo': tipo, 'zona': bool(zona), 'totale_zona': len(zona),
+            'strutture': [{'nome': s['nome'], 'url': s['url'], 'citta': s['citta'], 'km': round(s['km'])}
+                          for s in scelte]}
