@@ -28,7 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from testo import cerca_documenti, in_titolo, scorciatoia
+from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
 LOCALITA = os.environ.get('LOCALITA', 'eu')
@@ -202,10 +202,13 @@ def cerca():
         # partono in parallelo. Sezione: HIGH, se vuota MEDIUM, se vuota senza soglia (così un pulsante nato dal
         # ripiego non apre mai una sezione vuota); solo se anche questa è vuota, «nessun risultato».
         # Pulsanti (valutazioni indipendenti del 10/12: la soglia HIGH non distingue le ricerche di navigazione, il
-        # menu fa corrispondere ogni pagina): una sezione ha il pulsante se uno dei primi 25 risultati HIGH della
-        # sezione supera il controllo delle parole (testo.in_titolo); se nessuno lo supera o HIGH è vuoto (cognomi),
-        # lo stesso controllo sui primi 10 senza soglia; altrimenti nessun pulsante. Il controllo usa la correzione
-        # ortografica di Vertex, quando c'è («riabilazzazione» → «riabilitazione»).
+        # menu fa corrispondere ogni pagina): una sezione ha il pulsante se una sua pagina supera il controllo delle
+        # parole (testo.in_titolo) tra i primi 25 risultati HIGH o tra i primi 5 di «Tutti» (unione: HIGH perde i
+        # cognomi e a volte la prima news); se nessuna lo supera, lo stesso controllo sui primi 10 di «Tutti»;
+        # altrimenti nessun pulsante. Il controllo usa la correzione ortografica di Vertex, quando c'è.
+        # Pagina servizio in cima (terza valutazione, 10/12): per le ricerche di una o due parole, se il primo risultato
+        # non è già una pagina con le parole nel titolo fuori da news/approfondimenti/video, sale al primo posto la
+        # prima pagina «servizi-e-cure» con le parole nel titolo (parkinson, pavimento pelvico, visita fisiatrica).
         if con_sezioni:
             f_tutti = _esecutore.submit(cerca_vertex, sito, testo, 1)
             f_alti = _esecutore.submit(cerca_vertex, sito, testo, 1, (), RISULTATI_PER_SEZIONI, 'HIGH')
@@ -216,13 +219,22 @@ def cerca():
                 alti = []
                 registra(severity='WARNING', evento='pulsanti_senza_soglia', sito=sito)
             parole_q = esito.get('correzione') or testo
-            presenti = set()
-            for base in (alti, esito['risultati']):
-                presenti = {sezione_di(r['url'], sito) for r in base
-                            if in_titolo(parole_q, r['titolo'], r['url'], r.get('estratto', ''))}
-                if presenti:
-                    break
+            passa = lambda r: in_titolo(parole_q, r['titolo'], r['url'], r.get('estratto', ''))
+            presenti = {sezione_di(r['url'], sito) for r in alti + esito['risultati'][:5] if passa(r)}
+            if not presenti:
+                presenti = {sezione_di(r['url'], sito) for r in esito['risultati'] if passa(r)}
             esito['sezioni'] = [{'chiave': c, 'nome': n} for c, n, _ in SEZIONI[sito] if c in presenti]
+            esito['pertinenti'] = bool(presenti)
+            ris = esito['risultati']
+            primo_ok = bool(ris) and sezione_di(ris[0]['url'], sito) not in ('news', 'approfondimenti', 'video') and \
+                in_titolo(parole_q, ris[0]['titolo'], ris[0]['url'])
+            if corta(parole_q) and not primo_ok:
+                servizio = next((r for r in ris + alti if sezione_di(r['url'], sito) == 'servizi'
+                                 and nel_titolo_servizio(parole_q, r['titolo'], r['url'])), None)
+                if servizio:
+                    u = servizio['url'].rstrip('/')
+                    esito['risultati'] = ([servizio] + [x for x in ris if x['url'].rstrip('/') != u])[:RISULTATI_PER_PAGINA]
+                    esito['servizio_in_cima'] = True
         elif sezione:
             for soglia in ('HIGH', 'MEDIUM', ''):
                 r = cerca_vertex(sito, testo, pagina, percorsi, RISULTATI_PER_PAGINA, soglia)
@@ -246,11 +258,20 @@ def cerca():
                     esito['scorciatoia'] = True
                     if sola_frase:
                         esito['sezioni'] = []
+                # Risultati deboli (terza valutazione, 10/12): ricerca di una o due parole, nessuna scorciatoia e
+                # nessuno dei risultati (né dei 25 HIGH, per kosgroup) con le parole nel titolo, nell'indirizzo o
+                # nell'estratto: la pagina avvisa che sono solo i risultati più vicini («unisalute», «medicina del
+                # lavoro»). Non vale per le domande lunghe, dove le parole non stanno mai tutte nel titolo.
+                q_d = esito.get('correzione') or testo
+                if not in_cima and corta(q_d) and esito['risultati'] and not esito.get('pertinenti') and \
+                        not any(in_titolo(q_d, x['titolo'], x['url'], x.get('estratto', '')) for x in esito['risultati']):
+                    esito['deboli'] = True
     except Exception as e:  # noqa: BLE001 - nessun dettaglio verso il browser, nessun testo nei log
         registra(severity='ERROR', evento='errore_motore', sito=sito, tipo=type(e).__name__, dettaglio=str(e)[:40])
         return jsonify(errore='ricerca non disponibile'), 502
+    esito.pop('pertinenti', None)
     registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione, soglia=esito.get('soglia', ''),
-             crisi=crisi, ms=round((time.time() - t0) * 1000))
+             deboli=bool(esito.get('deboli')), crisi=crisi, ms=round((time.time() - t0) * 1000))
     return jsonify(esito)
 
 

@@ -89,7 +89,9 @@
     else if (!r.length) { stato.textContent = 'Nessun risultato per «' + j.q + '». Prova con parole diverse o con il nome di una città.'; }
     else {
       // niente totale: il numero stimato da Vertex (centinaia per qualunque ricerca) non ha significato
-      stato.textContent = (j.correzione ? 'Risultati per «' + j.correzione + '». ' : '') + (pagina > 1 ? 'Pagina ' + pagina + '.' : '');
+      stato.textContent = (j.correzione ? 'Risultati per «' + j.correzione + '». ' : '') +
+        (j.deboli ? 'Nessuna pagina parla proprio di «' + (j.correzione || j.q) + '»: ecco i risultati più vicini. ' : '') +
+        (pagina > 1 ? 'Pagina ' + pagina + '.' : '');
       r.forEach(function (x) {
         var li = document.createElement('li');
         li.innerHTML = '<a href="' + esc(x.url) + '">' + esc(x.titolo) + '</a><div class="kr__url">' + esc(x.url.replace(/^https:\/\//, '')) + '</div>' +

@@ -61,6 +61,26 @@ def in_titolo(q, titolo, url, estratto=''):
     return False
 
 
+# parole generiche che non devono stare nel titolo di una pagina servizio per portarla in cima
+# («visita fisiatrica» → pagina «Fisiatria»)
+GENERICHE = {'visita', 'visite', 'esame', 'esami', 'cura', 'cure', 'terapia', 'terapie', 'trattamento', 'trattamenti',
+             'servizio', 'servizi', 'centro', 'centri', 'prestazione', 'prestazioni'}
+
+
+def nel_titolo_servizio(q, titolo, url):
+    """Vero se tutte le parole non generiche della ricerca stanno nel titolo o nell'indirizzo della pagina servizio."""
+    p = [w for w in parole(q) if w[0] not in GENERICHE]
+    if not p:
+        return False
+    alto = _campo(titolo + ' ' + FISSE.sub('', re.sub(r'^https?://[^/]+', '', url or '')))
+    return all(_contiene(alto, w) for w in p)
+
+
+def corta(q):
+    """Ricerca di una o due parole significative."""
+    return 0 < len(parole(q)) <= 2
+
+
 # ricerche di documenti: i PDF restano dove li mette Vertex
 DOCUMENTI = re.compile(r'\b(carta dei servizi|carte dei servizi|bilanci?o?|modul[oi]|relazion[ei]|pdf|regolament[oi]|'
                        r'brochure|pieghevol[ei]|guida|documento|documenti|modello 231)\b')
