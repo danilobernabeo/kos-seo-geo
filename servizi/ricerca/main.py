@@ -28,6 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
+from testo import in_titolo, scorciatoia
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
 LOCALITA = os.environ.get('LOCALITA', 'eu')
@@ -57,6 +58,17 @@ SEZIONI = {
 }
 # per decidere quali pulsanti mostrare: sezioni presenti tra i primi risultati molto pertinenti di «Tutti»
 RISULTATI_PER_SEZIONI = 25
+
+
+def pdf_dopo(risultati):
+    """I PDF dopo le pagine, a parità di ordine (valutazione del 10/12: «prenotare una visita» dava in cima il PDF di
+    una sola struttura)."""
+    return sorted(risultati, key=lambda r: r['url'].lower().endswith('.pdf'))
+
+
+def con_parole_prima(q, risultati):
+    """Dentro una sezione, prima le pagine con le parole cercate nel titolo o nell'indirizzo."""
+    return sorted(risultati, key=lambda r: not in_titolo(q, r['titolo'], r['url']))
 
 
 def sezione_di(url, sito):
@@ -189,6 +201,10 @@ def cerca():
         # HIGH, o con uno tra i primi 5; se HIGH non dà nulla, sezioni dei primi 10 senza soglia. Le due chiamate
         # partono in parallelo. Sezione: HIGH, se vuota MEDIUM, se vuota senza soglia (così un pulsante nato dal
         # ripiego non apre mai una sezione vuota); solo se anche questa è vuota, «nessun risultato».
+        # Pulsanti (valutazione indipendente del 10/12: la soglia HIGH non distingue le ricerche di navigazione, il
+        # menu fa corrispondere ogni pagina): conta una sezione solo se almeno un suo risultato molto pertinente ha
+        # le parole cercate nel titolo o nell'indirizzo; se HIGH non dà nulla (cognomi), lo stesso controllo sui primi
+        # 10 senza soglia; se nessun risultato lo supera, nessun pulsante.
         if con_sezioni:
             f_tutti = _esecutore.submit(cerca_vertex, sito, testo, 1)
             f_alti = _esecutore.submit(cerca_vertex, sito, testo, 1, (), RISULTATI_PER_SEZIONI, 'HIGH')
@@ -198,25 +214,31 @@ def cerca():
             except RuntimeError:
                 alti = []
                 registra(severity='WARNING', evento='pulsanti_senza_soglia', sito=sito)
-            conta, primi5 = {}, set()
-            for i, r in enumerate(alti):
-                c = sezione_di(r['url'], sito)
-                conta[c] = conta.get(c, 0) + 1
-                if i < 5:
-                    primi5.add(c)
-            presenti = {c for c, n in conta.items() if n >= 2 or c in primi5}
-            if not alti:
-                presenti = {sezione_di(r['url'], sito) for r in esito['risultati']}
+            base = alti or esito['risultati']
+            presenti = {sezione_di(r['url'], sito) for r in base if in_titolo(testo, r['titolo'], r['url'])}
             esito['sezioni'] = [{'chiave': c, 'nome': n} for c, n, _ in SEZIONI[sito] if c in presenti]
         elif sezione:
             for soglia in ('HIGH', 'MEDIUM', ''):
                 r = cerca_vertex(sito, testo, pagina, percorsi, RISULTATI_PER_PAGINA, soglia)
                 if r['risultati']:
                     break
+            r['risultati'] = con_parole_prima(testo, r['risultati'])
             esito.update(r)
             esito['soglia'] = soglia if r['risultati'] else ''
         else:
             esito.update(cerca_vertex(sito, testo, pagina))
+        if not sezione:
+            esito['risultati'] = pdf_dopo(esito['risultati'])
+            if pagina == 1:
+                in_cima, sola_frase = scorciatoia(sito, testo)
+                if in_cima:
+                    url_cima = {u for u, _ in in_cima}
+                    esito['risultati'] = [{'titolo': t, 'url': u, 'estratto': ''} for u, t in in_cima] + \
+                        [x for x in esito['risultati'] if x['url'].rstrip('/') not in url_cima]
+                    esito['risultati'] = esito['risultati'][:RISULTATI_PER_PAGINA]
+                    esito['scorciatoia'] = True
+                    if sola_frase:
+                        esito['sezioni'] = []
     except Exception as e:  # noqa: BLE001 - nessun dettaglio verso il browser, nessun testo nei log
         registra(severity='ERROR', evento='errore_motore', sito=sito, tipo=type(e).__name__, dettaglio=str(e)[:40])
         return jsonify(errore='ricerca non disponibile'), 502
