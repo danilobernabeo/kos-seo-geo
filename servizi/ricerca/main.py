@@ -34,6 +34,8 @@ APP = {'kosgroup': os.environ.get('APP_KOSGROUP', ''), 'anniazzurri': os.environ
 ORIGINI = {o.strip().rstrip('/') for o in os.environ.get('ORIGINI', '').split(',') if o.strip()}
 LIMITE_GIORNO = int(os.environ.get('LIMITE_GIORNO', '3000'))
 RISULTATI_PER_PAGINA = 10
+SOGLIE = {'', 'LOWEST', 'LOW', 'MEDIUM', 'HIGH'}
+SOGLIA = os.environ.get('SOGLIA', '').upper()
 PAGINE_MASSIME = 5
 # Pulsanti di filtro (solo kosgroup.com, decisione del 10/12; anniazzurri.it resta senza): sezioni dell'albero delle
 # risorse e loro pattern di indirizzo. Il filtro lo fa Vertex (siteSearch), quindi è completo e non limitato ai primi
@@ -113,12 +115,14 @@ def intestazioni_cors(risposta):
 app.after_request(intestazioni_cors)
 
 
-def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA):
+def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, soglia=''):
     servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
                 f'{APP[sito]}/servingConfigs/default_search:search')
     corpo = {'query': testo, 'pageSize': quanti, 'offset': (pagina - 1) * RISULTATI_PER_PAGINA,
              'languageCode': 'it', 'spellCorrectionSpec': {'mode': 'AUTO'},
              'contentSearchSpec': {'snippetSpec': {'returnSnippet': True}}}
+    if soglia:
+        corpo['relevanceThreshold'] = soglia
     if percorsi:
         corpo['filter'] = ' OR '.join(f'siteSearch:"{p}"' for p in percorsi)
     r = _sessione.post(servizio, json=corpo, timeout=10,
@@ -162,6 +166,11 @@ def cerca():
     if sezione and sezione not in sezioni:
         return jsonify(errore='sezione non valida'), 400
     percorsi = sezioni.get(sezione, [])
+    # soglia di pertinenza di Vertex (prova del 10/12): scarta i risultati che corrispondono solo al menu;
+    # predefinita da SOGLIA, sovrascrivibile dalla pagina di prova con «soglia» per confrontare i livelli
+    soglia = str(dati.get('soglia', SOGLIA)).upper()
+    if soglia not in SOGLIE:
+        return jsonify(errore='soglia non valida'), 400
     originale = str(dati.get('q', ''))
     testo, regole = pulisci(originale)
     crisi = e_crisi(originale)
@@ -181,18 +190,18 @@ def cerca():
     try:
         if con_sezioni:
             try:
-                esito.update(cerca_vertex(sito, testo, 1, (), RISULTATI_PER_SEZIONI))
+                esito.update(cerca_vertex(sito, testo, 1, (), RISULTATI_PER_SEZIONI, soglia))
             except RuntimeError:
-                esito.update(cerca_vertex(sito, testo, 1))
+                esito.update(cerca_vertex(sito, testo, 1, (), RISULTATI_PER_PAGINA, soglia))
             presenti = {sezione_di(r['url'], sito) for r in esito['risultati']}
             esito['sezioni'] = [{'chiave': c, 'nome': n} for c, n, _ in SEZIONI[sito] if c in presenti]
             esito['risultati'] = esito['risultati'][:RISULTATI_PER_PAGINA]
         else:
-            esito.update(cerca_vertex(sito, testo, pagina, percorsi))
+            esito.update(cerca_vertex(sito, testo, pagina, percorsi, RISULTATI_PER_PAGINA, soglia))
     except Exception as e:  # noqa: BLE001 - nessun dettaglio verso il browser, nessun testo nei log
         registra(severity='ERROR', evento='errore_motore', sito=sito, tipo=type(e).__name__, dettaglio=str(e)[:40])
         return jsonify(errore='ricerca non disponibile'), 502
-    registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione,
+    registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione, soglia=soglia,
              crisi=crisi, ms=round((time.time() - t0) * 1000))
     return jsonify(esito)
 
