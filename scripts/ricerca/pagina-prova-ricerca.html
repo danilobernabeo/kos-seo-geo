@@ -1,0 +1,93 @@
+<div class="kr" id="kr" data-servizio="%SERVIZIO%" data-sito="%SITO%">
+<style>
+.kr{max-width:860px;margin:24px auto 48px;padding:0 16px;font-size:16px;line-height:1.5}
+.kr__avviso{font-size:13px;color:#555;margin:0 0 16px}
+.kr form{display:flex;gap:8px;margin:0 0 20px}
+.kr input[type=search]{flex:1;min-width:0;padding:12px 16px;border:1px solid #b8c3cc;border-radius:24px;font:inherit}
+.kr button{padding:12px 22px;border:0;border-radius:24px;background:%COLORE%;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.kr button:focus-visible,.kr input:focus-visible,.kr a:focus-visible{outline:3px solid #2091b0;outline-offset:2px}
+.kr__crisi{border:2px solid #b00020;border-radius:8px;padding:16px 20px;margin:0 0 20px;background:#fff5f5}
+.kr__crisi strong{display:block;font-size:18px;margin-bottom:4px}
+.kr__nota{font-size:14px;color:#555;margin:0 0 12px}
+.kr__stato{font-size:14px;color:#555;margin:0 0 8px}
+.kr ol{list-style:none;padding:0;margin:0}
+.kr li{padding:14px 0;border-bottom:1px solid #e3e8ec}
+.kr li a{font-size:18px;font-weight:600;color:%COLORE%;text-decoration:none}
+.kr li a:hover{text-decoration:underline}
+.kr__url{font-size:13px;color:#4e5869;word-break:break-all}
+.kr__estratto{margin:4px 0 0;color:#333}
+.kr__pagine{display:flex;gap:12px;justify-content:center;margin:20px 0 0}
+.kr__pagine button{background:#fff;color:%COLORE%;border:1px solid %COLORE%}
+</style>
+<p class="kr__avviso">Pagina di prova della nuova ricerca nel sito (solo ambiente di prova).</p>
+<form role="search" id="kr-form">
+<label for="kr-q" class="visually-hidden sr-only">Cerca nel sito</label>
+<input type="search" id="kr-q" name="q" maxlength="200" autocomplete="off" placeholder="Cerca una struttura, un servizio, una città…">
+<button type="submit">Cerca</button>
+</form>
+<div id="kr-crisi" class="kr__crisi" role="alert" hidden><strong>Se tu o una persona vicina a te siete in pericolo, chiama subito il 112.</strong>Se senti il bisogno di parlare con qualcuno: Telefono Amico Italia, 02 2327 2327 (tutti i giorni, dalle 9 alle 24).</div>
+<p id="kr-nota" class="kr__nota" hidden>Per proteggere la tua privacy abbiamo tolto dalla ricerca alcuni dati personali (come numeri di telefono, email o codici).</p>
+<p id="kr-stato" class="kr__stato" aria-live="polite"></p>
+<ol id="kr-risultati"></ol>
+<div class="kr__pagine"><button type="button" id="kr-prec" hidden>← Precedenti</button><button type="button" id="kr-succ" hidden>Successivi →</button></div>
+<script>
+(function () {
+  var box = document.getElementById('kr'), servizio = box.getAttribute('data-servizio'), sito = box.getAttribute('data-sito');
+  var form = document.getElementById('kr-form'), campo = document.getElementById('kr-q'), stato = document.getElementById('kr-stato');
+  var lista = document.getElementById('kr-risultati'), crisi = document.getElementById('kr-crisi'), nota = document.getElementById('kr-nota');
+  var prec = document.getElementById('kr-prec'), succ = document.getElementById('kr-succ');
+  var ammessi = /^https:\/\/(kosgroup\.com|anniazzurri\.it)\//;
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // l'estratto di Vertex contiene <b>…</b> attorno alle parole trovate: si tiene solo quello
+  function estratto(s) { return esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>').replace(/&amp;nbsp;/g, ' '); }
+  // percorso completo: con <base href="/"> (anniazzurri.it) un «#…» da solo porterebbe alla home
+  function indirizzo(q, pagina) { return location.pathname + location.search + '#' + new URLSearchParams({ q: q, p: String(pagina) }).toString(); }
+  function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = true; }
+  function mostra(j, pagina) {
+    crisi.hidden = !j.crisi;
+    nota.hidden = !j.tolto;
+    lista.innerHTML = '';
+    var r = (j.risultati || []).filter(function (x) { return ammessi.test(x.url); });
+    if (!j.q) { stato.textContent = j.tolto ? 'Dopo aver tolto i dati personali la ricerca è vuota: prova con altre parole.' : ''; }
+    else if (!r.length) { stato.textContent = 'Nessun risultato per «' + j.q + '». Prova con parole diverse o con il nome di una città.'; }
+    else {
+      stato.textContent = (j.correzione ? 'Risultati per «' + j.correzione + '». ' : '') + 'Pagina ' + pagina + ', circa ' + j.totale + ' risultati.';
+      r.forEach(function (x) {
+        var li = document.createElement('li');
+        li.innerHTML = '<a href="' + esc(x.url) + '">' + esc(x.titolo) + '</a><div class="kr__url">' + esc(x.url.replace(/^https:\/\//, '')) + '</div>' +
+          (x.estratto ? '<p class="kr__estratto">' + estratto(x.estratto) + '</p>' : '');
+        lista.appendChild(li);
+      });
+    }
+    prec.hidden = pagina <= 1 || !r.length;
+    succ.hidden = pagina >= 5 || (j.totale || 0) <= pagina * 10;
+  }
+  // nuova: true per una ricerca scritta dall'utente. L'indirizzo (#q=…) si aggiorna solo DOPO la risposta, con il testo
+  // ripulito dal servizio: i dati personali tolti non finiscono né nell'indirizzo né nella cronologia del browser.
+  function cerca(q, pagina, nuova) {
+    q = (q || '').slice(0, 200);
+    campo.value = q;
+    if (!q.trim()) { pulisciVista(); return; }
+    stato.textContent = 'Ricerca in corso…';
+    fetch(servizio + '/cerca', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sito: sito, q: q, pagina: pagina }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        mostra(j, pagina);
+        campo.value = j.q;
+        var dest = indirizzo(j.q, pagina);
+        if (nuova) history.pushState(null, '', dest); else history.replaceState(null, '', dest);
+      })
+      .catch(function () { stato.textContent = 'La ricerca non è disponibile in questo momento. Riprova tra poco.'; });
+  }
+  function daIndirizzo() {
+    var p = new URLSearchParams(location.hash.slice(1));
+    return { q: p.get('q') || '', pagina: Math.max(1, Math.min(5, parseInt(p.get('p') || '1', 10) || 1)) };
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); cerca(campo.value.trim(), 1, true); });
+  prec.addEventListener('click', function () { var a = daIndirizzo(); cerca(a.q, a.pagina - 1, true); });
+  succ.addEventListener('click', function () { var a = daIndirizzo(); cerca(a.q, a.pagina + 1, true); });
+  window.addEventListener('popstate', function () { var a = daIndirizzo(); cerca(a.q, a.pagina, false); });
+  var a0 = daIndirizzo(); cerca(a0.q, a0.pagina, false);
+})();
+</script>
+</div>

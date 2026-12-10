@@ -100,7 +100,9 @@ def cerca_vertex(sito, testo, pagina):
     risultati = []
     for x in j.get('results', []):
         d = x.get('document', {}).get('derivedStructData', {})
-        frammenti = [s.get('snippet', '') for s in d.get('snippets', []) if s.get('snippetStatus') == 'SUCCESS']
+        # in derivedStructData i nomi dei campi sono in snake_case (snippet_status), non in camelCase
+        frammenti = [s.get('snippet', '') for s in d.get('snippets', [])
+                     if (s.get('snippet_status') or s.get('snippetStatus')) == 'SUCCESS' and s.get('snippet')]
         risultati.append({'titolo': d.get('title', ''), 'url': d.get('link', ''), 'estratto': frammenti[0] if frammenti else ''})
     return {'risultati': risultati, 'totale': j.get('totalSize', 0), 'correzione': j.get('correctedQuery', '')}
 
