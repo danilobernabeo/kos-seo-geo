@@ -95,7 +95,9 @@
     });
     h += '</ul>';
     if (l.totale_zona > l.strutture.length) h += '<p>Altre ' + (l.totale_zona - l.strutture.length) + ' strutture nella zona.</p>';
-    h += '<p><a href="' + esc(mappa) + '">Vedi tutte le strutture sulla mappa</a></p>';
+    // la mappa si apre filtrata sulla provincia (comune e provincia) o sulla regione; senza strutture in zona, intera
+    var filtro = !l.zona ? '' : l.sigla ? '?province=' + encodeURIComponent(l.sigla) : '?region=' + encodeURIComponent(l.regione);
+    h += '<p><a href="' + esc(mappa + filtro) + '">' + (filtro ? 'Vedi le strutture della zona sulla mappa' : 'Vedi tutte le strutture sulla mappa') + '</a></p>';
     riquadro.innerHTML = h; riquadro.hidden = false;
   }
   function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = riquadro.hidden = true; }
