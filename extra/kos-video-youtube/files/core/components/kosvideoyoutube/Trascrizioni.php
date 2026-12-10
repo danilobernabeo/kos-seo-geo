@@ -146,6 +146,7 @@ Compiti:
 Rispondi solo con il JSON richiesto.
 TXT;
         $corpo = json_encode([
+            'labels' => ['uso' => 'video'],   // costi distinti da quelli della ricerca nel progetto kos-ricerca (progetto, 10/12)
             'systemInstruction' => ['parts' => [['text' => $istruzioni]]],
             'contents' => [['role' => 'user', 'parts' => [['text' => "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)') . "\n\nTrascrizione automatica:\n$grezzo"]]]],
             'generationConfig' => [

@@ -88,6 +88,16 @@ Tagger: nessuno (li mette la redazione). Il dato strutturato `VideoObject` lo em
 
 Quota dell'API: un giro costa pochi punti (1 per ogni 50 video letti) sui 10.000 giornalieri della chiave.
 
+## Vincoli concordati con il progetto (10/12)
+
+- Il template `video` è del progetto: la riga `[[*videoTrascrizione]]` va in **produzione solo dopo l'11/12** (fine delle
+  verifiche di Cerved/ProWeb) e **non il giorno prima della consegna** della settimana 14-18/12. Lo stesso vale per il
+  primo giro delle trascrizioni sulle pagine esistenti (può compilare `description` e `introtext` vuoti).
+- `transcript` nel `VideoObject`: lo aggiunge il progetto in `kosSchema` dopo l'11/12, dalla stessa TV, testo senza HTML.
+- Google Cloud `kos-ricerca`: client OAuth e account di servizio propri; le chiamate a Gemini portano l'etichetta
+  `uso=video` (costi distinti dalla ricerca); l'avviso di spesa di 20 €/mese vale per tutto il progetto. Il progetto
+  aggiunge alla nota per il DPO una riga su questo uso (Gemini in UE, solo video pubblici di KOS, nessun addestramento).
+
 ## Installazione e primo giro
 
 La sincronizzazione dei video funziona da subito con la sola chiave API; le trascrizioni partono quando sono compilate le
