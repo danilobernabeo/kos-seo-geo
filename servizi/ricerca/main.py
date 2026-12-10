@@ -17,6 +17,7 @@ import json
 import os
 import sys
 import threading
+from concurrent.futures import ThreadPoolExecutor
 import time
 from datetime import date
 
@@ -70,6 +71,7 @@ _sessione = requests.Session()
 _cred = None
 _blocco = threading.Lock()
 _contatore = {'giorno': None, 'n': 0}
+_esecutore = ThreadPoolExecutor(max_workers=8)
 
 
 def registra(**campi):
@@ -183,23 +185,36 @@ def cerca():
     try:
         # Soglia di pertinenza (prove del 10/12): il menu dei siti è indicizzato e fa trovare quasi ogni pagina per
         # parole come «riabilitazione»; la soglia toglie la coda, ma HIGH fa sparire i nomi propri («gambini»).
-        # «Tutti»: senza soglia (l'ordine è già buono); pulsanti: sezioni presenti tra i primi 25 risultati con HIGH,
-        # o tra i primi 10 senza soglia se HIGH non dà niente; sezione: HIGH, se vuota MEDIUM, se vuota nessun risultato.
+        # «Tutti»: senza soglia (l'ordine è già buono). Pulsanti: sezioni con almeno 2 risultati tra i primi 25 con
+        # HIGH, o con uno tra i primi 5; se HIGH non dà nulla, sezioni dei primi 10 senza soglia. Le due chiamate
+        # partono in parallelo. Sezione: HIGH, se vuota MEDIUM, se vuota senza soglia (così un pulsante nato dal
+        # ripiego non apre mai una sezione vuota); solo se anche questa è vuota, «nessun risultato».
         if con_sezioni:
-            esito.update(cerca_vertex(sito, testo, 1))
+            f_tutti = _esecutore.submit(cerca_vertex, sito, testo, 1)
+            f_alti = _esecutore.submit(cerca_vertex, sito, testo, 1, (), RISULTATI_PER_SEZIONI, 'HIGH')
+            esito.update(f_tutti.result())
             try:
-                alti = cerca_vertex(sito, testo, 1, (), RISULTATI_PER_SEZIONI, 'HIGH')['risultati']
+                alti = f_alti.result()['risultati']
             except RuntimeError:
                 alti = []
-            presenti = {sezione_di(r['url'], sito) for r in (alti or esito['risultati'])}
+                registra(severity='WARNING', evento='pulsanti_senza_soglia', sito=sito)
+            conta, primi5 = {}, set()
+            for i, r in enumerate(alti):
+                c = sezione_di(r['url'], sito)
+                conta[c] = conta.get(c, 0) + 1
+                if i < 5:
+                    primi5.add(c)
+            presenti = {c for c, n in conta.items() if n >= 2 or c in primi5}
+            if not alti:
+                presenti = {sezione_di(r['url'], sito) for r in esito['risultati']}
             esito['sezioni'] = [{'chiave': c, 'nome': n} for c, n, _ in SEZIONI[sito] if c in presenti]
         elif sezione:
-            for soglia in ('HIGH', 'MEDIUM'):
+            for soglia in ('HIGH', 'MEDIUM', ''):
                 r = cerca_vertex(sito, testo, pagina, percorsi, RISULTATI_PER_PAGINA, soglia)
-                if r['totale']:
+                if r['risultati']:
                     break
             esito.update(r)
-            esito['soglia'] = soglia if r['totale'] else ''
+            esito['soglia'] = soglia if r['risultati'] else ''
         else:
             esito.update(cerca_vertex(sito, testo, pagina))
     except Exception as e:  # noqa: BLE001 - nessun dettaglio verso il browser, nessun testo nei log
