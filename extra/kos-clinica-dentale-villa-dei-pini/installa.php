@@ -462,7 +462,8 @@ echo "\n-- Campi e TV\n";
 $esistente = $modx->getObject(modResource::class, ['parent' => $modello->get('parent'), 'alias' => $C['campi']['alias'], 'deleted' => 0]);
 $altro = $modx->getObject(modResource::class, ['alias' => $C['campi']['alias'], 'deleted' => 0, 'context_key' => $modello->get('context_key')]);
 if ($altro && (!$esistente || $altro->get('id') !== $esistente->get('id'))) $ferma("alias {$C['campi']['alias']} già usato da {$altro->get('id')} /{$altro->get('uri')}");
-echo $esistente ? "  la scheda esiste già (id {$esistente->get('id')}): AGGIORNAMENTO, con backup dello stato attuale\n" : "  scheda nuova\n";
+echo $esistente ? "  la scheda esiste già (id {$esistente->get('id')}): AGGIORNAMENTO, con backup dello stato attuale; visibilità invariata"
+    . " (published {$esistente->get('published')}, hidemenu {$esistente->get('hidemenu')}, searchable {$esistente->get('searchable')}: le impostazioni sotto valgono solo per una scheda nuova)\n" : "  scheda nuova\n";
 
 $campi = $modello->toArray('', true);
 foreach (['id', 'uri', 'createdon', 'createdby', 'editedon', 'editedby', 'publishedon', 'publishedby', 'deleted',
@@ -678,7 +679,10 @@ if ($esistente) {
     $R['risorse'][] = $fotografa($esistente, array_keys($tvNuove), array_keys(array_diff_key($campi, ['content' => 1])));
     $salvaR();
     $o = $esistente;
-    unset($campi['menuindex']);
+    // pubblicazione, menu e ricerca restano come li ha messi chi gestisce la scheda dal pannello (es. «Nascondi dal
+    // menu» in attesa dell'ok di KOS, Danilo 10/12): l'aggiornamento cambia testi, TV e foto, non la visibilità
+    foreach (['menuindex', 'published', 'hidemenu', 'searchable'] as $k) unset($campi[$k]);
+    echo "  visibilità della scheda invariata: published {$o->get('published')}, hidemenu {$o->get('hidemenu')}, searchable {$o->get('searchable')}\n";
     $o->fromArray($campi);
 } else {
     $o = $modx->newObject($modello->get('class_key') ?: modResource::class);

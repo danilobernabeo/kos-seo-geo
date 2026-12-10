@@ -135,6 +135,7 @@ dal kit rimetterebbe `prenotaOnline` spento, il JSON-LD e niente `noindex`. Le s
 | 10/12 | stage | revisione del 10/12 (risposte di KOS, galleria a 5 foto con WebP) con `--prestazioni-stage`; landing e uscita A14 di Villa dei Pini con `extra/kos-schede-aggiornamenti/regole-20261210.json`; collaudo OK 93, KO 5 attesi (barra senza prestazioni sullo stage: H2, ancora, dati e posizione; news dell'inaugurazione assente sullo stage); controllo visivo della galleria | backup degli script sullo stage |
 | 10/12 | stage | galleria nell'ordine esterno, tre studi, gruppo (le cinque foto sostituite, varianti WebP rigenerate); collaudo OK 93, KO 5 attesi come sopra | backup dello script sullo stage |
 | 10/12 | produzione | **in deroga al calendario** (verifica dello sprint 4 fino all'11/12; Danilo, per telefono e orari sbagliati sul sito): revisione del 10/12 e galleria (esterno, studi, gruppo), landing e uscita A14 di Villa dei Pini | vedi le righe dei comandi nella chat; ripristino stampato da `installa.php` e da `aggiorna.php` |
+| 10/12 | produzione | collaudo OK 102, KO 3: scheda assente da elenco e sitemap perché Danilo l'ha nascosta dal menu in attesa dell'ok di KOS alla pubblicazione (KO attesi finché resta nascosta). Da qui `installa.php` negli aggiornamenti non tocca più published, hidemenu e searchable | `aggiorna.php`: `/paas/c0095/backup-kos-seo-geo/20261210-081006-kos-schede/ripristino.json` |
 
 ## Ripristino
 
