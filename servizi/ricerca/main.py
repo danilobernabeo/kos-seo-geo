@@ -56,6 +56,24 @@ SEZIONI = {
     ],
     'anniazzurri': [],
 }
+# Pesi delle sezioni (prova del 10/12): boost di Vertex (da -1 a 1) sui pattern di indirizzo, applicato solo a «Tutti».
+# Si attivano con "pesi": "a" (leggeri) o "b" (più forti) nella richiesta, per confrontare le 64 ricerche di prova;
+# senza il parametro nessun peso. Se Vertex rifiuta il boost (ricerca di base dei siti), si ripete senza e la
+# risposta lo segnala (pesi_ignorati).
+A = 'https://anniazzurri.it/'
+PESI = {
+    'a': {
+        'kosgroup': [([K + 'servizi-e-cure/*'], 0.2), ([K + 'centri/*', K + 'strutture/*'], 0.1),
+                     ([K + 'news-e-media/video/*'], -0.1), (['https://kosgroup.com/assets/*'], -0.2)],
+        'anniazzurri': [([A + 'assets/*'], -0.2)],
+    },
+    'b': {
+        'kosgroup': [([K + 'servizi-e-cure/*'], 0.4), ([K + 'centri/*', K + 'strutture/*'], 0.2),
+                     ([K + 'chi-siamo/qualita-delle-cure/medici/*'], 0.1), ([K + 'news-e-media/news/*'], -0.1),
+                     ([K + 'news-e-media/video/*'], -0.2), (['https://kosgroup.com/assets/*'], -0.3)],
+        'anniazzurri': [([A + 'assets/*'], -0.4)],
+    },
+}
 # per decidere quali pulsanti mostrare: sezioni presenti tra i primi risultati molto pertinenti di «Tutti»
 RISULTATI_PER_SEZIONI = 25
 
@@ -127,7 +145,7 @@ def intestazioni_cors(risposta):
 app.after_request(intestazioni_cors)
 
 
-def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, soglia=''):
+def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, soglia='', pesi=''):
     servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
                 f'{APP[sito]}/servingConfigs/default_search:search')
     corpo = {'query': testo, 'pageSize': quanti, 'offset': (pagina - 1) * RISULTATI_PER_PAGINA,
@@ -137,8 +155,17 @@ def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, 
         corpo['relevanceThreshold'] = soglia
     if percorsi:
         corpo['filter'] = ' OR '.join(f'siteSearch:"{p}"' for p in percorsi)
-    r = _sessione.post(servizio, json=corpo, timeout=10,
-                       headers={'Authorization': 'Bearer ' + credenziali(), 'x-goog-user-project': PROGETTO})
+    intestazioni = {'Authorization': 'Bearer ' + credenziali(), 'x-goog-user-project': PROGETTO}
+    ignorati = False
+    if pesi and PESI.get(pesi, {}).get(sito):
+        corpo['boostSpec'] = {'conditionBoostSpecs': [
+            {'condition': ' OR '.join(f'siteSearch:"{p}"' for p in pat), 'boost': b} for pat, b in PESI[pesi][sito]]}
+    r = _sessione.post(servizio, json=corpo, timeout=10, headers=intestazioni)
+    if r.status_code == 400 and 'boostSpec' in corpo:
+        registra(severity='WARNING', evento='pesi_rifiutati', sito=sito, dettaglio=r.text[:200].replace(testo, '…'))
+        del corpo['boostSpec']
+        ignorati = True
+        r = _sessione.post(servizio, json=corpo, timeout=10, headers=intestazioni)
     if r.status_code != 200:
         # il messaggio d'errore di Vertex non contiene il testo della ricerca, ma per sicurezza si registra solo lo stato
         raise RuntimeError(f'vertex {r.status_code}')
@@ -154,7 +181,10 @@ def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, 
         descrizione = meta.get('description') or meta.get('og:description') or ''
         risultati.append({'titolo': d.get('title', ''), 'url': d.get('link', ''),
                           'estratto': frammenti[0] if frammenti else descrizione[:300]})
-    return {'risultati': risultati, 'totale': j.get('totalSize', 0), 'correzione': j.get('correctedQuery', '')}
+    esito = {'risultati': risultati, 'totale': j.get('totalSize', 0), 'correzione': j.get('correctedQuery', '')}
+    if ignorati:
+        esito['pesi_ignorati'] = True
+    return esito
 
 
 @app.route('/cerca', methods=['POST', 'OPTIONS'])
@@ -178,6 +208,7 @@ def cerca():
     if sezione and sezione not in sezioni:
         return jsonify(errore='sezione non valida'), 400
     percorsi = sezioni.get(sezione, [])
+    pesi = dati.get('pesi') if dati.get('pesi') in PESI else ''
     originale = str(dati.get('q', ''))
     testo, regole = pulisci(originale)
     crisi = e_crisi(originale)
@@ -210,7 +241,7 @@ def cerca():
         # non è già una pagina con le parole nel titolo fuori da news/approfondimenti/video, sale al primo posto la
         # prima pagina «servizi-e-cure» con le parole nel titolo (parkinson, pavimento pelvico, visita fisiatrica).
         if con_sezioni:
-            f_tutti = _esecutore.submit(cerca_vertex, sito, testo, 1)
+            f_tutti = _esecutore.submit(cerca_vertex, sito, testo, 1, (), RISULTATI_PER_PAGINA, '', pesi)
             f_alti = _esecutore.submit(cerca_vertex, sito, testo, 1, (), RISULTATI_PER_SEZIONI, 'HIGH')
             esito.update(f_tutti.result())
             try:
@@ -244,7 +275,7 @@ def cerca():
             esito.update(r)
             esito['soglia'] = soglia if r['risultati'] else ''
         else:
-            esito.update(cerca_vertex(sito, testo, pagina))
+            esito.update(cerca_vertex(sito, testo, pagina, (), RISULTATI_PER_PAGINA, '', pesi))
         if not sezione and not cerca_documenti(testo):
             esito['risultati'] = pdf_dopo(esito['risultati'])
         if not sezione:
@@ -271,7 +302,7 @@ def cerca():
         return jsonify(errore='ricerca non disponibile'), 502
     esito.pop('pertinenti', None)
     registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione, soglia=esito.get('soglia', ''),
-             deboli=bool(esito.get('deboli')), crisi=crisi, ms=round((time.time() - t0) * 1000))
+             deboli=bool(esito.get('deboli')), pesi=pesi, crisi=crisi, ms=round((time.time() - t0) * 1000))
     return jsonify(esito)
 
 
