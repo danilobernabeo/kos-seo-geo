@@ -58,16 +58,17 @@ class Sincronizza
 
     /* ------------------------------------------------------------------------------------------- YouTube */
 
-    private function http(string $url, bool $soloTesta = false): array
+    private function http(string $url, bool $soloTesta = false, array $intestazioni = []): array
     {
         $ch = curl_init($url);
         curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_FOLLOWLOCATION => false,
-            CURLOPT_NOBODY => $soloTesta, CURLOPT_USERAGENT => 'kosgroup.com sincronizzazione video']);
+            CURLOPT_NOBODY => $soloTesta, CURLOPT_USERAGENT => 'Mozilla/5.0 (kosgroup.com sincronizzazione video)', CURLOPT_HTTPHEADER => $intestazioni]);
         $corpo = curl_exec($ch);
         $stato = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $dove = (string) curl_getinfo($ch, CURLINFO_REDIRECT_URL);
         $errore = curl_error($ch);
         curl_close($ch);
-        return [$stato, $corpo === false ? '' : (string) $corpo, $errore];
+        return [$stato, $corpo === false ? '' : (string) $corpo, $errore, $dove];
     }
 
     private function api(string $risorsa, array $par): array
@@ -137,14 +138,19 @@ class Sincronizza
         return ((int) ($m[1] ?? 0)) * 86400 + ((int) ($m[2] ?? 0)) * 3600 + ((int) ($m[3] ?? 0)) * 60 + (int) ($m[4] ?? 0);
     }
 
-    /** Short: durata entro la soglia e youtube.com/shorts/<id> risponde 200 (i video normali rimandano altrove) */
+    /**
+     * Short: durata entro la soglia e youtube.com/shorts/<id> risponde 200; un video normale rimanda a /watch.
+     * Dall'UE YouTube rimanda prima alla pagina del consenso: si manda il cookie di consenso rifiutato (SOCS) e, se
+     * rimanda ancora al consenso o non risponde, contano come Shorts solo i video fino a un minuto (10/12: al primo
+     * giro sullo stage nessuno Short riconosciuto, per il rimando al consenso).
+     */
     public function eShort(array $v): bool
     {
         if ($v['secondi'] === 0 || $v['secondi'] > $this->opz['shorts_secondi']) return false;
-        [$stato] = $this->http('https://www.youtube.com/shorts/' . rawurlencode($v['id']), true);
+        [$stato, , , $dove] = $this->http('https://www.youtube.com/shorts/' . rawurlencode($v['id']), true, ['Cookie: SOCS=CAE; CONSENT=PENDING+987', 'Accept-Language: it-IT']);
         if ($stato === 200) return true;
-        if ($stato >= 300 && $stato < 400) return false;
-        return $v['secondi'] <= 60;   // indirizzo non raggiungibile: solo i video fino a un minuto contano come Shorts
+        if ($stato >= 300 && $stato < 400 && str_contains($dove, '/watch')) return false;
+        return $v['secondi'] <= 60;
     }
 
     /* ------------------------------------------------------------------------------------------- sito */
@@ -270,6 +276,16 @@ class Sincronizza
         return rtrim(mb_substr($taglio, 0, (int) mb_strrpos($taglio, ' ')), ' ,;:') . '…';
     }
 
+    /** alias come quelli delle pagine video esistenti: minuscole ASCII, trattini, al massimo 80 caratteri a parola intera */
+    public static function alias(string $titolo): string
+    {
+        $t = \Normalizer::normalize(str_replace(['’', "'", '´', '`'], ' ', $titolo), \Normalizer::FORM_D);
+        $t = strtolower(preg_replace('/\p{Mn}/u', '', $t));
+        $t = trim(preg_replace('/[^a-z0-9]+/', '-', $t), '-');
+        if (strlen($t) > 80) $t = rtrim(substr($t, 0, (int) strrpos(substr($t, 0, 81), '-')), '-');
+        return $t;
+    }
+
     /** cartella dell'anno sotto Video (la crea, se manca, copiando le impostazioni dell'anno più recente) */
     private function cartellaAnno(string $anno, bool $scrivi, array &$creati): ?modResource
     {
@@ -332,8 +348,7 @@ class Sincronizza
         $cartella = $this->cartellaAnno($anno, $scrivi, $creati);
         $titolo = trim(preg_replace('/\s+/u', ' ', $v['titolo']));
         $par = self::testo($v['descrizione']);
-        $pr = $this->modx->newObject(modResource::class);
-        $base = $pr->cleanAlias($titolo) ?: $v['id'];
+        $base = self::alias($titolo) ?: strtolower($v['id']);
         $alias = $base; $n = 2;
         while ($cartella && $this->modx->getCount(modResource::class, ['parent' => $cartella->get('id'), 'alias' => $alias])) $alias = $base . '-' . $n++;
         $lungo = $titolo . ' (video) | KOS';
