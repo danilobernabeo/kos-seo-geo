@@ -23,6 +23,9 @@ $CONF = [
     // padre /it (template 6 della home): il template si prende da /it/strutture, pagina interna con testata semplice
     'kosgroup.com' => ['padre' => ['it', 'it/'], 'codice' => 'kosgroup', 'template' => null,
         'template_da' => ['it/strutture', 'it/strutture/'],
+        // la home (risorsa 1) ha indirizzo «it» ma alias lungo: senza indirizzo fisso MODX costruirebbe
+        // «it/per-la-cura-della-persona-…/prova-ricerca» (verificato sullo stage il 10/12)
+        'uri' => 'it/prova-ricerca',
         'colore' => '#115974'],
     'anniazzurri.it' => ['padre' => ['residenze', 'residenze/'], 'codice' => 'anniazzurri', 'template' => 'contatti',
         'colore' => '#115974'],
@@ -69,7 +72,7 @@ $contenuto = str_replace(['%SERVIZIO%', '%SITO%', '%COLORE%'], [$servizio, $CONF
     (string) file_get_contents(__DIR__ . '/pagina-prova-ricerca.html'));
 if (strpos($contenuto, '[[') !== false) { fwrite(STDERR, "FERMO: il contenuto contiene [[ (MODX lo eseguirebbe)\n"); exit(1); }
 $titolo = 'Prova ricerca nel sito';
-$uriAtteso = (int) $padre->get('uri_override') === 1 ? rtrim((string) $padre->get('uri'), '/') . '/' . $alias : null;
+$uriAtteso = $CONF[$sito]['uri'] ?? null;
 if ($r && $r->get('content') === $contenuto && (int) $r->get('template') === $tpl && ($uriAtteso === null || $r->get('uri') === $uriAtteso)) { echo "  = /{$r->get('uri')} già aggiornata\n"; exit(0); }
 echo '  ' . ($r ? '~' : '+') . " $alias\n";
 if (!$scrivi) exit(0);
@@ -82,10 +85,8 @@ if (!$r) {
 $r->set('template', $tpl);
 $r->set('pagetitle', $titolo);
 $r->set('content', $contenuto);
-// la home di kosgroup.com (risorsa 1) ha l'indirizzo «it» bloccato ma un alias lungo: getAliasPath userebbe l'alias
-// («it/per-la-cura-della-persona-…/prova-ricerca»); sotto un padre con indirizzo bloccato si blocca anche questo
-if ((int) $padre->get('uri_override') === 1) {
-    $r->set('uri', rtrim((string) $padre->get('uri'), '/') . '/' . $alias);
+if ($uriAtteso !== null) {
+    $r->set('uri', $uriAtteso);
     $r->set('uri_override', 1);
 } else {
     $r->set('uri', $r->getAliasPath($alias));
