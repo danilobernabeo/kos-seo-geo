@@ -56,24 +56,17 @@ SEZIONI = {
     ],
     'anniazzurri': [],
 }
-# Pesi delle sezioni (prova del 10/12): boost di Vertex (da -1 a 1) sui pattern di indirizzo, applicato solo a «Tutti».
-# Si attivano con "pesi": "a" (leggeri) o "b" (più forti) nella richiesta, per confrontare le 64 ricerche di prova;
-# senza il parametro nessun peso. Se Vertex rifiuta il boost (ricerca di base dei siti), si ripete senza e la
-# risposta lo segnala (pesi_ignorati).
+# Pesi delle sezioni (prova del 10/12 sulle 64 ricerche, variante scelta da Danilo): boost di Vertex (da -1 a 1) sui
+# pattern di indirizzo, applicato solo a «Tutti». Servizi un po' più in alto, video e PDF un po' più in basso; gli
+# approfondimenti restano neutri (per «ictus» o «infermiere» la risposta giusta è l'approfondimento). La penalità dei
+# PDF non si applica alle ricerche di documenti. "pesi": "no" nella richiesta li toglie (solo per i confronti).
 A = 'https://anniazzurri.it/'
 PESI = {
-    'a': {
-        'kosgroup': [([K + 'servizi-e-cure/*'], 0.2), ([K + 'centri/*', K + 'strutture/*'], 0.1),
-                     ([K + 'news-e-media/video/*'], -0.1), (['https://kosgroup.com/assets/*'], -0.2)],
-        'anniazzurri': [([A + 'assets/*'], -0.2)],
-    },
-    'b': {
-        'kosgroup': [([K + 'servizi-e-cure/*'], 0.4), ([K + 'centri/*', K + 'strutture/*'], 0.2),
-                     ([K + 'chi-siamo/qualita-delle-cure/medici/*'], 0.1), ([K + 'news-e-media/news/*'], -0.1),
-                     ([K + 'news-e-media/video/*'], -0.2), (['https://kosgroup.com/assets/*'], -0.3)],
-        'anniazzurri': [([A + 'assets/*'], -0.4)],
-    },
+    'kosgroup': [([K + 'servizi-e-cure/*'], 0.2), ([K + 'centri/*', K + 'strutture/*'], 0.1),
+                 ([K + 'news-e-media/video/*'], -0.1), (['https://kosgroup.com/assets/*'], -0.2)],
+    'anniazzurri': [([A + 'assets/*'], -0.4)],
 }
+PDF = ('https://kosgroup.com/assets/*', A + 'assets/*')
 # per decidere quali pulsanti mostrare: sezioni presenti tra i primi risultati molto pertinenti di «Tutti»
 RISULTATI_PER_SEZIONI = 25
 
@@ -145,7 +138,7 @@ def intestazioni_cors(risposta):
 app.after_request(intestazioni_cors)
 
 
-def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, soglia='', pesi=''):
+def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, soglia='', pesi=False):
     servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
                 f'{APP[sito]}/servingConfigs/default_search:search')
     corpo = {'query': testo, 'pageSize': quanti, 'offset': (pagina - 1) * RISULTATI_PER_PAGINA,
@@ -157,9 +150,13 @@ def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, 
         corpo['filter'] = ' OR '.join(f'siteSearch:"{p}"' for p in percorsi)
     intestazioni = {'Authorization': 'Bearer ' + credenziali(), 'x-goog-user-project': PROGETTO}
     ignorati = False
-    if pesi and PESI.get(pesi, {}).get(sito):
+    if pesi and PESI.get(sito):
+        documenti = cerca_documenti(testo)
         corpo['boostSpec'] = {'conditionBoostSpecs': [
-            {'condition': ' OR '.join(f'siteSearch:"{p}"' for p in pat), 'boost': b} for pat, b in PESI[pesi][sito]]}
+            {'condition': ' OR '.join(f'siteSearch:"{p}"' for p in pat), 'boost': b} for pat, b in PESI[sito]
+            if not (documenti and set(pat) <= set(PDF))]}
+        if not corpo['boostSpec']['conditionBoostSpecs']:
+            del corpo['boostSpec']
     r = _sessione.post(servizio, json=corpo, timeout=10, headers=intestazioni)
     if r.status_code == 400 and 'boostSpec' in corpo:
         registra(severity='WARNING', evento='pesi_rifiutati', sito=sito, dettaglio=r.text[:200].replace(testo, '…'))
@@ -208,7 +205,7 @@ def cerca():
     if sezione and sezione not in sezioni:
         return jsonify(errore='sezione non valida'), 400
     percorsi = sezioni.get(sezione, [])
-    pesi = dati.get('pesi') if dati.get('pesi') in PESI else ''
+    pesi = dati.get('pesi') != 'no'
     originale = str(dati.get('q', ''))
     testo, regole = pulisci(originale)
     crisi = e_crisi(originale)
@@ -297,6 +294,11 @@ def cerca():
                 if not in_cima and corta(q_d) and esito['risultati'] and not esito.get('pertinenti') and \
                         not any(in_titolo(q_d, x['titolo'], x['url'], x.get('estratto', '')) for x in esito['risultati']):
                     esito['deboli'] = True
+                    # con i pesi una ricerca senza pagine pertinenti porterebbe in cima un servizio qualunque
+                    # («unisalute» → «Assistenza stati vegetativi»): si ripete senza pesi
+                    if pesi and PESI.get(sito):
+                        r0 = cerca_vertex(sito, testo, 1)
+                        esito['risultati'] = r0['risultati'] if cerca_documenti(testo) else pdf_dopo(r0['risultati'])
     except Exception as e:  # noqa: BLE001 - nessun dettaglio verso il browser, nessun testo nei log
         registra(severity='ERROR', evento='errore_motore', sito=sito, tipo=type(e).__name__, dettaglio=str(e)[:40])
         return jsonify(errore='ricerca non disponibile'), 502
