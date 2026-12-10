@@ -1,0 +1,54 @@
+<?php
+/**
+ * strutture-luoghi.php — SOLA LETTURA. Strutture con coordinate per il riconoscimento dei luoghi della ricerca (linea C).
+ *
+ * Legge le schede pubblicate con le TV anagrafiche str.* (aggiornate ogni notte dall'importazione RetailTune) e scrive
+ * un JSON con indirizzo della scheda, nome, città, sigla della provincia, coordinate e tipo. Non modifica niente.
+ *
+ *   php scripts/ricerca/strutture-luoghi.php /www --sito=kosgroup.com|anniazzurri.it --uscita=~/strutture-luoghi.json
+ */
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') exit(1);
+$opt = []; $pos = [];
+foreach (array_slice($argv, 1) as $a) {
+    if (preg_match('/^--([a-z-]+)(?:=(.*))?$/s', $a, $m)) $opt[$m[1]] = $m[2] ?? true; else $pos[] = $a;
+}
+$web = rtrim((string) ($pos[0] ?? ''), '/');
+$sito = (string) ($opt['sito'] ?? '');
+$uscita = (string) ($opt['uscita'] ?? '');
+if ($web === '' || !is_file("$web/config.core.php") || !in_array($sito, ['kosgroup.com', 'anniazzurri.it'], true) || $uscita === '') {
+    fwrite(STDERR, "Uso: php strutture-luoghi.php /www --sito=kosgroup.com|anniazzurri.it --uscita=file\n"); exit(1);
+}
+require "$web/config.core.php";
+require MODX_CORE_PATH . 'vendor/autoload.php';
+use MODX\Revolution\modX;
+$modx = modX::getInstance();
+$modx->initialize('mgr');
+$pre = $modx->getOption('table_prefix', null, 'modx_');
+$tv = ['str.nome', 'str.citta', 'str.provincia', 'str.lat', 'str.lng', 'str.tipo', 'str.marchio'];
+$in = implode(',', array_map(fn($n) => $modx->quote($n), $tv));
+$righe = $modx->query("SELECT c.id, c.uri, c.pagetitle, t.name, v.value
+    FROM {$pre}site_content c
+    JOIN {$pre}site_tmplvar_contentvalues v ON v.contentid = c.id
+    JOIN {$pre}site_tmplvars t ON t.id = v.tmplvarid AND t.name IN ($in)
+    WHERE c.published = 1 AND c.deleted = 0")->fetchAll(PDO::FETCH_ASSOC);
+$per = [];
+foreach ($righe as $r) {
+    $id = (int) $r['id'];
+    $per[$id] ??= ['uri' => (string) $r['uri'], 'titolo' => (string) $r['pagetitle']];
+    $per[$id][$r['name']] = trim((string) $r['value']);
+}
+$base = "https://$sito/";
+$out = [];
+foreach ($per as $p) {
+    $lat = (float) str_replace(',', '.', $p['str.lat'] ?? '');
+    $lng = (float) str_replace(',', '.', $p['str.lng'] ?? '');
+    if (!$lat || !$lng) continue;
+    $out[] = ['url' => $base . ltrim($p['uri'], '/'), 'nome' => ($p['str.nome'] ?? '') ?: $p['titolo'],
+        'citta' => $p['str.citta'] ?? '', 'sp' => strtoupper($p['str.provincia'] ?? ''), 'lat' => round($lat, 6),
+        'lon' => round($lng, 6), 'tipo' => $p['str.tipo'] ?? '', 'marchio' => $p['str.marchio'] ?? ''];
+}
+usort($out, fn($a, $b) => strcmp($a['url'], $b['url']));
+$uscita = preg_replace('#^~#', (string) getenv('HOME'), $uscita);
+file_put_contents($uscita, json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+echo count($out) . " strutture con coordinate -> $uscita\n";
