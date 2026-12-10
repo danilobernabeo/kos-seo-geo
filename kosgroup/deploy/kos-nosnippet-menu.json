@@ -1,12 +1,6 @@
 {
-  "nome": "kos-nosnippet-menu: data-nosnippet su menu e piè di pagina (estratti della nuova ricerca interna e di Google senza il testo del menu, 10/12)",
+  "nome": "kos-nosnippet-menu: data-nosnippet su menu e piè di pagina (estratti della nuova ricerca interna e di Google senza il testo del menu, 10/12) — il corpo del menu (chunk menu-corpo, nel database dal 1/12) con scripts/deploy/nosnippet-chunk.php",
   "elements": [
-    {
-      "type": "chunk",
-      "name": "menu",
-      "file": "kosgroup/elements/chunks/menu.html",
-      "baseline": "kosgroup/baseline/chunks/menu.html"
-    },
     {
       "type": "chunk",
       "name": "menu-en",
