@@ -82,7 +82,7 @@
   // luogo nominato: strutture della zona o, se non ce ne sono, le più vicine con la distanza; collegamento alla mappa
   // (per la prova le pagine dello store locator sugli stage; la mappa non si carica in questa pagina)
   var riquadro = document.getElementById('kr-luogo');
-  var mappa = sito === 'kosgroup' ? '/it/strutture/prova-store-locator' : '/residenze/prova-store-locator';
+  var mappa = sito === 'kosgroup' ? '/it/strutture/prova-store-locator' : '/prova-store-locator';
   function luogo(j) {
     var l = j.luogo;
     if (!l || !l.strutture || !l.strutture.length) { riquadro.hidden = true; riquadro.innerHTML = ''; return; }
