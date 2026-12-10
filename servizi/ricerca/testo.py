@@ -18,18 +18,56 @@ def normalizza(s):
 
 
 def parole(q):
-    """Parole significative della ricerca (senza parole vuote), ridotte alle prime 5 lettere: «cardiologo» e
-    «cardiologia» diventano «cardi»."""
-    return [w[:5] for w in normalizza(q).split() if w not in VUOTE and len(w) >= 3]
+    """Parole significative della ricerca (senza parole vuote, almeno 3 lettere). Le parole lunghe (8 lettere o più)
+    si confrontano sulla radice di 6 lettere («cardiologo» e «cardiologia» → «cardio»); le altre per intero, così
+    «villalba» non diventa «villa» e «infermiere» non trova «inferiore»."""
+    out = []
+    for w in normalizza(q).split():
+        if w in VUOTE or len(w) < 3:
+            continue
+        out.append((w[:6], True) if len(w) >= 8 else (w, False))
+    return out
 
 
-def in_titolo(q, titolo, url):
-    """Vero se tutte le parole significative della ricerca stanno nel titolo o nell'indirizzo della pagina."""
+# parti fisse degli indirizzi delle sezioni: non contano come parole della pagina («servizi», «medici», «news»...)
+FISSE = re.compile(r'^/?(it/)?(centri|strutture|servizi-e-cure|convenzioni|chi-siamo/qualita-delle-cure/medici|'
+                   r'news-e-media/(news|approfondimenti|video|comunicati-stampa|eventi-e-convegni)(/\d{4})?|'
+                   r'assets/doc/strutture)/')
+
+
+def _campo(testo):
+    return ' ' + normalizza(testo) + ' '
+
+
+def _contiene(campo, parola):
+    w, radice = parola
+    return re.search(r'\s' + re.escape(w) + ('' if radice else r'\s'), campo) is not None
+
+
+def in_titolo(q, titolo, url, estratto=''):
+    """Vero se la pagina risponde alle parole della ricerca guardando dove il menu non c'è: tutte le parole nel titolo
+    o nell'indirizzo (senza le parti fisse della sezione); per le ricerche di più parole basta che almeno una stia nel
+    titolo o nell'indirizzo e tutte nel titolo, nell'indirizzo o nell'estratto («psichiatria vicenza»)."""
     p = parole(q)
     if not p:
         return False
-    campo = ' ' + normalizza(titolo + ' ' + re.sub(r'^https?://[^/]+', '', url or '')) + ' '
-    return all(re.search(r'\s' + re.escape(w), campo) for w in p)
+    percorso = FISSE.sub('', re.sub(r'^https?://[^/]+', '', url or ''))
+    alto = _campo(titolo + ' ' + percorso)
+    if all(_contiene(alto, w) for w in p):
+        return True
+    if len(p) >= 2 and any(_contiene(alto, w) for w in p):
+        tutto = _campo(titolo + ' ' + percorso + ' ' + re.sub(r'<[^>]*>', ' ', estratto or ''))
+        return all(_contiene(tutto, w) for w in p)
+    return False
+
+
+# ricerche di documenti: i PDF restano dove li mette Vertex
+DOCUMENTI = re.compile(r'\b(carta dei servizi|carte dei servizi|bilanci?o?|modul[oi]|relazion[ei]|pdf|regolament[oi]|'
+                       r'brochure|pieghevol[ei]|guida|documento|documenti|modello 231)\b')
+
+
+def cerca_documenti(q):
+    return bool(DOCUMENTI.search(normalizza(q)))
 
 
 # Scorciatoie per le ricerche di navigazione: la pagina giusta in cima; se la ricerca è solo la frase, niente
@@ -37,24 +75,24 @@ def in_titolo(q, titolo, url):
 K = 'https://kosgroup.com/it/'
 SCORCIATOIE = {
     'kosgroup': [
-        (['contatti', 'contattaci', 'contatto', 'contattare'], [(K + 'contattaci', 'Contattaci')]),
-        (['lavora con noi', 'lavorare con voi', 'lavorare in kos', 'lavoro', 'offerte di lavoro', 'posizioni aperte',
-          'candidatura', 'candidature', 'curriculum', 'cv'],
+        (['contatti', 'contattaci', '=contatto', '=contattare'], [(K + 'contattaci', 'Contattaci')]),
+        (['lavora con noi', 'lavorare con voi', 'lavorare in kos', '=lavoro', 'offerte di lavoro', 'posizioni aperte',
+          '=candidatura', '=candidature', '=curriculum', '=cv', 'inviare curriculum', 'invio curriculum'],
          [(K + 'lavorare-in-kos/posizioni-aperte', 'Posizioni aperte'), (K + 'lavorare-in-kos', 'Lavorare in KOS')]),
         (['prenota', 'prenotare', 'prenotazione', 'prenotazioni', 'prenota online', 'prenotare una visita'],
          [(K + 'prenota-online', 'Prenota online')]),
         (['referti', 'referto', 'ritiro referti', 'ritirare referti', 'ritiro referto'],
          [(K + 'ritiro-referti', 'Ritiro referti')]),
-        (['codice etico', 'etica', 'compliance', 'whistleblowing', 'modello 231', '231'],
+        (['codice etico', '=etica', '=compliance', 'whistleblowing', 'modello 231', '=231'],
          [(K + 'chi-siamo/governance/etica-e-compliance', 'Etica e compliance')]),
         (['comunicati stampa', 'ufficio stampa', 'comunicato stampa'],
          [(K + 'news-e-media/comunicati-stampa', 'Comunicati stampa')]),
-        (['privacy', 'informativa privacy'], [(K + 'privacy', 'Privacy')]),
+        (['=privacy', 'informativa privacy'], [(K + 'privacy', 'Privacy')]),
         (['convenzioni', 'assicurazioni', 'fondi sanitari'], [(K + 'convenzioni', 'Convenzioni')]),
     ],
     'anniazzurri': [
         (['contatti', 'contattaci', 'contatto'], [('https://anniazzurri.it/contatti', 'Contatti')]),
-        (['lavora con noi', 'lavoro', 'offerte di lavoro', 'candidatura', 'curriculum', 'cv'],
+        (['lavora con noi', '=lavoro', 'offerte di lavoro', '=candidatura', '=curriculum', '=cv'],
          [('https://anniazzurri.it/lavora-con-noi', 'Lavora con noi')]),
         (['domande frequenti', 'faq'], [('https://anniazzurri.it/domande-frequenti', 'Domande frequenti')]),
     ],
@@ -62,11 +100,14 @@ SCORCIATOIE = {
 
 
 def scorciatoia(sito, q):
-    """(pagine da mettere in cima, sola_frase) oppure ([], False)."""
+    """(pagine da mettere in cima, sola_frase) oppure ([], False). Le frasi con «=» valgono solo come ricerca intera
+    («lavoro» sì, «medicina del lavoro» no)."""
     n = ' ' + normalizza(q) + ' '
     resto_vuoto = lambda frase: not [w for w in n.replace(' ' + frase + ' ', ' ').split() if w not in VUOTE]
     for frasi, pagine in SCORCIATOIE.get(sito, []):
         for f in sorted(frasi, key=len, reverse=True):
-            if ' ' + f + ' ' in n:
+            intera = f.startswith('=')
+            f = f.lstrip('=')
+            if ' ' + f + ' ' in n and (not intera or resto_vuoto(f)):
                 return pagine, resto_vuoto(f)
     return [], False

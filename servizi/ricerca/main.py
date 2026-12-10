@@ -28,7 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from testo import in_titolo, scorciatoia
+from testo import cerca_documenti, in_titolo, scorciatoia
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
 LOCALITA = os.environ.get('LOCALITA', 'eu')
@@ -68,7 +68,7 @@ def pdf_dopo(risultati):
 
 def con_parole_prima(q, risultati):
     """Dentro una sezione, prima le pagine con le parole cercate nel titolo o nell'indirizzo."""
-    return sorted(risultati, key=lambda r: not in_titolo(q, r['titolo'], r['url']))
+    return sorted(risultati, key=lambda r: not in_titolo(q, r['titolo'], r['url'], r.get('estratto', '')))
 
 
 def sezione_di(url, sito):
@@ -201,10 +201,11 @@ def cerca():
         # HIGH, o con uno tra i primi 5; se HIGH non dà nulla, sezioni dei primi 10 senza soglia. Le due chiamate
         # partono in parallelo. Sezione: HIGH, se vuota MEDIUM, se vuota senza soglia (così un pulsante nato dal
         # ripiego non apre mai una sezione vuota); solo se anche questa è vuota, «nessun risultato».
-        # Pulsanti (valutazione indipendente del 10/12: la soglia HIGH non distingue le ricerche di navigazione, il
-        # menu fa corrispondere ogni pagina): conta una sezione solo se almeno un suo risultato molto pertinente ha
-        # le parole cercate nel titolo o nell'indirizzo; se HIGH non dà nulla (cognomi), lo stesso controllo sui primi
-        # 10 senza soglia; se nessun risultato lo supera, nessun pulsante.
+        # Pulsanti (valutazioni indipendenti del 10/12: la soglia HIGH non distingue le ricerche di navigazione, il
+        # menu fa corrispondere ogni pagina): una sezione ha il pulsante se uno dei primi 25 risultati HIGH della
+        # sezione supera il controllo delle parole (testo.in_titolo); se nessuno lo supera o HIGH è vuoto (cognomi),
+        # lo stesso controllo sui primi 10 senza soglia; altrimenti nessun pulsante. Il controllo usa la correzione
+        # ortografica di Vertex, quando c'è («riabilazzazione» → «riabilitazione»).
         if con_sezioni:
             f_tutti = _esecutore.submit(cerca_vertex, sito, testo, 1)
             f_alti = _esecutore.submit(cerca_vertex, sito, testo, 1, (), RISULTATI_PER_SEZIONI, 'HIGH')
@@ -214,21 +215,27 @@ def cerca():
             except RuntimeError:
                 alti = []
                 registra(severity='WARNING', evento='pulsanti_senza_soglia', sito=sito)
-            base = alti or esito['risultati']
-            presenti = {sezione_di(r['url'], sito) for r in base if in_titolo(testo, r['titolo'], r['url'])}
+            parole_q = esito.get('correzione') or testo
+            presenti = set()
+            for base in (alti, esito['risultati']):
+                presenti = {sezione_di(r['url'], sito) for r in base
+                            if in_titolo(parole_q, r['titolo'], r['url'], r.get('estratto', ''))}
+                if presenti:
+                    break
             esito['sezioni'] = [{'chiave': c, 'nome': n} for c, n, _ in SEZIONI[sito] if c in presenti]
         elif sezione:
             for soglia in ('HIGH', 'MEDIUM', ''):
                 r = cerca_vertex(sito, testo, pagina, percorsi, RISULTATI_PER_PAGINA, soglia)
                 if r['risultati']:
                     break
-            r['risultati'] = con_parole_prima(testo, r['risultati'])
+            r['risultati'] = con_parole_prima(r.get('correzione') or testo, r['risultati'])
             esito.update(r)
             esito['soglia'] = soglia if r['risultati'] else ''
         else:
             esito.update(cerca_vertex(sito, testo, pagina))
-        if not sezione:
+        if not sezione and not cerca_documenti(testo):
             esito['risultati'] = pdf_dopo(esito['risultati'])
+        if not sezione:
             if pagina == 1:
                 in_cima, sola_frase = scorciatoia(sito, testo)
                 if in_cima:
