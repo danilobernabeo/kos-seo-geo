@@ -604,10 +604,14 @@ echo "\n-- Immagini (config.json → immagini)\n";
 $foto = []; $previste = [];
 if (!class_exists('Imagick') && !function_exists('imagecreatefromjpeg')) $ferma('né Imagick né GD disponibili');
 foreach ($C['immagini'] as $v) {
-    if (is_file("$webroot/{$v['a']}") && !$rifai) { echo "  = /{$v['a']} esiste già (" . filesize("$webroot/{$v['a']}") . " byte): non la tocco (--rifai-immagini per ricrearla)\n"; continue; }
     // «da_pacchetto»: foto preparata nel repository (files/...), copiata così com'è; «da»: foto già sul server
     $src = isset($v['da_pacchetto']) ? "$DIR/{$v['da_pacchetto']}" : "$webroot/{$v['da']}";
     $srcNome = isset($v['da_pacchetto']) ? "pacchetto: {$v['da_pacchetto']}" : "/{$v['da']}";
+    // foto della galleria copiate senza ridimensionare: se il file sul server è diverso dalla sorgente, si sostituisce
+    $diversa = isset($C['galleria']) && !isset($v['come']) && dirname($v['a']) === trim($C['galleria']['cartella'], '/')
+        && is_file("$webroot/{$v['a']}") && is_file($src) && md5_file($src) !== md5_file("$webroot/{$v['a']}");
+    if (is_file("$webroot/{$v['a']}") && !$rifai && !$diversa) { echo "  = /{$v['a']} esiste già (" . filesize("$webroot/{$v['a']}") . " byte): non la tocco (--rifai-immagini per ricrearla)\n"; continue; }
+    if ($diversa) echo "  ~ /{$v['a']}: diversa dalla sorgente (" . filesize("$webroot/{$v['a']}") . " byte sul server), si sostituisce (backup)\n";
     if (!is_file($src)) { $ferma("$srcNome assente"); continue; }
     $d = @getimagesize(isset($v['come']) ? "$webroot/{$v['come']}" : $src);
     if (!$d) { $ferma('/' . ($v['come'] ?? $v['da']) . " assente o non leggibile: dimensioni di /{$v['a']} sconosciute"); continue; }
