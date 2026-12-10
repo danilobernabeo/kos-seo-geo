@@ -20,7 +20,9 @@ $web = rtrim((string) ($pos[0] ?? ''), '/');
 $sito = (string) ($opt['sito'] ?? '');
 $scrivi = isset($opt['scrivi']);
 $CONF = [
-    'kosgroup.com' => ['padre' => ['it', 'it/', 'it/strutture', 'it/strutture/'], 'codice' => 'kosgroup', 'template' => null,
+    // padre /it (template 6 della home): il template si prende da /it/strutture, pagina interna con testata semplice
+    'kosgroup.com' => ['padre' => ['it', 'it/'], 'codice' => 'kosgroup', 'template' => null,
+        'template_da' => ['it/strutture', 'it/strutture/'],
         'colore' => '#115974'],
     'anniazzurri.it' => ['padre' => ['residenze', 'residenze/'], 'codice' => 'anniazzurri', 'template' => 'contatti',
         'colore' => '#115974'],
@@ -43,6 +45,9 @@ foreach ($CONF[$sito]['padre'] as $u) if ($padre = $modx->getObject(modResource:
 if (!$padre) { fwrite(STDERR, "FERMO: pagina padre non trovata (" . implode(', ', $CONF[$sito]['padre']) . ")\n"); exit(1); }
 echo "  padre: {$padre->get('id')} /{$padre->get('uri')} (template {$padre->get('template')})\n";
 $tpl = (int) $padre->get('template');
+foreach ($CONF[$sito]['template_da'] ?? [] as $u) {
+    if ($m = $modx->getObject(modResource::class, ['uri' => $u, 'deleted' => 0])) { $tpl = (int) $m->get('template'); break; }
+}
 if ($CONF[$sito]['template']) {
     $t = $modx->getObject(modTemplate::class, ['templatename' => $CONF[$sito]['template']]);
     if (!$t) { fwrite(STDERR, "FERMO: template «{$CONF[$sito]['template']}» non trovato\n"); exit(1); }
