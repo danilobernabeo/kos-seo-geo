@@ -12,7 +12,7 @@ aggiorna a mano. La sincronizzazione legge il canale YouTube di KOS e prepara le
 | Tema | Regola |
 |---|---|
 | Fonte | video pubblici del canale `kos.youtube_canale` (playlist dei caricamenti) |
-| Esclusione | i video presenti nella playlist `kos.youtube_playlist_esclusi` non si importano. La playlist va creata su YouTube come **«Non in elenco»**: una playlist «Privata» non si legge con la sola chiave API |
+| Esclusione | i video presenti nelle playlist di `kos.youtube_playlist_esclusi` non si importano: uno o più id separati da virgole, quindi sia una playlist di esclusione creata apposta, sia **intere playlist del canale** (es. una rubrica che non va nella sezione Video). Le playlist devono essere pubbliche o **«Non in elenco»**: una playlist «Privata» non si legge con la sola chiave API |
 | Pubblicazione | ogni video nuovo diventa una pagina **non pubblicata** (bozza) sotto Video/<anno> (cartella dell'anno creata se manca): la redazione la rivede e la pubblica dal pannello |
 | Shorts | esclusi (durata fino a 3 minuti e indirizzo `youtube.com/shorts/<id>` valido); esclusi anche dirette, video programmati e video non incorporabili |
 | Pagine già sul sito | mai modificate. Se il video non è più pubblico, non esiste più o finisce nella playlist di esclusione, la sincronizzazione lo **segnala** soltanto (registro del cron e registro di MODX) |
@@ -97,8 +97,10 @@ Prima lo stage, poi la produzione; prima la prova, poi `--scrivi` (comandi pront
 
 1. `php extra/kos-video-youtube/installa.php /www` (prova), poi `--scrivi`;
 2. su YouTube: playlist «Non in elenco» per le esclusioni, id in `kos.youtube_playlist_esclusi` (dal pannello);
-3. `php extra/kos-video-youtube/sincronizza.php /www`: elenco dei video del canale che non sono sul sito, scartati e da
-   controllare. I video da non importare vanno nella playlist di esclusione; si rilancia la prova finché l'elenco è giusto;
+3. `php extra/kos-video-youtube/sincronizza.php /www --elenco`: CSV di tutti i video del canale per la redazione
+   (stato rispetto al sito, playlist di appartenenza, durata, descrizione sì/no, link, colonna «Importare (sì/no)»).
+   I video da non importare vanno nella playlist di esclusione (o si esclude la loro playlist intera); poi
+   `sincronizza.php /www` (prova) finché l'elenco dei nuovi è quello scelto;
 4. `php extra/kos-video-youtube/sincronizza.php /www --scrivi` (con `--forza` se sono più di 10): bozze da rivedere;
 5. cron (dal pannello di MODX Cloud o con `crontab -e`), una volta al giorno:
    `17 6 * * * php /www/core/cron/kos-video-youtube.php >> $HOME/kos-video-youtube.log 2>&1`, poi `kos.youtube_attiva` = 1.

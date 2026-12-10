@@ -5,7 +5,8 @@
  *
  * Regole (Danilo, 10/12):
  *  - fonte: i video pubblici del canale (playlist «caricamenti» del canale in kos.youtube_canale);
- *  - esclusione: i video presenti nella playlist kos.youtube_playlist_esclusi non si importano. La playlist deve essere
+ *  - esclusione: i video presenti nelle playlist di kos.youtube_playlist_esclusi (uno o più id separati da virgole:
+ *    anche playlist intere del canale, es. una rubrica che non va nella sezione Video) non si importano. Le playlist devono essere
  *    «Non in elenco» (non «Privata»: con la sola chiave API una playlist privata non si legge);
  *  - niente Shorts (durata fino a 3 minuti e indirizzo youtube.com/shorts/<id> valido), niente dirette o video
  *    programmati, niente video non incorporabili;
@@ -202,7 +203,11 @@ class Sincronizza
     {
         [$canaleId, $caricamenti, $nome] = $this->canale();
         $pubblici = $this->playlist($caricamenti);
-        $esclusi = $this->opz['esclusi'] !== '' ? array_flip($this->playlist($this->opz['esclusi'])) : [];
+        $esclusi = [];
+        foreach (array_filter(array_map('trim', explode(',', $this->opz['esclusi']))) as $pl) {
+            try { foreach ($this->playlist($pl) as $id) $esclusi[$id] = $pl; }
+            catch (\Throwable $e) { throw new \RuntimeException("playlist di esclusione $pl non leggibile (deve essere pubblica o «Non in elenco», non «Privata»): {$e->getMessage()}"); }
+        }
         $sito = $this->videoSito();
         $det = $this->dettagli($pubblici);
         $nuovi = []; $scartati = []; $sulSito = 0;
@@ -233,7 +238,7 @@ class Sincronizza
             elseif ($d['privacy'] !== 'public') $segnalati[] = [$id, $attive, "video reso {$d['privacy']} sul canale"];
         }
         foreach ($sito as $id => $pagine) if (count(array_filter($pagine, fn($p) => !$p['cestino'])) > 1) $segnalati[] = [$id, $pagine, 'più pagine con lo stesso video'];
-        return ['canale' => ['id' => $canaleId, 'nome' => $nome, 'pubblici' => count($pubblici), 'esclusi' => count($esclusi)],
+        return ['canale' => ['id' => $canaleId, 'nome' => $nome, 'pubblici' => count($pubblici), 'esclusi' => count($esclusi)], 'dettagli' => $det, 'sito' => $sito,
             'nuovi' => $nuovi, 'scartati' => $scartati, 'sul_sito' => $sulSito, 'segnalati' => $segnalati];
     }
 
@@ -376,6 +381,51 @@ class Sincronizza
         $creati['risorse'][] = (int) $r->get('id');
         $this->righe[] = "  creata la bozza {$r->get('id')}" . ($mini !== '' ? ", miniatura /$mini" : '');
         return (int) $r->get('id');
+    }
+
+    /* ------------------------------------------------------------------------------------------- elenco per la redazione */
+
+    /** playlist pubbliche del canale: id playlist => titolo */
+    public function playlistCanale(string $canaleId): array
+    {
+        $out = []; $pagina = null;
+        do {
+            $d = $this->api('playlists', ['part' => 'snippet', 'channelId' => $canaleId, 'maxResults' => 50] + ($pagina ? ['pageToken' => $pagina] : []));
+            foreach ($d['items'] ?? [] as $p) $out[$p['id']] = (string) $p['snippet']['title'];
+            $pagina = $d['nextPageToken'] ?? null;
+        } while ($pagina);
+        return $out;
+    }
+
+    /**
+     * CSV (separatore «;», UTF-8 con BOM: si apre in Excel) di tutti i video pubblici del canale, per la scelta della
+     * redazione: stato rispetto al sito, playlist di appartenenza, colonna «Importare (sì/no)» vuota.
+     */
+    public function elencoCsv(string $file): int
+    {
+        $p = $this->piano();
+        $pl = $this->playlistCanale($p['canale']['id']);
+        $appartiene = [];
+        foreach ($pl as $idPl => $titolo) foreach ($this->playlist($idPl) as $v) $appartiene[$v][] = $titolo;
+        $stato = [];
+        foreach ($p['nuovi'] as $v) $stato[$v['id']] = 'da importare';
+        foreach ($p['scartati'] as [$v, $motivo]) $stato[$v['id']] = "escluso: $motivo";
+        $f = fopen($file, 'w');
+        fwrite($f, "\xEF\xBB\xBF");
+        fputcsv($f, ['Importare (sì/no)', 'Stato', 'Data', 'Titolo', 'Durata', 'Playlist', 'Descrizione su YouTube', 'Link', 'Id'], ';');
+        $righe = $p['dettagli'];
+        uasort($righe, fn($a, $b) => strcmp($b['pubblicato'], $a['pubblicato']));
+        $n = 0;
+        foreach ($righe as $id => $v) {
+            $st = isset($p['sito'][$id]) ? 'già sul sito: /' . $p['sito'][$id][0]['uri'] : ($stato[$id] ?? '');
+            $d = (new \DateTimeImmutable($v['pubblicato']))->setTimezone(new \DateTimeZone($this->opz['fuso']));
+            fputcsv($f, ['', $st, $d->format('d/m/Y'), $v['titolo'], sprintf('%d:%02d', intdiv($v['secondi'], 60), $v['secondi'] % 60),
+                implode(' | ', $appartiene[$id] ?? []), self::testo($v['descrizione']) ? 'sì' : 'no', "https://www.youtube.com/watch?v=$id", $id], ';');
+            $n++;
+        }
+        fclose($f);
+        $this->righe[] = "elenco: $n video in $file; playlist del canale: " . (implode(', ', array_map(fn($k, $t) => "$t ($k)", array_keys($pl), $pl)) ?: 'nessuna pubblica');
+        return $n;
     }
 
     /* ------------------------------------------------------------------------------------------- trascrizioni */

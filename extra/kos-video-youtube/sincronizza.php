@@ -6,6 +6,8 @@
  *   php extra/kos-video-youtube/sincronizza.php /www                 prova: elenco dei video nuovi, scartati e da controllare
  *   php extra/kos-video-youtube/sincronizza.php /www --scrivi        crea le bozze dei video nuovi (fermo oltre 10, salvo --forza)
  *   php extra/kos-video-youtube/sincronizza.php /www --scrivi --forza
+ *   php extra/kos-video-youtube/sincronizza.php /www --elenco        CSV di tutti i video del canale per la redazione
+ *        (~/video-youtube-elenco-<data>.csv: stato rispetto al sito, playlist, colonna «Importare (sì/no)»); non scrive nel sito
  *   php extra/kos-video-youtube/sincronizza.php /www --trascrizioni [--max=10] [--id=<risorsa>] [--rifai] [--scrivi]
  *        trascrizione (TV videoTrascrizione) delle pagine video che non l'hanno, dai sottotitoli via Gemini
  *   php extra/kos-video-youtube/sincronizza.php /www --ripristina <backup>/ripristino.json [--scrivi]
@@ -73,6 +75,12 @@ $salvaManifest = function (array $c) use ($webroot): string {
     file_put_contents("$bk/ripristino.json", json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     return "php extra/kos-video-youtube/sincronizza.php $webroot --ripristina $bk/ripristino.json --scrivi";
 };
+if (isset($opt['elenco'])) {
+    $file = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/video-youtube-elenco-' . date('Ymd') . '.csv';
+    try { $s->elencoCsv($file); } catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
+    echo implode('', array_map(fn($x) => "  $x\n", $s->righe)) . "== Scaricare con: scp kos-stage:" . basename($file) . " .  (o kos-prod)\n";
+    exit(0);
+}
 if (isset($opt['trascrizioni'])) {
     echo ($scrivi ? '== TRASCRIZIONI' : '== PROVA DELLE TRASCRIZIONI (aggiungere --scrivi; la prova non chiama YouTube né Gemini)') . ' — ' . $modx->getOption('site_url') . "\n";
     try { $fatte = $s->trascriviPagine($scrivi, (int) ($opt['max'] ?? 10), (int) ($opt['id'] ?? 0), isset($opt['rifai'])); }
