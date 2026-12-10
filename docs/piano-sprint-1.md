@@ -634,3 +634,14 @@ link e non incide sul posizionamento. Oggi no: nomi, telefoni e siti non coincid
 pagina gestita da KOS, stessa entità, nome, indirizzo e telefono uguali al sito, e controllo trimestrale dell'URL. Per i
 medici nessun `sameAs` (profilo del professionista, spesso con studi di altri gruppi). Fuori dai documenti per KOS: l'analisi
 lascia solo la domanda 5 a KOS.
+
+## Da fare appena finita la verifica di Cerved/ProWeb (dopo l'11/12)
+
+- **[AA] Link «Vai al contenuto principale» sempre visibile** (segnalato il 10/12, accessibilità; perimetro da decidere con
+  Danilo). Il link di salto del chunk `menu-sticky` (`a.skip-link`) non ha stile né sullo stage né in produzione e
+  compare sempre in alto a sinistra. Correzione: regola in `kos-seo-geo.css` che lo nasconde visivamente e lo mostra
+  quando riceve il fuoco (tasto Tab), sopra la testata fissa; verifica da tastiera sullo stage, poi produzione.
+- **[KOS, AA] `data-nosnippet` su menu e piè di pagina in produzione** (linea C ricerca, già sugli stage dal 10/12):
+  pacchetti `kos-nosnippet-menu`, `aa-nosnippet-menu` e `nosnippet-chunk.php --chunk=menu-corpo` su `kos-prod`;
+  poi richiesta di indicizzazione di alcune pagine chiave in Search Console e controllo degli estratti della ricerca.
+
