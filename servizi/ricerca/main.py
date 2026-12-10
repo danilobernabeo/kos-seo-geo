@@ -103,7 +103,11 @@ def cerca_vertex(sito, testo, pagina):
         # in derivedStructData i nomi dei campi sono in snake_case (snippet_status), non in camelCase
         frammenti = [s.get('snippet', '') for s in d.get('snippets', [])
                      if (s.get('snippet_status') or s.get('snippetStatus')) == 'SUCCESS' and s.get('snippet')]
-        risultati.append({'titolo': d.get('title', ''), 'url': d.get('link', ''), 'estratto': frammenti[0] if frammenti else ''})
+        # se Vertex non dà un estratto (succede con la ricerca di base sui siti), la description della pagina
+        meta = ((d.get('pagemap') or {}).get('metatags') or [{}])[0]
+        descrizione = meta.get('description') or meta.get('og:description') or ''
+        risultati.append({'titolo': d.get('title', ''), 'url': d.get('link', ''),
+                          'estratto': frammenti[0] if frammenti else descrizione[:300]})
     return {'risultati': risultati, 'totale': j.get('totalSize', 0), 'correzione': j.get('correctedQuery', '')}
 
 
