@@ -46,6 +46,11 @@ Tagger: nessuno (li mette la redazione). Il dato strutturato `VideoObject` lo em
 - **Pagine esistenti**: si compila solo la TV; testo, `description` e `introtext` solo se vuoti. Il cron ne fa al massimo 5
   al giorno (prima le bozze nuove, i cui sottotitoli automatici arrivano qualche ora dopo la pubblicazione); a mano:
   `sincronizza.php /www --trascrizioni --max=25 --scrivi`, una pagina con `--id=<risorsa>`, di nuovo con `--rifai`.
+- **Revisione** (Danilo, 10/12, su proposta del progetto: sono contenuti sanitari): la trascrizione va online subito, ma ogni
+  trascrizione nuova finisce in `~/video-trascrizioni-da-rivedere.csv` sul cloud (data, pagina, titolo, stato, se Gemini ha
+  scritto anche i testi della pagina, **nomi e termini medici da controllare** indicati da Gemini, indirizzo, link al
+  pannello, colonna «Controllata»), da girare alla redazione per un controllo a campione. Scaricarlo con
+  `scp kos-prod:video-trascrizioni-da-rivedere.csv .`; le righe si aggiungono a ogni giro.
 - **Proposta (progetto, da coordinare)**: proprietà `transcript` del `VideoObject` in `kosSchema` dalla TV
   `videoTrascrizione` (testo senza HTML), per i motori AI.
 

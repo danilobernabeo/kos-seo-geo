@@ -380,6 +380,7 @@ class Sincronizza
         if ($blocco !== '') $r->setTVValue(Trascrizioni::TV, $blocco);
         $creati['risorse'][] = (int) $r->get('id');
         $this->righe[] = "  creata la bozza {$r->get('id')}" . ($mini !== '' ? ", miniatura /$mini" : '');
+        if ($gen) $this->righe[] = '  trascrizione nell\'elenco da rivedere: ' . basename($this->tr->segnala((int) $r->get('id'), $titolo, (string) $r->get('uri'), false, $gen, !self::testo($v['descrizione'])));
         return (int) $r->get('id');
     }
 
@@ -464,6 +465,7 @@ class Sincronizza
                 $r->save();
                 $r->setTVValue(Trascrizioni::TV, Trascrizioni::blocco($gen['trascrizione']));
                 foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
+                $this->tr->segnala($p['id'], (string) $r->get('pagetitle'), $p['uri'], (bool) $p['pubblicata'], $gen, $senzaTesto || $prima['description'] === '' || $prima['introtext'] === '');
                 $fatte[] = [$p['id'], $prima];
                 $this->righe[] = "~ {$p['id']} /{$p['uri']}: trascrizione aggiunta (" . count($gen['trascrizione']) . ' paragrafi)' . ($senzaTesto ? ', con testo generato' : '');
             }

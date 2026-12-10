@@ -143,6 +143,7 @@ Compiti:
 2. "descrizione": 2-4 frasi che dicono di cosa parla il video, chi parla (nome e ruolo solo se detti nel video, nel titolo o nella descrizione) e dove. Solo fatti presenti nella trascrizione: niente promesse, niente consigli medici aggiunti, niente superlativi.
 3. "description": una frase per Google, al massimo 150 caratteri, stessi vincoli.
 4. "introduzione": una frase di apertura per la pagina (massimo 200 caratteri), stessi vincoli.
+5. "da_controllare": nomi propri (persone, strutture, luoghi), termini medici, farmaci e numeri della trascrizione che hai corretto o di cui non sei sicuro, come compaiono nel testo finale (al massimo 15). Servono alla redazione per un controllo a campione.
 Rispondi solo con il JSON richiesto.
 TXT;
         $corpo = json_encode([
@@ -151,7 +152,8 @@ TXT;
             'contents' => [['role' => 'user', 'parts' => [['text' => "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)') . "\n\nTrascrizione automatica:\n$grezzo"]]]],
             'generationConfig' => [
                 'temperature' => 0.2, 'maxOutputTokens' => 32768, 'responseMimeType' => 'application/json',
-                'responseSchema' => ['type' => 'OBJECT', 'required' => ['trascrizione', 'descrizione', 'description', 'introduzione'], 'properties' => [
+                'responseSchema' => ['type' => 'OBJECT', 'required' => ['trascrizione', 'descrizione', 'description', 'introduzione', 'da_controllare'], 'properties' => [
+                    'da_controllare' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']],
                     'trascrizione' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']],
                     'descrizione' => ['type' => 'STRING'], 'description' => ['type' => 'STRING'], 'introduzione' => ['type' => 'STRING']]],
             ],
@@ -167,6 +169,26 @@ TXT;
         if ($n0 > 0 && ($n1 < $n0 * 0.75 || $n1 > $n0 * 1.25)) throw new \RuntimeException("Gemini: trascrizione di $n1 parole contro $n0 dei sottotitoli, scartata");
         $j['description'] = Sincronizza::frase((string) $j['description'], 155);
         return $j;
+    }
+
+    /* ------------------------------------------------------------------ elenco per la redazione */
+
+    /**
+     * Una riga nel CSV delle trascrizioni da rivedere (~/video-trascrizioni-da-rivedere.csv, «;», UTF-8 con BOM): a ogni
+     * giro la redazione fa un controllo a campione di nomi e termini medici (Danilo, 10/12, su proposta del progetto).
+     */
+    public function segnala(int $id, string $titolo, string $uri, bool $pubblicata, array $gen, bool $testiGenerati): string
+    {
+        $file = rtrim((string) (getenv('HOME') ?: sys_get_temp_dir()), '/') . '/video-trascrizioni-da-rivedere.csv';
+        $nuovo = !is_file($file);
+        $f = fopen($file, 'a');
+        if ($nuovo) { fwrite($f, "\xEF\xBB\xBF"); fputcsv($f, ['Data', 'Pagina', 'Titolo', 'Stato', 'Testi della pagina scritti da Gemini', 'Da controllare', 'Paragrafi', 'Indirizzo', 'Pannello', 'Controllata (sì/no)'], ';'); }
+        $sito = rtrim((string) $this->modx->getOption('site_url'), '/');
+        fputcsv($f, [(new \DateTimeImmutable('now', new \DateTimeZone('Europe/Rome')))->format('d/m/Y H:i'), $id, $titolo, $pubblicata ? 'pubblicata' : 'bozza',
+            $testiGenerati ? 'sì' : 'no', implode(', ', array_slice((array) ($gen['da_controllare'] ?? []), 0, 15)), count($gen['trascrizione']),
+            "$sito/$uri", "$sito/manager/?a=resource/update&id=$id", ''], ';');
+        fclose($f);
+        return $file;
     }
 
     /* ------------------------------------------------------------------ pagina */
