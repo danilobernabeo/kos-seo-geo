@@ -1,0 +1,129 @@
+<?php
+/**
+ * installa.php — sincronizzazione YouTube → sezione Video di kosgroup.com (lavoro extra kos-video-youtube, 10/12).
+ *
+ *   php extra/kos-video-youtube/installa.php /www              prova
+ *   php extra/kos-video-youtube/installa.php /www --scrivi
+ *   php extra/kos-video-youtube/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
+ *
+ * Cosa fa (backup e ripristino a ogni --scrivi):
+ *   1. copia la libreria (core/components/kosvideoyoutube/Sincronizza.php) e lo script del cron
+ *      (core/cron/kos-video-youtube.php);
+ *   2. crea le impostazioni di sistema che mancano, senza toccare quelle già compilate:
+ *      kos.youtube_api_key (chiave della YouTube Data API), kos.youtube_canale (@KOSGroupIT),
+ *      kos.youtube_playlist_esclusi (id della playlist «Non in elenco» dei video da non importare),
+ *      kos.youtube_attiva (0: il cron non fa nulla finché non vale 1);
+ *   3. snippet syncYoutubeVideos (carosello «Parola ai nostri esperti» di Villa dei Pini): la chiave scritta nel codice
+ *      passa in kos.youtube_api_key (se l'impostazione è vuota) e lo snippet la legge da lì. La chiave non si stampa.
+ * La riga del crontab la aggiunge Danilo (vedi README).
+ */
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') exit(1);
+$DIR = __DIR__;
+$opt = []; $pos = [];
+$args = array_slice($argv, 1);
+for ($i = 0; $i < count($args); $i++) {
+    if ($args[$i] === '--ripristina') { $opt['ripristina'] = $args[++$i] ?? ''; continue; }
+    if (preg_match('/^--([a-z-]+)(?:=(.*))?$/s', $args[$i], $m)) $opt[$m[1]] = $m[2] ?? true; else $pos[] = $args[$i];
+}
+$scrivi = isset($opt['scrivi']);
+$webroot = rtrim($pos[0] ?? '', '/');
+if ($webroot === '' || !is_file("$webroot/config.core.php")) { fwrite(STDERR, "Uso: php installa.php /www [--scrivi]\n"); exit(1); }
+require "$webroot/config.core.php";
+require MODX_CORE_PATH . 'vendor/autoload.php';
+use MODX\Revolution\{modX, modSnippet, modSystemSetting};
+$modx = modX::getInstance();
+$modx->initialize('mgr');
+$dest = fn(string $rel) => MODX_CORE_PATH . substr($rel, 5);   // files/core/... → cartella core di MODX
+
+$FILE = ['core/components/kosvideoyoutube/Sincronizza.php', 'core/cron/kos-video-youtube.php'];
+$IMP = [
+    'kos.youtube_api_key'         => ['', 'text-password', 'Chiave della YouTube Data API (sola lettura dei dati pubblici). Usata dalla sincronizzazione dei video e dallo snippet syncYoutubeVideos. Mai nel codice.'],
+    'kos.youtube_canale'          => ['@KOSGroupIT', 'textfield', 'Canale YouTube da sincronizzare con la sezione Video: handle (@...) o id (UC...).'],
+    'kos.youtube_playlist_esclusi'=> ['', 'textfield', 'Id della playlist (Non in elenco, non Privata) con i video da NON importare nella sezione Video.'],
+    'kos.youtube_attiva'          => ['0', 'combo-boolean', 'Sincronizzazione pianificata accesa (1) o spenta (0). Il cron crea solo bozze da rivedere.'],
+];
+
+if (isset($opt['ripristina'])) {
+    $R = json_decode((string) @file_get_contents((string) $opt['ripristina']), true);
+    if (!is_array($R)) { fwrite(STDERR, "Manifest non leggibile\n"); exit(1); }
+    echo ($scrivi ? '== RIPRISTINO' : '== PROVA DI RIPRISTINO (aggiungere --scrivi)') . "\n";
+    foreach ($R['file'] as $x) {
+        echo $x['backup'] ? "  ~ /{$x['file']}: versione di prima\n" : "  - /{$x['file']}\n";
+        if ($scrivi) $x['backup'] ? copy($x['backup'], $dest($x['file'])) : @unlink($dest($x['file']));
+    }
+    foreach ($R['impostazioni'] as $k) {
+        echo "  - impostazione $k\n";
+        if ($scrivi && ($o = $modx->getObject(modSystemSetting::class, $k))) $o->remove();
+    }
+    if (isset($R['snippet'])) {
+        echo "  ~ snippet syncYoutubeVideos: versione di prima (con la chiave nel codice)\n";
+        if ($scrivi && ($sn = $modx->getObject(modSnippet::class, ['name' => 'syncYoutubeVideos']))) { $sn->set('snippet', (string) file_get_contents($R['snippet'])); $sn->save(); }
+    }
+    if ($scrivi) { $modx->cacheManager->refresh(['system_settings' => [], 'scripts' => []]); echo "== Fatto.\n"; }
+    exit(0);
+}
+
+echo ($scrivi ? '== INSTALLAZIONE' : '== PROVA (nessuna scrittura; aggiungere --scrivi)') . ' — sincronizzazione video YouTube su ' . $modx->getOption('site_url') . "\n";
+$lavori = ['file' => [], 'impostazioni' => [], 'snippet' => null];
+
+foreach ($FILE as $f) {
+    $src = "$DIR/files/$f"; $dst = $dest($f);
+    if (is_file($dst) && md5_file($dst) === md5_file($src)) { echo "  = /$f\n"; continue; }
+    echo (is_file($dst) ? '  ~ ' : '  + ') . "/$f\n";
+    $lavori['file'][] = $f;
+}
+foreach ($IMP as $k => [$v, $xtype]) {
+    $o = $modx->getObject(modSystemSetting::class, $k);
+    if ($o) { echo "  = impostazione $k " . ($k === 'kos.youtube_api_key' ? ($o->get('value') === '' ? 'presente, VUOTA' : 'presente, compilata') : "= «{$o->get('value')}»") . "\n"; continue; }
+    echo "  + impostazione $k" . ($k === 'kos.youtube_api_key' ? '' : " = «{$v}»") . "\n";
+    $lavori['impostazioni'][] = $k;
+}
+// snippet syncYoutubeVideos: chiave nel codice → impostazione
+$sn = $modx->getObject(modSnippet::class, ['name' => 'syncYoutubeVideos']);
+$chiaveSnippet = '';
+if (!$sn) echo "  i snippet syncYoutubeVideos assente: niente da spostare\n";
+else {
+    $codice = (string) $sn->get('snippet');
+    if (preg_match('/^(\s*\$apiKey\s*=\s*)([\'"])([^\'"]*)\2\s*;[^\n]*$/m', $codice, $m)) {
+        $chiaveSnippet = preg_match('/^AIza[\w-]{30,}$/', $m[3]) ? $m[3] : '';
+        echo '  ~ snippet syncYoutubeVideos: la chiave esce dal codice (' . ($chiaveSnippet !== '' ? 'chiave di ' . strlen($chiaveSnippet) . ' caratteri, non mostrata' : 'valore non riconosciuto come chiave') . ")\n";
+        $lavori['snippet'] = preg_replace('/^(\s*\$apiKey\s*=\s*)([\'"])([^\'"]*)\2\s*;[^\n]*$/m', '$1(string) $modx->getOption(\'kos.youtube_api_key\'); // impostazione di sistema (lavoro extra kos-video-youtube, 10/12)', $codice, 1);
+    } elseif (str_contains($codice, "getOption('kos.youtube_api_key')")) echo "  = snippet syncYoutubeVideos: legge già la chiave dall'impostazione\n";
+    else echo "  ! snippet syncYoutubeVideos: riga \$apiKey non trovata, lo lascio com'è\n";
+}
+$chiave = $modx->getObject(modSystemSetting::class, 'kos.youtube_api_key');
+if ((!$chiave || $chiave->get('value') === '') && $chiaveSnippet !== '') echo "  ~ kos.youtube_api_key: compilata con la chiave dello snippet (da rigenerare con KOS: è stata nel codice)\n";
+elseif (!$chiave || $chiave->get('value') === '') echo "  ! kos.youtube_api_key vuota: incollare la chiave dal pannello (Impostazioni di sistema) prima della prova di sincronizzazione\n";
+
+if (!$lavori['file'] && !$lavori['impostazioni'] && $lavori['snippet'] === null && !((!$chiave || $chiave->get('value') === '') && $chiaveSnippet !== '')) { echo "== Niente da fare.\n"; exit(0); }
+if (!$scrivi) { echo "== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
+
+$bk = rtrim((string) (getenv('HOME') ?: $DIR), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-youtube-installa';
+mkdir($bk, 0700, true);
+$R = ['file' => [], 'impostazioni' => []];
+$salva = fn() => file_put_contents("$bk/ripristino.json", json_encode($R, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+foreach ($lavori['file'] as $f) {
+    $dst = $dest($f); $b = null;
+    if (is_file($dst)) { $b = "$bk/" . str_replace('/', '__', $f); copy($dst, $b); }
+    is_dir(dirname($dst)) || mkdir(dirname($dst), 0755, true);
+    copy("$DIR/files/$f", $dst); @chmod($dst, 0644);
+    $R['file'][] = ['file' => $f, 'backup' => $b]; $salva();
+}
+foreach ($lavori['impostazioni'] as $k) {
+    $o = $modx->newObject(modSystemSetting::class);
+    $o->fromArray(['key' => $k, 'value' => $IMP[$k][0], 'xtype' => $IMP[$k][1], 'namespace' => 'core', 'area' => 'kosvideoyoutube'], '', true, true);
+    $o->save();
+    $R['impostazioni'][] = $k; $salva();
+}
+$chiave = $modx->getObject(modSystemSetting::class, 'kos.youtube_api_key');
+if ($chiave && $chiave->get('value') === '' && $chiaveSnippet !== '') { $chiave->set('value', $chiaveSnippet); $chiave->save(); }
+if ($lavori['snippet'] !== null) {
+    file_put_contents("$bk/syncYoutubeVideos.php", (string) $sn->get('snippet'));
+    @chmod("$bk/syncYoutubeVideos.php", 0600);
+    $R['snippet'] = "$bk/syncYoutubeVideos.php"; $salva();
+    $sn->set('snippet', $lavori['snippet']); $sn->save();
+}
+$modx->cacheManager->refresh(['system_settings' => [], 'scripts' => []]);
+echo "== Installato. Ripristino: php extra/kos-video-youtube/installa.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
+echo "== Poi: prova di sincronizzazione con php extra/kos-video-youtube/sincronizza.php $webroot\n";

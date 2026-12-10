@@ -1,0 +1,387 @@
+<?php
+/**
+ * Sincronizza.php — sincronizzazione del canale YouTube di KOS con la sezione Video di kosgroup.com (lavoro extra
+ * kos-video-youtube, 10/12).
+ *
+ * Regole (Danilo, 10/12):
+ *  - fonte: i video pubblici del canale (playlist «caricamenti» del canale in kos.youtube_canale);
+ *  - esclusione: i video presenti nella playlist kos.youtube_playlist_esclusi non si importano. La playlist deve essere
+ *    «Non in elenco» (non «Privata»: con la sola chiave API una playlist privata non si legge);
+ *  - niente Shorts (durata fino a 3 minuti e indirizzo youtube.com/shorts/<id> valido), niente dirette o video
+ *    programmati, niente video non incorporabili;
+ *  - un video nuovo diventa una pagina NON pubblicata (bozza) sotto Video/<anno>, con titolo, testo, miniatura, data e
+ *    codice del video: la redazione la rivede e la pubblica dal pannello;
+ *  - un video già sul sito non si tocca mai; se non è più tra i video pubblici del canale o finisce nella playlist di
+ *    esclusione, la sincronizzazione lo segnala soltanto.
+ *
+ * Il dato strutturato VideoObject delle pagine video lo emette già la libreria comune (kosSchema, KOS-10) dalle TV
+ * embedCode, videoData e infoImage che questa classe compila.
+ */
+declare(strict_types=1);
+
+namespace KosVideoYoutube;
+
+use MODX\Revolution\{modX, modResource, modTemplate, modTemplateVarResource, modTemplateVar};
+
+class Sincronizza
+{
+    public const API = 'https://www.googleapis.com/youtube/v3/';
+    private modX $modx;
+    private string $chiave;
+    private array $opz;
+    /** @var string[] registro della sincronizzazione (righe leggibili) */
+    public array $righe = [];
+
+    public function __construct(modX $modx, array $opz = [])
+    {
+        $this->modx = $modx;
+        $this->chiave = trim((string) $modx->getOption('kos.youtube_api_key', null, ''));
+        $this->opz = array_merge([
+            'canale'          => trim((string) $modx->getOption('kos.youtube_canale', null, '@KOSGroupIT')),
+            'esclusi'         => trim((string) $modx->getOption('kos.youtube_playlist_esclusi', null, '')),
+            'radice_uri'      => 'it/news-e-media/video',
+            'template'        => 'video',
+            'shorts_secondi'  => 180,
+            'soglia_nuovi'    => 10,
+            'miniature'       => 'assets/img/video',
+            'larghezza'       => 980,
+            'altezza'         => 551,
+            'tetto_byte'      => 200000,
+            'fuso'            => 'Europe/Rome',
+        ], $opz);
+    }
+
+    /* ------------------------------------------------------------------------------------------- YouTube */
+
+    private function http(string $url, bool $soloTesta = false): array
+    {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_NOBODY => $soloTesta, CURLOPT_USERAGENT => 'kosgroup.com sincronizzazione video']);
+        $corpo = curl_exec($ch);
+        $stato = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $errore = curl_error($ch);
+        curl_close($ch);
+        return [$stato, $corpo === false ? '' : (string) $corpo, $errore];
+    }
+
+    private function api(string $risorsa, array $par): array
+    {
+        if ($this->chiave === '') throw new \RuntimeException('impostazione kos.youtube_api_key vuota');
+        [$stato, $corpo, $err] = $this->http(self::API . $risorsa . '?' . http_build_query($par + ['key' => $this->chiave]));
+        $d = json_decode($corpo, true);
+        if ($stato !== 200 || !is_array($d)) {
+            $msg = is_array($d) ? ($d['error']['message'] ?? '') : $err;
+            throw new \RuntimeException("API YouTube $risorsa: HTTP $stato" . ($msg !== '' ? " — $msg" : ''));
+        }
+        return $d;
+    }
+
+    /** [id del canale, playlist dei caricamenti, nome] */
+    public function canale(): array
+    {
+        $c = $this->opz['canale'];
+        $par = ['part' => 'contentDetails,snippet'] + (str_starts_with($c, 'UC') ? ['id' => $c] : ['forHandle' => $c]);
+        $d = $this->api('channels', $par);
+        $x = $d['items'][0] ?? null;
+        if (!$x) throw new \RuntimeException("canale «{$c}» non trovato");
+        return [$x['id'], $x['contentDetails']['relatedPlaylists']['uploads'], $x['snippet']['title']];
+    }
+
+    /** id dei video di una playlist (tutte le pagine) */
+    public function playlist(string $id): array
+    {
+        $ids = []; $pagina = null;
+        do {
+            $d = $this->api('playlistItems', ['part' => 'contentDetails', 'playlistId' => $id, 'maxResults' => 50] + ($pagina ? ['pageToken' => $pagina] : []));
+            foreach ($d['items'] ?? [] as $it) if (!empty($it['contentDetails']['videoId'])) $ids[] = $it['contentDetails']['videoId'];
+            $pagina = $d['nextPageToken'] ?? null;
+        } while ($pagina);
+        return array_values(array_unique($ids));
+    }
+
+    /** dettagli dei video (a blocchi di 50): id => [titolo, descrizione, pubblicato, durata, privacy, incorporabile, live, canale, miniatura] */
+    public function dettagli(array $ids): array
+    {
+        $out = [];
+        foreach (array_chunk(array_values(array_unique($ids)), 50) as $blocco) {
+            $d = $this->api('videos', ['part' => 'snippet,contentDetails,status', 'id' => implode(',', $blocco), 'maxResults' => 50]);
+            foreach ($d['items'] ?? [] as $v) {
+                $mini = '';
+                foreach (['maxres', 'standard', 'high', 'medium', 'default'] as $k) if (!empty($v['snippet']['thumbnails'][$k]['url'])) { $mini = $v['snippet']['thumbnails'][$k]['url']; break; }
+                $out[$v['id']] = [
+                    'id'            => $v['id'],
+                    'titolo'        => trim((string) $v['snippet']['title']),
+                    'descrizione'   => trim((string) ($v['snippet']['description'] ?? '')),
+                    'pubblicato'    => (string) $v['snippet']['publishedAt'],
+                    'secondi'       => self::secondi((string) ($v['contentDetails']['duration'] ?? '')),
+                    'privacy'       => (string) ($v['status']['privacyStatus'] ?? ''),
+                    'incorporabile' => (bool) ($v['status']['embeddable'] ?? false),
+                    'live'          => (string) ($v['snippet']['liveBroadcastContent'] ?? 'none'),
+                    'canale'        => (string) ($v['snippet']['channelId'] ?? ''),
+                    'miniatura'     => $mini,
+                ];
+            }
+        }
+        return $out;
+    }
+
+    public static function secondi(string $iso): int
+    {
+        if (!preg_match('/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/', $iso, $m)) return 0;
+        return ((int) ($m[1] ?? 0)) * 86400 + ((int) ($m[2] ?? 0)) * 3600 + ((int) ($m[3] ?? 0)) * 60 + (int) ($m[4] ?? 0);
+    }
+
+    /** Short: durata entro la soglia e youtube.com/shorts/<id> risponde 200 (i video normali rimandano altrove) */
+    public function eShort(array $v): bool
+    {
+        if ($v['secondi'] === 0 || $v['secondi'] > $this->opz['shorts_secondi']) return false;
+        [$stato] = $this->http('https://www.youtube.com/shorts/' . rawurlencode($v['id']), true);
+        if ($stato === 200) return true;
+        if ($stato >= 300 && $stato < 400) return false;
+        return $v['secondi'] <= 60;   // indirizzo non raggiungibile: solo i video fino a un minuto contano come Shorts
+    }
+
+    /* ------------------------------------------------------------------------------------------- sito */
+
+    public static function idYoutube(string $codice): string
+    {
+        $codice = trim($codice);
+        if (preg_match('~(?:youtu\.be/|/embed/|/shorts/|[?&]v=)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])~', $codice, $m)) return $m[1];
+        return preg_match('~^([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])~', $codice, $m) ? $m[1] : '';
+    }
+
+    public function radice(): modResource
+    {
+        $r = $this->modx->getObject(modResource::class, ['uri:IN' => [$this->opz['radice_uri'], $this->opz['radice_uri'] . '/'], 'deleted' => 0]);
+        if (!$r) throw new \RuntimeException("cartella /{$this->opz['radice_uri']} non trovata");
+        return $r;
+    }
+
+    public function idTemplate(): int
+    {
+        $t = $this->modx->getObject(modTemplate::class, ['templatename' => $this->opz['template']]);
+        if (!$t) throw new \RuntimeException("template «{$this->opz['template']}» non trovato");
+        return (int) $t->get('id');
+    }
+
+    private function tv(int $risorsa, string $nome): string
+    {
+        $tv = $this->modx->getObject(modTemplateVar::class, ['name' => $nome]);
+        if (!$tv) return '';
+        $v = $this->modx->getObject(modTemplateVarResource::class, ['contentid' => $risorsa, 'tmplvarid' => $tv->get('id')]);
+        return $v ? (string) $v->get('value') : '';
+    }
+
+    /** pagine video del sito (anche non pubblicate e nel cestino): id YouTube => [[id, uri, pubblicata, cestino], ...] */
+    public function videoSito(): array
+    {
+        $radice = (int) $this->radice()->get('id');
+        $ids = $this->modx->getChildIds($radice, 5, ['context' => 'web']);
+        $out = [];
+        if (!$ids) return $out;
+        foreach ($this->modx->getIterator(modResource::class, ['id:IN' => $ids, 'template' => $this->idTemplate()]) as $r) {
+            $yt = self::idYoutube($this->tv((int) $r->get('id'), 'embedCode'));
+            if ($yt === '') continue;
+            $out[$yt][] = ['id' => (int) $r->get('id'), 'uri' => (string) $r->get('uri'), 'pubblicata' => (int) $r->get('published'), 'cestino' => (int) $r->get('deleted')];
+        }
+        return $out;
+    }
+
+    /* ------------------------------------------------------------------------------------------- piano */
+
+    /**
+     * Confronta canale e sito. Restituisce ['canale' => [...], 'nuovi' => [video], 'scartati' => [[video, motivo]],
+     * 'sul_sito' => n, 'segnalati' => [[id YouTube, pagine, motivo]]].
+     */
+    public function piano(): array
+    {
+        [$canaleId, $caricamenti, $nome] = $this->canale();
+        $pubblici = $this->playlist($caricamenti);
+        $esclusi = $this->opz['esclusi'] !== '' ? array_flip($this->playlist($this->opz['esclusi'])) : [];
+        $sito = $this->videoSito();
+        $det = $this->dettagli($pubblici);
+        $nuovi = []; $scartati = []; $sulSito = 0;
+        foreach ($pubblici as $id) {
+            $v = $det[$id] ?? null;
+            if (!$v) { $scartati[] = [['id' => $id, 'titolo' => '?'], 'dettagli non disponibili']; continue; }
+            if (isset($sito[$id])) { $sulSito++; continue; }
+            if (isset($esclusi[$id])) { $scartati[] = [$v, 'nella playlist di esclusione']; continue; }
+            if ($v['privacy'] !== 'public') { $scartati[] = [$v, "non pubblico ({$v['privacy']})"]; continue; }
+            if ($v['live'] !== 'none') { $scartati[] = [$v, "diretta o programmato ({$v['live']})"]; continue; }
+            if (!$v['incorporabile']) { $scartati[] = [$v, 'incorporamento disattivato su YouTube']; continue; }
+            if ($this->eShort($v)) { $scartati[] = [$v, 'Short']; continue; }
+            $nuovi[] = $v;
+        }
+        usort($nuovi, fn($a, $b) => strcmp($a['pubblicato'], $b['pubblicato']));
+        // pagine del sito il cui video non è più tra i pubblici del canale, o è stato escluso: solo segnalazione
+        $segnalati = [];
+        $fuori = array_diff(array_keys($sito), $pubblici);
+        $detFuori = $fuori ? $this->dettagli($fuori) : [];
+        foreach ($sito as $id => $pagine) {
+            $attive = array_filter($pagine, fn($p) => !$p['cestino']);
+            if (!$attive) continue;
+            if (isset($esclusi[$id])) { $segnalati[] = [$id, $attive, 'nella playlist di esclusione']; continue; }
+            if (in_array($id, $pubblici, true)) continue;
+            $d = $detFuori[$id] ?? null;
+            if (!$d) $segnalati[] = [$id, $attive, 'video non più disponibile su YouTube'];
+            elseif ($d['canale'] !== $canaleId) continue;   // video di un altro canale (es. Anni Azzurri): normale
+            elseif ($d['privacy'] !== 'public') $segnalati[] = [$id, $attive, "video reso {$d['privacy']} sul canale"];
+        }
+        foreach ($sito as $id => $pagine) if (count(array_filter($pagine, fn($p) => !$p['cestino'])) > 1) $segnalati[] = [$id, $pagine, 'più pagine con lo stesso video'];
+        return ['canale' => ['id' => $canaleId, 'nome' => $nome, 'pubblici' => count($pubblici), 'esclusi' => count($esclusi)],
+            'nuovi' => $nuovi, 'scartati' => $scartati, 'sul_sito' => $sulSito, 'segnalati' => $segnalati];
+    }
+
+    /* ------------------------------------------------------------------------------------------- pagine */
+
+    /** testo della descrizione YouTube senza link, hashtag e righe di soli link/social */
+    public static function testo(string $d): array
+    {
+        $paragrafi = [];
+        foreach (preg_split('/\R{2,}/u', str_replace("\r", '', $d)) as $p) {
+            $righe = [];
+            foreach (explode("\n", $p) as $r) {
+                $r = trim(preg_replace('~https?://\S+~u', '', $r));
+                $r = trim(preg_replace('/(?:^|\s)#[\p{L}\p{N}_]+/u', '', $r));
+                if ($r === '' || preg_match('/^[\p{P}\p{S}\s]*$/u', $r) || preg_match('/^(seguici|iscriviti|follow|instagram|facebook|linkedin|sito|web)\b/iu', $r)) continue;
+                $righe[] = $r;
+            }
+            if ($righe) $paragrafi[] = implode(' ', $righe);
+        }
+        return $paragrafi;
+    }
+
+    public static function frase(string $t, int $max): string
+    {
+        $t = trim(preg_replace('/\s+/u', ' ', $t));
+        if (mb_strlen($t) <= $max) return $t;
+        $taglio = mb_substr($t, 0, $max);
+        if (preg_match('/^(.{60,}[.!?])\s/u', $taglio . ' ', $m)) return $m[1];
+        return rtrim(mb_substr($taglio, 0, (int) mb_strrpos($taglio, ' ')), ' ,;:') . '…';
+    }
+
+    /** cartella dell'anno sotto Video (la crea, se manca, copiando le impostazioni dell'anno più recente) */
+    private function cartellaAnno(string $anno, bool $scrivi, array &$creati): ?modResource
+    {
+        $radice = $this->radice();
+        $c = $this->modx->getObject(modResource::class, ['parent' => $radice->get('id'), 'alias' => $anno, 'deleted' => 0]);
+        if ($c || !$scrivi) return $c;
+        $modello = $this->modx->getObject(modResource::class, $this->modx->newQuery(modResource::class, ['parent' => $radice->get('id'), 'isfolder' => 1, 'deleted' => 0])->sortby('alias', 'DESC'));
+        if (!$modello) throw new \RuntimeException('nessuna cartella dell\'anno da copiare sotto Video');
+        $c = $this->modx->newObject(modResource::class);
+        $campi = $modello->toArray();
+        foreach (['id', 'uri', 'createdon', 'editedon', 'editedby', 'publishedon', 'publishedby', 'content'] as $k) unset($campi[$k]);
+        $c->fromArray($campi);
+        $c->set('pagetitle', $anno); $c->set('longtitle', ''); $c->set('alias', $anno); $c->set('description', '');
+        $c->set('menuindex', (int) $modello->get('menuindex') + 1); $c->set('createdon', time()); $c->set('createdby', 1);
+        if ($c->get('published')) $c->set('publishedon', time());
+        $c->save();
+        $c->set('uri', $c->getAliasPath($anno)); $c->save();
+        $creati['cartelle'][] = (int) $c->get('id');
+        $this->righe[] = "cartella /{$c->get('uri')} creata (id {$c->get('id')}, come /{$modello->get('uri')})";
+        return $c;
+    }
+
+    private function miniatura(array $v, string $alias, bool $scrivi, array &$creati): string
+    {
+        $rel = "{$this->opz['miniature']}/$alias.jpg";
+        $file = MODX_BASE_PATH . $rel;
+        if (is_file($file)) $rel = "{$this->opz['miniature']}/$alias-{$v['id']}.jpg";
+        if (!$scrivi) return $rel;
+        $file = MODX_BASE_PATH . $rel;
+        if ($v['miniatura'] === '') { $this->righe[] = "  ! {$v['id']}: nessuna miniatura su YouTube"; return ''; }
+        [$stato, $dati] = $this->http($v['miniatura']);
+        $img = $stato === 200 ? @imagecreatefromstring($dati) : false;
+        if (!$img) { $this->righe[] = "  ! {$v['id']}: miniatura non scaricata (HTTP $stato)"; return ''; }
+        [$w, $h] = [$this->opz['larghezza'], $this->opz['altezza']];
+        $sw = imagesx($img); $sh = imagesy($img);
+        $scala = max($w / $sw, $h / $sh);
+        $cw = (int) round($w / $scala); $chh = (int) round($h / $scala);
+        $dst = imagecreatetruecolor($w, $h);
+        imagecopyresampled($dst, $img, 0, 0, (int) (($sw - $cw) / 2), (int) (($sh - $chh) / 2), $w, $h, $cw, $chh);
+        imageinterlace($dst, true);
+        is_dir(dirname($file)) || mkdir(dirname($file), 0755, true);
+        foreach ([82, 76, 70, 64] as $q) { imagejpeg($dst, $file, $q); clearstatcache(); if (filesize($file) <= $this->opz['tetto_byte']) break; }
+        @chmod($file, 0644);
+        $creati['file'][] = $rel;
+        // varianti WebP (libreria comune del sito, come al caricamento dal pannello)
+        $lib = MODX_CORE_PATH . 'components/kosseogeo/Immagini.php';
+        if (is_file($lib)) {
+            require_once $lib;
+            try { (new \KosSeoGeo\Immagini(MODX_BASE_PATH, ['solo_webp' => (string) $this->modx->getOption('kosseogeo.img_solo_webp', null, '0') === '1']))->varianti($file, true); }
+            catch (\Throwable $e) { $this->righe[] = "  ! varianti WebP di /$rel: {$e->getMessage()}"; }
+        }
+        return $rel;
+    }
+
+    /** crea la pagina (bozza) di un video; restituisce l'id, o 0 in prova */
+    public function crea(array $v, bool $scrivi, array &$creati): int
+    {
+        $data = (new \DateTimeImmutable($v['pubblicato']))->setTimezone(new \DateTimeZone($this->opz['fuso']));
+        $anno = $data->format('Y');
+        $cartella = $this->cartellaAnno($anno, $scrivi, $creati);
+        $titolo = trim(preg_replace('/\s+/u', ' ', $v['titolo']));
+        $par = self::testo($v['descrizione']);
+        $pr = $this->modx->newObject(modResource::class);
+        $base = $pr->cleanAlias($titolo) ?: $v['id'];
+        $alias = $base; $n = 2;
+        while ($cartella && $this->modx->getCount(modResource::class, ['parent' => $cartella->get('id'), 'alias' => $alias])) $alias = $base . '-' . $n++;
+        $lungo = $titolo . ' (video) | KOS';
+        $desc = self::frase($par[0] ?? $titolo, 155);
+        $this->righe[] = sprintf('+ %s  %s  «%s»  → /%s/%s/%s (bozza)', $v['id'], $data->format('d/m/Y'), $titolo, $this->opz['radice_uri'], $anno, $alias);
+        if (!$scrivi) return 0;
+        $mini = $this->miniatura($v, $alias, true, $creati);
+        // impostazioni copiate dall'ultima pagina video pubblicata (template, cache, ricerca, editor)
+        $modello = $this->modx->getObject(modResource::class, $this->modx->newQuery(modResource::class, ['template' => $this->idTemplate(), 'published' => 1, 'deleted' => 0])->sortby('publishedon', 'DESC'));
+        $r = $this->modx->newObject($modello ? $modello->get('class_key') : modResource::class);
+        $campi = $modello ? array_intersect_key($modello->toArray(), array_flip(['class_key', 'template', 'context_key', 'content_type', 'cacheable', 'searchable', 'richtext', 'hidemenu'])) : ['template' => $this->idTemplate(), 'context_key' => 'web'];
+        $r->fromArray($campi);
+        $r->fromArray([
+            'pagetitle'   => $titolo,
+            'longtitle'   => mb_strlen($lungo) <= 65 ? $lungo : '',
+            'description' => $desc,
+            'introtext'   => '',
+            'content'     => implode("\n", array_map(fn($p) => '<p>' . htmlspecialchars($p, ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>', $par)),
+            'alias'       => $alias,
+            'parent'      => (int) $cartella->get('id'),
+            'published'   => 0,
+            'deleted'     => 0,
+            'createdon'   => time(),
+            'createdby'   => 1,
+        ]);
+        if (!$r->save()) throw new \RuntimeException("salvataggio della pagina di {$v['id']} non riuscito");
+        $r->set('uri', $r->getAliasPath($alias)); $r->save();
+        $r->setTVValue('embedCode', $v['id']);
+        $r->setTVValue('videoData', $data->format('Y-m-d H:i:s'));
+        if ($mini !== '') $r->setTVValue('infoImage', $mini);
+        $creati['risorse'][] = (int) $r->get('id');
+        $this->righe[] = "  creata la bozza {$r->get('id')}" . ($mini !== '' ? ", miniatura /$mini" : '');
+        return (int) $r->get('id');
+    }
+
+    /* ------------------------------------------------------------------------------------------- giro completo */
+
+    /**
+     * Un giro: piano, poi (con $scrivi) le bozze dei video nuovi. Oltre soglia_nuovi video nuovi non scrive nulla,
+     * salvo $forza (protegge da un canale cambiato o da una playlist di esclusione sparita).
+     * Restituisce ['piano' => ..., 'creati' => ['risorse' => [], 'cartelle' => [], 'file' => []], 'fermo' => motivo|null].
+     */
+    public function esegui(bool $scrivi, bool $forza = false): array
+    {
+        $p = $this->piano();
+        $c = $p['canale'];
+        $this->righe[] = "canale {$c['nome']} ({$c['id']}): {$c['pubblici']} video pubblici; playlist di esclusione: " . ($this->opz['esclusi'] !== '' ? "{$c['esclusi']} video" : 'non impostata (kos.youtube_playlist_esclusi)');
+        $this->righe[] = "sul sito: {$p['sul_sito']}; nuovi: " . count($p['nuovi']) . '; scartati: ' . count($p['scartati']) . '; da controllare: ' . count($p['segnalati']);
+        foreach ($p['scartati'] as [$v, $motivo]) $this->righe[] = sprintf('- %s  «%s»: %s', $v['id'], $v['titolo'], $motivo);
+        foreach ($p['segnalati'] as [$id, $pagine, $motivo]) $this->righe[] = sprintf('! %s  %s: %s', $id, implode(', ', array_map(fn($x) => "{$x['id']} /{$x['uri']}" . ($x['pubblicata'] ? '' : ' (non pubblicata)'), $pagine)), $motivo);
+        $creati = ['risorse' => [], 'cartelle' => [], 'file' => []];
+        $fermo = null;
+        if (count($p['nuovi']) > $this->opz['soglia_nuovi'] && !$forza) {
+            $fermo = count($p['nuovi']) . " video nuovi, oltre la soglia di {$this->opz['soglia_nuovi']}: niente creato (rivedere l'elenco, escludere quelli da non importare, poi --forza)";
+        }
+        foreach ($p['nuovi'] as $v) $this->crea($v, $scrivi && !$fermo, $creati);
+        if ($fermo) $this->righe[] = "FERMO: $fermo";
+        return ['piano' => $p, 'creati' => $creati, 'fermo' => $fermo];
+    }
+}

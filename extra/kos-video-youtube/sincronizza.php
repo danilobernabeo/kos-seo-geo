@@ -1,0 +1,72 @@
+<?php
+/**
+ * sincronizza.php — giro manuale della sincronizzazione YouTube → sezione Video di kosgroup.com (lavoro extra
+ * kos-video-youtube). Usa la libreria installata in /www/core/components/kosvideoyoutube/ (installa.php).
+ *
+ *   php extra/kos-video-youtube/sincronizza.php /www                 prova: elenco dei video nuovi, scartati e da controllare
+ *   php extra/kos-video-youtube/sincronizza.php /www --scrivi        crea le bozze dei video nuovi (fermo oltre 10, salvo --forza)
+ *   php extra/kos-video-youtube/sincronizza.php /www --scrivi --forza
+ *   php extra/kos-video-youtube/sincronizza.php /www --ripristina <backup>/ripristino.json [--scrivi]
+ *        toglie le bozze create in quel giro (solo se ancora non pubblicate), le miniature e le cartelle rimaste vuote
+ */
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') exit(1);
+$opt = []; $pos = [];
+$args = array_slice($argv, 1);
+for ($i = 0; $i < count($args); $i++) {
+    if ($args[$i] === '--ripristina') { $opt['ripristina'] = $args[++$i] ?? ''; continue; }
+    if (preg_match('/^--([a-z-]+)(?:=(.*))?$/s', $args[$i], $m)) $opt[$m[1]] = $m[2] ?? true; else $pos[] = $args[$i];
+}
+$scrivi = isset($opt['scrivi']);
+$webroot = rtrim($pos[0] ?? '', '/');
+if ($webroot === '' || !is_file("$webroot/config.core.php")) { fwrite(STDERR, "Uso: php sincronizza.php /www [--scrivi] [--forza]\n"); exit(1); }
+require "$webroot/config.core.php";
+require MODX_CORE_PATH . 'vendor/autoload.php';
+$lib = MODX_CORE_PATH . 'components/kosvideoyoutube/Sincronizza.php';
+if (!is_file($lib)) { fwrite(STDERR, "Libreria non installata: lanciare prima extra/kos-video-youtube/installa.php\n"); exit(1); }
+require $lib;
+use MODX\Revolution\{modX, modResource};
+$modx = modX::getInstance();
+$modx->initialize('mgr');
+
+if (isset($opt['ripristina'])) {
+    $R = json_decode((string) @file_get_contents((string) $opt['ripristina']), true);
+    if (!is_array($R)) { fwrite(STDERR, "Manifest non leggibile\n"); exit(1); }
+    echo ($scrivi ? '== RIPRISTINO' : '== PROVA DI RIPRISTINO (aggiungere --scrivi)') . "\n";
+    foreach ($R['risorse'] ?? [] as $id) {
+        $r = $modx->getObject(modResource::class, (int) $id);
+        if (!$r) { echo "  = $id: già assente\n"; continue; }
+        if ($r->get('published')) { echo "  ! $id /{$r->get('uri')}: pubblicata nel frattempo, la lascio\n"; continue; }
+        echo "  - $id /{$r->get('uri')} (bozza)\n";
+        if ($scrivi) $r->remove();
+    }
+    foreach ($R['file'] ?? [] as $f) {
+        echo "  - /$f\n";
+        if ($scrivi) { @unlink("$webroot/$f"); foreach (glob("$webroot/assets/cache-img/" . preg_replace('#^assets/|\.jpg$#', '', $f) . '-*.webp') ?: [] as $w) @unlink($w); }
+    }
+    foreach (array_reverse($R['cartelle'] ?? []) as $id) {
+        $r = $modx->getObject(modResource::class, (int) $id);
+        if (!$r) continue;
+        if ($modx->getCount(modResource::class, ['parent' => $id])) { echo "  ! cartella $id /{$r->get('uri')}: non vuota, la lascio\n"; continue; }
+        echo "  - cartella $id /{$r->get('uri')}\n";
+        if ($scrivi) $r->remove();
+    }
+    exit(0);
+}
+
+$s = new KosVideoYoutube\Sincronizza($modx);
+echo ($scrivi ? '== SINCRONIZZAZIONE' : '== PROVA (nessuna scrittura; aggiungere --scrivi)') . ' — ' . $modx->getOption('site_url') . "\n";
+try {
+    $r = $s->esegui($scrivi, isset($opt['forza']));
+} catch (Throwable $e) {
+    echo "  ! {$e->getMessage()}\n"; exit(2);
+}
+echo implode('', array_map(fn($x) => "  $x\n", $s->righe));
+$c = $r['creati'];
+if ($scrivi && ($c['risorse'] || $c['file'] || $c['cartelle'])) {
+    $bk = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-youtube';
+    @mkdir($bk, 0700, true);
+    file_put_contents("$bk/ripristino.json", json_encode($c, JSON_PRETTY_PRINT));
+    echo '== ' . count($c['risorse']) . " bozze create (da rivedere e pubblicare dal pannello).\n== Ripristino: php extra/kos-video-youtube/sincronizza.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
+} elseif (!$scrivi) echo $r['fermo'] ? "== Con --scrivi si fermerebbe: vedi FERMO.\n" : "== Prova riuscita. Rilanciare con --scrivi per creare le bozze.\n";
+exit($r['fermo'] ? 2 : 0);
