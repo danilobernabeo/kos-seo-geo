@@ -1,0 +1,55 @@
+{
+  "nome": "Clinica Dentale Villa dei Pini: landing e Villa dei Pini (10/12)",
+  "nota": "Risposte di KOS del 10/12 (Danilo): nuovo numero 342 1819594, orari solo lunedì-venerdì 8:30-19:00, niente radiologia (ortopanoramica) nella clinica, uscita dell'A14 «Civitanova Marche-Macerata» (non «Civitanova Marche Sud»). La scheda della clinica si aggiorna con extra/kos-clinica-dentale-villa-dei-pini/installa.php; qui la landing (noindex) e la scheda di Villa dei Pini.",
+  "risorse": [
+    {
+      "uri": "it/centri/villa-dei-pini-civitanova",
+      "sostituzioni": [
+        {
+          "cosa": "Come raggiungerci: uscita A14 «Civitanova Marche-Macerata» (non «Sud»)",
+          "cerca": "(prendere l(?:'|’|&#0?39;|&rsquo;|&apos;)uscita )Civitanova Marche Sud( sull(?:'|’|&#0?39;|&rsquo;|&apos;)A14)",
+          "sostituisci": "${1}Civitanova Marche-Macerata${2}",
+          "fatto": "uscita Civitanova Marche-Macerata sull(?:'|’|&#0?39;|&rsquo;|&apos;)A14"
+        }
+      ]
+    },
+    {
+      "uri": "it/landing/clinica-dentale-civitanova",
+      "sostituzioni": [
+        {
+          "cosa": "Telefono nei link: +393456026346 → +393421819594",
+          "tutte": true,
+          "cerca": "\\+?(?:39)?3456026346",
+          "sostituisci": "+393421819594",
+          "fatto": "\\+393421819594"
+        },
+        {
+          "cosa": "Telefono nel testo: 345 6026346 → 342 1819594",
+          "tutte": true,
+          "cerca": "345 6026346",
+          "sostituisci": "342 1819594",
+          "fatto": "342 1819594"
+        },
+        {
+          "cosa": "Orari: via il sabato",
+          "tutte": true,
+          "cerca": "(?:,| e) il sabato dalle 8:30 alle 13:00",
+          "sostituisci": "",
+          "fatto": "[Dd]al luned(?:ì|&igrave;) al venerd(?:ì|&igrave;) dalle 8:30 alle 19:00"
+        },
+        {
+          "cosa": "Prima visita senza ortopanoramica (elenco «In breve»)",
+          "cerca": "(valutazione clinica dello stato di salute della bocca) e ortopanoramica\\.",
+          "sostituisci": "${1}.",
+          "fatto": "valutazione clinica dello stato di salute della bocca\\.<"
+        },
+        {
+          "cosa": "Prima visita senza ortopanoramica (come funziona)",
+          "cerca": "(Lo specialista valuta la salute della tua bocca) ed esegue un(?:'|’|&#0?39;|&rsquo;|&apos;)ortopanoramica( per avere un quadro completo\\.)",
+          "sostituisci": "${1}${2}",
+          "fatto": "Lo specialista valuta la salute della tua bocca per avere un quadro completo\\."
+        }
+      ]
+    }
+  ]
+}

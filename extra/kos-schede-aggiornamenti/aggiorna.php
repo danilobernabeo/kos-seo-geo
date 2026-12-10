@@ -8,7 +8,9 @@
  *   ... --salta-assenti   salta le risorse che non esistono (stage non allineato)
  *   php extra/kos-schede-aggiornamenti/aggiorna.php /www --ripristina <backup>/ripristino.json [--scrivi]
  *
- * Ogni sostituzione cerca il testo attuale nel contenuto e nelle TV non str.* della risorsa: deve trovarlo una volta
+ * Ogni sostituzione cerca il testo attuale nel contenuto, in description, introtext e longtitle e nelle TV non str.*
+ * della risorsa; con "tutte": true sostituisce tutte le occorrenze (stato finale «fatto» se non ne resta nessuna),
+ * altrimenti deve trovarlo una volta
  * sola; se trova invece lo stato «fatto» dice «già fatto» (rilancio); altrimenti si ferma. Le TV (str.orari) si
  * scrivono solo se il valore attuale è quello atteso («da»). Svuota la cache delle sole risorse toccate.
  */
@@ -42,7 +44,7 @@ $svuota = function (modResource $r) use ($modx): void {
     $modx->cacheManager->delete($r->getCacheKey((string) $r->get('context_key')), [xPDO\xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource')]);
 };
 $salva = function (modResource $r, string $k, string $v): bool {
-    if ($k === 'content') { $r->set('content', $v); return (bool) $r->save(); }
+    if (!str_starts_with($k, 'tv:')) { $r->set($k, $v); return (bool) $r->save(); }
     return (bool) $r->setTVValue(substr($k, 3), $v);
 };
 
@@ -74,13 +76,21 @@ foreach ($D['risorse'] as $x) {
     echo "\n== /{$x['uri']} (id {$r->get('id')})\n";
     $tv = $tvDi($r);
     $parti = ['content' => (string) $r->get('content')];
+    foreach (['description', 'introtext', 'longtitle'] as $campo) $parti[$campo] = (string) $r->get($campo);
     foreach ($tv as $n => $v) if (!str_starts_with($n, 'str.')) $parti["tv:$n"] = $v;
     $prima = $parti;
     foreach ($x['sostituzioni'] ?? [] as $s) {
         $reC = '#' . str_replace('#', '\#', $s['cerca']) . '#su'; $reF = '#' . str_replace('#', '\#', $s['fatto']) . '#su';
         $dove = []; $gia = [];
         foreach ($parti as $k => $v) { $n = preg_match_all($reC, $v); if ($n) $dove[$k] = $n; if (preg_match_all($reF, $v)) $gia[] = $k; }
-        if (count($dove) === 1 && reset($dove) === 1) {
+        if (!empty($s['tutte'])) {
+            // tutte le occorrenze, in qualunque parte (es. un numero di telefono ripetuto nella pagina)
+            if ($dove) {
+                foreach ($dove as $k => $n) $parti[$k] = preg_replace($reC, $s['sostituisci'], $parti[$k]);
+                echo "  ~ {$s['cosa']}: " . implode(', ', array_map(fn($k, $n) => "$n in $k", array_keys($dove), $dove)) . "\n";
+            } elseif ($gia) echo "  = {$s['cosa']}: già fatto (" . implode(', ', $gia) . ")\n";
+            else { echo "  ! {$s['cosa']}: né il testo attuale né lo stato finale trovati — FERMO\n"; $errori++; }
+        } elseif (count($dove) === 1 && reset($dove) === 1) {
             $k = array_key_first($dove);
             $parti[$k] = preg_replace($reC, $s['sostituisci'], $parti[$k], 1);
             echo "  ~ {$s['cosa']} (in $k)\n";

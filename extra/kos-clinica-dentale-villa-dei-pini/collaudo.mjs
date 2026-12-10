@@ -89,12 +89,12 @@ if (lb) {
   verifica(pScheda, 'telefono', lb.telephone === C.tv['str.telefono'], lb.telephone);
   verifica(pScheda, 'indirizzo', lb.address?.streetAddress === C.tv['str.via'] && lb.address?.postalCode === C.tv['str.cap'] && lb.address?.addressLocality === C.tv['str.citta'], JSON.stringify(lb.address));
   const orari = (lb.openingHoursSpecification || []).map(o => `${[].concat(o.dayOfWeek).map(d => d.replace('https://schema.org/', '').slice(0, 2)).join(',')} ${o.opens}-${o.closes}`).join('; ');
-  verifica(pScheda, 'orari lun-ven 8:30-19, sab 8:30-13', /Mo,Tu,We,Th,Fr 08:30-19:00/.test(orari) && /Sa 08:30-13:00/.test(orari), orari);
+  verifica(pScheda, 'orari lun-ven 8:30-19, sabato chiuso (10/12)', /Mo,Tu,We,Th,Fr 08:30-19:00/.test(orari) && !/Sa /.test(orari), orari);
   verifica(pScheda, 'coordinate', !!lb.geo?.latitude && !!lb.geo?.longitude, JSON.stringify(lb.geo));
   verifica(pScheda, 'medicalSpecialty Dentistry', [].concat(lb.medicalSpecialty || []).includes('Dentistry'));
   verifica(pScheda, 'knowsAbout con Odontoiatria', (lb.knowsAbout || []).some(k => /odontoiatria$/.test(k.url || '')), (lb.knowsAbout || []).map(k => k.name).join(', '));
   verifica(pScheda, 'hasMap con il place_id della scheda Google', String(lb.hasMap || '').includes(C.tv['str.place_id']), lb.hasMap || 'assente');
-  verifica(pScheda, 'image = foto di gruppo dell\'équipe (reale)', /equipe-gruppo/.test(lb.image?.url || ''), lb.image?.url || 'nessuna immagine');
+  verifica(pScheda, 'image = foto di gruppo dell\'équipe, prima della galleria (01.jpg)', /clinica-dentale-villa-dei-pini\/01\.jpg$/.test(lb.image?.url || ''), lb.image?.url || 'nessuna immagine');
   // parentOrganization come le altre due cliniche
   const v = await scarica(`${base}/${C.modello_uri}`);
   const lbV = (JSON.parse(grafi(v.html)[0] || '{}')['@graph'] || []).find(n => String(n['@id']).endsWith('#localbusiness'));
@@ -132,11 +132,15 @@ if (b64) {
 verifica(pScheda, 'news dell\'inaugurazione nel blocco «Le ultime news da …»', /Le ultime news da[\s\S]*villa-dei-pini-inaugurata-la-clinica-dentale-kos/.test(h));
 
 // revisione del 25/11: foto, elenco dei trattamenti, richiamata
-const imgEquipe = (h.match(/<img\b[^>]*equipe-gruppo[^>]*>/i) || [''])[0];
-verifica(pScheda, 'foto di gruppo: alt, width, height, lazy', /alt="L'équipe della Clinica Dentale Villa dei Pini"/.test(ent(imgEquipe)) && /\swidth="\d+"/.test(imgEquipe) && /\sheight="\d+"/.test(imgEquipe) && /loading="lazy"/.test(imgEquipe), imgEquipe.slice(0, 200) || 'assente');
+// revisione del 10/12: galleria di testata a 5 foto (gruppo, ingresso C, tre studi), foto di gruppo fuori dall'équipe
 verifica(pScheda, 'nessuna foto di testata della landing', !/landing\/clinica-dentale-civitanova\/hero/.test(h));
-const imgTestata = (h.match(/<img\b[^>]*header\/clinica-dentale-villa-dei-pini[^>]*>/i) || [''])[0];
-verifica(pScheda, 'testata: alt sull\'edificio (config.json → testata.alt)', ent(imgTestata).includes(`alt="${C.testata.alt}"`), ent(imgTestata).match(/alt="[^"]*"/)?.[0] || 'img di testata non trovata');
+const galleria = (h.match(/<div class="gallery-struttura">[\s\S]*?<\/div>\s*<\/div>/) || [''])[0];
+const fotoG = [...galleria.matchAll(/data-pswp-src="([^"]+)"/g)].map(m => m[1]);
+verifica(pScheda, 'galleria di testata: 01-05.jpg della scheda', fotoG.join(',') === C.galleria.foto.map(f => `/${C.galleria.cartella}/${f}`).join(','), fotoG.map(f => f.split('/').pop()).join(', ') || 'galleria assente');
+verifica(pScheda, 'galleria: alt «Clinica Dentale Villa dei Pini – foto N di 5»', /alt="Clinica Dentale Villa dei Pini – foto 1 di 5"/.test(ent(galleria)), ent(galleria).match(/alt="[^"]*"/)?.[0] || '');
+verifica(pScheda, 'galleria: varianti WebP (<picture>)', (galleria.match(/<source type="image\/webp"/g) || []).length === C.galleria.foto.length, String((galleria.match(/<source type="image\/webp"/g) || []).length));
+verifica(pScheda, 'nessuna testata a immagine unica', !/header\/clinica-dentale-villa-dei-pini/.test(h));
+verifica(pScheda, 'foto di gruppo non più nell\'équipe', !/equipe-gruppo/.test(h));
 verifica(pScheda, 'trattamenti con le spunte standard (ul.lista-con-icone.lista-icone-check)', /<ul class="lista-con-icone lista-icone-check">\s*<li>Prevenzione e igiene orale<\/li>/.test(h));
 verifica(pScheda, 'piè di pagina con la foto di Villalba (provvisoria)', /bg-clinica-dentale-villalba\.jpg/.test(h));
 // revisione del 01/12: niente richiamata, pulsanti e barra come nella scheda di Villa dei Pini, tre aree di intervento
@@ -148,8 +152,15 @@ verifica(pScheda, 'scroll-anchors.js caricato', /\/assets\/js\/scroll-anchors\.j
 const iBarra = h.indexOf('id="prenota-online"'), iContatti = h.indexOf('class="lista-contatti-struttura"');
 verifica(pScheda, 'barra subito dopo l\'intestazione, prima dei contatti', iBarra > h.indexOf('<h1') && iBarra < iContatti, `barra ${iBarra}, contatti ${iContatti}`);
 const aree = [...(h.match(/id="aree-intervento"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/)?.[0] || '').matchAll(/<p>([^<]+)<\/p>/g)].map(m => m[1].trim());
-verifica(pScheda, 'aree di intervento: maxillofacciale, odontoiatria, TC Cone Beam', ['Chirurgia maxillofacciale', 'Odontoiatria', 'TC Cone Beam'].every(x => aree.includes(x)), aree.join(', '));
-verifica(pScheda, 'responsabile Andrea Rapanelli', /Responsabile Cliniche dentali: Andrea Rapanelli/.test(h));
+verifica(pScheda, 'aree di intervento: maxillofacciale e odontoiatria, senza TC Cone Beam (10/12)', ['Chirurgia maxillofacciale', 'Odontoiatria'].every(x => aree.includes(x)) && !aree.includes('TC Cone Beam'), aree.join(', '));
+// revisione del 10/12: risposte di KOS
+verifica(pScheda, 'responsabile Paola Castricini, non più Rapanelli', /Responsabile Cliniche dentali: Paola Castricini/.test(h) && !/Rapanelli/.test(h));
+verifica(pScheda, 'telefono 342 1819594, nessun 345 6026346', /href="tel:\+393421819594">342 1819594</.test(h) && !/6026346/.test(h));
+verifica(pScheda, 'niente sabato negli orari', !/sabato/i.test(h.replace(/<script[\s\S]*?<\/script>/g, '')));
+verifica(pScheda, 'niente radiologia (ortopanoramica, TC Cone Beam)', !/ortopanoramica|Cone Beam/i.test(h.replace(/<script[\s\S]*?<\/script>/g, '')));
+verifica(pScheda, 'accesso: Blocco C, secondo piano, carrozzina, parcheggio', /Blocco C/.test(h) && /secondo piano/.test(h) && /carrozzina/.test(h) && /parcheggio gratuito/.test(h));
+verifica(pScheda, 'bambini dai 3 anni, prima visita gratuita', /dai 3 anni/.test(h) && /prima visita è gratuita/i.test(h));
+verifica(pScheda, 'A14, uscita Civitanova Marche-Macerata (non «Sud»)', /uscita Civitanova Marche-Macerata/.test(h) && !/Civitanova Marche Sud/.test(h));
 
 // immagini: peso e alt
 const imgs = [...h.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
@@ -179,6 +190,7 @@ else {
   verifica(pLanding, 'niente JSON-LD scritto a mano (MedicalClinic)', !grafi(l.html).some(x => /MedicalClinic/.test(x)), `${grafi(l.html).length} blocchi JSON-LD`);
   const prenota = [...l.html.matchAll(/<a\b[^>]*>/gi)].map(m => m[0]).filter(a => /cd-prenota|data-cd-prenota-link/.test(a));
   verifica(pLanding, 'link «Prenota online» verso la scheda', prenota.length > 0 && prenota.every(a => a.includes(`href="${C.landing.url_prenota}"`)), `${prenota.length} link, ${prenota.filter(a => a.includes('href="#"')).length} con href="#"`);
+  verifica(pLanding, 'telefono 342 1819594, niente sabato né ortopanoramica (10/12)', !/6026346|sabato dalle 8:30|ortopanoramica/.test(l.html) && /tel:\+393421819594/.test(l.html));
   verifica(pLanding, 'prenotazione online attiva (CD_CONFIG)', l.html.includes(`"prenotaOnline": {"attivo": true, "url": "${C.landing.url_prenota}"}`));
 }
 
@@ -196,6 +208,7 @@ for (const [p, cosa] of [[`/${C.sede_uri}`, 'Villa dei Pini Civitanova'], [`/${C
     if (card) { const c = await scarica(base + card, 'HEAD'); verifica(p, `card ${card}`, c.stato === 200 && c.lunghezza <= 200000, `${c.stato}, ${c.lunghezza} byte`); }
     else verifica(p, 'card della scheda con immagine', false);
   }
+  if (p === `/${C.sede_uri}`) verifica(p, 'A14, uscita Civitanova Marche-Macerata (10/12)', /uscita Civitanova Marche-Macerata/.test(r.html) && !/Civitanova Marche Sud/.test(r.html));
   verifica(p, 'un solo JSON-LD', grafi(r.html).length === 1, String(grafi(r.html).length));
 }
 console.log(`\n== Sitemap e llms.txt`);

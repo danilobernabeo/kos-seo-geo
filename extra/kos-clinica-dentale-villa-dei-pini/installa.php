@@ -390,8 +390,10 @@ echo "\n-- Contenuto e TV (dal modello {$modello->get('id')}: contenuto " . strl
 $parti = ['content' => str_replace("\r\n", "\n", (string) $modello->get('content'))];
 foreach ($tvModello as $n => $v) $parti["tv:$n"] = $v;
 $testata = ''; $tvTestata = [];
-$pp = $perUri($C['testata']['modello_uri']);
-if (!$pp) $ferma("testata: /{$C['testata']['modello_uri']} non trovata");
+// Senza «testata» in config.json la scheda tiene la galleria del modello (galleryStruttura, 5 foto; Danilo, 10/12)
+$pp = isset($C['testata']) ? $perUri($C['testata']['modello_uri']) : null;
+if (!isset($C['testata'])) echo "\n  testata: galleria del modello (galleryStruttura sulla cartella della scheda)\n";
+elseif (!$pp) $ferma("testata: /{$C['testata']['modello_uri']} non trovata");
 else {
     $ppParti = ['content' => (string) $pp->get('content')];
     foreach ($modx->getIterator(modTemplateVarResource::class, ['contentid' => $pp->get('id')]) as $tvr) {
@@ -603,13 +605,32 @@ $foto = []; $previste = [];
 if (!class_exists('Imagick') && !function_exists('imagecreatefromjpeg')) $ferma('né Imagick né GD disponibili');
 foreach ($C['immagini'] as $v) {
     if (is_file("$webroot/{$v['a']}") && !$rifai) { echo "  = /{$v['a']} esiste già (" . filesize("$webroot/{$v['a']}") . " byte): non la tocco (--rifai-immagini per ricrearla)\n"; continue; }
-    if (!is_file("$webroot/{$v['da']}")) { $ferma("/{$v['da']} assente"); continue; }
-    $d = @getimagesize(isset($v['come']) ? "$webroot/{$v['come']}" : "$webroot/{$v['da']}");
+    // «da_pacchetto»: foto preparata nel repository (files/...), copiata così com'è; «da»: foto già sul server
+    $src = isset($v['da_pacchetto']) ? "$DIR/{$v['da_pacchetto']}" : "$webroot/{$v['da']}";
+    $srcNome = isset($v['da_pacchetto']) ? "pacchetto: {$v['da_pacchetto']}" : "/{$v['da']}";
+    if (!is_file($src)) { $ferma("$srcNome assente"); continue; }
+    $d = @getimagesize(isset($v['come']) ? "$webroot/{$v['come']}" : $src);
     if (!$d) { $ferma('/' . ($v['come'] ?? $v['da']) . " assente o non leggibile: dimensioni di /{$v['a']} sconosciute"); continue; }
     [$w, $h] = $d;
-    $foto[] = [$v['da'], $v['a'], (int) $w, (int) $h];
+    $foto[] = [$src, $v['a'], (int) $w, (int) $h];
     $previste[$v['a']] = true;
-    echo '  ' . (is_file("$webroot/{$v['a']}") ? '~' : '+') . " /{$v['a']} ({$w}×{$h}, " . (isset($v['come']) ? "come /{$v['come']}" : 'copia') . ") da /{$v['da']}\n";
+    echo '  ' . (is_file("$webroot/{$v['a']}") ? '~' : '+') . " /{$v['a']} ({$w}×{$h}, " . (isset($v['come']) ? "come /{$v['come']}" : 'copia') . ") da $srcNome\n";
+}
+// File da togliere (es. la vecchia foto di gruppo dentro la cartella della galleria: lo snippet mostra ogni .jpg)
+$daTogliere = [];
+foreach ($C['file_da_togliere'] ?? [] as $rel) {
+    if (is_file("$webroot/$rel")) { $daTogliere[] = $rel; echo "  - /$rel (va nel backup)\n"; }
+    else echo "  = /$rel: già assente\n";
+}
+// Galleria: le foto che resteranno nella cartella devono essere quelle previste, nell'ordine dei nomi
+if (isset($C['galleria'])) {
+    $g = trim($C['galleria']['cartella'], '/');
+    $dopo = array_map(fn($f) => "$g/" . basename($f), glob("$webroot/$g/*.{jpg,jpeg,png,gif}", GLOB_BRACE) ?: []);
+    foreach (array_keys($previste) as $a) if (dirname($a) === $g && !in_array($a, $dopo, true)) $dopo[] = $a;
+    $dopo = array_values(array_diff($dopo, $daTogliere)); sort($dopo);
+    $attese = array_map(fn($f) => "$g/$f", $C['galleria']['foto']);
+    echo '  galleria /' . $g . '/: ' . implode(', ', array_map('basename', $dopo)) . "\n";
+    if ($dopo !== $attese) $ferma('la galleria avrebbe ' . implode(', ', array_map('basename', $dopo)) . ' invece di ' . implode(', ', $C['galleria']['foto']));
 }
 // Nessuna immagine rotta: card dell'elenco delle cliniche e immagini della scheda nel contenuto e nelle TV
 $servono = ["assets/img/strutture/{$C['campi']['alias']}.jpg" => 'card di /' . $C['elenco_uri']];
@@ -742,16 +763,16 @@ foreach ($foto as [$da, $a, $w, $h]) {
         copy("$webroot/$a", $b);
         $R['file_modificati'][] = ['rel' => $a, 'backup' => $b]; $salvaR();
     }
-    $dd = getimagesize("$webroot/$da");
-    if ($dd && (int) $dd[0] === $w && (int) $dd[1] === $h && filesize("$webroot/$da") <= (int) $C['tetto_byte']) {
-        copy("$webroot/$da", "$webroot/$a");
+    $dd = getimagesize($da);
+    if ($dd && (int) $dd[0] === $w && (int) $dd[1] === $h && filesize($da) <= (int) $C['tetto_byte']) {
+        copy($da, "$webroot/$a");
         if (!$eraLi) { $R['file_creati'][] = $a; $salvaR(); }
         printf("  %s /%s %d×%d, %d byte (copia)\n", $eraLi ? '~' : '+', $a, $w, $h, filesize("$webroot/$a"));
         continue;
     }
     foreach ([82, 76, 70, 64, 58, 52] as $q) {
         if (class_exists('Imagick')) {
-            $im = new Imagick("$webroot/$da");
+            $im = new Imagick($da);
             $im->cropThumbnailImage($w, $h);
             $im->stripImage();
             $im->setImageFormat('jpeg');
@@ -759,7 +780,7 @@ foreach ($foto as [$da, $a, $w, $h]) {
             $im->setImageCompressionQuality($q);
             $im->writeImage("$webroot/$a");
         } else {
-            $src = imagecreatefromjpeg("$webroot/$da");
+            $src = imagecreatefromjpeg($da);
             $sw = imagesx($src); $sh = imagesy($src);
             $scala = max($w / $sw, $h / $sh);
             $cw = (int) round($w / $scala); $ch = (int) round($h / $scala);
@@ -774,6 +795,28 @@ foreach ($foto as [$da, $a, $w, $h]) {
     if (!$eraLi) { $R['file_creati'][] = $a; $salvaR(); }
     printf("  %s /%s %d×%d, %d byte (qualità %d)\n", $eraLi ? '~' : '+', $a, $w, $h, filesize("$webroot/$a"), $q);
     if (filesize("$webroot/$a") > (int) $C['tetto_byte']) { echo "  ! /$a oltre il tetto di {$C['tetto_byte']} byte\n"; $errori++; }
+}
+
+foreach ($daTogliere as $rel) {
+    $b = "$bk/immagini/" . str_replace('/', '__', $rel);
+    @mkdir("$bk/immagini", 0775, true);
+    if (!rename("$webroot/$rel", $b)) { echo "  ! spostamento fallito: /$rel\n"; $errori++; continue; }
+    $R['file_modificati'][] = ['rel' => $rel, 'backup' => $b]; $salvaR();
+    echo "  - /$rel (nel backup)\n";
+}
+// Varianti WebP della galleria (libreria comune, come extra/kos-gallery): senza, il filtro ImmaginiDifferite non avvolge
+// le foto in <picture>. Si rigenerano per le foto create o ricreate in questo giro.
+$lib = MODX_CORE_PATH . 'components/kosseogeo/Immagini.php';
+$perVarianti = isset($C['galleria']) ? array_values(array_filter(array_column($foto, 1), fn($a) => dirname($a) === trim($C['galleria']['cartella'], '/'))) : [];
+if ($perVarianti && !is_file($lib)) echo "  ! libreria Immagini non installata: niente varianti WebP\n";
+elseif ($perVarianti) {
+    require_once $lib;
+    $imv = new \KosSeoGeo\Immagini(MODX_BASE_PATH, ['solo_webp' => (string) $modx->getOption('kosseogeo.img_solo_webp', null, '0') === '1']);
+    foreach ($perVarianti as $a) {
+        @touch("$webroot/$a", time() - 1);   // data nuova: il filtro WebP rilegge le varianti
+        $vv = $imv->varianti("$webroot/$a", true);
+        echo "  varianti /$a: " . implode(', ', array_map(fn($x) => $x['w'], $vv)) . "\n";
+    }
 }
 
 $salvaR();

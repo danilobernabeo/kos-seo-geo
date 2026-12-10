@@ -62,27 +62,27 @@ parole di Villalba.
 
 ## Dati da confermare con KOS
 
-Fonte dei dati: la landing `/it/landing/clinica-dentale-civitanova`, gestita da Danilo con i dati di KOS (revisione del
-25/11). Restano da confermare con KOS:
+Risposte di KOS del 10/12 (Danilo), applicate nella revisione del 10/12:
 
-| Dato | Dove | Blocca la produzione |
+| Domanda | Risposta | Dove |
 |---|---|---|
-| accesso alla clinica dentro Villa dei Pini (ingresso, piano, parcheggio): la landing non lo indica; nella versione base del 01/12 «Come raggiungerci» ha solo auto e mezzi pubblici, come le altre due cliniche | `elementi/mappa.html` | no |
-| prima visita (costo), convenzioni e assicurazioni, urgenze, età dei bambini: non comunicati; la scheda dice solo «regime privato» e il finanziamento (dati della landing) | `elementi/approfondimenti.html` | no |
-| foto dello studio (oggi la scheda ha solo la foto dell'edificio e quella di gruppo) | `config.json` → `immagini` | no |
+| radiologia odontoiatrica in clinica | no: tolte l'ortopanoramica dalla prima visita e la TC Cone Beam (trattamenti, card dei servizi, TV di mappatura); anche nella landing | `elementi/approfondimenti.html`, `servizi.html`, `config.json` → `servizi_uri` |
+| prima visita | gratuita; scritto solo nella risposta della FAQ, in forma informativa (niente titoli, grassetti, description o pulsanti), per le regole sulla pubblicità sanitaria | `elementi/approfondimenti.html` |
+| convenzioni e assicurazioni | se ne riparla nel 2027: tolto il rimando nella FAQ sul pagamento | `elementi/approfondimenti.html` |
+| accesso | dal cancello principale, Blocco C (Ingresso C), secondo piano con scale e ascensore, parcheggio gratuito esterno, accessibile in carrozzina | `elementi/mappa.html` («Dentro Villa dei Pini»), FAQ, «La struttura» |
+| urgenze e bambini | bambini dai 3 anni; urgenze da non citare | FAQ, «La struttura» |
+| foto | 4 foto di KOS (ingresso C e tre studi) più la foto di gruppo: galleria di testata a 5 foto come le altre schede, al posto della testata a immagine unica; foto di gruppo tolta dalla sezione équipe | `config.json` → `galleria`, `immagini`, `files/` |
+| indicazioni stradali | uscita dell'A14 «Civitanova Marche-Macerata» (non «Civitanova Marche Sud»), su questa scheda e su Villa dei Pini | `elementi/mappa.html`, `extra/kos-schede-aggiornamenti/regole-20261210.json` |
+| telefono e orari | 342 1819594; lunedì-venerdì 8:30-19:00 (sabato chiuso); anche nella landing | contatti, FAQ, «La struttura», TV `str.telefono`, `str.orari` |
+| responsabile delle cliniche dentali | Paola Castricini (non più Andrea Rapanelli) | `elementi/contatti.html` |
 
-Revisione del 01/12 (Danilo): versione base senza segnaposto, da aggiornare man mano. Responsabile delle cliniche
-dentali Andrea Rapanelli; chirurgia maxillofacciale e TC Cone Beam si fanno anche qui (trattamenti e TV di mappatura
-dei servizi, tre card come le altre due cliniche); direttore strategico tra le card dell'équipe; ruoli come nella
-landing approvata. Struttura del template uguale alle altre due cliniche (H3 per le sezioni). Lo script continua a
-fermarsi se ricompare un segnaposto `[DA COMPLETARE: …]`, nemmeno con `--forza`.
-
-Testi alternativi: testata e foto di gruppo hanno alt descrittivi (`config.json` → `testata.alt`, `elementi/equipe.html`).
+Nessun dato aperto sulla pagina. Fuori dal sito: scheda Google e RetailTune hanno ancora il numero 345 6026346 e il
+sabato (vedi sotto).
 
 ## Nota per KOS (scheda Google)
 
-Nella scheda Google «Clinica Dentale Villa dei Pini» vanno messi gli stessi dati della pagina: telefono 345 6026346;
-orari lunedì-venerdì 8:30-19:00, sabato 8:30-13:00; sito `https://kosgroup.com/it/centri/clinica-dentale-villa-dei-pini`
+Nella scheda Google «Clinica Dentale Villa dei Pini» vanno messi gli stessi dati della pagina: telefono 342 1819594;
+orari lunedì-venerdì 8:30-19:00 (sabato chiuso); sito `https://kosgroup.com/it/centri/clinica-dentale-villa-dei-pini`
 (oggi il sito della scheda è `laclinicadentale.com`, senza canonical); link per gli appuntamenti
 `https://kosgroup.com/it/centri/clinica-dentale-villa-dei-pini#prenota-online`; categoria principale «Clinica dentale».
 
@@ -156,5 +156,6 @@ Segnalati il 25/11, da correggere a parte (le schede esistenti non si toccano qu
 - tutte e due: immagine del piè di pagina con percorso relativo (`assets/img/...`) e icone dei mezzi pubblici
   (`assets/img/icona-mezzi.png`); la scheda nuova eredita il piè di pagina (nella mappa usa il percorso assoluto);
 - indicazioni stradali di Villa dei Pini (riprese uguali nella scheda nuova): «A14, uscita Civitanova Marche Sud»;
-  l'uscita dell'A14 si chiama «Civitanova Marche-Macerata» (Civitanova Sud è sulla SS16): da verificare con KOS;
+  l'uscita dell'A14 si chiama «Civitanova Marche-Macerata» (Civitanova Sud è sulla SS16): confermato da KOS, corretto il
+  10/12 su entrambe le schede;
 - Villalba: nel dato strutturato (TV `str.orari`, da Yext) il giovedì apre alle «08:09», probabilmente 08:30.

@@ -1,5 +1,5 @@
 {
-    "nota": "Dati della scheda Clinica Dentale Villa dei Pini (decisioni di Danilo del 25/11). Letti da installa.php: niente id fissi, tutto si risolve dall'URI (stage e produzione hanno id diversi per le risorse nuove).",
+    "nota": "Dati della scheda Clinica Dentale Villa dei Pini (decisioni di Danilo del 25/11). Letti da installa.php: niente id fissi, tutto si risolve dall'URI (stage e produzione hanno id diversi per le risorse nuove). Revisione del 10/12 (risposte di KOS): telefono 342 1819594, orari solo lunedì-venerdì, niente TC Cone Beam (nessuna radiologia in clinica), galleria a 5 foto.",
     "cloud_stage": [
         "c0044"
     ],
@@ -24,9 +24,9 @@
         "str.cap": "62012",
         "str.citta": "Civitanova Marche",
         "str.provincia": "MC",
-        "str.telefono": "+393456026346",
+        "str.telefono": "+393421819594",
         "str.email": "",
-        "str.orari": "Mo-Fr 08:30-19:00\nSa 08:30-13:00",
+        "str.orari": "Mo-Fr 08:30-19:00",
         "str.orari_speciali": "",
         "str.place_id": "ChIJmyvTCjFzMhMRZqcNTYumIyA",
         "str.tipo": "Dentist",
@@ -36,7 +36,7 @@
         "str.prenotazione": "",
         "indirizzo_struttura": "Viale dei Pini, 31 - 62012 Civitanova Marche (MC)",
         "translationId": "",
-        "infoImage": "assets/img/strutture/clinica-dentale-villa-dei-pini/equipe-gruppo.jpg",
+        "infoImage": "assets/img/strutture/clinica-dentale-villa-dei-pini/01.jpg",
         "bgCitazione": "assets/img/bg-clinica-dentale-villalba.jpg"
     },
     "tv_dalla_sede": [
@@ -52,8 +52,7 @@
     ],
     "servizi_uri": [
         "it/servizi-e-cure/ambulatori-e-medicina-specialistica/maxillofacciale",
-        "it/servizi-e-cure/ambulatori-e-medicina-specialistica/odontoiatria",
-        "it/servizi-e-cure/ambulatori-e-medicina-specialistica/tc-cone-beam"
+        "it/servizi-e-cure/ambulatori-e-medicina-specialistica/odontoiatria"
     ],
     "barra": "[[!barraPrenotazioneDBmedicoPrestazione? &branca=`Odontoiatria`]]",
     "barra_branca": "Odontoiatria",
@@ -168,27 +167,7 @@
         "dopo_riga_con": "(https://kosgroup.com/it/centri/clinica-dentale-villalba)",
         "riga": "- [Clinica Dentale Villa dei Pini](https://kosgroup.com/it/centri/clinica-dentale-villa-dei-pini): clinica dentale, Civitanova Marche (MC)"
     },
-    "testata": {
-        "nota": "Testata a immagine unica come la Clinica Dentale Porto Potenza Picena (Danilo, 25/11): il tratto di pagina tra l'apertura di #intro-pagina-gallery e il blocco del titolo, preso dal contenuto di quella scheda (con le TV che richiama), al posto della galleria. Foto reale di Villa dei Pini dalla galleria della risorsa 218 (la foto di testata della landing è generata o di repertorio: non si usa come foto della sede).",
-        "modello_uri": "it/centri/clinica-dentale-porto-potenza-picena",
-        "sostituzioni_testo": [
-            [
-                "clinica-dentale-porto-potenza-picena",
-                "clinica-dentale-villa-dei-pini"
-            ],
-            [
-                "Clinica Dentale Porto Potenza Picena",
-                "Clinica Dentale Villa dei Pini"
-            ]
-        ],
-        "alt": "L'ingresso della Casa di Cura Villa dei Pini a Civitanova Marche, con l'insegna sulla facciata",
-        "chunk_da_copiare": [
-            "imgSingola"
-        ],
-        "dopo": "<div\\b[^>]*\\bid=\"intro-pagina-gallery\"[^>]*>",
-        "prima_di": "<div\\b[^>]*\\bid=\"intro-pagina-foto-content-txt\""
-    },
-    "immagini_nota": "Testata (con la versione mobile), card dell'elenco e fascia prima del piè di pagina dalla foto reale di Villa dei Pini (galleria della risorsa 218), alle dimensioni delle immagini indicate in «come»; foto di gruppo dell'équipe dalla landing, copiata senza ridimensionare (anche «image» del dato strutturato, TV infoImage). Tetto di peso tetto_byte.",
+    "immagini_nota": "Testata (con la versione mobile), card dell'elenco e fascia prima del piè di pagina dalla foto reale di Villa dei Pini (galleria della risorsa 218), alle dimensioni delle immagini indicate in «come»; foto di gruppo dell'équipe dalla landing, copiata senza ridimensionare come prima foto della galleria (01.jpg, anche «image» del dato strutturato, TV infoImage); 02-05 dal pacchetto (files/). Tetto di peso tetto_byte.",
     "immagini": [
         {
             "da": "assets/img/strutture/villa-dei-pini-civitanova/07.jpg",
@@ -212,10 +191,60 @@
         },
         {
             "da": "assets/img/landing/clinica-dentale-civitanova/equipe-gruppo-1080.jpg",
-            "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/equipe-gruppo.jpg"
+            "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/01.jpg"
+        },
+        {
+            "da_pacchetto": "files/assets/img/strutture/clinica-dentale-villa-dei-pini/02.jpg",
+            "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/02.jpg"
+        },
+        {
+            "da_pacchetto": "files/assets/img/strutture/clinica-dentale-villa-dei-pini/03.jpg",
+            "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/03.jpg"
+        },
+        {
+            "da_pacchetto": "files/assets/img/strutture/clinica-dentale-villa-dei-pini/04.jpg",
+            "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/04.jpg"
+        },
+        {
+            "da_pacchetto": "files/assets/img/strutture/clinica-dentale-villa-dei-pini/05.jpg",
+            "a": "assets/img/strutture/clinica-dentale-villa-dei-pini/05.jpg"
         }
     ],
     "tetto_byte": 200000,
     "barra_nota": "Barra subito dopo l'intestazione, prima dei contatti della versione mobile, come nella scheda di Villa dei Pini (Danilo, 01/12): i pulsanti «Prenota online» portano lì con scrollToAnchor (scroll-anchors.js, comune a tutte le pagine).",
-    "tv_nota": "bgCitazione: per ora la foto del piè di pagina di Villalba, più evocativa (Danilo, 01/12); quella generata dalla facciata (assets/img/bg-clinica-dentale-villa-dei-pini.jpg) resta sul server per la personalizzazione."
+    "tv_nota": "bgCitazione: per ora la foto del piè di pagina di Villalba, più evocativa (Danilo, 01/12); quella generata dalla facciata (assets/img/bg-clinica-dentale-villa-dei-pini.jpg) resta sul server per la personalizzazione.",
+    "testata_fino_al_10_12": {
+        "nota": "Fino al 10/12 testata a immagine unica come Porto Potenza (questo blocco, non più letto): dal 10/12 la galleria del modello a 5 foto (Danilo). Testata a immagine unica come la Clinica Dentale Porto Potenza Picena (Danilo, 25/11): il tratto di pagina tra l'apertura di #intro-pagina-gallery e il blocco del titolo, preso dal contenuto di quella scheda (con le TV che richiama), al posto della galleria. Foto reale di Villa dei Pini dalla galleria della risorsa 218 (la foto di testata della landing è generata o di repertorio: non si usa come foto della sede).",
+        "modello_uri": "it/centri/clinica-dentale-porto-potenza-picena",
+        "sostituzioni_testo": [
+            [
+                "clinica-dentale-porto-potenza-picena",
+                "clinica-dentale-villa-dei-pini"
+            ],
+            [
+                "Clinica Dentale Porto Potenza Picena",
+                "Clinica Dentale Villa dei Pini"
+            ]
+        ],
+        "alt": "L'ingresso della Casa di Cura Villa dei Pini a Civitanova Marche, con l'insegna sulla facciata",
+        "chunk_da_copiare": [
+            "imgSingola"
+        ],
+        "dopo": "<div\\b[^>]*\\bid=\"intro-pagina-gallery\"[^>]*>",
+        "prima_di": "<div\\b[^>]*\\bid=\"intro-pagina-foto-content-txt\""
+    },
+    "galleria": {
+        "nota": "Galleria di testata come le altre schede (snippet galleryStruttura del modello Villalba, cartella della scheda): foto di gruppo dell'équipe come prima foto (tolta dalla sezione équipe), ingresso C di Villa dei Pini e tre studi (foto di KOS del 02/12, da Downloads\\clinica dentale VDP, preparate 1200×800 sotto 200 KB in files/). Danilo, 10/12.",
+        "cartella": "assets/img/strutture/clinica-dentale-villa-dei-pini",
+        "foto": [
+            "01.jpg",
+            "02.jpg",
+            "03.jpg",
+            "04.jpg",
+            "05.jpg"
+        ]
+    },
+    "file_da_togliere": [
+        "assets/img/strutture/clinica-dentale-villa-dei-pini/equipe-gruppo.jpg"
+    ]
 }
