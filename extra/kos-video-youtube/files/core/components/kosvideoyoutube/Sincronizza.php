@@ -355,7 +355,11 @@ class Sincronizza
         $t = \Normalizer::normalize(str_replace(['’', "'", '´', '`'], ' ', $titolo), \Normalizer::FORM_D);
         $t = strtolower(preg_replace('/\p{Mn}/u', '', $t));
         $t = trim(preg_replace('/[^a-z0-9]+/', '-', $t), '-');
-        if (strlen($t) > 80) $t = rtrim(substr($t, 0, (int) strrpos(substr($t, 0, 81), '-')), '-');
+        if (strlen($t) > 80) {
+            $t = rtrim(substr($t, 0, (int) strrpos(substr($t, 0, 81), '-')), '-');
+            // un indirizzo tagliato non finisce con un articolo, una preposizione o una congiunzione (…-per-la, …-e)
+            $t = preg_replace('/(?:-(?:a|ad|al|alla|alle|allo|agli|ai|con|da|dal|dalla|dei|del|della|delle|di|e|ed|il|in|la|le|lo|gli|i|nel|nella|nei|per|su|sul|sulla|tra|fra|un|una|uno|o|dott|dott-ssa|ssa))+$/', '', $t);
+        }
         return $t;
     }
 
