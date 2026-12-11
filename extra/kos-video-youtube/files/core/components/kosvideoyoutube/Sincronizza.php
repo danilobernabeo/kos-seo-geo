@@ -544,6 +544,8 @@ class Sincronizza
                 $c = (string) $r->get('content');
                 $tvPrima = $this->tv($p['id'], Trascrizioni::TV);
                 if (trim($tvPrima) !== '' && !$rifai) continue;
+                $es = $rifai ? null : $this->tr->esito($yt);
+                if ($es === 'senza-parlato' || ($es === 'testimonianza' && !$this->tr->consenso($yt))) continue;
                 if ($n >= $max) { $this->righe[] = "trascrizioni: limite di $max pagine per giro raggiunto"; break 2; }
                 $n++;
                 if (!$scrivi) { $this->righe[] = "~ {$p['id']} /{$p['uri']}: trascrizione da aggiungere ($yt)"; continue; }
@@ -555,10 +557,14 @@ class Sincronizza
                     $gen = $this->tr->trascrivi($yt, (string) $r->get('pagetitle'), trim(html_entity_decode(strip_tags((string) $r->get('introtext') . ' ' . $c), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
                     if (!$gen) { $this->righe[] = "= {$p['id']} /{$p['uri']}: trascrizione non disponibile"; continue; }
                     if ($gen['bloccata']) {
+                        $this->tr->segnaEsito($yt, 'testimonianza');
                         $this->tr->segnala($p['id'], (string) $r->get('pagetitle'), $p['uri'], (bool) $p['pubblicata'], $gen, false, 'testimonianza di un paziente: NON pubblicata, serve il consenso');
                         $this->righe[] = "! {$p['id']} /{$p['uri']}: testimonianza di un paziente, trascrizione NON scritta (serve il consenso: id $yt in kos.youtube_trascrizione_consenso)"; continue;
                     }
-                } catch (\Throwable $e) { $this->righe[] = "! {$p['id']} /{$p['uri']}: {$e->getMessage()}"; continue; }
+                } catch (\Throwable $e) {
+                    if (str_contains($e->getMessage(), 'non c\'è parlato')) $this->tr->segnaEsito($yt, 'senza-parlato');
+                    $this->righe[] = "! {$p['id']} /{$p['uri']}: {$e->getMessage()}"; continue;
+                }
                 $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
                 $senzaTesto = trim(strip_tags($c)) === '';
                 if ($senzaTesto) $r->set('content', '<p>' . Trascrizioni::html((string) $gen['descrizione']) . '</p>');

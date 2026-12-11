@@ -68,9 +68,37 @@ class Trascrizioni
      */
     private function conConsenso(array $j, string $videoId): array
     {
-        $ok = preg_split('/[\s,;]+/', $this->o('kos.youtube_trascrizione_consenso'), -1, PREG_SPLIT_NO_EMPTY);
-        $j['bloccata'] = !empty($j['testimonianza']) && !in_array($videoId, $ok, true);
+        $j['bloccata'] = !empty($j['testimonianza']) && !$this->consenso($videoId);
         return $j;
+    }
+
+    public function consenso(string $videoId): bool
+    {
+        return in_array($videoId, preg_split('/[\s,;]+/', $this->o('kos.youtube_trascrizione_consenso'), -1, PREG_SPLIT_NO_EMPTY), true);
+    }
+
+    /**
+     * Esiti che non cambiano da un giro all'altro (video senza parlato, testimonianze senza consenso): registrati in
+     * ~/video-trascrizioni-esiti.json, così i giri successivi non richiamano Gemini e non ripetono le righe dell'elenco.
+     * --rifai li ignora; una testimonianza si riprende da sola quando il suo id entra in kos.youtube_trascrizione_consenso.
+     */
+    private function fileEsiti(): string
+    {
+        return rtrim((string) (getenv('HOME') ?: sys_get_temp_dir()), '/') . '/video-trascrizioni-esiti.json';
+    }
+
+    public function esito(string $videoId): ?string
+    {
+        $e = json_decode((string) @file_get_contents($this->fileEsiti()), true);
+        return is_array($e) ? ($e[$videoId] ?? null) : null;
+    }
+
+    public function segnaEsito(string $videoId, string $esito): void
+    {
+        $e = json_decode((string) @file_get_contents($this->fileEsiti()), true);
+        $e = is_array($e) ? $e : [];
+        $e[$videoId] = $esito;
+        file_put_contents($this->fileEsiti(), json_encode($e, JSON_PRETTY_PRINT), LOCK_EX);
     }
 
     private function http(string $metodo, string $url, array $intestazioni = [], ?string $corpo = null, int $attesa = 120): array
