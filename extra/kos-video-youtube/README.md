@@ -165,3 +165,7 @@ produzione si rilancia `installa.php`.
 ## Avvio sullo stage (11/12/2026)
 
 Esclusioni della redazione in `esclusioni-avvio-20261211.md` (24 id in `kos.youtube_video_esclusi`). Reinstallazione (ripristino `/paas/c0044/backup-kos-seo-geo/20261211-162220-video-youtube-installa/ripristino.json`) e `sincronizza.php --scrivi --forza`: 105 bozze (id 1201-1306, cartella 2026 id 1268), ripristino `/paas/c0044/backup-kos-seo-geo/20261211-162409-video-youtube/ripristino.json`. Verificate a campione: embed, miniatura, VideoObject con data e miniatura. Corretti dopo il giro (valgono dalla produzione): indirizzi tagliati che finivano con articoli o preposizioni; description tagliata dopo «Dott.».
+
+### Prima prova delle trascrizioni (stage, 11/12/2026)
+
+Sonda: a Francoforte risponde solo `gemini-3.5-flash` (accetta i video YouTube); impostazioni dello stage portate a `europe-west3` / `gemini-3.5-flash`. Bozze: 1277 «Cataratta» (1:53) trascritta, 4 paragrafi, circa 210 parole (circa 110 al minuto, compatibile con un parlato intero e non con un riassunto; registro orale conservato: «ormai è affetto», «Cioè, se un paziente era miope…»); 1285 «Una giornata da OSS» trascritta con testi generati; 1202 EKSO senza parlato, niente trascrizione; 1271 «La storia di Michela» riconosciuta come testimonianza, NON scritta. Ripristino: `/paas/c0044/backup-kos-seo-geo/20261211-171918-video-youtube/` e `20261211-171933-video-youtube/` (`ripristino.json`). Il confronto con l'audio lo fa Danilo ascoltando il video (Claude non ascolta l'audio).
