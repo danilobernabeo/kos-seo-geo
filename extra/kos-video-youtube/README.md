@@ -31,20 +31,26 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
 
 ## Trascrizioni
 
-- **Sottotitoli**: API YouTube come proprietario del canale (OAuth, scope `youtube.force-ssl`; la chiave API non basta).
-  Prima la traccia italiana caricata da KOS, poi quella automatica. Quota: 250 punti a video (lista e download) sui
-  10.000 giornalieri. Video di altri canali (es. Anni Azzurri) e video senza sottotitoli italiani: saltati, con nota.
-  Niente download dell'audio con strumenti esterni (vietato dalle condizioni di YouTube).
-- **Gemini** (Vertex AI, progetto `kos-ricerca`, regione `europe-west8` Milano, modello `gemini-2.5-flash`,
-  temperatura 0,2, risposta JSON): punteggiatura, maiuscole e paragrafi senza riassumere né aggiungere; correzione dei
-  soli errori evidenti di riconoscimento; più descrizione, `description` (≤ 155) e introduzione. Controllo di fedeltà:
-  se la trascrizione ripulita ha il 25% di parole in più o in meno dei sottotitoli, si scarta.
+- **Fonte (dall'11/12, decisione del progetto)**: Gemini su Vertex riceve l'indirizzo del video YouTube pubblico
+  (`fileData.fileUri`, uno per richiesta) e trascrive l'audio. **Nessun OAuth.** Risoluzione bassa
+  (`MEDIA_RESOLUTION_LOW`) e un fotogramma ogni 10 secondi (`fps` 0,1): conta il parlato, il costo resta minimo. Solo
+  video pubblici del canale KOS; i video di altri canali incorporati nelle pagine non si trascrivono. Niente download
+  dell'audio con strumenti esterni (vietato dalle condizioni di YouTube).
+- **Trascrizione letterale** (progetto, 11/12): solo punteggiatura, maiuscole e paragrafi; nessun riassunto, parafrasi o
+  correzione del parlato; esitazioni omesse; `[incomprensibile]` dove non si capisce; video senza parlato: niente
+  trascrizione. Rilettura nella bozza e con l'elenco per la redazione (sotto).
+- **Gemini** (Vertex AI, progetto `kos-ricerca`, regione `kos.vertex_regione`, oggi `europe-west8` Milano; se Milano non
+  accetta gli indirizzi YouTube, un'altra regione europea esplicita, mai `global`; modello `gemini-2.5-flash`,
+  temperatura 0,1, risposta JSON, etichetta `uso=video`): trascrizione, più descrizione, `description` (≤ 155) e
+  introduzione per le pagine senza testo; nomi e termini da controllare per la redazione.
+- **Sottotitoli (facoltativi)**: se un giorno si configura l'OAuth del proprietario del canale (`kos.youtube_oauth_*`),
+  si usa prima la traccia italiana dei sottotitoli, con il controllo di fedeltà del ±25% di parole; altrimenti il video.
 - **Pagina**: TV `videoTrascrizione` (area di testo, senza editor visuale, che toglierebbe `<details>`), mostrata dal
   template `video` con `[[*videoTrascrizione]]` dopo `[[*content]]` (riga coordinata con il progetto: stessa modifica in
   `kosgroup/elements/templates/video.html`). Il blocco dice «Trascrizione automatica dall'audio del video».
   Testo con caratteri speciali e tag MODX neutralizzati.
 - **Pagine esistenti**: si compila solo la TV; testo, `description` e `introtext` solo se vuoti. Il cron ne fa al massimo 5
-  al giorno (prima le bozze nuove, i cui sottotitoli automatici arrivano qualche ora dopo la pubblicazione); a mano:
+  al giorno (prima le bozze nuove); a mano:
   `sincronizza.php /www --trascrizioni --max=25 --scrivi`, una pagina con `--id=<risorsa>`, di nuovo con `--rifai`.
 - **Revisione** (Danilo, 10/12, su proposta del progetto: sono contenuti sanitari): la trascrizione va online subito, ma ogni
   trascrizione nuova finisce in `~/video-trascrizioni-da-rivedere.csv` sul cloud (data, pagina, titolo, stato, se Gemini ha
@@ -56,23 +62,27 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
 
 ### Configurazione su Google Cloud (una tantum, progetto `kos-ricerca`)
 
-1. API: abilitare **YouTube Data API v3** e **Vertex AI API**.
-2. Schermata di consenso OAuth: tipo **Interno** se l'account del canale è nel Google Workspace di KOS (nessuna verifica,
+1. API: **YouTube Data API v3** (chiave già in `kos.youtube_api_key`) e **Vertex AI API** (già attiva per la ricerca).
+2. Account di servizio **`video-trascrizioni`** (deciso dal progetto l'11/12, separato da quello della ricerca) con il solo
+   ruolo **Vertex AI User**; chiave JSON incollata in `kos.vertex_account` (stage e produzione), poi cancellata dal PC.
+   La nota al DPO (a cura del progetto) cita questo secondo uso, comprese le testimonianze dei pazienti nei video.
+
+Facoltativo, solo per sottotitoli o playlist di esclusione «Privata» (oggi non serve):
+
+3. Schermata di consenso OAuth: tipo **Interno** se l'account del canale è nel Google Workspace di KOS (nessuna verifica,
    il token non scade); se è esterno, l'app va pubblicata («In produzione»): in «Test» il token scade dopo 7 giorni.
-3. Credenziali → client OAuth di tipo **App desktop**: id e segreto nelle impostazioni `kos.youtube_oauth_client_id` e
+4. Credenziali → client OAuth di tipo **App desktop**: id e segreto nelle impostazioni `kos.youtube_oauth_client_id` e
    `kos.youtube_oauth_client_secret`.
-4. Sul PC: `node extra/kos-video-youtube/autorizza.mjs` con `$env:YT_CLIENT_ID` e `$env:YT_CLIENT_SECRET`; entra chi
+5. Sul PC: `node extra/kos-video-youtube/autorizza.mjs` con `$env:YT_CLIENT_ID` e `$env:YT_CLIENT_SECRET`; entra chi
    gestisce il canale KOS (proprietario o gestore dell'account Brand); il token stampato va in `kos.youtube_oauth_refresh`.
-5. Account di servizio dedicato (es. `video-trascrizioni`) con il solo ruolo **Vertex AI User**; chiave JSON
-   incollata in `kos.vertex_account` (stage e produzione), poi cancellata dal PC.
 
 ## File
 
 | File | Cosa fa |
 |---|---|
 | `files/core/components/kosvideoyoutube/Sincronizza.php` | libreria: API YouTube (canale, playlist, video), confronto con il sito, creazione delle bozze, giro delle trascrizioni |
-| `files/core/components/kosvideoyoutube/Trascrizioni.php` | sottotitoli (OAuth del proprietario), Gemini su Vertex, blocco HTML della trascrizione |
-| `autorizza.mjs` | una tantum, sul PC: token del proprietario del canale per i sottotitoli |
+| `files/core/components/kosvideoyoutube/Trascrizioni.php` | Gemini su Vertex dal video YouTube (sottotitoli via OAuth facoltativi), blocco HTML della trascrizione |
+| `autorizza.mjs` | facoltativo: token del proprietario del canale per i sottotitoli |
 | `files/core/cron/kos-video-youtube.php` | giro pianificato (spento finché `kos.youtube_attiva` ≠ 1) |
 | `installa.php` | copia i file, crea le impostazioni mancanti, la TV `videoTrascrizione` e la riga nel template `video`, toglie la chiave dal codice di `syncYoutubeVideos` (prova, `--scrivi`, `--ripristina`) |
 | `sincronizza.php` | giro manuale: prova (elenco), `--scrivi`, `--forza`, `--trascrizioni`, `--ripristina` (toglie le bozze di un giro se ancora non pubblicate, rimette i testi delle pagine trascritte) |

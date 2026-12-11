@@ -441,9 +441,9 @@ class Sincronizza
         $blocco = ''; $gen = null;
         if ($pronta) {
             try {
-                $grezzo = $this->tr->sottotitoli($v['id']);
-                if ($grezzo) { $gen = $this->tr->rielabora($grezzo, $titolo, $v['descrizione']); $blocco = Trascrizioni::blocco($gen['trascrizione']); }
-                else $this->righe[] = '  i sottotitoli non ancora disponibili: trascrizione al prossimo giro';
+                $gen = $this->tr->trascrivi($v['id'], $titolo, $v['descrizione']);
+                if ($gen) $blocco = Trascrizioni::blocco($gen['trascrizione']);
+                else $this->righe[] = '  trascrizione non disponibile: al prossimo giro';
             } catch (\Throwable $e) { $this->righe[] = "  ! trascrizione: {$e->getMessage()}"; }
         }
         if (!$par && $gen) { $par = [trim((string) $gen['descrizione'])]; $desc = $gen['description']; }
@@ -534,7 +534,7 @@ class Sincronizza
     public function trascriviPagine(bool $scrivi, int $max = 10, int $soloId = 0, bool $rifai = false): array
     {
         if ($m = $this->tr->mancanti()) { $this->righe[] = 'trascrizioni: mancano le impostazioni ' . implode(', ', $m); return []; }
-        $fatte = []; $n = 0;
+        $fatte = []; $n = 0; $idCanale = null;
         foreach ($this->videoSito() as $yt => $pagine) {
             foreach ($pagine as $p) {
                 if ($p['cestino'] || ($soloId && $p['id'] !== $soloId)) continue;
@@ -546,10 +546,12 @@ class Sincronizza
                 $n++;
                 if (!$scrivi) { $this->righe[] = "~ {$p['id']} /{$p['uri']}: trascrizione da aggiungere ($yt)"; continue; }
                 try {
-                    $grezzo = $this->tr->sottotitoli($yt);
-                    if ($grezzo === null) { $this->righe[] = "= {$p['id']} /{$p['uri']}: video di un altro canale, niente sottotitoli"; continue; }
-                    if ($grezzo === '') { $this->righe[] = "= {$p['id']} /{$p['uri']}: sottotitoli italiani non (ancora) disponibili"; continue; }
-                    $gen = $this->tr->rielabora($grezzo, (string) $r->get('pagetitle'), trim(html_entity_decode(strip_tags((string) $r->get('introtext') . ' ' . $c), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+                    // solo i video del canale KOS: i video di altri canali incorporati nelle pagine non si trascrivono
+                    $idCanale ??= $this->canale()[0];
+                    $dv = $this->dettagli([$yt])[$yt] ?? [];
+                    if (($dv['canale'] ?? '') !== $idCanale || ($dv['privacy'] ?? '') !== 'public') { $this->righe[] = "= {$p['id']} /{$p['uri']}: video non del canale KOS o non pubblico, niente trascrizione"; continue; }
+                    $gen = $this->tr->trascrivi($yt, (string) $r->get('pagetitle'), trim(html_entity_decode(strip_tags((string) $r->get('introtext') . ' ' . $c), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+                    if (!$gen) { $this->righe[] = "= {$p['id']} /{$p['uri']}: trascrizione non disponibile"; continue; }
                 } catch (\Throwable $e) { $this->righe[] = "! {$p['id']} /{$p['uri']}: {$e->getMessage()}"; continue; }
                 $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
                 $senzaTesto = trim(strip_tags($c)) === '';

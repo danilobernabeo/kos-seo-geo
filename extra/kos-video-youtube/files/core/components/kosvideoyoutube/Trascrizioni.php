@@ -1,9 +1,13 @@
 <?php
 /**
- * Trascrizioni.php — trascrizione dei video di kosgroup.com dai sottotitoli di YouTube, ripulita da Gemini su Vertex AI
- * (lavoro extra kos-video-youtube, Danilo 10/12).
+ * Trascrizioni.php — trascrizione dei video di kosgroup.com con Gemini su Vertex AI (lavoro extra kos-video-youtube,
+ * Danilo 10/12; fonte dal video dall'11/12, decisione del progetto).
  *
- *  - sottotitoli: API YouTube come proprietario del canale (OAuth, scope youtube.force-ssl): captions.list (50 punti di
+ *  - fonte principale (11/12): Gemini riceve l'indirizzo del video YouTube pubblico (fileData.fileUri, uno per richiesta)
+ *    e trascrive l'audio, con risoluzione bassa e un fotogramma ogni 10 secondi (costo minimo: serve il parlato). Nessun
+ *    OAuth. Trascrizione letterale: solo punteggiatura, maiuscole e paragrafi; la rilettura si fa nella bozza / nell'elenco
+ *    per la redazione. Account di servizio dedicato «video-trascrizioni» (ruolo Vertex AI User), etichetta uso=video;
+ *  - in alternativa, se configurato l'OAuth del proprietario del canale, i sottotitoli: API YouTube come proprietario del canale (OAuth, scope youtube.force-ssl): captions.list (50 punti di
  *    quota) e captions.download (200 punti). Prima la traccia italiana caricata da KOS, poi quella automatica (ASR);
  *  - Gemini (Vertex AI, regione UE, account di servizio): punteggiatura e paragrafi senza cambiare le parole, più
  *    descrizione, description e introduzione quando il video su YouTube non ha descrizione. Nessun fatto aggiunto;
@@ -36,12 +40,25 @@ class Trascrizioni
         return trim((string) $this->modx->getOption($k, null, $def));
     }
 
-    /** pronta se ci sono le credenziali di YouTube (proprietario) e di Vertex */
+    /** pronta se ci sono le credenziali di Vertex (l'OAuth di YouTube è facoltativo dall'11/12) */
     public function mancanti(): array
     {
         $m = [];
-        foreach (['kos.youtube_oauth_client_id', 'kos.youtube_oauth_client_secret', 'kos.youtube_oauth_refresh', 'kos.vertex_account', 'kos.vertex_progetto'] as $k) if ($this->o($k) === '') $m[] = $k;
+        foreach (['kos.vertex_account', 'kos.vertex_progetto'] as $k) if ($this->o($k) === '') $m[] = $k;
         return $m;
+    }
+
+    /**
+     * Trascrizione di un video del canale: dai sottotitoli se c'è l'OAuth del proprietario e la traccia italiana,
+     * altrimenti dal video stesso. null se non disponibile (es. sottotitoli assenti e video non leggibile).
+     */
+    public function trascrivi(string $videoId, string $titolo, string $descrizioneYoutube): ?array
+    {
+        if ($this->oauthPronto()) {
+            $grezzo = $this->sottotitoli($videoId);
+            if ($grezzo) return $this->rielabora($grezzo, $titolo, $descrizioneYoutube);
+        }
+        return $this->rielabora('', $titolo, $descrizioneYoutube, $videoId);
     }
 
     private function http(string $metodo, string $url, array $intestazioni = [], ?string $corpo = null, int $attesa = 120): array
@@ -139,14 +156,15 @@ class Trascrizioni
      * Gemini su Vertex: ['trascrizione' => [paragrafi], 'descrizione' => testo, 'description' => ≤155, 'introduzione' => frase].
      * $contesto: titolo e descrizione YouTube (se c'è) per nomi e termini.
      */
-    public function rielabora(string $grezzo, string $titolo, string $descrizioneYoutube): array
+    public function rielabora(string $grezzo, string $titolo, string $descrizioneYoutube, string $videoId = ''): array
     {
+        $dalVideo = $videoId !== '';
         $prog = $this->o('kos.vertex_progetto'); $reg = $this->o('kos.vertex_regione', 'europe-west8'); $mod = $this->o('kos.vertex_modello', 'gemini-2.5-flash');
         $url = "https://$reg-aiplatform.googleapis.com/v1/projects/" . rawurlencode($prog) . "/locations/$reg/publishers/google/models/" . rawurlencode($mod) . ':generateContent';
         $istruzioni = <<<TXT
-Sei un redattore del Gruppo KOS (sanità: riabilitazione, psichiatria, RSA, diagnostica). Ricevi la trascrizione automatica (sottotitoli di YouTube, senza punteggiatura e con errori di riconoscimento) di un video pubblicato da KOS.
+Sei un redattore del Gruppo KOS (sanità: riabilitazione, psichiatria, RSA, diagnostica). Ricevi un video pubblicato da KOS su YouTube, oppure la sua trascrizione automatica (sottotitoli, senza punteggiatura e con errori di riconoscimento).
 Compiti:
-1. "trascrizione": la stessa trascrizione in italiano corretto, divisa in paragrafi brevi (3-5 frasi). Aggiungi punteggiatura e maiuscole, correggi solo gli errori evidenti di riconoscimento (usa titolo e descrizione per nomi propri, strutture e termini medici). Non riassumere, non aggiungere, non togliere contenuti; togli solo esitazioni e ripetizioni del parlato ("ehm", parole ripetute). Se un passaggio è incomprensibile, lascialo com'è.
+1. "trascrizione": la trascrizione LETTERALE di tutto il parlato in italiano, nell'ordine, divisa in paragrafi brevi (3-5 frasi). Riporta le parole come sono dette: aggiungi solo punteggiatura e maiuscole; per nomi propri, strutture e termini medici usa la grafia di titolo e descrizione. Non riassumere, non parafrasare, non correggere la grammatica del parlato, non aggiungere e non togliere contenuti; puoi omettere solo le esitazioni ("ehm", "cioè" ripetuti). Musica, scritte a schermo e rumori non si trascrivono. Se un passaggio non si capisce, scrivi [incomprensibile]. Se nel video nessuno parla, restituisci un elenco vuoto.
 2. "descrizione": 2-4 frasi che dicono di cosa parla il video, chi parla (nome e ruolo solo se detti nel video, nel titolo o nella descrizione) e dove. Solo fatti presenti nella trascrizione: niente promesse, niente consigli medici aggiunti, niente superlativi.
 3. "description": una frase per Google, al massimo 150 caratteri, stessi vincoli.
 4. "introduzione": una frase di apertura per la pagina (massimo 200 caratteri), stessi vincoli.
@@ -156,9 +174,15 @@ TXT;
         $corpo = json_encode([
             'labels' => ['uso' => 'video'],   // costi distinti da quelli della ricerca nel progetto kos-ricerca (progetto, 10/12)
             'systemInstruction' => ['parts' => [['text' => $istruzioni]]],
-            'contents' => [['role' => 'user', 'parts' => [['text' => "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)') . "\n\nTrascrizione automatica:\n$grezzo"]]]],
+            'contents' => [['role' => 'user', 'parts' => $dalVideo
+                ? [
+                    // il video YouTube pubblico come fonte; un fotogramma ogni 10 s: conta il parlato, non l'immagine (progetto, 11/12)
+                    ['fileData' => ['fileUri' => 'https://www.youtube.com/watch?v=' . $videoId, 'mimeType' => 'video/*'], 'videoMetadata' => ['fps' => 0.1]],
+                    ['text' => "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)')],
+                ]
+                : [['text' => "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)') . "\n\nTrascrizione automatica:\n$grezzo"]]]],
             'generationConfig' => [
-                'temperature' => 0.2, 'maxOutputTokens' => 32768, 'responseMimeType' => 'application/json',
+                'temperature' => 0.1, 'maxOutputTokens' => 32768, 'mediaResolution' => 'MEDIA_RESOLUTION_LOW', 'responseMimeType' => 'application/json',
                 'responseSchema' => ['type' => 'OBJECT', 'required' => ['trascrizione', 'descrizione', 'description', 'introduzione', 'da_controllare'], 'properties' => [
                     'da_controllare' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']],
                     'trascrizione' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']],
@@ -170,10 +194,12 @@ TXT;
         if ($s !== 200) throw new \RuntimeException("Gemini: HTTP $s " . ($d['error']['message'] ?? ''));
         $testo = $d['candidates'][0]['content']['parts'][0]['text'] ?? '';
         $j = json_decode($testo, true);
-        if (!is_array($j) || empty($j['trascrizione'])) throw new \RuntimeException('Gemini: risposta senza trascrizione (' . ($d['candidates'][0]['finishReason'] ?? '?') . ')');
+        if (!is_array($j) || !isset($j['trascrizione'])) throw new \RuntimeException('Gemini: risposta senza trascrizione (' . ($d['candidates'][0]['finishReason'] ?? '?') . ')');
+        if (!$j['trascrizione']) throw new \RuntimeException('Gemini: nel video non c\'è parlato da trascrivere');
+        $j['token'] = (int) ($d['usageMetadata']['totalTokenCount'] ?? 0);
         // controllo di fedeltà: la versione ripulita non deve perdere o inventare testo (± 25% di parole)
         $n0 = str_word_count($grezzo, 0, 'àèéìòùÀÈÉÌÒÙ’\''); $n1 = str_word_count(implode(' ', $j['trascrizione']), 0, 'àèéìòùÀÈÉÌÒÙ’\'');
-        if ($n0 > 0 && ($n1 < $n0 * 0.75 || $n1 > $n0 * 1.25)) throw new \RuntimeException("Gemini: trascrizione di $n1 parole contro $n0 dei sottotitoli, scartata");
+        if (!$dalVideo && $n0 > 0 && ($n1 < $n0 * 0.75 || $n1 > $n0 * 1.25)) throw new \RuntimeException("Gemini: trascrizione di $n1 parole contro $n0 dei sottotitoli, scartata");
         $j['description'] = Sincronizza::frase((string) $j['description'], 155);
         return $j;
     }
