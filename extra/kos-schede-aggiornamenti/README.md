@@ -42,5 +42,5 @@ Richiesta di KOS: FIDIA orari (lunedì-venerdì 8:00-20:00, sabato 8:00-12:00, a
 Rilasci dell'11/12 (stage e produzione, verificati sui siti pubblici: orari FIDIA e email nel testo e nel JSON-LD, 9 PDF con titolo, Matelica in tabella).
 - Testi, ripristino: stage `/paas/c0044/backup-kos-seo-geo/20261211-111014-kos-schede/ripristino.json`; produzione `/paas/c0095/backup-kos-seo-geo/20261211-111610-kos-schede/ripristino.json` (`aggiorna.php /www --ripristina <file> --scrivi`).
 - PDF anniazzurri.it, ripristino: stage `/paas/c0025/backup-kos-seo-geo/20261211-041122-pdf-sostituiti`, produzione `/paas/c0072/backup-kos-seo-geo/20261211-041711-pdf-sostituiti` (`sostituisci-pdf.php /www --ripristina=<cartella> --scrivi`); metadati in `backup-pdf-metadati-20261211`.
-- PDF kosgroup.com: backup nella cartella `backup-kos-seo-geo/20261211-*-pdf-sostituiti` dei due cloud (output non incollato).
+- PDF kosgroup.com, ripristino in produzione: `/paas/c0095/backup-kos-seo-geo/20261211-041610-pdf-sostituiti` (`sostituisci-pdf.php /www --ripristina=<cartella> --scrivi`; il file nuovo di Matelica va tolto a mano). Stage: cartella `20261211-*-pdf-sostituiti` in `/paas/c0044/backup-kos-seo-geo`.
 - Da chiarire con KOS: il nuovo pieghevole di San Martino indica 8:00-20:00, la scheda 7:00-19:00 (campagna punti prelievo del 02/12).
