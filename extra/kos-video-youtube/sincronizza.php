@@ -8,6 +8,8 @@
  *   php extra/kos-video-youtube/sincronizza.php /www --scrivi --forza
  *   php extra/kos-video-youtube/sincronizza.php /www --elenco        CSV di tutti i video del canale per la redazione
  *        (~/video-youtube-elenco-<data>.csv: stato rispetto al sito, playlist, colonna «Importare (sì/no)»); non scrive nel sito
+ *   php extra/kos-video-youtube/sincronizza.php /www --sonda-vertex [--modelli=a,b] [--regioni=x,y] [--video=<id>]
+ *        quali modelli Gemini rispondono in quali regioni UE (solo lettura, pochi token)
  *   php extra/kos-video-youtube/sincronizza.php /www --trascrizioni [--max=10] [--id=<risorsa>] [--rifai] [--scrivi]
  *        trascrizione (TV videoTrascrizione) delle pagine video che non l'hanno, dai sottotitoli via Gemini
  *   php extra/kos-video-youtube/sincronizza.php /www --ripristina <backup>/ripristino.json [--scrivi]
@@ -79,6 +81,15 @@ if (isset($opt['elenco'])) {
     $file = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/video-youtube-elenco-' . date('Ymd') . '.csv';
     try { $s->elencoCsv($file); } catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
     echo implode('', array_map(fn($x) => "  $x\n", $s->righe)) . "== Scaricare con: scp kos-stage:" . basename($file) . " .  (o kos-prod)\n";
+    exit(0);
+}
+if (isset($opt['sonda-vertex'])) {
+    // quali modelli Gemini rispondono in quali regioni UE, e se la prima coppia accetta un video YouTube (pochi token)
+    $mod = is_string($opt['modelli'] ?? null) ? explode(',', $opt['modelli']) : ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+    $reg = is_string($opt['regioni'] ?? null) ? explode(',', $opt['regioni']) : ['europe-west8', 'eu', 'europe-west1', 'europe-west4', 'europe-west9'];
+    echo "== SONDA VERTEX (progetto " . $modx->getOption('kos.vertex_progetto') . ")\n";
+    try { foreach ((new \KosVideoYoutube\Trascrizioni($modx))->sonda($mod, $reg, is_string($opt['video'] ?? null) ? $opt['video'] : 'iNnNZSGVQtc') as $r) echo "  $r\n"; }
+    catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
     exit(0);
 }
 if (isset($opt['trascrizioni'])) {

@@ -172,7 +172,7 @@ class Trascrizioni
     {
         $dalVideo = $videoId !== '';
         $prog = $this->o('kos.vertex_progetto'); $reg = $this->o('kos.vertex_regione', 'europe-west8'); $mod = $this->o('kos.vertex_modello', 'gemini-2.5-flash');
-        $url = "https://$reg-aiplatform.googleapis.com/v1/projects/" . rawurlencode($prog) . "/locations/$reg/publishers/google/models/" . rawurlencode($mod) . ':generateContent';
+        $url = self::urlModello($prog, $reg, $mod);
         $istruzioni = <<<TXT
 Sei un redattore del Gruppo KOS (sanità: riabilitazione, psichiatria, RSA, diagnostica). Ricevi un video pubblicato da KOS su YouTube, oppure la sua trascrizione automatica (sottotitoli, senza punteggiatura e con errori di riconoscimento).
 Compiti:
@@ -216,6 +216,41 @@ TXT;
         if (!$dalVideo && $n0 > 0 && ($n1 < $n0 * 0.75 || $n1 > $n0 * 1.25)) throw new \RuntimeException("Gemini: trascrizione di $n1 parole contro $n0 dei sottotitoli, scartata");
         $j['description'] = Sincronizza::frase((string) $j['description'], 155);
         return $j;
+    }
+
+    /** endpoint di generateContent: regione (es. europe-west8) o multiregione UE «eu» (aiplatform.eu.rep.googleapis.com) */
+    public static function urlModello(string $prog, string $reg, string $mod): string
+    {
+        $host = $reg === 'eu' ? 'aiplatform.eu.rep.googleapis.com' : "$reg-aiplatform.googleapis.com";
+        return "https://$host/v1/projects/" . rawurlencode($prog) . "/locations/$reg/publishers/google/models/" . rawurlencode($mod) . ':generateContent';
+    }
+
+    /**
+     * Sonda (solo lettura, pochi token): quali modelli rispondono in quali regioni europee, e se la prima coppia che
+     * risponde accetta l'indirizzo di un video YouTube. Per scegliere kos.vertex_regione e kos.vertex_modello.
+     */
+    public function sonda(array $modelli, array $regioni, string $videoId): array
+    {
+        $prog = $this->o('kos.vertex_progetto'); $h = ['Authorization: Bearer ' . $this->tokenVertex(), 'Content-Type: application/json'];
+        $out = []; $prima = null;
+        foreach ($regioni as $reg) foreach ($modelli as $mod) {
+            $corpo = json_encode(['labels' => ['uso' => 'video'], 'contents' => [['role' => 'user', 'parts' => [['text' => 'Rispondi solo: ok']]]], 'generationConfig' => ['maxOutputTokens' => 16, 'temperature' => 0]]);
+            [$st, $c] = $this->http('POST', self::urlModello($prog, $reg, $mod), $h, $corpo, 60);
+            $d = json_decode($c, true);
+            $out[] = sprintf('%-14s %-26s HTTP %d %s', $reg, $mod, $st, $st === 200 ? 'ok' : mb_substr((string) ($d['error']['message'] ?? ''), 0, 90));
+            if ($st === 200 && !$prima) $prima = [$reg, $mod];
+        }
+        if ($prima && $videoId !== '') {
+            [$reg, $mod] = $prima;
+            $corpo = json_encode(['labels' => ['uso' => 'video'], 'contents' => [['role' => 'user', 'parts' => [
+                ['fileData' => ['fileUri' => 'https://www.youtube.com/watch?v=' . $videoId, 'mimeType' => 'video/*'], 'videoMetadata' => ['fps' => 0.1]],
+                ['text' => 'Trascrivi le prime due frasi pronunciate nel video, alla lettera.']]]],
+                'generationConfig' => ['maxOutputTokens' => 200, 'temperature' => 0, 'mediaResolution' => 'MEDIA_RESOLUTION_LOW']]);
+            [$st, $c] = $this->http('POST', self::urlModello($prog, $reg, $mod), $h, $corpo, 180);
+            $d = json_decode($c, true);
+            $out[] = "video YouTube $videoId con $reg / $mod: HTTP $st " . ($st === 200 ? '«' . trim((string) ($d['candidates'][0]['content']['parts'][0]['text'] ?? '')) . '» (token ' . ($d['usageMetadata']['totalTokenCount'] ?? '?') . ')' : (string) ($d['error']['message'] ?? ''));
+        }
+        return $out;
     }
 
     /* ------------------------------------------------------------------ elenco per la redazione */
