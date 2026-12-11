@@ -139,3 +139,7 @@ produzione si rilancia `installa.php`.
 | Data | Ambiente | Esito | Ripristino |
 |---|---|---|---|
 | 10/12/2026 | stage (c0044) | installazione: 3 file, 11 impostazioni (la chiave API presa dallo snippet `syncYoutubeVideos`, che ora legge dall'impostazione), TV `videoTrascrizione`, riga nel template `video`; cache svuotata | `php extra/kos-video-youtube/installa.php /www --ripristina /paas/c0044/backup-kos-seo-geo/20261210-200521-video-youtube-installa/ripristino.json --scrivi` |
+
+## Avvio sullo stage (11/12/2026)
+
+Esclusioni della redazione in `esclusioni-avvio-20261211.md` (24 id in `kos.youtube_video_esclusi`). Reinstallazione (ripristino `/paas/c0044/backup-kos-seo-geo/20261211-162220-video-youtube-installa/ripristino.json`) e `sincronizza.php --scrivi --forza`: 105 bozze (id 1201-1306, cartella 2026 id 1268), ripristino `/paas/c0044/backup-kos-seo-geo/20261211-162409-video-youtube/ripristino.json`. Verificate a campione: embed, miniatura, VideoObject con data e miniatura. Corretti dopo il giro (valgono dalla produzione): indirizzi tagliati che finivano con articoli o preposizioni; description tagliata dopo «Dott.».
