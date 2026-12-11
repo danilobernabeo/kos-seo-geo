@@ -12,7 +12,8 @@ aggiorna a mano. La sincronizzazione legge il canale YouTube di KOS e prepara le
 | Tema | Regola |
 |---|---|
 | Fonte | video pubblici del canale `kos.youtube_canale` (playlist dei caricamenti) |
-| Esclusione | i video presenti nelle playlist di `kos.youtube_playlist_esclusi` non si importano: uno o più id separati da virgole, quindi sia una playlist di esclusione creata apposta, sia **intere playlist del canale** (es. una rubrica che non va nella sezione Video). Le playlist devono essere pubbliche o **«Non in elenco»**: una playlist «Privata» non si legge con la sola chiave API |
+| Esclusione | come nel documento al gruppo di lavoro (v1.4): **playlist «Escludi dal sito»** e **elenco di esclusione per id** (`kos.youtube_video_esclusi`, per lo storico all'avvio). In `kos.youtube_playlist_esclusi` uno o più id di playlist separati da virgole, anche **intere playlist del canale**. Una playlist **Privata** si legge solo con l'accesso del proprietario (impostazioni `kos.youtube_oauth_*`, le stesse delle trascrizioni); finché non c'è, la playlist va resa «Non in elenco» |
+| Categorie | come nel documento v1.4: dalle playlist del video ai tag Tagger del gruppo 1 (quelli mostrati in elenco). Tabella `kos.youtube_playlist_categorie` («Playlist = Categoria», una per riga, «-» = nessuna); senza riga vale la categoria del sito con lo stesso nome della playlist. Solo categorie esistenti (le nuove si creano in Tagger); più playlist = più categorie; nessuna = senza categoria |
 | Pubblicazione | ogni video nuovo diventa una pagina **non pubblicata** (bozza) sotto Video/<anno> (cartella dell'anno creata se manca): la redazione la rivede e la pubblica dal pannello |
 | Shorts | esclusi (durata fino a 3 minuti e indirizzo `youtube.com/shorts/<id>` valido); esclusi anche dirette, video programmati e video non incorporabili |
 | Pagine già sul sito | mai modificate. Se il video non è più pubblico, non esiste più o finisce nella playlist di esclusione, la sincronizzazione lo **segnala** soltanto (registro del cron e registro di MODX) |
@@ -26,8 +27,7 @@ altrimenti vuoto; `description` = prima frase della descrizione (massimo 155 car
 in paragrafi, senza link, hashtag e righe social; `introtext` vuoto (la redazione lo scrive: è l'H2 della pagina).
 TV: `embedCode` = id del video, `videoData` = data di pubblicazione su YouTube (ora di Roma), `infoImage` =
 miniatura YouTube ritagliata 980×551 in `/assets/img/video/<alias>.jpg` (sotto 200 KB, con le varianti WebP).
-Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima pagina video pubblicata. Tag di
-Tagger: nessuno (li mette la redazione). Il dato strutturato `VideoObject` lo emette già `kosSchema` (KOS-10) da queste TV.
+Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima pagina video pubblicata. Categorie: dalle playlist (sopra). Il dato strutturato `VideoObject` lo emette già `kosSchema` (KOS-10) da queste TV.
 
 ## Trascrizioni
 

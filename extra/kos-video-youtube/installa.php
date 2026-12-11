@@ -45,6 +45,8 @@ $IMP = [
     'kos.youtube_api_key'         => ['', 'text-password', 'Chiave della YouTube Data API (sola lettura dei dati pubblici). Usata dalla sincronizzazione dei video e dallo snippet syncYoutubeVideos. Mai nel codice.'],
     'kos.youtube_canale'          => ['@KOSGroupIT', 'textfield', 'Canale YouTube da sincronizzare con la sezione Video: handle (@...) o id (UC...).'],
     'kos.youtube_playlist_esclusi'=> ['', 'textfield', 'Id delle playlist (separati da virgole; pubbliche o Non in elenco, non Private) con i video da NON importare nella sezione Video: una playlist di esclusione e, se serve, intere playlist del canale.'],
+    'kos.youtube_video_esclusi'   => ['', 'textarea', 'Id dei video da NON importare (uno per riga o separati da virgole): esclusioni in blocco all\'avvio, dalla scelta della redazione.'],
+    'kos.youtube_playlist_categorie' => ['', 'textarea', 'Categorie (tag) dei video dalle playlist YouTube, una per riga «Playlist = Categoria» («-» = nessuna). Senza riga vale la categoria con lo stesso nome della playlist, se esiste.'],
     'kos.youtube_attiva'          => ['0', 'combo-boolean', 'Sincronizzazione pianificata accesa (1) o spenta (0). Il cron crea solo bozze da rivedere.'],
     'kos.youtube_oauth_client_id' => ['', 'textfield', 'Client OAuth (progetto Google Cloud kos-ricerca) per leggere i sottotitoli come proprietario del canale.'],
     'kos.youtube_oauth_client_secret' => ['', 'text-password', 'Segreto del client OAuth. Mai nel codice.'],

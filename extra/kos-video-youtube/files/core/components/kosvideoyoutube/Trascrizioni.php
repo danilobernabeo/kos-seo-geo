@@ -58,7 +58,14 @@ class Trascrizioni
 
     /* ------------------------------------------------------------------ token */
 
-    private function tokenYoutube(): string
+    /** accesso come proprietario del canale configurato (sottotitoli, playlist private) */
+    public function oauthPronto(): bool
+    {
+        foreach (['kos.youtube_oauth_client_id', 'kos.youtube_oauth_client_secret', 'kos.youtube_oauth_refresh'] as $k) if ($this->o($k) === '') return false;
+        return true;
+    }
+
+    public function tokenYoutube(): string
     {
         if (isset($this->token['yt'])) return $this->token['yt'];
         [$s, $c] = $this->http('POST', 'https://oauth2.googleapis.com/token', ['Content-Type: application/x-www-form-urlencoded'], http_build_query([

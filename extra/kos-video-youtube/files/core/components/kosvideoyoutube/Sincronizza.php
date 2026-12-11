@@ -52,6 +52,7 @@ class Sincronizza
             'altezza'         => 551,
             'tetto_byte'      => 200000,
             'fuso'            => 'Europe/Rome',
+            'gruppo_tag'      => 1,   // gruppo Tagger delle categorie dei video (snippet prepareVideo)
         ], $opz);
         $this->tr = new Trascrizioni($modx);
     }
@@ -71,10 +72,13 @@ class Sincronizza
         return [$stato, $corpo === false ? '' : (string) $corpo, $errore, $dove];
     }
 
-    private function api(string $risorsa, array $par): array
+    private function api(string $risorsa, array $par, bool $proprietario = false): array
     {
-        if ($this->chiave === '') throw new \RuntimeException('impostazione kos.youtube_api_key vuota');
-        [$stato, $corpo, $err] = $this->http(self::API . $risorsa . '?' . http_build_query($par + ['key' => $this->chiave]));
+        if ($proprietario) [$stato, $corpo, $err] = $this->http(self::API . $risorsa . '?' . http_build_query($par), false, ['Authorization: Bearer ' . $this->tr->tokenYoutube()]);
+        else {
+            if ($this->chiave === '') throw new \RuntimeException('impostazione kos.youtube_api_key vuota');
+            [$stato, $corpo, $err] = $this->http(self::API . $risorsa . '?' . http_build_query($par + ['key' => $this->chiave]));
+        }
         $d = json_decode($corpo, true);
         if ($stato !== 200 || !is_array($d)) {
             $msg = is_array($d) ? ($d['error']['message'] ?? '') : $err;
@@ -95,11 +99,11 @@ class Sincronizza
     }
 
     /** id dei video di una playlist (tutte le pagine) */
-    public function playlist(string $id): array
+    public function playlist(string $id, bool $proprietario = false): array
     {
         $ids = []; $pagina = null;
         do {
-            $d = $this->api('playlistItems', ['part' => 'contentDetails', 'playlistId' => $id, 'maxResults' => 50] + ($pagina ? ['pageToken' => $pagina] : []));
+            $d = $this->api('playlistItems', ['part' => 'contentDetails', 'playlistId' => $id, 'maxResults' => 50] + ($pagina ? ['pageToken' => $pagina] : []), $proprietario);
             foreach ($d['items'] ?? [] as $it) if (!empty($it['contentDetails']['videoId'])) $ids[] = $it['contentDetails']['videoId'];
             $pagina = $d['nextPageToken'] ?? null;
         } while ($pagina);
@@ -211,9 +215,16 @@ class Sincronizza
         $pubblici = $this->playlist($caricamenti);
         $esclusi = [];
         foreach (array_filter(array_map('trim', explode(',', $this->opz['esclusi']))) as $pl) {
-            try { foreach ($this->playlist($pl) as $id) $esclusi[$id] = $pl; }
-            catch (\Throwable $e) { throw new \RuntimeException("playlist di esclusione $pl non leggibile (deve essere pubblica o «Non in elenco», non «Privata»): {$e->getMessage()}"); }
+            // playlist privata («Escludi dal sito», documento al gruppo di lavoro v1.4): si legge solo come proprietario
+            try { $lista = $this->playlist($pl); }
+            catch (\Throwable $e) {
+                if (!$this->tr->oauthPronto()) throw new \RuntimeException("playlist di esclusione $pl non leggibile: se è «Privata» serve l'accesso del proprietario (kos.youtube_oauth_*), altrimenti renderla «Non in elenco» ({$e->getMessage()})");
+                $lista = $this->playlist($pl, true);
+            }
+            foreach ($lista as $id) $esclusi[$id] = $pl;
         }
+        // elenco di esclusione per id (avvio: video storici scelti dalla redazione), uno per riga o separati da virgole
+        foreach (preg_split('/[\s,;]+/', (string) $this->modx->getOption('kos.youtube_video_esclusi', null, '')) as $id) if (preg_match('/^[\w-]{11}$/', $id)) $esclusi[$id] = 'elenco per id';
         $sito = $this->videoSito();
         $det = $this->dettagli($pubblici);
         $nuovi = []; $scartati = []; $sulSito = 0;
@@ -221,7 +232,7 @@ class Sincronizza
             $v = $det[$id] ?? null;
             if (!$v) { $scartati[] = [['id' => $id, 'titolo' => '?'], 'dettagli non disponibili']; continue; }
             if (isset($sito[$id])) { $sulSito++; continue; }
-            if (isset($esclusi[$id])) { $scartati[] = [$v, 'nella playlist di esclusione']; continue; }
+            if (isset($esclusi[$id])) { $scartati[] = [$v, $esclusi[$id] === 'elenco per id' ? 'nell\'elenco di esclusione per id' : "nella playlist di esclusione {$esclusi[$id]}"]; continue; }
             if ($v['privacy'] !== 'public') { $scartati[] = [$v, "non pubblico ({$v['privacy']})"]; continue; }
             if ($v['live'] !== 'none') { $scartati[] = [$v, "diretta o programmato ({$v['live']})"]; continue; }
             if (!$v['incorporabile']) { $scartati[] = [$v, 'incorporamento disattivato su YouTube']; continue; }
@@ -236,7 +247,7 @@ class Sincronizza
         foreach ($sito as $id => $pagine) {
             $attive = array_filter($pagine, fn($p) => !$p['cestino']);
             if (!$attive) continue;
-            if (isset($esclusi[$id])) { $segnalati[] = [$id, $attive, 'nella playlist di esclusione']; continue; }
+            if (isset($esclusi[$id])) { $segnalati[] = [$id, $attive, 'escluso dopo l\'importazione (playlist o elenco di esclusione): la pagina va tolta a mano, se va tolta']; continue; }
             if (in_array($id, $pubblici, true)) continue;
             $d = $detFuori[$id] ?? null;
             if (!$d) $segnalati[] = [$id, $attive, 'video non più disponibile su YouTube'];
@@ -246,6 +257,68 @@ class Sincronizza
         foreach ($sito as $id => $pagine) if (count(array_filter($pagine, fn($p) => !$p['cestino'])) > 1) $segnalati[] = [$id, $pagine, 'più pagine con lo stesso video'];
         return ['canale' => ['id' => $canaleId, 'nome' => $nome, 'pubblici' => count($pubblici), 'esclusi' => count($esclusi)], 'dettagli' => $det, 'sito' => $sito,
             'nuovi' => $nuovi, 'scartati' => $scartati, 'sul_sito' => $sulSito, 'segnalati' => $segnalati];
+    }
+
+    /* ------------------------------------------------------------------------------------------- categorie */
+
+    private ?array $appartenenze = null;
+    private ?array $tag = null;
+
+    /** id video => titoli delle playlist pubbliche del canale in cui si trova */
+    public function appartenenze(): array
+    {
+        if ($this->appartenenze !== null) return $this->appartenenze;
+        [$canale] = $this->canale();
+        $this->appartenenze = [];
+        foreach ($this->playlistCanale($canale) as $idPl => $titolo) foreach ($this->playlist($idPl) as $v) $this->appartenenze[$v][] = $titolo;
+        return $this->appartenenze;
+    }
+
+    private static function chiave(string $t): string
+    {
+        return strtolower(trim(preg_replace('/\p{Mn}/u', '', \Normalizer::normalize($t, \Normalizer::FORM_D))));
+    }
+
+    /**
+     * Categorie (tag Tagger del gruppo dei video) di un video, dalle sue playlist (documento al gruppo di lavoro v1.4):
+     * prima la tabella kos.youtube_playlist_categorie («Playlist = Categoria», una per riga; «-» = nessuna), poi la
+     * categoria del sito con lo stesso nome della playlist. Solo categorie già esistenti: [id tag => nome].
+     */
+    public function categorie(string $videoId): array
+    {
+        if ($this->tag === null) {
+            $this->tag = [];
+            $t = $this->modx->getOption('table_prefix') . 'tagger_tags';
+            $st = $this->modx->prepare("SELECT id, tag FROM `$t` WHERE `group` = ?");
+            if ($st && $st->execute([(int) $this->opz['gruppo_tag']])) foreach ($st->fetchAll(\PDO::FETCH_ASSOC) as $r) $this->tag[self::chiave($r['tag'])] = [(int) $r['id'], (string) $r['tag']];
+        }
+        $mappa = [];
+        foreach (preg_split('/\R|;/', (string) $this->modx->getOption('kos.youtube_playlist_categorie', null, '')) as $riga) {
+            if (!str_contains($riga, '=')) continue;
+            [$pl, $cat] = array_map('trim', explode('=', $riga, 2));
+            $mappa[self::chiave($pl)][] = $cat;
+        }
+        $out = [];
+        foreach ($this->appartenenze()[$videoId] ?? [] as $pl) {
+            $k = self::chiave($pl);
+            foreach ($mappa[$k] ?? [$pl] as $cat) {
+                if ($cat === '-' || $cat === '') continue;
+                if (isset($this->tag[self::chiave($cat)])) { [$id, $nome] = $this->tag[self::chiave($cat)]; $out[$id] = $nome; }
+                elseif (isset($mappa[$k])) $this->righe[] = "  ! categoria «{$cat}» (playlist «{$pl}») non esiste sul sito: da creare in Tagger o da correggere in kos.youtube_playlist_categorie";
+            }
+        }
+        return $out;
+    }
+
+    private function assegnaCategorie(int $risorsa, array $categorie): void
+    {
+        $t = $this->modx->getOption('table_prefix') . 'tagger_tag_resources';
+        $colonne = array_column($this->modx->query("SHOW COLUMNS FROM `$t`")->fetchAll(\PDO::FETCH_ASSOC), 'Field');
+        foreach (array_keys($categorie) as $tag) {
+            $campi = ['tag' => $tag, 'resource' => $risorsa] + (in_array('group', $colonne, true) ? ['group' => (int) $this->opz['gruppo_tag']] : []);
+            $st = $this->modx->prepare("INSERT IGNORE INTO `$t` (`" . implode('`, `', array_keys($campi)) . '`) VALUES (' . implode(', ', array_fill(0, count($campi), '?')) . ')');
+            $st->execute(array_values($campi));
+        }
     }
 
     /* ------------------------------------------------------------------------------------------- pagine */
@@ -354,8 +427,9 @@ class Sincronizza
         $lungo = $titolo . ' (video) | KOS';
         $desc = self::frase($par[0] ?? $titolo, 155);
         $pronta = !$this->tr->mancanti();
+        $categorie = $this->categorie($v['id']);
         $this->righe[] = sprintf('+ %s  %s  «%s»  → /%s/%s/%s (bozza%s%s)', $v['id'], $data->format('d/m/Y'), $titolo, $this->opz['radice_uri'], $anno, $alias,
-            $par ? '' : ', senza descrizione su YouTube', $pronta ? ', con trascrizione' : '');
+            $par ? '' : ', senza descrizione su YouTube', $pronta ? ', con trascrizione' : '') . ($categorie ? '; categorie: ' . implode(', ', $categorie) : '; nessuna categoria');
         if (!$scrivi) return 0;
         // trascrizione dai sottotitoli (e testi generati se su YouTube non c'è descrizione); se non riesce, la bozza nasce
         // senza e il giro delle trascrizioni la completa più tardi (i sottotitoli automatici arrivano dopo qualche ora)
@@ -393,6 +467,7 @@ class Sincronizza
         $r->setTVValue('videoData', $data->format('Y-m-d H:i:s'));
         if ($mini !== '') $r->setTVValue('infoImage', $mini);
         if ($blocco !== '') $r->setTVValue(Trascrizioni::TV, $blocco);
+        if ($categorie) $this->assegnaCategorie((int) $r->get('id'), $categorie);
         $creati['risorse'][] = (int) $r->get('id');
         $this->righe[] = "  creata la bozza {$r->get('id')}" . ($mini !== '' ? ", miniatura /$mini" : '');
         if ($gen) $this->righe[] = '  trascrizione nell\'elenco da rivedere: ' . basename($this->tr->segnala((int) $r->get('id'), $titolo, (string) $r->get('uri'), false, $gen, !self::testo($v['descrizione'])));
@@ -421,14 +496,13 @@ class Sincronizza
     {
         $p = $this->piano();
         $pl = $this->playlistCanale($p['canale']['id']);
-        $appartiene = [];
-        foreach ($pl as $idPl => $titolo) foreach ($this->playlist($idPl) as $v) $appartiene[$v][] = $titolo;
+        $appartiene = $this->appartenenze();
         $stato = [];
         foreach ($p['nuovi'] as $v) $stato[$v['id']] = 'da importare';
         foreach ($p['scartati'] as [$v, $motivo]) $stato[$v['id']] = "escluso: $motivo";
         $f = fopen($file, 'w');
         fwrite($f, "\xEF\xBB\xBF");
-        fputcsv($f, ['Importare (sì/no)', 'Stato', 'Data', 'Titolo', 'Durata', 'Playlist', 'Descrizione su YouTube', 'Link', 'Id'], ';');
+        fputcsv($f, ['Importare (sì/no)', 'Stato', 'Data', 'Titolo', 'Durata', 'Playlist', 'Categorie sul sito', 'Descrizione su YouTube', 'Link', 'Id'], ';');
         $righe = $p['dettagli'];
         uasort($righe, fn($a, $b) => strcmp($b['pubblicato'], $a['pubblicato']));
         $n = 0;
@@ -436,7 +510,7 @@ class Sincronizza
             $st = isset($p['sito'][$id]) ? 'già sul sito: /' . $p['sito'][$id][0]['uri'] : ($stato[$id] ?? '');
             $d = (new \DateTimeImmutable($v['pubblicato']))->setTimezone(new \DateTimeZone($this->opz['fuso']));
             fputcsv($f, ['', $st, $d->format('d/m/Y'), $v['titolo'], sprintf('%d:%02d', intdiv($v['secondi'], 60), $v['secondi'] % 60),
-                implode(' | ', $appartiene[$id] ?? []), self::testo($v['descrizione']) ? 'sì' : 'no', "https://www.youtube.com/watch?v=$id", $id], ';');
+                implode(' | ', $appartiene[$id] ?? []), implode(', ', $this->categorie($id)), self::testo($v['descrizione']) ? 'sì' : 'no', "https://www.youtube.com/watch?v=$id", $id], ';');
             $n++;
         }
         fclose($f);

@@ -51,8 +51,8 @@ if (isset($opt['ripristina'])) {
         $r = $modx->getObject(modResource::class, (int) $id);
         if (!$r) { echo "  = $id: già assente\n"; continue; }
         if ($r->get('published')) { echo "  ! $id /{$r->get('uri')}: pubblicata nel frattempo, la lascio\n"; continue; }
-        echo "  - $id /{$r->get('uri')} (bozza)\n";
-        if ($scrivi) $r->remove();
+        echo "  - $id /{$r->get('uri')} (bozza, con le sue categorie)\n";
+        if ($scrivi) { $r->remove(); $modx->exec('DELETE FROM `' . $modx->getOption('table_prefix') . 'tagger_tag_resources` WHERE `resource` = ' . (int) $id); }
     }
     foreach ($R['file'] ?? [] as $f) {
         echo "  - /$f\n";
