@@ -171,7 +171,7 @@ class Trascrizioni
     public function rielabora(string $grezzo, string $titolo, string $descrizioneYoutube, string $videoId = ''): array
     {
         $dalVideo = $videoId !== '';
-        $prog = $this->o('kos.vertex_progetto'); $reg = $this->o('kos.vertex_regione', 'europe-west8'); $mod = $this->o('kos.vertex_modello', 'gemini-2.5-flash');
+        $prog = $this->o('kos.vertex_progetto'); $reg = $this->o('kos.vertex_regione', 'europe-west3'); $mod = $this->o('kos.vertex_modello', 'gemini-3.5-flash');
         $url = self::urlModello($prog, $reg, $mod);
         $istruzioni = <<<TXT
 Sei un redattore del Gruppo KOS (sanità: riabilitazione, psichiatria, RSA, diagnostica). Ricevi un video pubblicato da KOS su YouTube, oppure la sua trascrizione automatica (sottotitoli, senza punteggiatura e con errori di riconoscimento).

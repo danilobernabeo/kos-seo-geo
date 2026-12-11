@@ -39,8 +39,9 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
 - **Trascrizione letterale** (progetto, 11/12): solo punteggiatura, maiuscole e paragrafi; nessun riassunto, parafrasi o
   correzione del parlato; esitazioni omesse; `[incomprensibile]` dove non si capisce; video senza parlato: niente
   trascrizione. Rilettura nella bozza e con l'elenco per la redazione (sotto).
-- **Gemini** (Vertex AI, progetto `kos-ricerca`, regione `kos.vertex_regione`, oggi `europe-west8` Milano; se Milano non
-  accetta gli indirizzi YouTube, un'altra regione europea esplicita, mai `global`; modello `gemini-2.5-flash`,
+- **Gemini** (Vertex AI, progetto `kos-ricerca`, regione `kos.vertex_regione` = **`europe-west3` Francoforte** (sonda dell'11/12: a Milano, Belgio, Paesi Bassi e
+  Parigi nessun modello Flash risponde per questo progetto; a Francoforte `gemini-3.5-flash` risponde e accetta i video
+  YouTube; mai `global`); modello `kos.vertex_modello` = **`gemini-3.5-flash`**; sonda: `sincronizza.php /www --sonda-vertex`,
   temperatura 0,1, risposta JSON, etichetta `uso=video`): trascrizione, più descrizione, `description` (≤ 155) e
   introduzione per le pagine senza testo; nomi e termini da controllare per la redazione.
 - **Testimonianze di pazienti** (progetto, 11/12, per la nota al DPO): Gemini segnala se nel video un paziente, un ospite o

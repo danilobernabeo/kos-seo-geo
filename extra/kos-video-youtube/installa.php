@@ -54,8 +54,8 @@ $IMP = [
     'kos.youtube_trascrizione_consenso' => ['', 'textarea', 'Id dei video con testimonianze di pazienti per cui KOS ha confermato il consenso: solo per questi la trascrizione si pubblica (progetto, 11/12).'],
     'kos.vertex_account'          => ['', 'text-password', 'JSON della chiave dell\'account di servizio video-trascrizioni (ruolo Vertex AI User) per le trascrizioni con Gemini. Mai nel codice.'],
     'kos.vertex_progetto'         => ['kos-ricerca', 'textfield', 'Progetto Google Cloud di Vertex AI.'],
-    'kos.vertex_regione'          => ['europe-west8', 'textfield', 'Regione UE di Vertex AI (europe-west8 = Milano).'],
-    'kos.vertex_modello'          => ['gemini-2.5-flash', 'textfield', 'Modello Gemini per ripulire le trascrizioni.'],
+    'kos.vertex_regione'          => ['europe-west3', 'textfield', 'Regione UE esplicita di Vertex AI (europe-west3 = Francoforte; a Milano nessun modello Flash per questo progetto, sonda dell\'11/12).'],
+    'kos.vertex_modello'          => ['gemini-3.5-flash', 'textfield', 'Modello Gemini delle trascrizioni (risponde a Francoforte e accetta i video YouTube, sonda dell\'11/12).'],
 ];
 $SEGRETI = ['kos.youtube_api_key', 'kos.youtube_oauth_client_secret', 'kos.youtube_oauth_refresh', 'kos.vertex_account'];
 
