@@ -1,0 +1,23 @@
+{
+ "nome": "Poliambulatorio San Martino: orario 8:00-20:00 (11/12)",
+ "nota": "Risposta di KOS dell'11/12 (Danilo): l'orario del Poliambulatorio San Martino di Bollate è 8:00-20:00, come nel nuovo pieghevole; si annulla il 7:00-19:00 messo il 02/12 per la campagna dei punti prelievo (extra/punti-prelievo/orari-20261202.json).",
+ "risorse": [
+  {
+   "uri": "it/centri/poliambulatorio-san-martino",
+   "sostituzioni": [
+    {
+     "cosa": "Orari Poliambulatorio: 7:00-19:00 → 8:00-20:00",
+     "cerca": "(id=\"orari-struttura\".*?DIAGNOSTICA - POLIAMBULATORIO - RITIRO REFERTI</small>\\s*<p>dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;):\\s*<b>)7:00 - 19:00(</b>)",
+     "sostituisci": "${1}8:00 - 20:00${2}",
+     "fatto": "id=\"orari-struttura\".*?DIAGNOSTICA - POLIAMBULATORIO - RITIRO REFERTI</small>\\s*<p>dal luned(?:ì|&igrave;) al venerd(?:ì|&igrave;):\\s*<b>8:00 - 20:00</b>"
+    }
+   ],
+   "tv": {
+    "str.orari": {
+     "da": "Mo-Fr 07:00-19:00",
+     "a": "Mo-Fr 08:00-20:00"
+    }
+   }
+  }
+ ]
+}
