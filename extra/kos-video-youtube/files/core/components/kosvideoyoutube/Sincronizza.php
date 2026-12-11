@@ -191,11 +191,11 @@ class Sincronizza
     /** pagine video del sito (anche non pubblicate e nel cestino): id YouTube => [[id, uri, pubblicata, cestino], ...] */
     public function videoSito(): array
     {
-        $radice = (int) $this->radice()->get('id');
-        $ids = $this->modx->getChildIds($radice, 5, ['context' => 'web']);
+        // dal database e non da getChildIds: la mappa delle risorse in cache non contiene le bozze appena create, e la
+        // sincronizzazione successiva le crederebbe assenti (doppioni) e non le trascriverebbe (stage, 11/12)
+        $base = rtrim((string) $this->radice()->get('uri'), '/') . '/';
         $out = [];
-        if (!$ids) return $out;
-        foreach ($this->modx->getIterator(modResource::class, ['id:IN' => $ids, 'template' => $this->idTemplate()]) as $r) {
+        foreach ($this->modx->getIterator(modResource::class, ['template' => $this->idTemplate(), 'context_key' => 'web', 'uri:LIKE' => $base . '%']) as $r) {
             $yt = self::idYoutube($this->tv((int) $r->get('id'), 'embedCode'));
             if ($yt === '') continue;
             $out[$yt][] = ['id' => (int) $r->get('id'), 'uri' => (string) $r->get('uri'), 'pubblicata' => (int) $r->get('published'), 'cestino' => (int) $r->get('deleted')];
@@ -578,7 +578,7 @@ class Sincronizza
                 $this->righe[] = "~ {$p['id']} /{$p['uri']}: trascrizione aggiunta (" . count($gen['trascrizione']) . ' paragrafi)' . ($senzaTesto ? ', con testo generato' : '');
             }
         }
-        if (!$n) $this->righe[] = 'trascrizioni: tutte le pagine video hanno già la trascrizione';
+        if (!$n) $this->righe[] = $soloId ? "trascrizioni: la pagina $soloId ha già la trascrizione, ha un esito registrato (senza parlato, testimonianza) o non è una pagina video" : 'trascrizioni: tutte le pagine video hanno già la trascrizione o un esito registrato';
         return $fatte;
     }
 
