@@ -345,7 +345,8 @@ class Sincronizza
         $t = trim(preg_replace('/\s+/u', ' ', $t));
         if (mb_strlen($t) <= $max) return $t;
         $taglio = mb_substr($t, 0, $max);
-        if (preg_match('/^(.{60,}[.!?])\s/u', $taglio . ' ', $m)) return $m[1];
+        // fine frase, ma non dopo un'abbreviazione (Dott., Dr., Prof., ecc.) o un'iniziale
+        if (preg_match('/^(.{60,}?(?<!\bDott|\bDr|\bProf|\bSig|\bssa|\bS|\bp|\bes|\becc|\b[A-Z])[.!?])\s(?!.{0,}(?<!\bDott|\bDr|\bProf|\bSig|\bssa|\b[A-Z])[.!?]\s)/u', $taglio . ' ', $m)) return $m[1];
         return rtrim(mb_substr($taglio, 0, (int) mb_strrpos($taglio, ' ')), ' ,;:') . '…';
     }
 
