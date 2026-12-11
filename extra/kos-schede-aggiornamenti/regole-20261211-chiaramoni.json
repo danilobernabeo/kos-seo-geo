@@ -1,0 +1,32 @@
+{
+ "nome": "Villa dei Pini: medico Luigi Chiaramoni (non Chiaramonti), 11/12",
+ "nota": "Richiesta di KOS dell'11/12 (Danilo): il cognome del neurologo di Villa dei Pini è Chiaramoni. Cambiano titolo, testi e alias della pagina (risorsa 600); il vecchio indirizzo va in 301 con kosgroup/files/web-rules/medico-chiaramoni-20261211.conf. La foto resta /assets/img/medici/luigi-chiaramonti.jpg (nome del file non visibile). Si svuota la cache delle pagine che lo elencano (équipe di Villa dei Pini, elenco dei medici).",
+ "svuota_cache_con": [
+  "luigi-chiaramonti",
+  "Luigi Chiaramonti"
+ ],
+ "risorse": [
+  {
+   "uri": "it/chi-siamo/qualita-delle-cure/medici/luigi-chiaramonti",
+   "campi": {
+    "pagetitle": {
+     "da": "Luigi Chiaramonti",
+     "a": "Luigi Chiaramoni"
+    },
+    "alias": {
+     "da": "luigi-chiaramonti",
+     "a": "luigi-chiaramoni"
+    }
+   },
+   "sostituzioni": [
+    {
+     "cosa": "Cognome nei testi (description, contenuto, TV): Chiaramonti → Chiaramoni",
+     "tutte": true,
+     "cerca": "Chiaramonti",
+     "sostituisci": "Chiaramoni",
+     "fatto": "Chiaramoni\\b"
+    }
+   ]
+  }
+ ]
+}

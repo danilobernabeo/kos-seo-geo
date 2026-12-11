@@ -13,6 +13,10 @@
  * altrimenti deve trovarlo una volta
  * sola; se trova invece lo stato «fatto» dice «già fatto» (rilancio); altrimenti si ferma. Le TV (str.orari) si
  * scrivono solo se il valore attuale è quello atteso («da»). Svuota la cache delle sole risorse toccate.
+ * "campi": {"pagetitle": {"da", "a"}, "alias": {...}} cambia i campi della risorsa con lo stesso controllo esatto delle TV
+ * (con l'alias cambia anche l'URI: il 301 dal vecchio indirizzo va nelle regole web). "svuota_cache_con": [testi] svuota
+ * anche la cache delle pagine che contengono quei testi (es. l'URL di un medico negli elenchi dell'équipe) e, se cambia
+ * un alias, la cache del contesto (mappa degli URI), senza svuotare tutto il sito.
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -46,6 +50,15 @@ $svuota = function (modResource $r) use ($modx): void {
     $id = (int) $r->get('id');
     foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/$id.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/$id.cache.php") ?: [])) as $f) @unlink($f);
 };
+$svuotaCon = function (array $testi, bool $contesto) use ($modx): int {
+    $n = 0;
+    foreach (array_unique(array_merge(glob(MODX_CORE_PATH . 'cache/*/*/resources/*.cache.php') ?: [], glob(MODX_CORE_PATH . 'cache/*/resources/*.cache.php') ?: [])) as $f) {
+        $c = (string) @file_get_contents($f);
+        foreach ($testi as $t) if ($t !== '' && str_contains($c, $t)) { @unlink($f); $n++; break; }
+    }
+    if ($contesto) $modx->cacheManager->refresh(['context_settings' => ['contexts' => ['web']]]);
+    return $n;
+};
 $salva = function (modResource $r, string $k, string $v): bool {
     if (!str_starts_with($k, 'tv:')) { $r->set($k, $v); return (bool) $r->save(); }
     return (bool) $r->setTVValue(substr($k, 3), $v);
@@ -61,6 +74,7 @@ if (isset($opt['ripristina'])) {
         foreach ($x['parti'] as $k => $v) { echo "  ~ {$x['id']} /{$r->get('uri')} $k\n"; if ($scrivi) $salva($r, $k, $v); }
         if ($scrivi) $svuota($r);
     }
+    if ($scrivi && !empty($R['svuota_cache_con'])) echo '  cache: ' . $svuotaCon($R['svuota_cache_con'], !empty($R['alias'])) . " pagine con i testi indicati\n";
     if ($scrivi) echo "== Fatto, cache delle risorse svuotata.\n";
     exit(0);
 }
@@ -110,6 +124,12 @@ foreach ($D['risorse'] as $x) {
         elseif ($v === $atteso['da']) { $parti["tv:$n"] = $atteso['a']; $prima["tv:$n"] = $v; echo "  ~ TV $n: «{$v}» → «{$atteso['a']}»\n"; }
         else { echo "  ! TV $n: valore attuale «" . str_replace("\n", '\n', $v) . "», atteso «{$atteso['da']}» — FERMO\n"; $errori++; }
     }
+    foreach ($x['campi'] ?? [] as $n => $atteso) {
+        $v = (string) $r->get($n);
+        if ($v === $atteso['a']) echo "  = $n: già «{$atteso['a']}»\n";
+        elseif ($v === $atteso['da']) { $parti[$n] = $atteso['a']; $prima[$n] = $v; echo "  ~ $n: «{$v}» → «{$atteso['a']}»\n"; }
+        else { echo "  ! $n: valore attuale «{$v}», atteso «{$atteso['da']}» — FERMO\n"; $errori++; }
+    }
     $cambiate = array_keys(array_filter($parti, fn($v, $k) => ($prima[$k] ?? null) !== $v, ARRAY_FILTER_USE_BOTH));
     if ($cambiate) $lavori[] = ['r' => $r, 'prima' => array_intersect_key($prima, array_flip($cambiate)), 'dopo' => array_intersect_key($parti, array_flip($cambiate))];
 }
@@ -120,11 +140,15 @@ if (!$scrivi) { echo "\n== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0);
 
 $bk = rtrim((string) (getenv('HOME') ?: $DIR), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-kos-schede';
 mkdir($bk, 0700, true);
-$man = ['risorse' => []];
+$alias = false;
+foreach ($lavori as $l) if (array_key_exists('alias', $l['dopo'])) $alias = true;
+$man = ['risorse' => [], 'svuota_cache_con' => $D['svuota_cache_con'] ?? [], 'alias' => $alias];
 foreach ($lavori as $l) {
     $man['risorse'][] = ['id' => (int) $l['r']->get('id'), 'parti' => $l['prima']];
     foreach ($l['dopo'] as $k => $v) if (!$salva($l['r'], $k, $v)) { echo "  ! scrittura fallita: {$l['r']->get('id')} $k\n"; exit(2); }
     $svuota($l['r']);
+    if (array_key_exists('alias', $l['dopo'])) echo "  nuovo URI: /{$l['r']->get('uri')}\n";
 }
+if ($man['svuota_cache_con'] || $alias) echo '  cache: ' . $svuotaCon($man['svuota_cache_con'], $alias) . ' pagine con i testi indicati' . ($alias ? ', mappa degli URI rigenerata' : '') . "\n";
 file_put_contents("$bk/ripristino.json", json_encode($man, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 echo "\n== Scritto, cache delle risorse svuotata. Ripristino: php extra/kos-schede-aggiornamenti/aggiorna.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
