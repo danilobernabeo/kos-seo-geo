@@ -180,9 +180,9 @@
             "come": "assets/img/header/clinica-dentale-porto-potenza-picena-mobile.jpg"
         },
         {
-            "da": "assets/img/strutture/villa-dei-pini-civitanova/07.jpg",
+            "da_pacchetto": "files/assets/img/strutture/clinica-dentale-villa-dei-pini.jpg",
             "a": "assets/img/strutture/clinica-dentale-villa-dei-pini.jpg",
-            "come": "assets/img/strutture/clinica-dentale-villalba.jpg"
+            "nota": "card degli elenchi: foto 01 della galleria (Ingresso C) ritagliata 500×500, 11/12 (aggiorna-card.php)"
         },
         {
             "da": "assets/img/strutture/villa-dei-pini-civitanova/07.jpg",

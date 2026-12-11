@@ -163,3 +163,7 @@ Segnalati il 25/11, da correggere a parte (le schede esistenti non si toccano qu
   l'uscita dell'A14 si chiama «Civitanova Marche-Macerata» (Civitanova Sud è sulla SS16): confermato da KOS, corretto il
   10/12 su entrambe le schede;
 - Villalba: nel dato strutturato (TV `str.orari`, da Yext) il giovedì apre alle «08:09», probabilmente 08:30.
+
+## 11/12/2026 — card negli elenchi
+
+Richiesta di Danilo: la card della clinica in `/it/strutture/cliniche-dentali` e `/it/centri` usa la foto 01 della galleria (Ingresso C), ritagliata quadrata 500×500 come le card delle altre cliniche (`files/assets/img/strutture/clinica-dentale-villa-dei-pini.jpg`, ritaglio x 372-1172 dell'originale 1200×800, 45.850 byte). Si applica con `aggiorna-card.php` (prova, `--scrivi`, `--ripristina`): file sostituito con backup, varianti WebP (prima mancavano: la card non era in `<picture>`), cache svuotata solo nelle pagine che la mostrano. In `config.json` la card ora viene dal pacchetto, così una reinstallazione non la riporta alla foto 07 di Villa dei Pini.
