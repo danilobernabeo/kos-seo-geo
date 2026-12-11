@@ -38,3 +38,9 @@ di abbinamento in `kosgroup/dati/pdf/`; gli originali arrivano da KOS e non vann
 ## 11/12/2026 — aggiornamento10
 
 Richiesta di KOS: FIDIA orari (lunedì-venerdì 8:00-20:00, sabato 8:00-12:00, anche in `str.orari`); email di San Martino e Valdaso su @kosgroup.com (box contatti e `str.email`). Regole: `regole-20261211.json`. PDF dello stesso invio: `kosgroup/dati/pdf/aggiornamento10-2026-12-11.json` (6, nuovo il Customer Satisfaction 2025 di Matelica) e `anniazzurri/dati/pdf/aggiornamento10-2026-12-11.json` (Castagnola, Minerva, pieghevole Quarto d'Altino).
+
+Rilasci dell'11/12 (stage e produzione, verificati sui siti pubblici: orari FIDIA e email nel testo e nel JSON-LD, 9 PDF con titolo, Matelica in tabella).
+- Testi, ripristino: stage `/paas/c0044/backup-kos-seo-geo/20261211-111014-kos-schede/ripristino.json`; produzione `/paas/c0095/backup-kos-seo-geo/20261211-111610-kos-schede/ripristino.json` (`aggiorna.php /www --ripristina <file> --scrivi`).
+- PDF anniazzurri.it, ripristino: stage `/paas/c0025/backup-kos-seo-geo/20261211-041122-pdf-sostituiti`, produzione `/paas/c0072/backup-kos-seo-geo/20261211-041711-pdf-sostituiti` (`sostituisci-pdf.php /www --ripristina=<cartella> --scrivi`); metadati in `backup-pdf-metadati-20261211`.
+- PDF kosgroup.com: backup nella cartella `backup-kos-seo-geo/20261211-*-pdf-sostituiti` dei due cloud (output non incollato).
+- Da chiarire con KOS: il nuovo pieghevole di San Martino indica 8:00-20:00, la scheda 7:00-19:00 (campagna punti prelievo del 02/12).
