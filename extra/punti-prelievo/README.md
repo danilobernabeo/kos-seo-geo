@@ -153,3 +153,5 @@ sostituiti). Le varianti WebP si ripristinano con il backup stampato da `ottimiz
 - **News «Nuovi punti prelievi KOS a Cinisello Balsamo e Bollate»**: ha gli orari del ritiro referti invertiti
   (KOS, 27/11: Bollate 8:00-18:00, Cinisello 8:30-19:30, come i pieghevoli v6); va corretta prima della pubblicazione.
 - **Pop-up «Nuovo punto prelievi»** all'apertura della pagina: richiesto da KOS il 27/11, sospeso (da valutare dopo).
+
+**11/12/2026:** KOS conferma per il Poliambulatorio San Martino (Bollate) l'orario 8:00-20:00 del nuovo pieghevole. Lo applica `extra/kos-schede-aggiornamenti/regole-20261211-san-martino.json` (scheda e `str.orari`). Non rilanciare `aggiorna-orari.php` con `orari-20261202.json` su Bollate: riporterebbe 7:00-19:00.
