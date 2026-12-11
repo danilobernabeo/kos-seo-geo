@@ -45,6 +45,7 @@ contatto.
 | `piano-analisi.md` | piano dettagliato delle analisi, con le fonti, i metodi, i risultati attesi e le decisioni che ne dipendono |
 | `analisi-consolidata.md` | documento di analisi che riunisce le fasi 1-3, la marca e la prima lettura TuoTempo (26/11), con le decisioni aperte |
 | `versione-marketing.md` | versione per il referente marketing (5 pagine, formato KOS, firmata Danilo): solo ipotesi a parole, decisioni con alternative, pro e contro, senza raccomandazione; il docx è in `docx/` e non va condivisa senza passare dalla chat principale |
+| `proposta-restyling-sintetica.md` | proposta sintetica dell'11/12 per il referente marketing: tre blocchi (apertura, prenotazione e novità, immagine leggera) a corpo, opzione testi a parte; importi inseriti da Danilo. Stima interna 6,5 giornate più 1 per i testi |
 | `sintesi-fase-1-abc.md` | fase 1: sito, contenuti, misurazione (analisi A, B, C) |
 | `sintesi-fase-2.md` | fase 2: traffico, funnel di prenotazione, misurazione, verifiche tecniche (21/11/2026) |
 | `sintesi-marca-tre-pagine.md` | la marca «villa rosa» divisa tra sito, scheda su kosgroup.com e clinica psichiatrica |
@@ -77,6 +78,7 @@ contatto.
 | 26/11/2026 | Nuova immagine grafica del sito inclusa nella proposta e nella quotazione (fase 2, online per l'inaugurazione di fine gennaio); proposta grafica il 12/1, approvazione entro il 19/1, nei limiti del marchio KOS | Danilo |
 | 26/11/2026 | Revisione della chat principale su `analisi-consolidata.md`: nome «Diagnostica Villa Rosa» già deciso (resta l'allineamento del titolo della scheda kosgroup); ente giuridico da verificare (società e partita IVA), non una scelta; il sito usa lo stesso `@id` della scheda kosgroup (`#localbusiness`); ipotesi principale sul calo di marca: campagna Ads di marca dal 18/11/2025; paragrafo 9 diviso in «da fare comunque» e «dipende dalle decisioni»; cambio di indirizzo del 7/1 come vincolo; versione per il marketing | Chat principale |
 | 26/11/2026 | Prenotazione (decisione tecnica di Danilo): «Prenota online» con il widget generale; pagine d'esame e dei professionisti con widget filtrato se ci sono più combinazioni prestazione/professionista, pulsante diretto se una sola (scelta automatica dai dati TuoTempo); widget generale sulla scheda kosgroup; stesso componente dei widget di kosgroup.com; dati da un elenco esportato da kosgroup (stessa sincronizzazione) o dalle API TuoTempo; widget caricato in basso o al clic; nomi delle agende da controllare; evento `click_tuotempo` con esame o professionista | Danilo, chat principale |
+| 11/12/2026 | Proposta riscritta in forma sintetica dopo le perplessità sul prezzo: blocchi A (apertura), B (prenotazione e novità), C (velocità) e immagine in versione leggera (home, testata, colori e caratteri, un giro di revisione), testi come opzione a parte; profilo Google e portali fuori (passaggio RetailTune), assistenza a consumo; prenotazione aggiunta al sito, quella di kosgroup.com resta. Stima 6,5 giornate più 1 | Danilo |
 
 ## Rilasci e ripristino
 
