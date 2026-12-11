@@ -438,10 +438,11 @@ class Sincronizza
         if (!$scrivi) return 0;
         // trascrizione dai sottotitoli (e testi generati se su YouTube non c'è descrizione); se non riesce, la bozza nasce
         // senza e il giro delle trascrizioni la completa più tardi (i sottotitoli automatici arrivano dopo qualche ora)
-        $blocco = ''; $gen = null;
+        $blocco = ''; $gen = null; $bloccata = null;
         if ($pronta) {
             try {
                 $gen = $this->tr->trascrivi($v['id'], $titolo, $v['descrizione']);
+                if ($gen && $gen['bloccata']) { $this->righe[] = '  ! testimonianza di un paziente: trascrizione e testi NON scritti (serve il consenso: id in kos.youtube_trascrizione_consenso)'; $bloccata = $gen; $gen = null; }
                 if ($gen) $blocco = Trascrizioni::blocco($gen['trascrizione']);
                 else $this->righe[] = '  trascrizione non disponibile: al prossimo giro';
             } catch (\Throwable $e) { $this->righe[] = "  ! trascrizione: {$e->getMessage()}"; }
@@ -475,6 +476,7 @@ class Sincronizza
         if ($categorie) $this->assegnaCategorie((int) $r->get('id'), $categorie);
         $creati['risorse'][] = (int) $r->get('id');
         $this->righe[] = "  creata la bozza {$r->get('id')}" . ($mini !== '' ? ", miniatura /$mini" : '');
+        if ($bloccata) $this->tr->segnala((int) $r->get('id'), $titolo, (string) $r->get('uri'), false, $bloccata, false, 'testimonianza di un paziente: NON pubblicata, serve il consenso');
         if ($gen) $this->righe[] = '  trascrizione nell\'elenco da rivedere: ' . basename($this->tr->segnala((int) $r->get('id'), $titolo, (string) $r->get('uri'), false, $gen, !self::testo($v['descrizione'])));
         return (int) $r->get('id');
     }
@@ -552,6 +554,10 @@ class Sincronizza
                     if (($dv['canale'] ?? '') !== $idCanale || ($dv['privacy'] ?? '') !== 'public') { $this->righe[] = "= {$p['id']} /{$p['uri']}: video non del canale KOS o non pubblico, niente trascrizione"; continue; }
                     $gen = $this->tr->trascrivi($yt, (string) $r->get('pagetitle'), trim(html_entity_decode(strip_tags((string) $r->get('introtext') . ' ' . $c), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
                     if (!$gen) { $this->righe[] = "= {$p['id']} /{$p['uri']}: trascrizione non disponibile"; continue; }
+                    if ($gen['bloccata']) {
+                        $this->tr->segnala($p['id'], (string) $r->get('pagetitle'), $p['uri'], (bool) $p['pubblicata'], $gen, false, 'testimonianza di un paziente: NON pubblicata, serve il consenso');
+                        $this->righe[] = "! {$p['id']} /{$p['uri']}: testimonianza di un paziente, trascrizione NON scritta (serve il consenso: id $yt in kos.youtube_trascrizione_consenso)"; continue;
+                    }
                 } catch (\Throwable $e) { $this->righe[] = "! {$p['id']} /{$p['uri']}: {$e->getMessage()}"; continue; }
                 $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
                 $senzaTesto = trim(strip_tags($c)) === '';

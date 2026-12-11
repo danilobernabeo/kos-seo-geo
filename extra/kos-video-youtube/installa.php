@@ -51,6 +51,7 @@ $IMP = [
     'kos.youtube_oauth_client_id' => ['', 'textfield', 'Facoltativo (dall\'11/12 le trascrizioni usano il video): client OAuth per leggere i sottotitoli come proprietario del canale.'],
     'kos.youtube_oauth_client_secret' => ['', 'text-password', 'Segreto del client OAuth. Mai nel codice.'],
     'kos.youtube_oauth_refresh'   => ['', 'text-password', 'Token di aggiornamento del proprietario del canale (da extra/kos-video-youtube/autorizza.mjs). Mai nel codice.'],
+    'kos.youtube_trascrizione_consenso' => ['', 'textarea', 'Id dei video con testimonianze di pazienti per cui KOS ha confermato il consenso: solo per questi la trascrizione si pubblica (progetto, 11/12).'],
     'kos.vertex_account'          => ['', 'text-password', 'JSON della chiave dell\'account di servizio video-trascrizioni (ruolo Vertex AI User) per le trascrizioni con Gemini. Mai nel codice.'],
     'kos.vertex_progetto'         => ['kos-ricerca', 'textfield', 'Progetto Google Cloud di Vertex AI.'],
     'kos.vertex_regione'          => ['europe-west8', 'textfield', 'Regione UE di Vertex AI (europe-west8 = Milano).'],

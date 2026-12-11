@@ -56,9 +56,21 @@ class Trascrizioni
     {
         if ($this->oauthPronto()) {
             $grezzo = $this->sottotitoli($videoId);
-            if ($grezzo) return $this->rielabora($grezzo, $titolo, $descrizioneYoutube);
+            if ($grezzo) return $this->conConsenso($this->rielabora($grezzo, $titolo, $descrizioneYoutube), $videoId);
         }
-        return $this->rielabora('', $titolo, $descrizioneYoutube, $videoId);
+        return $this->conConsenso($this->rielabora('', $titolo, $descrizioneYoutube, $videoId), $videoId);
+    }
+
+    /**
+     * Testimonianze di pazienti (progetto, 11/12, nota al DPO): trascrizione e testi generati non si pubblicano se nel video
+     * un paziente, un ospite o un familiare racconta la propria storia, salvo consenso confermato da KOS (id del video in
+     * kos.youtube_trascrizione_consenso). In quel caso 'bloccata' => true e la pagina resta senza trascrizione.
+     */
+    private function conConsenso(array $j, string $videoId): array
+    {
+        $ok = preg_split('/[\s,;]+/', $this->o('kos.youtube_trascrizione_consenso'), -1, PREG_SPLIT_NO_EMPTY);
+        $j['bloccata'] = !empty($j['testimonianza']) && !in_array($videoId, $ok, true);
+        return $j;
     }
 
     private function http(string $metodo, string $url, array $intestazioni = [], ?string $corpo = null, int $attesa = 120): array
@@ -168,7 +180,8 @@ Compiti:
 2. "descrizione": 2-4 frasi che dicono di cosa parla il video, chi parla (nome e ruolo solo se detti nel video, nel titolo o nella descrizione) e dove. Solo fatti presenti nella trascrizione: niente promesse, niente consigli medici aggiunti, niente superlativi.
 3. "description": una frase per Google, al massimo 150 caratteri, stessi vincoli.
 4. "introduzione": una frase di apertura per la pagina (massimo 200 caratteri), stessi vincoli.
-5. "da_controllare": nomi propri (persone, strutture, luoghi), termini medici, farmaci e numeri della trascrizione che hai corretto o di cui non sei sicuro, come compaiono nel testo finale (al massimo 15). Servono alla redazione per un controllo a campione.
+5. "testimonianza": true se nel video un paziente, un ospite di una struttura o un suo familiare racconta la propria malattia, cura, ricovero o esperienza personale (anche brevemente); false se parlano solo professionisti, dirigenti o attori.
+6. "da_controllare": nomi propri (persone, strutture, luoghi), termini medici, farmaci e numeri della trascrizione che hai corretto o di cui non sei sicuro, come compaiono nel testo finale (al massimo 15). Servono alla redazione per un controllo a campione.
 Rispondi solo con il JSON richiesto.
 TXT;
         $corpo = json_encode([
@@ -183,7 +196,8 @@ TXT;
                 : [['text' => "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)') . "\n\nTrascrizione automatica:\n$grezzo"]]]],
             'generationConfig' => [
                 'temperature' => 0.1, 'maxOutputTokens' => 32768, 'mediaResolution' => 'MEDIA_RESOLUTION_LOW', 'responseMimeType' => 'application/json',
-                'responseSchema' => ['type' => 'OBJECT', 'required' => ['trascrizione', 'descrizione', 'description', 'introduzione', 'da_controllare'], 'properties' => [
+                'responseSchema' => ['type' => 'OBJECT', 'required' => ['trascrizione', 'descrizione', 'description', 'introduzione', 'da_controllare', 'testimonianza'], 'properties' => [
+                    'testimonianza' => ['type' => 'BOOLEAN'],
                     'da_controllare' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']],
                     'trascrizione' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']],
                     'descrizione' => ['type' => 'STRING'], 'description' => ['type' => 'STRING'], 'introduzione' => ['type' => 'STRING']]],
@@ -210,16 +224,16 @@ TXT;
      * Una riga nel CSV delle trascrizioni da rivedere (~/video-trascrizioni-da-rivedere.csv, «;», UTF-8 con BOM): a ogni
      * giro la redazione fa un controllo a campione di nomi e termini medici (Danilo, 10/12, su proposta del progetto).
      */
-    public function segnala(int $id, string $titolo, string $uri, bool $pubblicata, array $gen, bool $testiGenerati): string
+    public function segnala(int $id, string $titolo, string $uri, bool $pubblicata, array $gen, bool $testiGenerati, string $nota = ''): string
     {
         $file = rtrim((string) (getenv('HOME') ?: sys_get_temp_dir()), '/') . '/video-trascrizioni-da-rivedere.csv';
         $nuovo = !is_file($file);
         $f = fopen($file, 'a');
-        if ($nuovo) { fwrite($f, "\xEF\xBB\xBF"); fputcsv($f, ['Data', 'Pagina', 'Titolo', 'Stato', 'Testi della pagina scritti da Gemini', 'Da controllare', 'Paragrafi', 'Indirizzo', 'Pannello', 'Controllata (sì/no)'], ';'); }
+        if ($nuovo) { fwrite($f, "\xEF\xBB\xBF"); fputcsv($f, ['Data', 'Pagina', 'Titolo', 'Stato', 'Testi della pagina scritti da Gemini', 'Da controllare', 'Paragrafi', 'Indirizzo', 'Pannello', 'Controllata (sì/no)', 'Note'], ';'); }
         $sito = rtrim((string) $this->modx->getOption('site_url'), '/');
         fputcsv($f, [(new \DateTimeImmutable('now', new \DateTimeZone('Europe/Rome')))->format('d/m/Y H:i'), $id, $titolo, $pubblicata ? 'pubblicata' : 'bozza',
             $testiGenerati ? 'sì' : 'no', implode(', ', array_slice((array) ($gen['da_controllare'] ?? []), 0, 15)), count($gen['trascrizione']),
-            "$sito/$uri", "$sito/manager/?a=resource/update&id=$id", ''], ';');
+            "$sito/$uri", "$sito/manager/?a=resource/update&id=$id", '', $nota], ';');
         fclose($f);
         return $file;
     }

@@ -43,6 +43,17 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
   accetta gli indirizzi YouTube, un'altra regione europea esplicita, mai `global`; modello `gemini-2.5-flash`,
   temperatura 0,1, risposta JSON, etichetta `uso=video`): trascrizione, più descrizione, `description` (≤ 155) e
   introduzione per le pagine senza testo; nomi e termini da controllare per la redazione.
+- **Testimonianze di pazienti** (progetto, 11/12, per la nota al DPO): Gemini segnala se nel video un paziente, un ospite o
+  un familiare racconta la propria storia (`testimonianza`). In quel caso trascrizione e testi generati **non si scrivono**
+  e la pagina va nell'elenco per la redazione con la nota «serve il consenso»; si pubblicano solo per i video il cui id è
+  in `kos.youtube_trascrizione_consenso` (consenso confermato da KOS).
+- **Vincoli del progetto (11/12)**: niente trascrizioni in produzione finché la nota al DPO non è mandata (la scrive il
+  progetto); sullo stage si procede. Etichetta `uso=video` su tutte le chiamate (il progetto aggiungerà un avviso di spesa
+  filtrato). Prima prova: confrontare almeno una trascrizione con l'audio (letterale, non riassunto) e annotare la regione
+  usata.
+- **Chiave dell'account `video-trascrizioni`**: creata l'11/12/2026 (stage). Quando va in produzione annotare qui la data;
+  rotazione ogni sei mesi; il file JSON si cancella dal PC dopo averlo incollato. La Agent Platform API in `kos-ricerca`
+  è stata attivata l'11/12 per questo lavoro (primo uso di Gemini nel progetto; la ricerca usa solo Discovery Engine).
 - **Sottotitoli (facoltativi)**: se un giorno si configura l'OAuth del proprietario del canale (`kos.youtube_oauth_*`),
   si usa prima la traccia italiana dei sottotitoli, con il controllo di fedeltà del ±25% di parole; altrimenti il video.
 - **Pagina**: TV `videoTrascrizione` (area di testo, senza editor visuale, che toglierebbe `<details>`), mostrata dal
