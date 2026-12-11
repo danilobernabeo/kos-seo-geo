@@ -64,7 +64,7 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
 
 1. API: **YouTube Data API v3** (chiave già in `kos.youtube_api_key`) e **Vertex AI API** (già attiva per la ricerca).
 2. Account di servizio **`video-trascrizioni`** (deciso dal progetto l'11/12, separato da quello della ricerca) con il solo
-   ruolo **Vertex AI User**; chiave JSON incollata in `kos.vertex_account` (stage e produzione), poi cancellata dal PC.
+   ruolo **Agent Platform User** (`roles/aiplatform.user`, il vecchio «Vertex AI User»); chiave JSON incollata in `kos.vertex_account` (stage e produzione), poi cancellata dal PC.
    La nota al DPO (a cura del progetto) cita questo secondo uso, comprese le testimonianze dei pazienti nei video.
 
 Facoltativo, solo per sottotitoli o playlist di esclusione «Privata» (oggi non serve):
