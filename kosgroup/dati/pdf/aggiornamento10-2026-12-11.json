@@ -1,0 +1,57 @@
+{
+ "sito": "kos",
+ "descrizione": "Richiesta di KOS dell'11/12 (cartella aggiornamento10): carte dei servizi di Istituto Santo Stefano e Villa Rosa (novembre 2026), pieghevoli dei poliambulatori Parco di Veio, San Martino (Bollate) e Valdaso, nuovo report Customer Satisfaction 2025 del Centro Ambulatoriale di Matelica (stesso nome del file di Macerata). Stessi percorsi dei file pubblicati, salvo Matelica.",
+ "pdf": [
+  {
+   "s": "CDS Istituto Santo Stefano Nov2026.pdf",
+   "p": "/assets/doc/strutture/istituto-santo-stefano/carta-dei-servizi.pdf",
+   "t": "Carta dei servizi – Istituto Santo Stefano",
+   "d": "Carta dei servizi dell'Istituto di riabilitazione Santo Stefano di Porto Potenza Picena (Macerata), edizione di novembre 2026.",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  },
+  {
+   "s": "CDS Villa Rosa - Nov2026 (4).pdf",
+   "p": "/assets/doc/strutture/villa-rosa/carta-dei-servizi.pdf",
+   "t": "Carta dei servizi – Villa Rosa",
+   "d": "Carta dei servizi di Villa Rosa a Modena, edizione di novembre 2026.",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  },
+  {
+   "s": "KOS CENTRO PARCO DI VEIO A5 ESE (5).pdf",
+   "p": "/assets/doc/strutture/poliambulatorio-parco-di-veio/pieghevole-informativo.pdf",
+   "t": "Pieghevole informativo – Poliambulatorio Parco di Veio",
+   "d": "Pieghevole del Poliambulatorio Parco di Veio di Roma: visite specialistiche in regime privato, specialità, sede, contatti e prenotazioni.",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  },
+  {
+   "s": "KOS POLI SAN MARTINO WEB.pdf",
+   "p": "/assets/doc/strutture/poliambulatorio-san-martino/pieghevole-informativo.pdf",
+   "t": "Pieghevole informativo – Poliambulatorio San Martino",
+   "d": "Pieghevole del Poliambulatorio San Martino di Bollate, presso la Residenza Anni Azzurri San Martino: specialità, sede, orari, contatti e prenotazioni.",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  },
+  {
+   "s": "KOS POLI VALDASO WEB.pdf",
+   "p": "/assets/doc/strutture/poliambulatorio-valdaso/pieghevole-informativo.pdf",
+   "t": "Pieghevole informativo – Poliambulatorio Valdaso",
+   "d": "Pieghevole del Poliambulatorio Valdaso di Campofilone, presso la Residenza Anni Azzurri Valdaso: visite specialistiche in regime privato, specialità, sede, contatti e prenotazioni.",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  },
+  {
+   "s": "Template Customer CAR Matelica.pdf",
+   "p": "/assets/doc/strutture/centro-ambulatoriale-santo-stefano-matelica/customer-satisfaction-2025.pdf",
+   "nuovo": true,
+   "t": "Customer satisfaction 2025 – Centro Ambulatoriale Santo Stefano Matelica",
+   "d": "Risultati del questionario di soddisfazione degli utenti 2025 del Centro Ambulatoriale Santo Stefano di Matelica (Macerata).",
+   "a": "Gruppo KOS",
+   "l": "it-IT"
+  }
+ ],
+ "sospesi": [],
+ "rimuovi": []
+}

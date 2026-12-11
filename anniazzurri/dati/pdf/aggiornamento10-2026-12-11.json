@@ -1,0 +1,32 @@
+{
+ "sito": "aa",
+ "descrizione": "Richiesta di KOS dell'11/12 (cartella aggiornamento10): carte dei servizi delle RSA Castagnola (Chiavari) e Minerva (Rapallo), edizione dicembre 2026, e pieghevole della Residenza Quarto d'Altino. Stessi percorsi dei file pubblicati.",
+ "pdf": [
+  {
+   "s": "CDS RSA Castagnola - Dic26 - PDFA-1B.pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-castagnola/Carta dei servizi.pdf",
+   "t": "Carta dei servizi – Residenza Anni Azzurri Castagnola",
+   "d": "Carta dei servizi e regolamento interno della RSA Anni Azzurri Castagnola di Chiavari (GE), edizione dicembre 2026.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  },
+  {
+   "s": "CDS RSA Minerva - Dic26 - PDFA-1B.pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-minerva/Carta dei servizi.pdf",
+   "t": "Carta dei servizi – Residenza Anni Azzurri Minerva",
+   "d": "Carta dei servizi e regolamento interno della RSA Anni Azzurri Minerva di Rapallo (GE), edizione dicembre 2026.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  },
+  {
+   "s": "RAA QUARTO D'ALTINO 6INO 2026 ESE (1).pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-quarto-d-altino/Pieghevole informativo.pdf",
+   "t": "Pieghevole informativo – Residenza Anni Azzurri Quarto d'Altino",
+   "d": "Pieghevole della Residenza Anni Azzurri Quarto d'Altino (VE): servizi, spazi, équipe, sede e contatti.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  }
+ ],
+ "sospesi": [],
+ "rimuovi": []
+}

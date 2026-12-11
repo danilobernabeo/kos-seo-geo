@@ -1,0 +1,59 @@
+{
+ "nome": "FIDIA orari, email San Martino e Valdaso (11/12)",
+ "nota": "Richiesta di KOS dell'11/12 (Danilo): FIDIA lunedì-venerdì 8:00-20:00, sabato 8:00-12:00; email dei poliambulatori San Martino (Bollate) e Valdaso su @kosgroup.com al posto di @anniazzurri.it, anche nel dato strutturato (str.email, oggi vuota).",
+ "risorse": [
+  {
+   "uri": "it/centri/fidia",
+   "sostituzioni": [
+    {
+     "cosa": "Richiesta di visita: orari 8:00-20:00, sabato 8:00-12:00",
+     "cerca": "(dal <strong>luned(?:ì|&igrave;)</strong> al <strong>venerd(?:ì|&igrave;)</strong> dalle ore )<strong>8\\.30</strong> alle ore <strong>13\\.00</strong> e dalle ore <strong>14\\.30</strong> alle ore <strong>19\\.00</strong>( e il <strong>sabato</strong> )<strong>8\\.30-12\\.30</strong>",
+     "sostituisci": "${1}<strong>8:00</strong> alle ore <strong>20:00</strong>${2}dalle ore <strong>8:00</strong> alle ore <strong>12:00</strong>",
+     "fatto": "dalle ore <strong>8:00</strong> alle ore <strong>20:00</strong> e il <strong>sabato</strong> dalle ore <strong>8:00</strong> alle ore <strong>12:00</strong>"
+    }
+   ],
+   "tv": {
+    "str.orari": {
+     "da": "Mo-Fr 08:30-19:00\nSa 08:30-12:30",
+     "a": "Mo-Fr 08:00-20:00\nSa 08:00-12:00"
+    }
+   }
+  },
+  {
+   "uri": "it/centri/poliambulatorio-san-martino",
+   "sostituzioni": [
+    {
+     "cosa": "Box contatti: email @kosgroup.com",
+     "tutte": true,
+     "cerca": "poliambulatorio\\.sanmartino@anniazzurri\\.it",
+     "sostituisci": "poliambulatorio.sanmartino@kosgroup.com",
+     "fatto": "poliambulatorio\\.sanmartino@kosgroup\\.com"
+    }
+   ],
+   "tv": {
+    "str.email": {
+     "da": "",
+     "a": "poliambulatorio.sanmartino@kosgroup.com"
+    }
+   }
+  },
+  {
+   "uri": "it/centri/poliambulatorio-valdaso",
+   "sostituzioni": [
+    {
+     "cosa": "Box contatti: email @kosgroup.com",
+     "tutte": true,
+     "cerca": "poliambulatorio\\.valdaso@anniazzurri\\.it",
+     "sostituisci": "poliambulatorio.valdaso@kosgroup.com",
+     "fatto": "poliambulatorio\\.valdaso@kosgroup\\.com"
+    }
+   ],
+   "tv": {
+    "str.email": {
+     "da": "",
+     "a": "poliambulatorio.valdaso@kosgroup.com"
+    }
+   }
+  }
+ ]
+}
