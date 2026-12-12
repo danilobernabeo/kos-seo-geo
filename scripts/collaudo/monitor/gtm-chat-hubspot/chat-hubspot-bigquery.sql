@@ -4,8 +4,8 @@
 DECLARE inizio  TIMESTAMP DEFAULT TIMESTAMP('2026-11-12 07:24:00', 'Europe/Rome');  -- pubblicazione del tag (GTM v78)
 DECLARE a_b     TIMESTAMP DEFAULT TIMESTAMP('2026-11-21 09:20:00', 'Europe/Rome');  -- A -> B (pubblicazione del chatflow, 21/11 09:20)
 DECLARE b_vera  TIMESTAMP DEFAULT TIMESTAMP('2026-11-23 09:12:00', 'Europe/Rome');  -- fumetto visto da Danilo: inizio della B per il confronto
-DECLARE b_a     TIMESTAMP DEFAULT TIMESTAMP('2026-12-12 09:00:00', 'Europe/Rome');  -- B -> A (spostato al 12/12: ora esatta da docs/aa-4.md)
-DECLARE fine    TIMESTAMP DEFAULT TIMESTAMP('2026-12-19 00:00:00', 'Europe/Rome');
+DECLARE b_a     TIMESTAMP DEFAULT TIMESTAMP('2026-12-31 00:00:00', 'Europe/Rome');  -- B -> A: segnaposto, la fase A parte il giorno dopo il riscontro di Cerved/ProWeb sullo sprint 4 (decisione del 12/12); ora esatta da docs/aa-4.md
+DECLARE fine    TIMESTAMP DEFAULT TIMESTAMP('2027-01-08 00:00:00', 'Europe/Rome');  -- segnaposto: b_a + 7 giorni
 
 WITH ev AS (
   SELECT

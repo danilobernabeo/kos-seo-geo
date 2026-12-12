@@ -116,7 +116,7 @@ Via libera del referente l'11/11. Strumento: tag `scripts/collaudo/monitor/gtm-c
 |---|---|---|
 | A | dalla pubblicazione del tag (12/11) al 20/11 | attuale: «Mostra il messaggio di benvenuto, quindi apri il widget della chat al momento dell'attivazione» (7 s) |
 | B | 21/11-6/12 | «Mostra l'utilità di avvio della chat al caricamento della pagina, quindi mostra il messaggio di benvenuto quando si verifica la condizione di attivazione» |
-| A | 12/12-18/12 (spostata dal 7-13/12, vedi sotto) | di nuovo l'attuale |
+| A | 7 giorni dal giorno dopo il riscontro di Cerved/ProWeb sullo sprint 4 (spostata due volte, vedi sotto) | di nuovo l'attuale |
 
 A e B hanno 16 giorni ciascuna e la fase B sta in mezzo alle due A: l'andamento del periodo (avvicinamento a dicembre,
 ponte del 7-8/12, che cade in A) si divide fra le due impostazioni. Il telefono, che non cambia, fa da controllo.
@@ -197,3 +197,19 @@ con l'apertura automatica il CLS da computer torna a peggiorare su una voce già
 seconda fase A va dal **12/12 mattina al 18/12** (una settimana, per separare la stagionalità dall'effetto della chat:
 conversazioni e clic sul telefono devono risalire insieme se il calo è della chat). Analisi il **19/12**, poi la scelta
 fra CLS e conversazioni si porta a KOS con i numeri. Dopo la fase A si torna all'impostazione decisa.
+
+### Seconda fase A spostata di nuovo (decisione del 12/12)
+
+Danilo, 12/12: il riscontro di Cerved/ProWeb sulla verifica dello sprint 4 non è ancora arrivato (la settimana di
+valutazione è teoricamente quella del 14/12). Finché non arriva, l'impostazione da computer resta quella della fase B
+(fumetto, senza apertura automatica): con l'apertura automatica il CLS da computer peggiora su una voce consegnata e
+in valutazione. Nuovo calendario:
+
+- fase B fino al giorno del riscontro dell'agenzia;
+- fase A dalla mattina successiva, per 7 giorni pieni;
+- analisi il giorno dopo la fine della fase A (es. riscontro il 14/12 → fase A 15-21/12, analisi il 22/12).
+
+Se la fase A cade a ridosso di Natale, l'analisi ne tiene conto: il telefono, che non cambia, resta il controllo della
+stagionalità. Nella query `b_a` e `fine` sono segnaposti (31/12 e 8/1) finché non si conosce l'ora del cambio: fino ad
+allora tutti i giorni dopo il 23/11 contano come fase B.
+
