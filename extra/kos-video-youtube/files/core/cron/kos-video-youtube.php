@@ -29,6 +29,7 @@ try {
 $pagine = [];
 try { $pagine = $s->trascriviPagine(true, 5); } catch (Throwable $e) { $s->righe[] = "! trascrizioni: {$e->getMessage()}"; }
 $n = count($r['creati']['risorse']);
+if ($n || $r['creati']['cartelle']) $s->aggiornaMappa();   // bozze nuove raggiungibili subito in anteprima
 if ($n || $r['creati']['file'] || $r['creati']['cartelle'] || $pagine) {
     $bk = rtrim((string) (getenv('HOME') ?: sys_get_temp_dir()), '/') . '/backup-kos-seo-geo/' . $ora->format('Ymd-His') . '-video-youtube';
     @mkdir($bk, 0700, true);

@@ -36,6 +36,11 @@ use MODX\Revolution\{modX, modResource};
 $modx = modX::getInstance();
 $modx->initialize('mgr');
 
+if (isset($opt['mappa'])) {
+    // solo la mappa degli indirizzi del contesto web (bozze create prima di questa correzione che danno 404 in anteprima)
+    (new KosVideoYoutube\Sincronizza($modx))->aggiornaMappa();
+    echo "== Mappa degli indirizzi del contesto web rigenerata.\n"; exit(0);
+}
 if (isset($opt['ripristina'])) {
     $R = json_decode((string) @file_get_contents((string) $opt['ripristina']), true);
     if (!is_array($R)) { fwrite(STDERR, "Manifest non leggibile\n"); exit(1); }
@@ -67,6 +72,7 @@ if (isset($opt['ripristina'])) {
         echo "  - cartella $id /{$r->get('uri')}\n";
         if ($scrivi) $r->remove();
     }
+    if ($scrivi && (!empty($R['risorse']) || !empty($R['cartelle']))) { (new KosVideoYoutube\Sincronizza($modx))->aggiornaMappa(); echo "  mappa degli indirizzi rigenerata\n"; }
     exit(0);
 }
 
@@ -109,6 +115,7 @@ try {
 echo implode('', array_map(fn($x) => "  $x\n", $s->righe));
 $c = $r['creati'];
 if ($scrivi && ($c['risorse'] || $c['file'] || $c['cartelle'])) {
+    if ($c['risorse'] || $c['cartelle']) $s->aggiornaMappa();   // senza, le bozze nuove danno 404 anche in anteprima
     echo '== ' . count($c['risorse']) . " bozze create (da rivedere e pubblicare dal pannello).\n== Ripristino: " . $salvaManifest($c) . "\n";
 } elseif (!$scrivi) echo $r['fermo'] ? "== Con --scrivi si fermerebbe: vedi FERMO.\n" : "== Prova riuscita. Rilanciare con --scrivi per creare le bozze.\n";
 exit($r['fermo'] ? 2 : 0);

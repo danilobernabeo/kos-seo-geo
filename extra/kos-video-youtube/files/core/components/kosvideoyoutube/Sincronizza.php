@@ -166,6 +166,15 @@ class Sincronizza
         return preg_match('~^([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])~', $codice, $m) ? $m[1] : '';
     }
 
+    /**
+     * Mappa degli indirizzi del contesto web (cache del contesto) da rigenerare dopo aver creato o tolto pagine: finché è
+     * vecchia, le bozze nuove rispondono 404 anche all'anteprima dal pannello (stage, 13/12). Non svuota le pagine.
+     */
+    public function aggiornaMappa(): void
+    {
+        $this->modx->cacheManager->refresh(['context_settings' => ['contexts' => ['web']]]);
+    }
+
     public function radice(): modResource
     {
         $r = $this->modx->getObject(modResource::class, ['uri:IN' => [$this->opz['radice_uri'], $this->opz['radice_uri'] . '/'], 'deleted' => 0]);
