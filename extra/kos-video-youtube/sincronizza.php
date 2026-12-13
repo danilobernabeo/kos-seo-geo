@@ -98,6 +98,19 @@ if (isset($opt['sonda-vertex'])) {
     catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
     exit(0);
 }
+if (isset($opt['aggiorna-testi'])) {
+    echo ($scrivi ? '== TESTI DELLE BOZZE' : '== PROVA DEI TESTI DELLE BOZZE (aggiungere --scrivi)') . ' — ' . $modx->getOption('site_url') . "\n";
+    $s = new KosVideoYoutube\Sincronizza($modx);
+    try { $fatte = $s->aggiornaTesti($scrivi); } catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
+    echo implode('', array_map(fn($x) => "  $x\n", $s->righe));
+    if ($fatte) {
+        $bk = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-testi';
+        @mkdir($bk, 0700, true);
+        file_put_contents("$bk/ripristino.json", json_encode(['pagine' => $fatte], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        echo '== ' . count($fatte) . " bozze aggiornate.\n== Ripristino: php extra/kos-video-youtube/sincronizza.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
+    }
+    exit(0);
+}
 if (isset($opt['trascrizioni'])) {
     echo ($scrivi ? '== TRASCRIZIONI' : '== PROVA DELLE TRASCRIZIONI (aggiungere --scrivi; la prova non chiama YouTube né Gemini)') . ' — ' . $modx->getOption('site_url') . "\n";
     try { $fatte = $s->trascriviPagine($scrivi, (int) ($opt['max'] ?? 10), (int) ($opt['id'] ?? 0), isset($opt['rifai'])); }

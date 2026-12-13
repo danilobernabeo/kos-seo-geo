@@ -332,8 +332,72 @@ class Sincronizza
 
     /* ------------------------------------------------------------------------------------------- pagine */
 
-    /** testo della descrizione YouTube senza link, hashtag e righe di soli link/social */
+    /** segnaposto di un link a una pagina di kosgroup.com dentro il testo (diventa <a> in contenuto()) */
+    public const LINK = "\u{E000}";
+
+    /**
+     * testo della descrizione YouTube senza hashtag e righe di soli link/social. I link a pagine di kosgroup.com restano,
+     * come segnaposto del percorso (link interno assoluto, regola del progetto); gli altri link si tolgono, e con loro un
+     * invito rimasto senza destinazione («Scopri di più:», «Info:») a fine riga (13/12).
+     */
     public static function testo(string $d): array
+    {
+        $paragrafi = [];
+        foreach (preg_split('/\R{2,}/u', str_replace("\r", '', $d)) as $p) {
+            $righe = [];
+            foreach (explode("\n", $p) as $r) {
+                $tolto = false;
+                $r = preg_replace_callback('~https?://\S+~u', function ($m) use (&$tolto) {
+                    $u = rtrim($m[0], '.,;:!?)»"\'');
+                    $resto = substr($m[0], strlen($u));
+                    if (preg_match('~^https?://(?:www\.)?kosgroup\.com(/[^?#\s]*)?~i', $u, $k)) {
+                        $path = '/' . trim($k[1] ?? '', '/');
+                        return self::LINK . $path . self::LINK . $resto;
+                    }
+                    $tolto = true;
+                    return $resto;
+                }, $r);
+                $r = trim($r);
+                // invito rimasto senza link: «… Scopri di più:» → tolto
+                if ($tolto) $r = trim(preg_replace('/(?:^|(?<=[.!?…])\s*)[^.!?…:' . self::LINK . ']{1,40}:\s*$/u', '', $r));
+                $r = trim(preg_replace('/(?:^|\s)#[\p{L}\p{N}_]+/u', '', $r));
+                if ($r === '' || preg_match('/^[\p{P}\p{S}\s]*$/u', $r) || preg_match('/^(seguici|iscriviti|follow|instagram|facebook|linkedin|sito|web)\b/iu', $r)) continue;
+                $righe[] = $r;
+            }
+            if ($righe) $paragrafi[] = implode(' ', $righe);
+        }
+        return $paragrafi;
+    }
+
+    /**
+     * Bozze già create con la versione precedente (link tolti, «Scopri di più:» rimasto da solo): se il testo è ancora
+     * quello generato allora (nessuna modifica della redazione) lo rifà con i link a kosgroup.com. Solo bozze. 13/12.
+     */
+    public function aggiornaTesti(bool $scrivi): array
+    {
+        $bozze = [];
+        foreach ($this->videoSito() as $yt => $pagine) foreach ($pagine as $p) if (!$p['pubblicata'] && !$p['cestino']) $bozze[$yt] = $p;
+        $fatte = [];
+        foreach ($this->dettagli(array_keys($bozze)) as $yt => $v) {
+            $p = $bozze[$yt]; $r = $this->modx->getObject(modResource::class, $p['id']);
+            $vecchio = implode("\n", array_map(fn($x) => '<p>' . Trascrizioni::html($x) . '</p>', self::testoVecchio($v['descrizione'])));
+            $nuovo = $this->contenuto(self::testo($v['descrizione']));
+            $c = (string) $r->get('content');
+            if ($nuovo === $c || $vecchio === $nuovo) continue;
+            if ($c !== $vecchio) { $this->righe[] = "= {$p['id']} /{$p['uri']}: testo modificato dopo l'importazione, non lo tocco"; continue; }
+            $this->righe[] = "~ {$p['id']} /{$p['uri']}: testo con il link a kosgroup.com";
+            if (!$scrivi) continue;
+            $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $this->tv($p['id'], Trascrizioni::TV)];
+            $r->set('content', $nuovo); $r->save();
+            foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
+            $fatte[] = [$p['id'], $prima];
+        }
+        if (!$fatte && !$this->righe) $this->righe[] = 'nessuna bozza da aggiornare';
+        return $fatte;
+    }
+
+    /** la pulizia della descrizione fino al 12/12 (tutti i link tolti): serve solo a riconoscere i testi non modificati */
+    private static function testoVecchio(string $d): array
     {
         $paragrafi = [];
         foreach (preg_split('/\R{2,}/u', str_replace("\r", '', $d)) as $p) {
@@ -347,6 +411,34 @@ class Sincronizza
             if ($righe) $paragrafi[] = implode(' ', $righe);
         }
         return $paragrafi;
+    }
+
+    /** testo semplice (description, controlli): il link a kosgroup.com non compare */
+    public static function senzaLink(string $t): string
+    {
+        return trim(preg_replace('/\s*[^.!?…:' . self::LINK . ']{1,40}:\s*' . self::LINK . '[^' . self::LINK . ']*' . self::LINK . '|' . self::LINK . '[^' . self::LINK . ']*' . self::LINK . '/u', '', $t));
+    }
+
+    /**
+     * Paragrafi in HTML; i segnaposto diventano link interni assoluti con il titolo della pagina come testo. Un percorso
+     * che non corrisponde a una pagina pubblicata si toglie, con l'invito che lo precede.
+     */
+    public function contenuto(array $par): string
+    {
+        $out = [];
+        foreach ($par as $p) {
+            $h = Trascrizioni::html($p);
+            $h = preg_replace_callback('/' . self::LINK . '([^' . self::LINK . ']*)' . self::LINK . '/u', function ($m) {
+                $uri = trim($m[1], '/');
+                $r = $uri === '' ? null : $this->modx->getObject(modResource::class, ['uri:IN' => [$uri, "$uri/"], 'published' => 1, 'deleted' => 0, 'context_key' => 'web']);
+                if (!$r) return "\u{E001}";
+                $t = trim((string) ($r->get('menutitle') ?: $r->get('pagetitle')));
+                return '<a href="/' . htmlspecialchars((string) $r->get('uri'), ENT_QUOTES) . '">' . htmlspecialchars($t, ENT_QUOTES) . '</a>';
+            }, $h);
+            $h = trim(preg_replace('/\s*[^.!?…:<>]{1,40}:\s*\x{E001}|\x{E001}/u', '', $h));
+            if ($h !== '') $out[] = "<p>$h</p>";
+        }
+        return implode("\n", $out);
     }
 
     public static function frase(string $t, int $max): string
@@ -439,7 +531,7 @@ class Sincronizza
         $alias = $base; $n = 2;
         while ($cartella && $this->modx->getCount(modResource::class, ['parent' => $cartella->get('id'), 'alias' => $alias])) $alias = $base . '-' . $n++;
         $lungo = $titolo . ' (video) | KOS';
-        $desc = self::frase($par[0] ?? $titolo, 155);
+        $desc = self::frase(self::senzaLink($par[0] ?? $titolo), 155);
         $pronta = !$this->tr->mancanti();
         $categorie = $this->categorie($v['id']);
         $this->righe[] = sprintf('+ %s  %s  «%s»  → /%s/%s/%s (bozza%s%s)', $v['id'], $data->format('d/m/Y'), $titolo, $this->opz['radice_uri'], $anno, $alias,
@@ -468,7 +560,7 @@ class Sincronizza
             'longtitle'   => mb_strlen($lungo) <= 65 ? $lungo : '',
             'description' => $desc,
             'introtext'   => $gen && !self::testo($v['descrizione']) ? (string) $gen['introduzione'] : '',
-            'content'     => implode("\n", array_map(fn($p) => '<p>' . Trascrizioni::html($p) . '</p>', $par)),
+            'content'     => $this->contenuto($par),
             'alias'       => $alias,
             'parent'      => (int) $cartella->get('id'),
             'published'   => 0,
