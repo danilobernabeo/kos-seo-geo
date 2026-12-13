@@ -39,5 +39,7 @@ if ($n || $r['creati']['file'] || $r['creati']['cartelle'] || $pagine) {
 echo $ora->format('c') . " $n bozze create" . ($r['fermo'] ? ' (FERMO)' : '') . "\n" . implode('', array_map(fn($x) => "  $x\n", $s->righe));
 if ($n) $modx->log(2, "[kos-video-youtube] $n bozze di video create: da rivedere e pubblicare dal pannello");
 if ($pagine) $modx->log(2, '[kos-video-youtube] ' . count($pagine) . ' trascrizioni nuove sulle pagine video: controllo a campione della redazione, elenco in ~/video-trascrizioni-da-rivedere.csv');
+// video tolto dalla playlist del sito (o non più pubblico) con la pagina già sul sito: solo segnalazione, una riga per pagina
+foreach ($r['piano']['segnalati'] as [$id, $pp, $motivo]) foreach ($pp as $x) $modx->log(2, "[kos-video-youtube] video $id, pagina {$x['id']} /{$x['uri']}" . ($x['pubblicata'] ? '' : ' (bozza)') . ": $motivo");
 if ($r['fermo'] || $r['piano']['segnalati']) $modx->log(2, '[kos-video-youtube] ' . ($r['fermo'] ?: count($r['piano']['segnalati']) . ' pagine video da controllare') . ' — vedi ~/kos-video-youtube.log');
 exit(0);

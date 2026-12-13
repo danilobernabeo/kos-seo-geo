@@ -11,8 +11,9 @@
  *      (core/cron/kos-video-youtube.php);
  *   2. crea le impostazioni di sistema che mancano, senza toccare quelle già compilate:
  *      kos.youtube_api_key (chiave della YouTube Data API), kos.youtube_canale (@KOSGroupIT),
- *      kos.youtube_playlist_esclusi (id della playlist «Non in elenco» dei video da non importare),
- *      kos.youtube_attiva (0: il cron non fa nulla finché non vale 1);
+ *      kos.youtube_playlist_sito (id della playlist «Sito kosgroup.com», «Non in elenco»: i video da pubblicare),
+ *      kos.youtube_attiva (0: il cron non fa nulla finché non vale 1); toglie kos.youtube_playlist_esclusi e
+ *      kos.youtube_video_esclusi, non più usate dal 13/12 (il ripristino le rimette com'erano);
  *   3. TV videoTrascrizione (area di testo, senza editor visuale) assegnata al template video, e nel template la riga
  *      [[*videoTrascrizione]] subito dopo [[*content]]: il blocco richiudibile «Trascrizione del video»;
  *   4. snippet syncYoutubeVideos (carosello «Parola ai nostri esperti» di Villa dei Pini): la chiave scritta nel codice
@@ -44,8 +45,7 @@ $RIGA_TPL = '[[*videoTrascrizione]]';
 $IMP = [
     'kos.youtube_api_key'         => ['', 'text-password', 'Chiave della YouTube Data API (sola lettura dei dati pubblici). Usata dalla sincronizzazione dei video e dallo snippet syncYoutubeVideos. Mai nel codice.'],
     'kos.youtube_canale'          => ['@KOSGroupIT', 'textfield', 'Canale YouTube da sincronizzare con la sezione Video: handle (@...) o id (UC...).'],
-    'kos.youtube_playlist_esclusi'=> ['', 'textfield', 'Id delle playlist (separati da virgole; pubbliche o Non in elenco, non Private) con i video da NON importare nella sezione Video: una playlist di esclusione e, se serve, intere playlist del canale.'],
-    'kos.youtube_video_esclusi'   => ['', 'textarea', 'Id dei video da NON importare (uno per riga o separati da virgole): esclusioni in blocco all\'avvio, dalla scelta della redazione.'],
+    'kos.youtube_playlist_sito'   => ['', 'textfield', 'Id della playlist «Sito kosgroup.com» (Non in elenco) gestita dalla redazione da YouTube Studio: solo i suoi video diventano bozze nella sezione Video (13/12).'],
     'kos.youtube_playlist_categorie' => ['', 'textarea', 'Categorie (tag) dei video dalle playlist YouTube, una per riga «Playlist = Categoria» («-» = nessuna). Senza riga vale la categoria con lo stesso nome della playlist, se esiste.'],
     'kos.youtube_attiva'          => ['0', 'combo-boolean', 'Sincronizzazione pianificata accesa (1) o spenta (0). Il cron crea solo bozze da rivedere.'],
     'kos.youtube_oauth_client_id' => ['', 'textfield', 'Facoltativo (dall\'11/12 le trascrizioni usano il video): client OAuth per leggere i sottotitoli come proprietario del canale.'],
@@ -58,6 +58,8 @@ $IMP = [
     'kos.vertex_modello'          => ['gemini-3.5-flash', 'textfield', 'Modello Gemini delle trascrizioni (risponde a Francoforte e accetta i video YouTube, sonda dell\'11/12).'],
 ];
 $SEGRETI = ['kos.youtube_api_key', 'kos.youtube_oauth_client_secret', 'kos.youtube_oauth_refresh', 'kos.vertex_account'];
+// impostazioni non più usate (selezione per playlist del sito, 13/12): si tolgono, con il valore salvato per il ripristino
+$TOLTE = ['kos.youtube_playlist_esclusi', 'kos.youtube_video_esclusi'];
 
 if (isset($opt['ripristina'])) {
     $R = json_decode((string) @file_get_contents((string) $opt['ripristina']), true);
@@ -70,6 +72,10 @@ if (isset($opt['ripristina'])) {
     foreach ($R['impostazioni'] as $k) {
         echo "  - impostazione $k\n";
         if ($scrivi && ($o = $modx->getObject(modSystemSetting::class, $k))) $o->remove();
+    }
+    foreach ($R['tolte'] ?? [] as $k => $campi) {
+        echo "  + impostazione $k rimessa com'era\n";
+        if ($scrivi && !$modx->getObject(modSystemSetting::class, $k)) { $o = $modx->newObject(modSystemSetting::class); $o->fromArray($campi, '', true, true); $o->save(); }
     }
     if (isset($R['template'])) {
         echo "  ~ template video: versione di prima (senza la trascrizione)\n";
@@ -92,7 +98,7 @@ if (isset($opt['ripristina'])) {
 }
 
 echo ($scrivi ? '== INSTALLAZIONE' : '== PROVA (nessuna scrittura; aggiungere --scrivi)') . ' — sincronizzazione video YouTube su ' . $modx->getOption('site_url') . "\n";
-$lavori = ['file' => [], 'impostazioni' => [], 'snippet' => null];
+$lavori = ['file' => [], 'impostazioni' => [], 'snippet' => null, 'tolte' => []];
 
 foreach ($FILE as $f) {
     $src = "$DIR/files/$f"; $dst = $dest($f);
@@ -105,6 +111,13 @@ foreach ($IMP as $k => [$v, $xtype]) {
     if ($o) { echo "  = impostazione $k " . (in_array($k, $SEGRETI, true) || $o->get('value') === '' ? ($o->get('value') === '' ? 'presente, VUOTA' : 'presente, compilata') : "= «{$o->get('value')}»") . "\n"; continue; }
     echo "  + impostazione $k" . ($v === '' ? ' (vuota: da compilare dal pannello)' : " = «{$v}»") . "\n";
     $lavori['impostazioni'][] = $k;
+}
+foreach ($TOLTE as $k) {
+    $o = $modx->getObject(modSystemSetting::class, $k);
+    if (!$o) continue;
+    $n = count(preg_split('/[\s,;]+/', trim((string) $o->get('value')), -1, PREG_SPLIT_NO_EMPTY));
+    echo "  - impostazione $k (non più usata: selezione per playlist del sito; $n valori, salvati per il ripristino)\n";
+    $lavori['tolte'][] = $k;
 }
 // TV della trascrizione (area di testo, senza editor visuale) e riga nel template video, dopo il testo della pagina
 $tplVideo = $modx->getObject(modTemplate::class, ['templatename' => 'video']);
@@ -139,12 +152,12 @@ $chiave = $modx->getObject(modSystemSetting::class, 'kos.youtube_api_key');
 if ((!$chiave || $chiave->get('value') === '') && $chiaveSnippet !== '') echo "  ~ kos.youtube_api_key: compilata con la chiave dello snippet (da rigenerare con KOS: è stata nel codice)\n";
 elseif (!$chiave || $chiave->get('value') === '') echo "  ! kos.youtube_api_key vuota: incollare la chiave dal pannello (Impostazioni di sistema) prima della prova di sincronizzazione\n";
 
-if (!$lavori['file'] && !$lavori['impostazioni'] && $lavori['snippet'] === null && !$lavori['tv'] && $tvAssegnata && $lavori['template'] === null && !((!$chiave || $chiave->get('value') === '') && $chiaveSnippet !== '')) { echo "== Niente da fare.\n"; exit(0); }
+if (!$lavori['file'] && !$lavori['impostazioni'] && !$lavori['tolte'] && $lavori['snippet'] === null && !$lavori['tv'] && $tvAssegnata && $lavori['template'] === null && !((!$chiave || $chiave->get('value') === '') && $chiaveSnippet !== '')) { echo "== Niente da fare.\n"; exit(0); }
 if (!$scrivi) { echo "== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
 
 $bk = rtrim((string) (getenv('HOME') ?: $DIR), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-youtube-installa';
 mkdir($bk, 0700, true);
-$R = ['file' => [], 'impostazioni' => []];
+$R = ['file' => [], 'impostazioni' => [], 'tolte' => []];
 $salva = fn() => file_put_contents("$bk/ripristino.json", json_encode($R, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 foreach ($lavori['file'] as $f) {
     $dst = $dest($f); $b = null;
@@ -158,6 +171,12 @@ foreach ($lavori['impostazioni'] as $k) {
     $o->fromArray(['key' => $k, 'value' => $IMP[$k][0], 'xtype' => $IMP[$k][1], 'namespace' => 'core', 'area' => 'kosvideoyoutube'], '', true, true);
     $o->save();
     $R['impostazioni'][] = $k; $salva();
+}
+foreach ($lavori['tolte'] as $k) {
+    $o = $modx->getObject(modSystemSetting::class, $k);
+    if (!$o) continue;
+    $R['tolte'][$k] = $o->toArray(); $salva();
+    $o->remove();
 }
 if ($lavori['tv']) {
     $tvObj = $modx->newObject(modTemplateVar::class);

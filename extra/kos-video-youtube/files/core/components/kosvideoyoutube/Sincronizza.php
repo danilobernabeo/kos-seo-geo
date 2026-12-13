@@ -3,17 +3,17 @@
  * Sincronizza.php — sincronizzazione del canale YouTube di KOS con la sezione Video di kosgroup.com (lavoro extra
  * kos-video-youtube, 10/12).
  *
- * Regole (Danilo, 10/12):
- *  - fonte: i video pubblici del canale (playlist «caricamenti» del canale in kos.youtube_canale);
- *  - esclusione: i video presenti nelle playlist di kos.youtube_playlist_esclusi (uno o più id separati da virgole:
- *    anche playlist intere del canale, es. una rubrica che non va nella sezione Video) non si importano. Le playlist devono essere
- *    «Non in elenco» (non «Privata»: con la sola chiave API una playlist privata non si legge);
+ * Regole (Danilo, 10/12; selezione cambiata il 13/12):
+ *  - fonte: SOLO i video della playlist «Sito kosgroup.com» (kos.youtube_playlist_sito, «Non in elenco»), che la
+ *    redazione gestisce da YouTube Studio: un video entra nel sito quando la redazione lo aggiunge alla playlist. La
+ *    playlist si legge con la chiave API (niente OAuth); al posto delle vecchie esclusioni (playlist ed elenco per id);
  *  - niente Shorts (durata fino a 3 minuti e indirizzo youtube.com/shorts/<id> valido), niente dirette o video
  *    programmati, niente video non incorporabili;
  *  - un video nuovo diventa una pagina NON pubblicata (bozza) sotto Video/<anno>, con titolo, testo, miniatura, data e
  *    codice del video: la redazione la rivede e la pubblica dal pannello;
- *  - un video già sul sito non si tocca mai; se non è più tra i video pubblici del canale o finisce nella playlist di
- *    esclusione, la sincronizzazione lo segnala soltanto.
+ *  - un video già sul sito non si tocca mai; se viene tolto dalla playlist del sito, o non è più pubblico, la
+ *    sincronizzazione lo segnala soltanto (registro del cron e registro di MODX);
+ *  - categorie dalle altre playlist del video (la playlist del sito non conta).
  *
  * Il dato strutturato VideoObject delle pagine video lo emette già la libreria comune (kosSchema, KOS-10) dalle TV
  * embedCode, videoData e infoImage che questa classe compila.
@@ -42,7 +42,7 @@ class Sincronizza
         $this->chiave = trim((string) $modx->getOption('kos.youtube_api_key', null, ''));
         $this->opz = array_merge([
             'canale'          => trim((string) $modx->getOption('kos.youtube_canale', null, '@KOSGroupIT')),
-            'esclusi'         => trim((string) $modx->getOption('kos.youtube_playlist_esclusi', null, '')),
+            'playlist_sito'   => trim((string) $modx->getOption('kos.youtube_playlist_sito', null, '')),
             'radice_uri'      => 'it/news-e-media/video',
             'template'        => 'video',
             'shorts_secondi'  => 180,
@@ -220,52 +220,56 @@ class Sincronizza
      */
     public function piano(): array
     {
-        [$canaleId, $caricamenti, $nome] = $this->canale();
-        $pubblici = $this->playlist($caricamenti);
-        $esclusi = [];
-        foreach (array_filter(array_map('trim', explode(',', $this->opz['esclusi']))) as $pl) {
-            // playlist privata («Escludi dal sito», documento al gruppo di lavoro v1.4): si legge solo come proprietario
-            try { $lista = $this->playlist($pl); }
-            catch (\Throwable $e) {
-                if (!$this->tr->oauthPronto()) throw new \RuntimeException("playlist di esclusione $pl non leggibile: se è «Privata» serve l'accesso del proprietario (kos.youtube_oauth_*), altrimenti renderla «Non in elenco» ({$e->getMessage()})");
-                $lista = $this->playlist($pl, true);
-            }
-            foreach ($lista as $id) $esclusi[$id] = $pl;
-        }
-        // elenco di esclusione per id (avvio: video storici scelti dalla redazione), uno per riga o separati da virgole
-        foreach (preg_split('/[\s,;]+/', (string) $this->modx->getOption('kos.youtube_video_esclusi', null, '')) as $id) if (preg_match('/^[\w-]{11}$/', $id)) $esclusi[$id] = 'elenco per id';
+        [$canaleId, , $nome] = $this->canale();
+        $scelti = $this->videoPlaylistSito();
         $sito = $this->videoSito();
-        $det = $this->dettagli($pubblici);
+        $det = $this->dettagli($scelti);
         $nuovi = []; $scartati = []; $sulSito = 0;
-        foreach ($pubblici as $id) {
+        foreach ($scelti as $id) {
             $v = $det[$id] ?? null;
-            if (!$v) { $scartati[] = [['id' => $id, 'titolo' => '?'], 'dettagli non disponibili']; continue; }
+            if (!$v) { $scartati[] = [['id' => $id, 'titolo' => '?'], 'dettagli non disponibili (video eliminato o privato)']; continue; }
             if (isset($sito[$id])) { $sulSito++; continue; }
-            if (isset($esclusi[$id])) { $scartati[] = [$v, $esclusi[$id] === 'elenco per id' ? 'nell\'elenco di esclusione per id' : "nella playlist di esclusione {$esclusi[$id]}"]; continue; }
-            if ($v['privacy'] !== 'public') { $scartati[] = [$v, "non pubblico ({$v['privacy']})"]; continue; }
-            if ($v['live'] !== 'none') { $scartati[] = [$v, "diretta o programmato ({$v['live']})"]; continue; }
-            if (!$v['incorporabile']) { $scartati[] = [$v, 'incorporamento disattivato su YouTube']; continue; }
-            if ($this->eShort($v)) { $scartati[] = [$v, 'Short']; continue; }
+            if ($m = $this->motivoScarto($v)) { $scartati[] = [$v, $m]; continue; }
             $nuovi[] = $v;
         }
         usort($nuovi, fn($a, $b) => strcmp($a['pubblicato'], $b['pubblicato']));
-        // pagine del sito il cui video non è più tra i pubblici del canale, o è stato escluso: solo segnalazione
+        // pagine del sito il cui video è stato tolto dalla playlist del sito o non è più pubblico: solo segnalazione
         $segnalati = [];
-        $fuori = array_diff(array_keys($sito), $pubblici);
+        $fuori = array_values(array_diff(array_keys($sito), $scelti));
         $detFuori = $fuori ? $this->dettagli($fuori) : [];
         foreach ($sito as $id => $pagine) {
             $attive = array_filter($pagine, fn($p) => !$p['cestino']);
             if (!$attive) continue;
-            if (isset($esclusi[$id])) { $segnalati[] = [$id, $attive, 'escluso dopo l\'importazione (playlist o elenco di esclusione): la pagina va tolta a mano, se va tolta']; continue; }
-            if (in_array($id, $pubblici, true)) continue;
-            $d = $detFuori[$id] ?? null;
+            $d = $det[$id] ?? $detFuori[$id] ?? null;
             if (!$d) $segnalati[] = [$id, $attive, 'video non più disponibile su YouTube'];
-            elseif ($d['canale'] !== $canaleId) continue;   // video di un altro canale (es. Anni Azzurri): normale
-            elseif ($d['privacy'] !== 'public') $segnalati[] = [$id, $attive, "video reso {$d['privacy']} sul canale"];
+            elseif ($d['privacy'] !== 'public') $segnalati[] = [$id, $attive, "video reso {$d['privacy']} su YouTube"];
+            elseif (!in_array($id, $scelti, true)) $segnalati[] = [$id, $attive, 'non è (più) nella playlist del sito: la pagina resta com\'è; se va tolta, si toglie a mano dal pannello'];
         }
         foreach ($sito as $id => $pagine) if (count(array_filter($pagine, fn($p) => !$p['cestino'])) > 1) $segnalati[] = [$id, $pagine, 'più pagine con lo stesso video'];
-        return ['canale' => ['id' => $canaleId, 'nome' => $nome, 'pubblici' => count($pubblici), 'esclusi' => count($esclusi)], 'dettagli' => $det, 'sito' => $sito,
+        return ['canale' => ['id' => $canaleId, 'nome' => $nome, 'scelti' => count($scelti)], 'dettagli' => $det, 'sito' => $sito,
             'nuovi' => $nuovi, 'scartati' => $scartati, 'sul_sito' => $sulSito, 'segnalati' => $segnalati];
+    }
+
+    /** id dei video della playlist del sito (chiave API; OAuth solo se configurato e la playlist è «Privata») */
+    public function videoPlaylistSito(): array
+    {
+        $pl = $this->opz['playlist_sito'];
+        if ($pl === '') throw new \RuntimeException('kos.youtube_playlist_sito non impostata: è la playlist «Sito kosgroup.com» con i video da pubblicare sul sito');
+        try { return $this->playlist($pl); }
+        catch (\Throwable $e) {
+            if (!$this->tr->oauthPronto()) throw new \RuntimeException("playlist del sito $pl non leggibile con la chiave API: deve essere «Non in elenco», non «Privata» ({$e->getMessage()})");
+            return $this->playlist($pl, true);
+        }
+    }
+
+    /** motivo per cui un video della playlist non diventa una pagina, o '' */
+    public function motivoScarto(array $v): string
+    {
+        if ($v['privacy'] !== 'public') return "non pubblico ({$v['privacy']})";
+        if ($v['live'] !== 'none') return "diretta o programmato ({$v['live']})";
+        if (!$v['incorporabile']) return 'incorporamento disattivato su YouTube';
+        if ($this->eShort($v)) return 'Short';
+        return '';
     }
 
     /* ------------------------------------------------------------------------------------------- categorie */
@@ -279,7 +283,8 @@ class Sincronizza
         if ($this->appartenenze !== null) return $this->appartenenze;
         [$canale] = $this->canale();
         $this->appartenenze = [];
-        foreach ($this->playlistCanale($canale) as $idPl => $titolo) foreach ($this->playlist($idPl) as $v) $this->appartenenze[$v][] = $titolo;
+        // la playlist del sito non è una categoria (13/12): si salta anche se fosse pubblica
+        foreach ($this->playlistCanale($canale) as $idPl => $titolo) if ($idPl !== $this->opz['playlist_sito']) foreach ($this->playlist($idPl) as $v) $this->appartenenze[$v][] = $titolo;
         return $this->appartenenze;
     }
 
@@ -633,28 +638,56 @@ class Sincronizza
      */
     public function elencoCsv(string $file): int
     {
-        $p = $this->piano();
-        $pl = $this->playlistCanale($p['canale']['id']);
+        [$canaleId, $caricamenti] = $this->canale();
+        $tutti = $this->playlist($caricamenti);
+        $scelti = $this->opz['playlist_sito'] !== '' ? $this->videoPlaylistSito() : [];
+        $sito = $this->videoSito();
+        $det = $this->dettagli(array_merge($tutti, $scelti));
+        $pl = $this->playlistCanale($canaleId);
         $appartiene = $this->appartenenze();
-        $stato = [];
-        foreach ($p['nuovi'] as $v) $stato[$v['id']] = 'da importare';
-        foreach ($p['scartati'] as [$v, $motivo]) $stato[$v['id']] = "escluso: $motivo";
         $f = fopen($file, 'w');
         fwrite($f, "\xEF\xBB\xBF");
-        fputcsv($f, ['Importare (sì/no)', 'Stato', 'Data', 'Titolo', 'Durata', 'Playlist', 'Categorie sul sito', 'Descrizione su YouTube', 'Link', 'Id'], ';');
-        $righe = $p['dettagli'];
-        uasort($righe, fn($a, $b) => strcmp($b['pubblicato'], $a['pubblicato']));
+        fputcsv($f, ['Nella playlist del sito (sì/no)', 'Stato', 'Data', 'Titolo', 'Durata', 'Playlist', 'Categorie sul sito', 'Descrizione su YouTube', 'Link', 'Id'], ';');
+        uasort($det, fn($a, $b) => strcmp($b['pubblicato'], $a['pubblicato']));
         $n = 0;
-        foreach ($righe as $id => $v) {
-            $st = isset($p['sito'][$id]) ? 'già sul sito: /' . $p['sito'][$id][0]['uri'] : ($stato[$id] ?? '');
+        foreach ($det as $id => $v) {
+            $nella = in_array($id, $scelti, true);
+            $m = $this->motivoScarto($v);
+            $st = isset($sito[$id]) ? 'sul sito: /' . $sito[$id][0]['uri'] . ($sito[$id][0]['pubblicata'] ? '' : ' (bozza)') . ($nella ? '' : ' — NON nella playlist')
+                : ($m !== '' ? "non importabile: $m" : ($nella ? 'nella playlist: bozza al prossimo giro' : ''));
             $d = (new \DateTimeImmutable($v['pubblicato']))->setTimezone(new \DateTimeZone($this->opz['fuso']));
-            fputcsv($f, ['', $st, $d->format('d/m/Y'), $v['titolo'], sprintf('%d:%02d', intdiv($v['secondi'], 60), $v['secondi'] % 60),
+            fputcsv($f, [$nella ? 'sì' : 'no', $st, $d->format('d/m/Y'), $v['titolo'], sprintf('%d:%02d', intdiv($v['secondi'], 60), $v['secondi'] % 60),
                 implode(' | ', $appartiene[$id] ?? []), implode(', ', $this->categorie($id)), self::testo($v['descrizione']) ? 'sì' : 'no', "https://www.youtube.com/watch?v=$id", $id], ';');
             $n++;
         }
         fclose($f);
-        $this->righe[] = "elenco: $n video in $file; playlist del canale: " . (implode(', ', array_map(fn($k, $t) => "$t ($k)", array_keys($pl), $pl)) ?: 'nessuna pubblica');
+        $this->righe[] = "elenco: $n video in $file (" . count($scelti) . ' nella playlist del sito); playlist pubbliche del canale: ' . (implode(', ', array_map(fn($k, $t) => "$t ($k)", array_keys($pl), $pl)) ?: 'nessuna');
         return $n;
+    }
+
+    /**
+     * Elenco una tantum (13/12) per popolare la playlist del sito: id YouTube di tutte le pagine video del sito
+     * (bozze e pubblicate, non nel cestino), uno per riga. Nessun dato personale.
+     */
+    public function elencoSito(string $file): array
+    {
+        $bozze = 0; $pubbl = 0; $ids = [];
+        foreach ($this->videoSito() as $yt => $pagine) {
+            $attive = array_filter($pagine, fn($p) => !$p['cestino']);
+            if (!$attive) continue;
+            $ids[] = $yt;
+            if (array_filter($attive, fn($p) => $p['pubblicata'])) $pubbl++; else $bozze++;
+        }
+        file_put_contents($file, implode("\n", $ids) . "\n");
+        return ['totale' => count($ids), 'bozze' => $bozze, 'pubblicate' => $pubbl];
+    }
+
+    /** confronto tra le pagine video del sito e la playlist del sito (chiave API): [mancanti nella playlist, nella playlist senza pagina] */
+    public function verificaSito(): array
+    {
+        $scelti = $this->videoPlaylistSito();
+        $sito = array_keys(array_filter($this->videoSito(), fn($pp) => (bool) array_filter($pp, fn($p) => !$p['cestino'])));
+        return ['playlist' => count($scelti), 'sito' => count($sito), 'mancanti' => array_values(array_diff($sito, $scelti)), 'senza_pagina' => array_values(array_diff($scelti, $sito))];
     }
 
     /* ------------------------------------------------------------------------------------------- trascrizioni */
@@ -749,21 +782,21 @@ class Sincronizza
 
     /**
      * Un giro: piano, poi (con $scrivi) le bozze dei video nuovi. Oltre soglia_nuovi video nuovi non scrive nulla,
-     * salvo $forza (protegge da un canale cambiato o da una playlist di esclusione sparita).
+     * salvo $forza (protegge da un'aggiunta in blocco alla playlist del sito o da una playlist sbagliata).
      * Restituisce ['piano' => ..., 'creati' => ['risorse' => [], 'cartelle' => [], 'file' => []], 'fermo' => motivo|null].
      */
     public function esegui(bool $scrivi, bool $forza = false): array
     {
         $p = $this->piano();
         $c = $p['canale'];
-        $this->righe[] = "canale {$c['nome']} ({$c['id']}): {$c['pubblici']} video pubblici; playlist di esclusione: " . ($this->opz['esclusi'] !== '' ? "{$c['esclusi']} video" : 'non impostata (kos.youtube_playlist_esclusi)');
+        $this->righe[] = "canale {$c['nome']} ({$c['id']}); playlist del sito {$this->opz['playlist_sito']}: {$c['scelti']} video";
         $this->righe[] = "sul sito: {$p['sul_sito']}; nuovi: " . count($p['nuovi']) . '; scartati: ' . count($p['scartati']) . '; da controllare: ' . count($p['segnalati']);
         foreach ($p['scartati'] as [$v, $motivo]) $this->righe[] = sprintf('- %s  «%s»: %s', $v['id'], $v['titolo'], $motivo);
         foreach ($p['segnalati'] as [$id, $pagine, $motivo]) $this->righe[] = sprintf('! %s  %s: %s', $id, implode(', ', array_map(fn($x) => "{$x['id']} /{$x['uri']}" . ($x['pubblicata'] ? '' : ' (non pubblicata)'), $pagine)), $motivo);
         $creati = ['risorse' => [], 'cartelle' => [], 'file' => []];
         $fermo = null;
         if (count($p['nuovi']) > $this->opz['soglia_nuovi'] && !$forza) {
-            $fermo = count($p['nuovi']) . " video nuovi, oltre la soglia di {$this->opz['soglia_nuovi']}: niente creato (rivedere l'elenco, escludere quelli da non importare, poi --forza)";
+            $fermo = count($p['nuovi']) . " video nuovi, oltre la soglia di {$this->opz['soglia_nuovi']}: niente creato (controllare la playlist del sito, poi --forza)";
         }
         foreach ($p['nuovi'] as $v) $this->crea($v, $scrivi && !$fermo, $creati);
         if ($fermo) $this->righe[] = "FERMO: $fermo";

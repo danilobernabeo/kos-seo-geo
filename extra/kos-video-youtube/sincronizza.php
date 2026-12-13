@@ -3,11 +3,14 @@
  * sincronizza.php — giro manuale della sincronizzazione YouTube → sezione Video di kosgroup.com (lavoro extra
  * kos-video-youtube). Usa la libreria installata in /www/core/components/kosvideoyoutube/ (installa.php).
  *
- *   php extra/kos-video-youtube/sincronizza.php /www                 prova: elenco dei video nuovi, scartati e da controllare
+ *   php extra/kos-video-youtube/sincronizza.php /www                 prova: video nuovi della playlist del sito, scartati e da controllare
  *   php extra/kos-video-youtube/sincronizza.php /www --scrivi        crea le bozze dei video nuovi (fermo oltre 10, salvo --forza)
  *   php extra/kos-video-youtube/sincronizza.php /www --scrivi --forza
  *   php extra/kos-video-youtube/sincronizza.php /www --elenco        CSV di tutti i video del canale per la redazione
- *        (~/video-youtube-elenco-<data>.csv: stato rispetto al sito, playlist, colonna «Importare (sì/no)»); non scrive nel sito
+ *        (~/video-youtube-elenco-<data>.csv: «nella playlist del sito sì/no», stato rispetto al sito, playlist); non scrive nel sito
+ *   php extra/kos-video-youtube/sincronizza.php /www --elenco-sito   id YouTube di tutte le pagine video (una tantum, per
+ *        popolare la playlist del sito con playlist-sito.mjs): ~/video-sito-<data>.txt, un id per riga
+ *   php extra/kos-video-youtube/sincronizza.php /www --verifica-sito confronto pagine video del sito / playlist del sito
  *   php extra/kos-video-youtube/sincronizza.php /www --sonda-vertex [--modelli=a,b] [--regioni=x,y] [--video=<id>]
  *        quali modelli Gemini rispondono in quali regioni UE (solo lettura, pochi token)
  *   php extra/kos-video-youtube/sincronizza.php /www --trascrizioni [--max=10] [--id=<risorsa>] [--rifai] [--scrivi]
@@ -88,6 +91,19 @@ if (isset($opt['elenco'])) {
     try { $s->elencoCsv($file); } catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
     echo implode('', array_map(fn($x) => "  $x\n", $s->righe)) . "== Scaricare con: scp kos-stage:" . basename($file) . " .  (o kos-prod)\n";
     exit(0);
+}
+if (isset($opt['elenco-sito'])) {
+    $file = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/video-sito-' . date('Ymd') . '.txt';
+    $c = $s->elencoSito($file);
+    echo "== $file: {$c['totale']} video ({$c['bozze']} con la sola bozza, {$c['pubblicate']} con la pagina pubblicata)\n== Scaricare con: scp kos-stage:" . basename($file) . " .\n";
+    exit(0);
+}
+if (isset($opt['verifica-sito'])) {
+    try { $v = $s->verificaSito(); } catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
+    echo "== Playlist del sito: {$v['playlist']} video; pagine video del sito: {$v['sito']}\n";
+    echo $v['mancanti'] ? '  ! pagine il cui video NON è nella playlist (' . count($v['mancanti']) . '): ' . implode(' ', $v['mancanti']) . "\n" : "  = ogni pagina e bozza ha il suo video nella playlist\n";
+    echo $v['senza_pagina'] ? '  ~ video nella playlist senza pagina (' . count($v['senza_pagina']) . ', diventano bozze al prossimo giro se importabili): ' . implode(' ', $v['senza_pagina']) . "\n" : "  = nessun video della playlist senza pagina\n";
+    exit($v['mancanti'] ? 2 : 0);
 }
 if (isset($opt['sonda-vertex'])) {
     // quali modelli Gemini rispondono in quali regioni UE, e se la prima coppia accetta un video YouTube (pochi token)
