@@ -420,7 +420,7 @@ class Sincronizza
     }
 
     /**
-     * Paragrafi in HTML; i segnaposto diventano link interni assoluti con il titolo della pagina come testo. Un percorso
+     * Paragrafi in HTML; i segnaposto diventano link [[~id]] con il titolo della pagina come testo. Un percorso
      * che non corrisponde a una pagina pubblicata si toglie, con l'invito che lo precede.
      */
     public function contenuto(array $par): string
@@ -433,7 +433,8 @@ class Sincronizza
                 $r = $uri === '' ? null : $this->modx->getObject(modResource::class, ['uri:IN' => [$uri, "$uri/"], 'published' => 1, 'deleted' => 0, 'context_key' => 'web']);
                 if (!$r) return "\u{E001}";
                 $t = trim((string) ($r->get('menutitle') ?: $r->get('pagetitle')));
-                return '<a href="/' . htmlspecialchars((string) $r->get('uri'), ENT_QUOTES) . '">' . htmlspecialchars($t, ENT_QUOTES) . '</a>';
+                // [[~id]]: indipendente dall'alias; con link_tag_scheme = abs MODX lo scrive come /percorso (regola del progetto)
+                return '<a href="[[~' . (int) $r->get('id') . ']]">' . htmlspecialchars($t, ENT_QUOTES) . '</a>';
             }, $h);
             $h = trim(preg_replace('/\s*[^.!?…:<>]{1,40}:\s*\x{E001}|\x{E001}/u', '', $h));
             if ($h !== '') $out[] = "<p>$h</p>";
