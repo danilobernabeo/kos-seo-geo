@@ -678,7 +678,23 @@ class Sincronizza
                 if (trim($tvPrima) !== '' && !$rifai) continue;
                 $es = $rifai ? null : $this->tr->esito($yt);
                 // --descrizioni-neutre: solo le testimonianze bloccate con la pagina senza testo
-                if ($neutre) { if ($this->tr->esito($yt) !== 'testimonianza' || $this->tr->consenso($yt) || trim(strip_tags($c)) !== '') continue; }
+                if ($neutre) {
+                    if ($this->tr->esito($yt) !== 'testimonianza' || $this->tr->consenso($yt)) continue;
+                    // già con la descrizione generica ma con la description uguale al titolo (prima versione, 13/12): la description
+                    // si ricava dal testo, senza richiamare Gemini
+                    if (trim(strip_tags($c)) !== '') {
+                        if (trim((string) $r->get('description')) === trim((string) $r->get('pagetitle')) && $tvPrima === '') {
+                            $d = self::frase(html_entity_decode(strip_tags($c), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 155);
+                            $this->righe[] = "~ {$p['id']} /{$p['uri']}: description dal testo generico: «$d»";
+                            if ($scrivi) {
+                                $fatte[] = [$p['id'], ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima]];
+                                $r->set('description', $d); $r->save();
+                                foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
+                            }
+                        }
+                        continue;
+                    }
+                }
                 elseif ($es === 'senza-parlato' || ($es === 'testimonianza' && !$this->tr->consenso($yt))) continue;
                 if ($n >= $max) { $this->righe[] = "trascrizioni: limite di $max pagine per giro raggiunto"; break 2; }
                 $n++;
@@ -695,7 +711,7 @@ class Sincronizza
                         $this->tr->segnaEsito($yt, 'testimonianza');
                         $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
                         $r->set('content', '<p>' . Trascrizioni::html((string) $gen['neutra']) . '</p>');
-                        if (trim((string) $r->get('description')) === '') $r->set('description', self::frase(Trascrizioni::bmp((string) ($gen['neutra_description'] ?: $gen['neutra'])), 155));
+                        if (in_array(trim((string) $r->get('description')), ['', trim((string) $r->get('pagetitle'))], true)) $r->set('description', self::frase(Trascrizioni::bmp((string) ($gen['neutra_description'] ?: $gen['neutra'])), 155));
                         $r->save();
                         foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
                         $this->tr->segnala($p['id'], (string) $r->get('pagetitle'), $p['uri'], (bool) $p['pubblicata'], $gen, true, 'testimonianza: trascrizione NON pubblicata; scritta solo una descrizione generica senza dati personali (da rileggere)');
