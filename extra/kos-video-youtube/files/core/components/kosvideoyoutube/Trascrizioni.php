@@ -304,8 +304,20 @@ TXT;
     /* ------------------------------------------------------------------ pagina */
 
     /** testo → HTML sicuro anche per MODX (niente tag [[...]] eseguiti dal parser) */
+    /**
+     * Testo salvabile nel database di MODX (utf8 a 3 byte: un carattere fuori dal piano base diventa «????», 13/12): le
+     * lettere «stilizzate» Unicode (𝐭𝐞𝐫𝐚𝐩𝐢𝐚, 𝘤𝘶𝘳𝘢) tornano lettere normali, emoji e simboli fuori dal piano base si tolgono.
+     */
+    public static function bmp(string $t): string
+    {
+        $t = preg_replace_callback('/[\x{1D400}-\x{1D7FF}]+/u', fn($m) => \Normalizer::normalize($m[0], \Normalizer::FORM_KC), $t);
+        $t = preg_replace('/[\x{10000}-\x{10FFFF}\x{FE0E}\x{FE0F}\x{200D}\x{20E3}]/u', '', $t);
+        return preg_replace('/[ \t]{2,}/u', ' ', $t);
+    }
+
     public static function html(string $t): string
     {
+        $t = self::bmp($t);
         return str_replace(['[[', ']]', '{{', '}}'], ['&#91;&#91;', '&#93;&#93;', '&#123;&#123;', '&#125;&#125;'], htmlspecialchars(trim($t), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 

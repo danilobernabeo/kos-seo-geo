@@ -340,9 +340,10 @@ class Sincronizza
      * come segnaposto del percorso (link interno assoluto, regola del progetto); gli altri link si tolgono, e con loro un
      * invito rimasto senza destinazione («Scopri di più:», «Info:») a fine riga (13/12).
      */
-    public static function testo(string $d): array
+    public static function testo(string $d, bool $pulisci = true): array
     {
         $paragrafi = [];
+        if ($pulisci) $d = Trascrizioni::bmp($d);
         foreach (preg_split('/\R{2,}/u', str_replace("\r", '', $d)) as $p) {
             $righe = [];
             foreach (explode("\n", $p) as $r) {
@@ -380,15 +381,24 @@ class Sincronizza
         $fatte = [];
         foreach ($this->dettagli(array_keys($bozze)) as $yt => $v) {
             $p = $bozze[$yt]; $r = $this->modx->getObject(modResource::class, $p['id']);
-            $vecchio = implode("\n", array_map(fn($x) => '<p>' . Trascrizioni::html($x) . '</p>', self::testoVecchio($v['descrizione'])));
+            // come li ha salvati il database a 3 byte: ogni carattere fuori dal piano base è diventato «????»
+            $db = fn(string $x) => preg_replace('/[\x{10000}-\x{10FFFF}]/u', '????', $x);
+            $grezzo = fn(array $par) => implode("\n", array_map(fn($x) => '<p>' . htmlspecialchars(trim($x), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>', $par));
+            $prime = [$db($grezzo(self::testoVecchio($v['descrizione']))), $db($this->contenutoGrezzo(self::testo($v['descrizione'], false)))];
             $nuovo = $this->contenuto(self::testo($v['descrizione']));
             $c = (string) $r->get('content');
-            if ($nuovo === $c || $vecchio === $nuovo) continue;
-            if ($c !== $vecchio) { $this->righe[] = "= {$p['id']} /{$p['uri']}: testo modificato dopo l'importazione, non lo tocco"; continue; }
-            $this->righe[] = "~ {$p['id']} /{$p['uri']}: testo con il link a kosgroup.com";
+            $descNuova = self::frase(self::senzaLink(self::testo($v['descrizione'])[0] ?? (string) $r->get('pagetitle')), 155);
+            $descDb = (string) $r->get('description');
+            $descPrime = [$db(self::frase(self::testoVecchio($v['descrizione'])[0] ?? '', 155)), $db(self::frase(self::senzaLink(self::testo($v['descrizione'], false)[0] ?? ''), 155))];
+            $cambiaDesc = $descDb !== $descNuova && in_array($descDb, $descPrime, true) && $descNuova !== '';
+            if ($nuovo === $c && !$cambiaDesc) continue;
+            if ($nuovo !== $c && !in_array($c, $prime, true)) { $this->righe[] = "= {$p['id']} /{$p['uri']}: testo modificato dopo l'importazione, non lo tocco"; continue; }
+            $this->righe[] = "~ {$p['id']} /{$p['uri']}: " . ($nuovo !== $c ? 'testo (link a kosgroup.com, emoji e lettere stilizzate)' : '') . ($cambiaDesc ? ($nuovo !== $c ? ' e ' : '') . 'description' : '');
             if (!$scrivi) continue;
-            $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $this->tv($p['id'], Trascrizioni::TV)];
-            $r->set('content', $nuovo); $r->save();
+            $prima = ['content' => $c, 'description' => $descDb, 'introtext' => (string) $r->get('introtext'), 'tv' => $this->tv($p['id'], Trascrizioni::TV)];
+            if ($nuovo !== $c) $r->set('content', $nuovo);
+            if ($cambiaDesc) $r->set('description', $descNuova);
+            $r->save();
             foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
             $fatte[] = [$p['id'], $prima];
         }
@@ -423,6 +433,24 @@ class Sincronizza
      * Paragrafi in HTML; i segnaposto diventano link [[~id]] con il titolo della pagina come testo. Un percorso
      * che non corrisponde a una pagina pubblicata si toglie, con l'invito che lo precede.
      */
+    /** contenuto() come lo produceva la versione del 13/12 mattina (senza pulizia dei caratteri): solo per il confronto */
+    private function contenutoGrezzo(array $par): string
+    {
+        $out = [];
+        foreach ($par as $p) {
+            $h = str_replace(['[[', ']]', '{{', '}}'], ['&#91;&#91;', '&#93;&#93;', '&#123;&#123;', '&#125;&#125;'], htmlspecialchars(trim($p), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            $h = preg_replace_callback('/' . self::LINK . '([^' . self::LINK . ']*)' . self::LINK . '/u', function ($m) {
+                $uri = trim($m[1], '/');
+                $r = $uri === '' ? null : $this->modx->getObject(modResource::class, ['uri:IN' => [$uri, "$uri/"], 'published' => 1, 'deleted' => 0, 'context_key' => 'web']);
+                if (!$r) return "\u{E001}";
+                return '<a href="[[~' . (int) $r->get('id') . ']]">' . htmlspecialchars(trim((string) ($r->get('menutitle') ?: $r->get('pagetitle'))), ENT_QUOTES) . '</a>';
+            }, $h);
+            $h = trim(preg_replace('/\s*[^.!?…:<>]{1,40}:\s*\x{E001}|\x{E001}/u', '', $h));
+            if ($h !== '') $out[] = "<p>$h</p>";
+        }
+        return implode("\n", $out);
+    }
+
     public function contenuto(array $par): string
     {
         $out = [];
@@ -526,7 +554,7 @@ class Sincronizza
         $data = (new \DateTimeImmutable($v['pubblicato']))->setTimezone(new \DateTimeZone($this->opz['fuso']));
         $anno = $data->format('Y');
         $cartella = $this->cartellaAnno($anno, $scrivi, $creati);
-        $titolo = trim(preg_replace('/\s+/u', ' ', $v['titolo']));
+        $titolo = trim(preg_replace('/\s+/u', ' ', Trascrizioni::bmp($v['titolo'])));
         $par = self::testo($v['descrizione']);
         $base = self::alias($titolo) ?: strtolower($v['id']);
         $alias = $base; $n = 2;
