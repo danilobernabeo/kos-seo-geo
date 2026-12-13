@@ -168,7 +168,7 @@ produzione si rilancia `installa.php`.
 
 | Data | Ambiente | Esito | Ripristino |
 |---|---|---|---|
-| 13/12/2026 | — | selezione per playlist del sito: codice, `installa.php` (aggiunge `kos.youtube_playlist_sito`, toglie le due impostazioni di esclusione), `playlist-sito.mjs`; da installare sullo stage | — |
+| 13/12/2026 | stage (c0044) + canale YouTube | selezione per playlist del sito: reinstallazione (aggiunge `kos.youtube_playlist_sito`, toglie le due impostazioni di esclusione); `--elenco-sito` 126 video (105 bozze, 21 pubblicate); playlist «Sito kosgroup.com» creata da Danilo con `playlist-sito.mjs` (client OAuth «App desktop» `playlist-sito-kosgroup` in `kos-ricerca`, schermata «Esterna» in test con l'account gmail del gestore del canale tra gli utenti di prova): id `PLVKe4soLCpVk`, «Non in elenco», 126 video (un inserimento ha dato 409 e un ritardo di lettura, poi a posto). Verifica: playlist 126 = pagine 126, «nuovi: 0» | `kos.youtube_playlist_sito` vuota e `installa.php --ripristina` (rimette le esclusioni); la playlist si toglie da YouTube Studio |
 | 10/12/2026 | stage (c0044) | installazione: 3 file, 11 impostazioni (la chiave API presa dallo snippet `syncYoutubeVideos`, che ora legge dall'impostazione), TV `videoTrascrizione`, riga nel template `video`; cache svuotata | `php extra/kos-video-youtube/installa.php /www --ripristina /paas/c0044/backup-kos-seo-geo/20261210-200521-video-youtube-installa/ripristino.json --scrivi` |
 
 ## Avvio sullo stage (11/12/2026)
