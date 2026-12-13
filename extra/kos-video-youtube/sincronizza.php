@@ -111,9 +111,9 @@ if (isset($opt['aggiorna-testi'])) {
     }
     exit(0);
 }
-if (isset($opt['trascrizioni'])) {
-    echo ($scrivi ? '== TRASCRIZIONI' : '== PROVA DELLE TRASCRIZIONI (aggiungere --scrivi; la prova non chiama YouTube né Gemini)') . ' — ' . $modx->getOption('site_url') . "\n";
-    try { $fatte = $s->trascriviPagine($scrivi, (int) ($opt['max'] ?? 10), (int) ($opt['id'] ?? 0), isset($opt['rifai'])); }
+if (isset($opt['trascrizioni']) || isset($opt['descrizioni-neutre'])) {
+    echo ($scrivi ? '== TRASCRIZIONI' : '== PROVA DELLE TRASCRIZIONI (aggiungere --scrivi; la prova non chiama YouTube né Gemini)') . (isset($opt['descrizioni-neutre']) ? ' — solo descrizioni generiche delle testimonianze senza testo' : '') . ' — ' . $modx->getOption('site_url') . "\n";
+    try { $fatte = $s->trascriviPagine($scrivi, (int) ($opt['max'] ?? 10), (int) ($opt['id'] ?? 0), isset($opt['rifai']), isset($opt['descrizioni-neutre'])); }
     catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
     echo implode('', array_map(fn($x) => "  $x\n", $s->righe));
     if ($fatte) echo '== ' . count($fatte) . " pagine con la trascrizione.\n== Ripristino: " . $salvaManifest(['pagine' => $fatte]) . "\n";

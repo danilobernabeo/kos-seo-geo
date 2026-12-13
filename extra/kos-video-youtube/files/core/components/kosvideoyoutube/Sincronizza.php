@@ -578,6 +578,8 @@ class Sincronizza
             } catch (\Throwable $e) { $this->righe[] = "  ! trascrizione: {$e->getMessage()}"; }
         }
         if (!$par && $gen) { $par = [trim((string) $gen['descrizione'])]; $desc = $gen['description']; }
+        // testimonianza senza consenso e senza descrizione su YouTube: solo una descrizione generica, senza dati personali (13/12)
+        if (!$par && $bloccata && trim((string) ($bloccata['neutra'] ?? '')) !== '') { $par = [Trascrizioni::bmp(trim((string) $bloccata['neutra']))]; $desc = self::frase(Trascrizioni::bmp((string) ($bloccata['neutra_description'] ?: $bloccata['neutra'])), 155); }
         $mini = $this->miniatura($v, $alias, true, $creati);
         // impostazioni copiate dall'ultima pagina video pubblicata (template, cache, ricerca, editor)
         $modello = $this->modx->getObject(modResource::class, $this->modx->newQuery(modResource::class, ['template' => $this->idTemplate(), 'published' => 1, 'deleted' => 0])->sortby('publishedon', 'DESC'));
@@ -663,7 +665,7 @@ class Sincronizza
      * scritti non si toccano. $soloId: una pagina sola; $rifai: riscrive anche i blocchi esistenti.
      * Restituisce [[id, campi di prima], ...] per il ripristino.
      */
-    public function trascriviPagine(bool $scrivi, int $max = 10, int $soloId = 0, bool $rifai = false): array
+    public function trascriviPagine(bool $scrivi, int $max = 10, int $soloId = 0, bool $rifai = false, bool $neutre = false): array
     {
         if ($m = $this->tr->mancanti()) { $this->righe[] = 'trascrizioni: mancano le impostazioni ' . implode(', ', $m); return []; }
         $fatte = []; $n = 0; $idCanale = null;
@@ -675,7 +677,9 @@ class Sincronizza
                 $tvPrima = $this->tv($p['id'], Trascrizioni::TV);
                 if (trim($tvPrima) !== '' && !$rifai) continue;
                 $es = $rifai ? null : $this->tr->esito($yt);
-                if ($es === 'senza-parlato' || ($es === 'testimonianza' && !$this->tr->consenso($yt))) continue;
+                // --descrizioni-neutre: solo le testimonianze bloccate con la pagina senza testo
+                if ($neutre) { if ($this->tr->esito($yt) !== 'testimonianza' || $this->tr->consenso($yt) || trim(strip_tags($c)) !== '') continue; }
+                elseif ($es === 'senza-parlato' || ($es === 'testimonianza' && !$this->tr->consenso($yt))) continue;
                 if ($n >= $max) { $this->righe[] = "trascrizioni: limite di $max pagine per giro raggiunto"; break 2; }
                 $n++;
                 if (!$scrivi) { $this->righe[] = "~ {$p['id']} /{$p['uri']}: trascrizione da aggiungere ($yt)"; continue; }
@@ -686,6 +690,19 @@ class Sincronizza
                     if (($dv['canale'] ?? '') !== $idCanale || ($dv['privacy'] ?? '') !== 'public') { $this->righe[] = "= {$p['id']} /{$p['uri']}: video non del canale KOS o non pubblico, niente trascrizione"; continue; }
                     $gen = $this->tr->trascrivi($yt, (string) $r->get('pagetitle'), trim(html_entity_decode(strip_tags((string) $r->get('introtext') . ' ' . $c), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
                     if (!$gen) { $this->righe[] = "= {$p['id']} /{$p['uri']}: trascrizione non disponibile"; continue; }
+                    if ($gen['bloccata'] && trim(strip_tags($c)) === '' && trim((string) ($gen['neutra'] ?? '')) !== '') {
+                        // pagina senza testo: descrizione generica, senza dati personali; la trascrizione resta fuori
+                        $this->tr->segnaEsito($yt, 'testimonianza');
+                        $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
+                        $r->set('content', '<p>' . Trascrizioni::html((string) $gen['neutra']) . '</p>');
+                        if (trim((string) $r->get('description')) === '') $r->set('description', self::frase(Trascrizioni::bmp((string) ($gen['neutra_description'] ?: $gen['neutra'])), 155));
+                        $r->save();
+                        foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
+                        $this->tr->segnala($p['id'], (string) $r->get('pagetitle'), $p['uri'], (bool) $p['pubblicata'], $gen, true, 'testimonianza: trascrizione NON pubblicata; scritta solo una descrizione generica senza dati personali (da rileggere)');
+                        $fatte[] = [$p['id'], $prima];
+                        $this->righe[] = "~ {$p['id']} /{$p['uri']}: testimonianza, solo descrizione generica: «" . mb_substr(trim((string) $gen['neutra']), 0, 120) . '»';
+                        continue;
+                    }
                     if ($gen['bloccata']) {
                         $this->tr->segnaEsito($yt, 'testimonianza');
                         $this->tr->segnala($p['id'], (string) $r->get('pagetitle'), $p['uri'], (bool) $p['pubblicata'], $gen, false, 'testimonianza di un paziente: NON pubblicata, serve il consenso');
