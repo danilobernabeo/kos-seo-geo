@@ -7,17 +7,17 @@ Lavoro extra, fuori dal progetto SEO/GEO (avviato il 10/12/2026, Danilo). Commit
 La sezione Video di kosgroup.com (`/it/news-e-media/video/<anno>/<alias>`, template `video`, 21 pagine al 10/12) oggi si
 aggiorna a mano. La sincronizzazione legge il canale YouTube di KOS e prepara le pagine dei video nuovi.
 
-## Regole (decise da Danilo il 10/12)
+## Regole (decise da Danilo il 10/12; selezione cambiata il 13/12)
 
 | Tema | Regola |
 |---|---|
-| Fonte | video pubblici del canale `kos.youtube_canale` (playlist dei caricamenti) |
-| Esclusione | come nel documento al gruppo di lavoro (v1.4): **playlist «Escludi dal sito»** e **elenco di esclusione per id** (`kos.youtube_video_esclusi`, per lo storico all'avvio). In `kos.youtube_playlist_esclusi` uno o più id di playlist separati da virgole, anche **intere playlist del canale**. Una playlist **Privata** si legge solo con l'accesso del proprietario (impostazioni `kos.youtube_oauth_*`, le stesse delle trascrizioni); finché non c'è, la playlist va resa «Non in elenco» |
-| Categorie | come nel documento v1.4: dalle playlist del video ai tag Tagger del gruppo 1 (quelli mostrati in elenco). Tabella `kos.youtube_playlist_categorie` («Playlist = Categoria», una per riga, «-» = nessuna); senza riga vale la categoria del sito con lo stesso nome della playlist. Solo categorie esistenti (le nuove si creano in Tagger); più playlist = più categorie; nessuna = senza categoria |
+| Selezione (13/12) | **scelta esplicita della redazione, da YouTube**: solo i video della playlist **«Sito kosgroup.com»** («Non in elenco», id in `kos.youtube_playlist_sito`) diventano bozze. La redazione aggiunge o toglie i video da YouTube Studio, senza usare il pannello di MODX. La playlist si legge con la chiave API: il giro notturno non usa OAuth. Le vecchie esclusioni (`kos.youtube_playlist_esclusi`, `kos.youtube_video_esclusi`) non esistono più: `installa.php` le toglie e il ripristino le rimette |
+| Categorie | come nel documento v1.4: dalle **altre** playlist del video (la playlist del sito non conta, vale come «-») ai tag Tagger del gruppo 1 (quelli mostrati in elenco). Tabella `kos.youtube_playlist_categorie` («Playlist = Categoria», una per riga, «-» = nessuna); senza riga vale la categoria del sito con lo stesso nome della playlist. Solo categorie esistenti (le nuove si creano in Tagger); più playlist = più categorie; nessuna = senza categoria |
 | Pubblicazione | ogni video nuovo diventa una pagina **non pubblicata** (bozza) sotto Video/<anno> (cartella dell'anno creata se manca): la redazione la rivede e la pubblica dal pannello |
 | Shorts | esclusi (durata fino a 3 minuti e indirizzo `youtube.com/shorts/<id>` valido); esclusi anche dirette, video programmati e video non incorporabili |
-| Pagine già sul sito | mai modificate. Se il video non è più pubblico, non esiste più o finisce nella playlist di esclusione, la sincronizzazione lo **segnala** soltanto (registro del cron e registro di MODX) |
-| Storico | il primo giro è solo una prova: elenco dei video del canale che non sono sul sito; quelli da non importare vanno nella playlist di esclusione, poi `--scrivi` |
+| Pagine già sul sito | mai modificate. Se il video viene **tolto dalla playlist del sito**, non è più pubblico o non esiste più, la sincronizzazione lo **segnala** soltanto (registro del cron e registro di MODX, una riga per pagina); la pagina si toglie a mano, se va tolta |
+| Storico | playlist creata e popolata una volta sola (13/12) con `playlist-sito.mjs`, dai video che hanno già una pagina sul sito (bozze dell'11/12, già al netto dei 24 esclusi dalla redazione, e pagine pubblicate) |
+| Testimonianze | riconosciute da Gemini dal video (come prima); trascrizione non pubblicata senza consenso; se la pagina non ha testo, descrizione generica scritta **dal solo titolo** (13/12) |
 | Sicurezza | oltre 10 video nuovi in un giro non si crea niente (`FERMO`), salvo `--forza` nel giro manuale |
 | Trascrizione | **su tutte le pagine video**, nuove ed esistenti, per SEO/GEO (Danilo, 10/12): blocco richiudibile «Trascrizione del video» dopo il testo della pagina, dai sottotitoli italiani di YouTube ripuliti da Gemini su Vertex AI |
 | Video senza descrizione | la redazione non ha tempo di scriverle: per le bozze dei video senza descrizione su YouTube, testo della pagina, `description` e `introtext` li scrive Gemini dalla trascrizione (solo fatti detti nel video). Danilo raccomanda a KOS di mettere sempre la descrizione quando pubblica un video nuovo |
@@ -79,13 +79,18 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
    ruolo **Agent Platform User** (`roles/aiplatform.user`, il vecchio «Vertex AI User»); chiave JSON incollata in `kos.vertex_account` (stage e produzione), poi cancellata dal PC.
    La nota al DPO (a cura del progetto) cita questo secondo uso, comprese le testimonianze dei pazienti nei video.
 
-Facoltativo, solo per sottotitoli o playlist di esclusione «Privata» (oggi non serve):
+3. Client OAuth di tipo **App desktop** per `playlist-sito.mjs` (una tantum, sul PC: crea e popola la playlist del sito,
+   permesso `youtube`, token solo in memoria). Se la schermata di consenso è **«Esterna» in modalità test**, l'account
+   che gestisce il canale va aggiunto agli **utenti di prova**.
 
-3. Schermata di consenso OAuth: tipo **Interno** se l'account del canale è nel Google Workspace di KOS (nessuna verifica,
-   il token non scade); se è esterno, l'app va pubblicata («In produzione»): in «Test» il token scade dopo 7 giorni.
-4. Credenziali → client OAuth di tipo **App desktop**: id e segreto nelle impostazioni `kos.youtube_oauth_client_id` e
+Facoltativo, solo per sottotitoli o playlist del sito «Privata» (oggi non serve: il giro notturno usa la sola chiave API):
+
+4. Schermata di consenso OAuth: con una schermata **«Esterna» in modalità test il token scade dopo 7 giorni**; per un uso
+   continuativo serve una schermata **«Interna»**, con l'account del canale nel Google Workspace di KOS (nessuna verifica,
+   il token non scade), oppure l'app pubblicata «In produzione».
+5. Credenziali → lo stesso client: id e segreto nelle impostazioni `kos.youtube_oauth_client_id` e
    `kos.youtube_oauth_client_secret`.
-5. Sul PC: `node extra/kos-video-youtube/autorizza.mjs` con `$env:YT_CLIENT_ID` e `$env:YT_CLIENT_SECRET`; entra chi
+6. Sul PC: `node extra/kos-video-youtube/autorizza.mjs` con `$env:YT_CLIENT_ID` e `$env:YT_CLIENT_SECRET`; entra chi
    gestisce il canale KOS (proprietario o gestore dell'account Brand); il token stampato va in `kos.youtube_oauth_refresh`.
 
 ## File
@@ -95,9 +100,10 @@ Facoltativo, solo per sottotitoli o playlist di esclusione «Privata» (oggi non
 | `files/core/components/kosvideoyoutube/Sincronizza.php` | libreria: API YouTube (canale, playlist, video), confronto con il sito, creazione delle bozze, giro delle trascrizioni |
 | `files/core/components/kosvideoyoutube/Trascrizioni.php` | Gemini su Vertex dal video YouTube (sottotitoli via OAuth facoltativi), blocco HTML della trascrizione |
 | `autorizza.mjs` | facoltativo: token del proprietario del canale per i sottotitoli |
+| `playlist-sito.mjs` | una tantum, sul PC: crea la playlist «Sito kosgroup.com» («Non in elenco») e la popola dall'elenco di `--elenco-sito` (prova, `--scrivi`; quota: si ferma prima del limite e si rilancia il giorno dopo; controllo finale con la chiave API) |
 | `files/core/cron/kos-video-youtube.php` | giro pianificato (spento finché `kos.youtube_attiva` ≠ 1) |
 | `installa.php` | copia i file, crea le impostazioni mancanti, la TV `videoTrascrizione` e la riga nel template `video`, toglie la chiave dal codice di `syncYoutubeVideos` (prova, `--scrivi`, `--ripristina`) |
-| `sincronizza.php` | giro manuale: prova (elenco), `--scrivi`, `--forza`, `--trascrizioni`, `--ripristina` (toglie le bozze di un giro se ancora non pubblicate, rimette i testi delle pagine trascritte) |
+| `sincronizza.php` | giro manuale: prova, `--scrivi`, `--forza`, `--elenco` (CSV con «nella playlist del sito sì/no»), `--elenco-sito`, `--verifica-sito`, `--trascrizioni`, `--descrizioni-neutre`, `--aggiorna-testi`, `--mappa`, `--sonda-vertex`, `--ripristina` |
 
 ## Impostazioni di sistema (area `kosvideoyoutube`)
 
@@ -106,12 +112,13 @@ Facoltativo, solo per sottotitoli o playlist di esclusione «Privata» (oggi non
   snippet da allora la legge dall'impostazione. Da rigenerare con KOS, con restrizione alla sola YouTube Data API e agli
   IP dei cloud.
 - `kos.youtube_canale` — `@KOSGroupIT`.
-- `kos.youtube_playlist_esclusi` — id della playlist (es. `PL…`) dei video da non importare.
+- `kos.youtube_playlist_sito` — id (`PL…`) della playlist «Sito kosgroup.com», «Non in elenco»: i video da pubblicare.
 - `kos.youtube_attiva` — `0` finché non si accende il cron.
-- `kos.youtube_oauth_client_id`, `kos.youtube_oauth_client_secret`, `kos.youtube_oauth_refresh` — accesso come
-  proprietario del canale per i sottotitoli (segreti: mai nel codice).
+- `kos.youtube_oauth_client_id`, `kos.youtube_oauth_client_secret`, `kos.youtube_oauth_refresh` — facoltative: accesso
+  come proprietario del canale per i sottotitoli (segreti: mai nel codice).
+- `kos.youtube_trascrizione_consenso` — id dei video con testimonianze per cui KOS ha confermato il consenso.
 - `kos.vertex_account` (JSON della chiave dell'account di servizio, segreto), `kos.vertex_progetto` (`kos-ricerca`),
-  `kos.vertex_regione` (`europe-west8`), `kos.vertex_modello` (`gemini-2.5-flash`).
+  `kos.vertex_regione` (`europe-west3`), `kos.vertex_modello` (`gemini-3.5-flash`).
 
 Quota dell'API: un giro costa pochi punti (1 per ogni 50 video letti) sui 10.000 giornalieri della chiave.
 
@@ -133,12 +140,13 @@ impostazioni OAuth e Vertex (fino ad allora il giro dice quali mancano e crea le
 Prima lo stage, poi la produzione; prima la prova, poi `--scrivi` (comandi pronti nella chat):
 
 1. `php extra/kos-video-youtube/installa.php /www` (prova), poi `--scrivi`;
-2. su YouTube: playlist «Non in elenco» per le esclusioni, id in `kos.youtube_playlist_esclusi` (dal pannello);
-3. `php extra/kos-video-youtube/sincronizza.php /www --elenco`: CSV di tutti i video del canale per la redazione
-   (stato rispetto al sito, playlist di appartenenza, durata, descrizione sì/no, link, colonna «Importare (sì/no)»).
-   I video da non importare vanno nella playlist di esclusione (o si esclude la loro playlist intera); poi
-   `sincronizza.php /www` (prova) finché l'elenco dei nuovi è quello scelto;
-4. `php extra/kos-video-youtube/sincronizza.php /www --scrivi` (con `--forza` se sono più di 10): bozze da rivedere;
+2. playlist del sito (una volta sola, 13/12): `sincronizza.php /www --elenco-sito` sullo stage → `video-sito-AAAAMMGG.txt`;
+   sul PC `node extra/kos-video-youtube/playlist-sito.mjs video-sito-AAAAMMGG.txt` (prova), poi `--scrivi` (prima di
+   scrivere si avvisa chi gestisce il canale KOS); l'id stampato va in `kos.youtube_playlist_sito` (stage e produzione);
+3. `sincronizza.php /www --verifica-sito` (ogni pagina e bozza ha il video nella playlist) e `sincronizza.php /www`
+   (prova: nessuna bozza nuova attesa);
+4. da lì in poi la redazione aggiunge i video alla playlist da YouTube Studio; il giro (`--scrivi`, o il cron) crea le
+   bozze; `--elenco` dà il CSV di tutti i video del canale con «nella playlist del sito sì/no»;
 5. cron (dal pannello di MODX Cloud o con `crontab -e`), una volta al giorno:
    `17 6 * * * php /www/core/cron/kos-video-youtube.php >> $HOME/kos-video-youtube.log 2>&1`, poi `kos.youtube_attiva` = 1.
 
@@ -160,6 +168,7 @@ produzione si rilancia `installa.php`.
 
 | Data | Ambiente | Esito | Ripristino |
 |---|---|---|---|
+| 13/12/2026 | — | selezione per playlist del sito: codice, `installa.php` (aggiunge `kos.youtube_playlist_sito`, toglie le due impostazioni di esclusione), `playlist-sito.mjs`; da installare sullo stage | — |
 | 10/12/2026 | stage (c0044) | installazione: 3 file, 11 impostazioni (la chiave API presa dallo snippet `syncYoutubeVideos`, che ora legge dall'impostazione), TV `videoTrascrizione`, riga nel template `video`; cache svuotata | `php extra/kos-video-youtube/installa.php /www --ripristina /paas/c0044/backup-kos-seo-geo/20261210-200521-video-youtube-installa/ripristino.json --scrivi` |
 
 ## Avvio sullo stage (11/12/2026)
