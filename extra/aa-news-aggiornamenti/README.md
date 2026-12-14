@@ -18,8 +18,11 @@ identico). Backup e ripristino a ogni `--scrivi`; cache svuotata della sola pagi
 
 ## Gallerie (`galleria.php`)
 
-Galleria in fondo alla news come quella di Bagnolo (risorsa 480): lo snippet `NewsGallery` stampa le foto di
-`assets/img/news/<id>/` in griglia a due colonne, con i testi alternativi di `alt.txt`. `galleria.php` risolve l'id
+Galleria in fondo alla news come quella di Bagnolo (risorsa 480). Attenzione: a Bagnolo la griglia (`row g-2 py-4`,
+`col-12 col-md-6`, `img-fluid rounded-5`) è scritta nel contenuto, non stampata da `NewsGallery` (che nessun template
+richiama: il 14/12 la sola cartella non ha prodotto nulla). Quindi due passi: `galleria.php` carica le foto in
+`assets/img/news/<id>/`, poi `aggiungi.php` aggiunge in fondo al contenuto il blocco della griglia
+(`elementi/<news>-galleria.html`, src `/assets/img/news/[[*id]]/…`, con width/height e caricamento differito). `galleria.php` risolve l'id
 dall'URI, confronta il template con quello della news di Bagnolo, copia la cartella del pacchetto (backup della
 cartella se esiste già) e svuota la cache della sola news.
 
