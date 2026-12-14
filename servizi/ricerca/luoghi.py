@@ -180,9 +180,34 @@ def strutture_vicine(sito, q):
             'strutture': [_scheda(s) for s in scelte]}
 
 
+# prefissi a 3 cifre (02 e 06 a 2, i cellulari 3xx a 3, gli altri fissi a 4)
+_PREFISSI_3 = set('010 011 015 019 030 031 035 039 040 041 045 049 050 051 055 059 070 071 075 079 080 081 085 089 '
+                  '090 091 095 099'.split())
+
+
+def telefono_leggibile(numero):
+    """«+390721437501» -> «0721 437501»; numeri esteri o non riconosciuti come arrivano."""
+    n = re.sub(r'[^\d+]', '', numero or '')
+    if n.startswith('+39'):
+        n = n[3:]
+    elif n.startswith('+'):
+        return numero
+    if not n.isdigit():
+        return numero
+    if n.startswith('800') or n.startswith('803') or n.startswith('3'):
+        lungo = 3
+    elif n[:2] in ('02', '06'):
+        lungo = 2
+    elif n[:3] in _PREFISSI_3:
+        lungo = 3
+    else:
+        lungo = 4
+    return f'{n[:lungo]} {n[lungo:]}'
+
+
 def _scheda(s):
     """Nome, indirizzo, telefono e orari di oggi per la scheda del riquadro (14/12). Campi vuoti se mancano nei dati."""
     return {'nome': s['nome'], 'url': s['url'], 'citta': s['citta'], 'km': round(s['km']),
-            'via': s.get('via', ''), 'cap': s.get('cap', ''), 'sp': s.get('sp', ''), 'telefono': s.get('telefono', ''),
-            'oggi': oggi(s.get('orari', ''), s.get('orari_speciali', '')), 'place_id': s.get('place_id', ''),
+            'via': s.get('via', ''), 'cap': s.get('cap', ''), 'sp': s.get('sp', ''), 'telefono': telefono_leggibile(s.get('telefono', '')),
+            'tel': s.get('telefono', ''), 'oggi': oggi(s.get('orari', ''), s.get('orari_speciali', '')), 'place_id': s.get('place_id', ''),
             'lat': s['lat'], 'lon': s['lon']}

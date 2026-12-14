@@ -3,6 +3,7 @@ import datetime
 import unittest
 
 from orari import ROMA, oggi
+from luoghi import telefono_leggibile
 from testo import senza_marchio
 
 LUN = datetime.datetime(2026, 12, 14, 10, 0, tzinfo=ROMA)
@@ -43,6 +44,16 @@ class Marchio(unittest.TestCase):
         self.assertEqual(senza_marchio('Residenza Villa Reale - Anni Azzurri'), 'Residenza Villa Reale')
         self.assertEqual(senza_marchio('KOS'), 'KOS')
         self.assertEqual(senza_marchio('Gruppo KOS: chi siamo'), 'Gruppo KOS: chi siamo')
+
+
+
+class Telefono(unittest.TestCase):
+    def test_formati(self):
+        self.assertEqual(telefono_leggibile('+390721437501'), '0721 437501')
+        self.assertEqual(telefono_leggibile('+3902582871'), '02 582871')
+        self.assertEqual(telefono_leggibile('+390558408721'), '055 8408721')
+        self.assertEqual(telefono_leggibile('+39 342 1819594'), '342 1819594')
+        self.assertEqual(telefono_leggibile('+4930123'), '+4930123')
 
 
 if __name__ == '__main__':

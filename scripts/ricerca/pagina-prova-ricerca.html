@@ -102,11 +102,11 @@
       (conKm ? ' <span class="kr__km">' + s.km + ' km</span>' : '') +
       '<div class="kr__riga">' + esc(dove || s.citta) + '</div>';
     var info = [];
-    if (s.telefono) info.push('<a href="tel:' + esc(tel(s.telefono)) + '">' + esc(s.telefono) + '</a>');
+    if (s.telefono) info.push('<a href="tel:' + esc(tel(s.tel || s.telefono)) + '">' + esc(s.telefono) + '</a>');
     if (s.oggi) info.push('Oggi: ' + esc(s.oggi));
     if (info.length) h += '<div class="kr__riga">' + info.join(' · ') + '</div>';
     h += '<div class="kr__azioni"><a href="' + esc(strada) + '" target="_blank" rel="noopener">Indicazioni</a>' +
-      (s.telefono ? '<a href="tel:' + esc(tel(s.telefono)) + '">Chiama</a>' : '') +
+      (s.telefono ? '<a href="tel:' + esc(tel(s.tel || s.telefono)) + '">Chiama</a>' : '') +
       '<a href="' + esc(s.url) + '">Scheda</a></div></li>';
     return h;
   }
