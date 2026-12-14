@@ -23,6 +23,7 @@ Interventi fatti da Danilo in un'altra chat, ora conclusa (dettaglio in `docs/ri
 - kosgroup.com: gli head (13 chunk) vanno consolidati in un punto solo (hreflang, noindex, Canonical, CSS); interventi SEO sugli head dentro il consolidamento, gestito da questo progetto insieme alla voce 24 (JSON-LD delle landing).
 - Possibile Cloud Edge (Cloudflare) davanti ai siti: prima di attivarlo rivedere header, redirect e accesso dei crawler AI (KOS-6, AA-19).
 - Prima di UPDATE massivi sul database: tabella di backup `..._bak_AAAAMMGG`.
+- Cache (Danilo, 14/12): dopo un rilascio si svuota solo la cache delle risorse interessate (i loro file in `core/cache/…/resources/`, o le pagine in cache che contengono un testo dell'elemento cambiato: chiave `cache` dei manifest di `installa-elementi.php`, `svuota_cache_con` di `aggiorna.php`), più la mappa del contesto se cambiano alias. Lo svuotamento di tutto il sito (e poi lo scaldacache) solo se inevitabile, motivandolo prima di dare i comandi.
 
 ## Convenzioni del dato strutturato (vincolanti)
 

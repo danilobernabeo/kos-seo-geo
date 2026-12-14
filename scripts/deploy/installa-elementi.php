@@ -20,7 +20,12 @@
  * elimina le TV create, dopo averne salvato i valori in <backup>/tv-<nome>.json.
  * File (librerie PHP, fogli di stile): chiave "files" con "file" (nel repository), "dest" (relativo a /www),
  * "baseline" facoltativa; il file attuale va nel backup prima di essere sostituito.
- * Alla fine svuota la cache e scrive ~/backup-kos-seo-geo/<data>/ripristino.json: per tornare indietro
+ * Cache (14/12): con la chiave "cache" nel manifest si svuotano SOLO le pagine interessate, senza scaldacache:
+ *   "cache": {"risorse": [1], "pagine_con": ["convegno-parkinson-slider"]}
+ * cancella i file di cache delle risorse indicate e di quelle la cui pagina in cache contiene uno dei testi (cercati
+ * prima della modifica), più le partizioni di snippet/plugin e impostazioni (non le pagine). Senza la chiave: cache
+ * svuotata tutta, come prima (poi lo scaldacache). Il manifest di ripristino eredita la stessa chiave.
+ * Alla fine scrive ~/backup-kos-seo-geo/<data>/ripristino.json: per tornare indietro
  *   php scripts/deploy/installa-elementi.php /www ~/backup-kos-seo-geo/<data>/ripristino.json --scrivi
  */
 declare(strict_types=1);
@@ -71,6 +76,20 @@ $bkDir  = $bkRoot . '/' . $stamp;
 $regFile  = $bkRoot . '/installati.json';
 $registro = is_file($regFile) ? (json_decode((string) file_get_contents($regFile), true) ?: []) : [];
 $ripristino = ['nome' => 'ripristino ' . $stamp, 'settings' => [], 'tvs' => [], 'elements' => [], 'files' => []];
+// pagine in cache da svuotare (modalità mirata): cercate ora, prima di cambiare gli elementi
+$cacheMirata = isset($m['cache']) && is_array($m['cache']);
+$fileCache = [];
+if ($cacheMirata) {
+    $ripristino['cache'] = $m['cache'];
+    $tutti = array_unique(array_merge(glob(MODX_CORE_PATH . 'cache/*/*/resources/*.cache.php') ?: [], glob(MODX_CORE_PATH . 'cache/*/resources/*.cache.php') ?: []));
+    $ids = array_map('intval', (array) ($m['cache']['risorse'] ?? []));
+    foreach ($tutti as $f) {
+        if (in_array((int) basename($f, '.cache.php'), $ids, true)) { $fileCache[] = $f; continue; }
+        $c = (string) @file_get_contents($f);
+        foreach ((array) ($m['cache']['pagine_con'] ?? []) as $t) if ($t !== '' && str_contains($c, (string) $t)) { $fileCache[] = $f; break; }
+    }
+    echo '  cache mirata: ' . count($fileCache) . ' pagine in cache da svuotare (' . implode(', ', array_map(fn($f) => basename($f, '.cache.php'), $fileCache)) . ")\n";
+}
 $errori = 0;
 echo ($scrivi ? "== APPLICAZIONE" : "== PROVA (nessuna scrittura; aggiungere --scrivi)") . " — " . ($m['nome'] ?? $manifest) . "\n";
 
@@ -275,8 +294,14 @@ if ($scrivi) {
     file_put_contents($regFile, json_encode($registro, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     if (!is_dir($bkDir)) mkdir($bkDir, 0775, true);
     file_put_contents($bkDir . '/ripristino.json', json_encode($ripristino, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-    $modx->cacheManager->refresh();
-    echo "== Cache svuotata. Backup e manifest di ripristino in $bkDir/\n";
+    if ($cacheMirata) {
+        foreach ($fileCache as $f) @unlink($f);
+        $modx->cacheManager->refresh(['scripts' => [], 'system_settings' => [], 'context_settings' => ['contexts' => ['web']]]);
+        echo '== Cache svuotata solo per ' . count($fileCache) . " pagine (niente scaldacache). Backup e manifest di ripristino in $bkDir/\n";
+    } else {
+        $modx->cacheManager->refresh();
+        echo "== Cache svuotata. Backup e manifest di ripristino in $bkDir/\n";
+    }
 }
 echo $errori ? "== $errori problemi: vedi sopra.\n" : "== Nessun problema.\n";
 exit($errori ? 2 : 0);
