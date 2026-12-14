@@ -16,6 +16,21 @@ identico). Backup e ripristino a ogni `--scrivi`; cache svuotata della sola pagi
 |---|---|---|
 | `bollino-rosaargento-foto.html` | `/bollino-rosaargento-2027-2028-premiate-le-residenze-anni-azzurri-del-gruppo-kos` (27/11) | «Nella foto, da sinistra:» con le otto persone della foto di apertura, in `<small>` (Danilo, 02/12) |
 
+## Gallerie (`galleria.php`)
+
+Galleria in fondo alla news come quella di Bagnolo (risorsa 480): lo snippet `NewsGallery` stampa le foto di
+`assets/img/news/<id>/` in griglia a due colonne, con i testi alternativi di `alt.txt`. `galleria.php` risolve l'id
+dall'URI, confronta il template con quello della news di Bagnolo, copia la cartella del pacchetto (backup della
+cartella se esiste già) e svuota la cache della sola news.
+
+    php extra/aa-news-aggiornamenti/galleria.php /www --uri=<uri> --da=extra/aa-news-aggiornamenti/files/assets/img/news/<cartella>   prova
+    ... --scrivi
+    php extra/aa-news-aggiornamenti/galleria.php /www --ripristina=<backup> --scrivi
+
+| Cartella | News | Foto |
+|---|---|---|
+| `parkinson-20261214` | `/malattia-di-parkinson-il-ruolo-della-riabilitazione-e-le-prospettive-di-cura` | 7 foto WhatsApp del convegno del 12/12 (Downloads `aggiornamento_20261214`), ordine: apertura, relazioni, tavolo, professioniste, foto di gruppo; verticali ritagliate a 3:4 e portate a 750×1000, la foto di gruppo orizzontale 1000×750; 70-129 KB. La 06 (quattro professioniste) viene da un originale di 529×600: ingrandita, meno nitida delle altre |
+
 ## Regole per `scripts/deploy/sostituisci-testo.php`
 
 Inserimenti dentro il testo (non in fondo): sostituzioni esatte, con prova, backup e ripristino; lo script svuota tutta la
