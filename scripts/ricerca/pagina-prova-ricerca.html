@@ -125,10 +125,15 @@
     });
     h += '</ul>';
     var totale = l.zona ? l.totale_zona : elenco.length;
-    if (totale > mostrate.length) h += '<p>Altre ' + (totale - mostrate.length) + ' strutture nella zona.</p>';
-    // la mappa si apre filtrata sulla provincia (comune e provincia) o sulla regione; senza strutture in zona, intera
+    // il riquadro conta le strutture entro il raggio (comune) o nella provincia/regione; la mappa si apre filtrata sulla
+    // provincia o sulla regione, quindi per un comune può mostrarne di più: i due testi dicono ciascuno cosa contano (14/12)
+    if (totale > mostrate.length) h += '<p>Altre ' + (totale - mostrate.length) + ' strutture ' +
+      (l.tipo === 'comune' && l.zona ? 'entro ' + (l.raggio_km || 30) + ' km' : 'nella zona') + '.</p>';
     var filtro = !l.zona ? '' : l.sigla ? '?province=' + encodeURIComponent(l.sigla) : '?region=' + encodeURIComponent(l.regione);
-    h += '<p><a href="' + esc(mappa + filtro) + '">' + (filtro ? 'Vedi le strutture della zona sulla mappa' : 'Vedi tutte le strutture sulla mappa') + '</a></p>';
+    var etichetta = !filtro ? 'Vedi tutte le strutture sulla mappa' :
+      l.sigla ? 'Vedi sulla mappa le strutture della provincia' + (l.provincia ? ' di ' + l.provincia : '') :
+      'Vedi sulla mappa le strutture in ' + l.regione;
+    h += '<p><a href="' + esc(mappa + filtro) + '">' + esc(etichetta) + '</a></p>';
     riquadro.innerHTML = h; riquadro.hidden = false;
   }
   function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = riquadro.hidden = true; }

@@ -163,11 +163,12 @@ def strutture_vicine(sito, q):
         lat, lon = c['lat'], c['lon']
         nome = f"{c['n']} ({c['sp']})" if len(voci) > 1 else c['n']
         dentro = None
-        sigla, regione = c['sp'], c['r']
+        sigla, regione, provincia = c['sp'], c['r'], c['p']
     else:
         lat, lon = _centro(voci)
         sigle = {c['sp'] for c in voci}
         sigla, regione = (voci[0]['sp'] if tipo == 'provincia' else ''), voci[0]['r']
+        provincia = voci[0]['p'] if tipo == 'provincia' else ''
         dentro = (lambda s: s['sp'] in sigle) if tipo == 'provincia' else \
             (lambda s: _REGIONE_DI_SIGLA.get(s['sp']) == nome)
     con_km = sorted(({**s, 'km': _km(lat, lon, s['lat'], s['lon'])} for s in elenco), key=lambda s: s['km'])
@@ -175,8 +176,17 @@ def strutture_vicine(sito, q):
     scelte = zona[:MASSIMO] if zona else con_km[:PIU_VICINE]
     # filtri dello store locator RetailTune nell'indirizzo della mappa (?province=MI, ?region=Lombardia)
     # (RetailTune usa il nome italiano delle regioni bilingui: «Trentino-Alto Adige», non «…/Südtirol»)
+    # quante strutture mostra la mappa con il suo filtro (provincia o regione): per un comune la zona del riquadro
+    # (30 km) e la provincia della mappa non coincidono, e i due testi devono dirlo (14/12)
+    if not zona:
+        in_mappa = len(elenco)
+    elif sigla:
+        in_mappa = sum(1 for s in elenco if s['sp'] == sigla)
+    else:
+        in_mappa = sum(1 for s in elenco if _REGIONE_DI_SIGLA.get(s['sp']) == regione)
     return {'nome': nome.split('/')[0], 'tipo': tipo, 'zona': bool(zona), 'totale_zona': len(zona), 'sigla': sigla,
-            'regione': regione.split('/')[0],
+            'regione': regione.split('/')[0], 'provincia': provincia.split('/')[0], 'totale_mappa': in_mappa,
+            'raggio_km': RAGGIO_KM,
             'strutture': [_scheda(s) for s in scelte]}
 
 
