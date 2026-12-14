@@ -27,7 +27,7 @@ $modx = modX::getInstance();
 $modx->initialize('mgr');
 $pre = $modx->getOption('table_prefix', null, 'modx_');
 $tv = ['str.nome', 'str.citta', 'str.provincia', 'str.lat', 'str.lng', 'str.tipo', 'str.marchio',
-    'str.via', 'str.cap', 'str.telefono', 'str.orari', 'str.orari_speciali', 'str.place_id'];
+    'str.via', 'str.cap', 'str.telefono', 'str.orari', 'str.orari_speciali', 'str.place_id', 'str.codice', 'str.aree'];
 $in = implode(',', array_map(fn($n) => $modx->quote($n), $tv));
 $righe = $modx->query("SELECT c.id, c.uri, c.pagetitle, t.name, v.value
     FROM {$pre}site_content c
@@ -52,7 +52,9 @@ foreach ($per as $p) {
         // scheda con nome, indirizzo, telefono e orari nel riquadro dei luoghi (14/12): dati pubblici delle schede
         'via' => $p['str.via'] ?? '', 'cap' => $p['str.cap'] ?? '', 'telefono' => $p['str.telefono'] ?? '',
         'orari' => $p['str.orari'] ?? '', 'orari_speciali' => $p['str.orari_speciali'] ?? '',
-        'place_id' => $p['str.place_id'] ?? ''];
+        'place_id' => $p['str.place_id'] ?? '',
+        // codice negozio e aree RetailTune (TV tecniche scritte dall'import, 14/12): filtro per area e filtro storeids
+        'codice' => $p['str.codice'] ?? '', 'aree' => $p['str.aree'] ?? ''];
 }
 usort($out, fn($a, $b) => strcmp($a['url'], $b['url']));
 $uscita = preg_replace('#^~#', (string) getenv('HOME'), $uscita);

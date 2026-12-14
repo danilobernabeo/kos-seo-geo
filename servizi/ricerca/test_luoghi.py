@@ -20,9 +20,24 @@ class Luoghi(unittest.TestCase):
             self.assertIsNone(trova_luogo(q), q)
 
     def test_lontane(self):
-        r = strutture_vicine('anniazzurri', 'rsa lecce')
+        # nessuna residenza in zona ma entro 100 km: le 3 più vicine
+        r = strutture_vicine('anniazzurri', 'rsa provincia di verona')
         self.assertFalse(r['zona'])
+        self.assertFalse(r['lontano'])
         self.assertEqual(len(r['strutture']), 3)
+
+    def test_troppo_lontane(self):
+        # oltre 100 km niente schede (14/12)
+        r = strutture_vicine('anniazzurri', 'rsa lecce')
+        self.assertTrue(r['lontano'])
+        self.assertEqual(r['strutture'], [])
+
+    def test_area(self):
+        r = strutture_vicine('kosgroup', 'riabilitazione lombardia')
+        self.assertEqual(r['aree'], ['Riabilitazione'])
+        self.assertTrue(all('anniazzurri.it' not in s['url'] for s in r['strutture']))
+        r = strutture_vicine('kosgroup', 'rsa milano')
+        self.assertTrue(all('anniazzurri.it' in s['url'] for s in r['strutture']))
 
     def test_solo_residenze_su_anniazzurri(self):
         r = strutture_vicine('anniazzurri', 'rsa milano')

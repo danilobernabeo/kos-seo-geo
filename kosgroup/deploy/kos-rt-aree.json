@@ -1,0 +1,33 @@
+{
+ "nome": "KOS linea C: TV str.codice e str.aree (codice negozio e aree RetailTune), scritte dall'import notturno; nessun effetto visibile (linea C, 14/12)",
+ "tvs": [
+  {
+   "name": "str.codice",
+   "caption": "Codice RetailTune",
+   "description": "Codice negozio della struttura in RetailTune e nei profili Google (es. KCA00_OSB). Scritto di notte dall'import RetailTune: non modificare a mano.",
+   "type": "text",
+   "category": "Scheda struttura (dato strutturato)",
+   "templates": [
+    "strutture",
+    "strutture-VDP"
+   ],
+   "rank": 13
+  },
+  {
+   "name": "str.aree",
+   "caption": "Aree RetailTune",
+   "description": "Aree della struttura in RetailTune (Ambulatori_e_medicina_specialistica, Riabilitazione, Psichiatria, Residenze_per_anziani), separate da virgola. Scritte di notte dall'import RetailTune: non modificare a mano.",
+   "type": "text",
+   "category": "Scheda struttura (dato strutturato)",
+   "templates": [
+    "strutture",
+    "strutture-VDP"
+   ],
+   "rank": 14
+  }
+ ],
+ "cache": {
+  "risorse": [],
+  "pagine_con": []
+ }
+}

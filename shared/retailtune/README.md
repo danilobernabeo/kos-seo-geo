@@ -4,7 +4,10 @@ Uso interno. Ogni notte ogni sito legge la Stores API di RetailTune (`list.json.
 delle schede struttura (nome, indirizzo, CAP, comune, provincia, telefono, email, coordinate, orari). Regole in
 `files/core/components/kosretailtune/Importa.php` e in `docs/registro-decisioni.md` (4/12/2026): dalla messa online dello
 store locator dati e orari si cambiano prima in RetailTune; fino ad allora (`retailtune.import_attivo` = 0) l'import
-confronta e segnala soltanto.
+confronta e segnala soltanto. Fanno eccezione i campi tecnici `str.codice` (codice negozio) e `str.aree` (aree RetailTune
+dal campo `type`), scritti ogni notte anche prima del passaggio (14/12): non compaiono sulle pagine e servono alla ricerca
+nel sito e ai filtri della mappa. Le due TV si installano con `kosgroup/deploy/kos-rt-aree.json` e
+`anniazzurri/deploy/aa-rt-aree.json`.
 
 - Installazione e aggiornamento: `php shared/retailtune/installa.php /www --sito=<sito> [--scrivi] [--password-da-stdin] [--email=...]`.
 - Prova a mano: `php /www/core/cron/retailtune-import.php --prova`.

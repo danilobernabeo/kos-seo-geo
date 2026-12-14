@@ -5,6 +5,7 @@
  *   20 2 * * * php /www/core/cron/retailtune-import.php
  * Senza opzioni: scrive solo se retailtune.import_attivo = 1 (dalla messa online dello store locator), altrimenti
  * confronta e basta. A mano: --prova (confronta, non scrive), --scrivi (scrive anche con import_attivo = 0).
+ * I campi tecnici (str.codice, str.aree: codice negozio e aree RetailTune, 14/12) si scrivono sempre, salvo --prova.
  * Resoconto su stdout e, se ci sono differenze o errori, per email a retailtune.report_email.
  */
 declare(strict_types=1);
@@ -19,7 +20,7 @@ $imp = new KosRetailTune\Importa($modx);
 $a = array_slice($argv, 1);
 $scrivi = in_array('--scrivi', $a, true) || (!in_array('--prova', $a, true) && $imp->impostazione('retailtune.import_attivo') === '1');
 try {
-    $r = $imp->esegui($scrivi);
+    $r = $imp->esegui($scrivi, !in_array('--prova', $a, true));
 } catch (Throwable $e) {
     $r = ['errore' => $e->getMessage(), 'cambi' => 0];
     $imp->righe[] = 'ERRORE: ' . $e->getMessage();

@@ -112,27 +112,36 @@
   }
   function luogo(j) {
     var l = j.luogo;
-    if (!l || !l.strutture || !l.strutture.length) { riquadro.hidden = true; riquadro.innerHTML = ''; return; }
+    if (!l || !l.strutture || (!l.strutture.length && !l.lontano)) { riquadro.hidden = true; riquadro.innerHTML = ''; return; }
     var dove = l.tipo === 'comune' ? 'a ' + l.nome + ' e dintorni' : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : 'in ' + l.nome;
-    var titolo = l.zona ? 'Le nostre strutture ' + dove : 'Non abbiamo strutture ' + dove + ': ecco le più vicine';
+    // «residenze» quando la ricerca chiede solo quelle, altrimenti «strutture» (area dalla ricerca, 14/12)
+    var cosa = l.aree && l.aree.length === 1 && l.aree[0] === 'Residenze_per_anziani' ? 'residenze' : 'strutture';
+    var titolo = l.zona ? 'Le nostre ' + cosa + ' ' + dove :
+      l.lontano ? 'Non abbiamo ' + cosa + (l.tipo === 'comune' ? ' vicino a ' + l.nome : ' ' + dove) :
+      'Non abbiamo ' + cosa + ' ' + dove + ': ecco le più vicine';
     var conKm = l.tipo === 'comune' || !l.zona;
     var elenco = l.strutture.filter(function (s) { return ammessi.test(s.url); });
     var mostrate = schede ? elenco.slice(0, 3) : elenco;
-    var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2><ul' + (schede ? ' class="kr__schede"' : '') + '>';
+    var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2>' + (mostrate.length ? '<ul' + (schede ? ' class="kr__schede"' : '') + '>' : '');
     mostrate.forEach(function (s) {
       h += schede ? scheda(s, conKm) : '<li><a href="' + esc(s.url) + '">' + esc(s.nome) + '</a> <span class="kr__km">' + esc(s.citta) +
         (conKm ? ' · ' + s.km + ' km' : '') + '</span></li>';
     });
-    h += '</ul>';
+    if (mostrate.length) h += '</ul>';
     var totale = l.zona ? l.totale_zona : elenco.length;
     // nella variante «schede» 3 strutture e poi solo la mappa, come i risultati locali di Google: niente «altre N»,
     // perché il riquadro conta per distanza e la mappa filtra per provincia o regione (deciso con Danilo il 14/12)
     if (!schede && totale > mostrate.length) h += '<p>Altre ' + (totale - mostrate.length) + ' strutture nella zona.</p>';
-    var filtro = !l.zona ? '' : l.sigla ? '?province=' + encodeURIComponent(l.sigla) : '?region=' + encodeURIComponent(l.regione);
-    var etichetta = !filtro ? 'Esplora sulla mappa tutte le strutture' :
-      l.sigla ? 'Esplora sulla mappa le strutture nella provincia' + (l.provincia ? ' di ' + l.provincia : '') :
-      'Esplora sulla mappa le strutture in ' + l.regione;
-    h += '<p><a href="' + esc(mappa + filtro) + '">' + esc(etichetta) + '</a></p>';
+    var par = [];
+    if (l.zona) par.push(l.sigla ? 'province=' + encodeURIComponent(l.sigla) : 'region=' + encodeURIComponent(l.regione));
+    // su kosgroup.com la mappa si filtra anche per l'area cercata, se è una sola (filtro types del widget, 14/12)
+    if (sito === 'kosgroup' && l.aree && l.aree.length === 1) par.push('types=' + encodeURIComponent(l.aree[0]));
+    var conArea = sito === 'kosgroup' ? (l.aree && l.aree.length === 1) : true;
+    var nomeCosa = conArea ? cosa : 'strutture';
+    var etichetta = !l.zona ? 'Esplora sulla mappa tutte le ' + nomeCosa :
+      l.sigla ? 'Esplora sulla mappa le ' + nomeCosa + ' nella provincia' + (l.provincia ? ' di ' + l.provincia : '') :
+      'Esplora sulla mappa le ' + nomeCosa + ' in ' + l.regione;
+    h += '<p><a href="' + esc(mappa + (par.length ? '?' + par.join('&') : '')) + '">' + esc(etichetta) + '</a></p>';
     riquadro.innerHTML = h; riquadro.hidden = false;
   }
   function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = riquadro.hidden = true; }

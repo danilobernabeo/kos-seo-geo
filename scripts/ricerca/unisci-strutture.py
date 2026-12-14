@@ -9,7 +9,8 @@ per le schede del riquadro dei luoghi, via, CAP, telefono, orari, orari speciali
 import json
 import sys
 
-CAMPI = ('url', 'nome', 'citta', 'sp', 'lat', 'lon', 'via', 'cap', 'telefono', 'orari', 'orari_speciali', 'place_id')
+CAMPI = ('url', 'nome', 'citta', 'sp', 'lat', 'lon', 'via', 'cap', 'telefono', 'orari', 'orari_speciali', 'place_id',
+         'codice', 'aree')
 
 
 def main():
@@ -21,7 +22,7 @@ def main():
         for v in voci:
             uscita.append({'sito': sito, **{c: v.get(c, '') for c in CAMPI}})
         print(f'{sito}: {len(voci)} strutture, {sum(1 for v in voci if v.get("telefono"))} con telefono, '
-              f'{sum(1 for v in voci if v.get("orari"))} con orari')
+              f'{sum(1 for v in voci if v.get("orari"))} con orari, {sum(1 for v in voci if v.get("aree"))} con aree')
     uscita.sort(key=lambda v: (v['sito'], v['url']))
     with open(sys.argv[3], 'w', encoding='utf-8') as f:
         json.dump(uscita, f, ensure_ascii=False, indent=1)

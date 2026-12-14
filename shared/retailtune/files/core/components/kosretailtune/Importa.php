@@ -14,6 +14,10 @@
  *    importano: il nodo si decide nel progetto, non lo crea l'import;
  *  - coordinate: si tengono quelle della scheda se RetailTune dista meno di 150 m (coincidono con i profili Google);
  *  - non si toccano tipo, specialità, marchio, sameAs, prenotazione, servizi, place_id (li decide il progetto);
+ *  - campi tecnici (14/12): str.codice (id dello store, cioè il codice negozio) e str.aree (campo type: aree
+ *    RetailTune separate da virgola, in ordine alfabetico). Non sono dati mostrati sulle pagine: si scrivono anche con
+ *    import_attivo = 0 (servono alla ricerca nel sito e ai filtri della mappa) e anche sulle schede con le TV
+ *    anagrafiche vuote; se le TV non esistono ancora sul sito si saltano senza errore;
  *  - prudenza: con meno di 100 strutture nella risposta, o una risposta non valida, non si scrive nulla;
  *  - a ogni scrittura: manifest di ripristino per scripts/deploy/imposta-tv.php e svuotamento della sola cache delle
  *    risorse.
@@ -32,6 +36,7 @@ final class Importa
     public const MINIMO = 100;
     public const CAMPI = ['str.nome', 'str.via', 'str.cap', 'str.citta', 'str.provincia', 'str.telefono', 'str.email',
         'str.lat', 'str.lng', 'str.orari'];
+    public const TECNICI = ['str.codice', 'str.aree'];
     private const GIORNI = ['mon' => 'Mo', 'tue' => 'Tu', 'wed' => 'We', 'thu' => 'Th', 'fri' => 'Fr', 'sat' => 'Sa', 'sun' => 'Su'];
     private const ABBREV = [['/^V\.\s*le\s+/u', 'Viale '], ['/^V\.le\s+/u', 'Viale '], ['/^P\.?\s*zza\s+/u', 'Piazza '],
         ['/^P\.za\s+/u', 'Piazza '], ['/^C\.so\s+/u', 'Corso '], ['/^L\.go\s+/u', 'Largo '], ['/^Loc\.\s*/u', 'Località '],
@@ -94,6 +99,15 @@ final class Importa
     }
 
     /** Coordinata con al più 7 decimali (l'API a volte restituisce 45.47582370000001). */
+    /** Campo type della Stores API (stringa con virgole o elenco) -> «Psichiatria,Riabilitazione». */
+    public static function aree($t): string
+    {
+        $v = is_array($t) ? $t : explode(',', (string) $t);
+        $v = array_values(array_unique(array_filter(array_map(fn($x) => trim((string) $x), $v), fn($x) => $x !== '')));
+        sort($v);
+        return implode(',', $v);
+    }
+
     public static function coord($v): string
     {
         $v = trim((string) $v);
@@ -141,7 +155,9 @@ final class Importa
             'str.provincia' => strtoupper(trim((string) ($s['province'] ?? ''))), 'str.telefono' => self::telefono((string) ($s['phone'] ?? '')),
             'str.email' => $email, 'str.lat' => self::coord($s['lat'] ?? ''), 'str.lng' => self::coord($s['lon'] ?? ''),
             'str.orari' => self::orari(is_array($s['hours'] ?? null) ? $s['hours'] : [])];
-        return [['uri' => $m[1], 'tv' => array_filter($tv, fn($v) => $v !== '')], null];
+        $tecnici = ['str.codice' => $cod, 'str.aree' => self::aree($s['type'] ?? '')];
+        return [['uri' => $m[1], 'tv' => array_filter($tv, fn($v) => $v !== ''),
+            'tecnici' => array_filter($tecnici, fn($v) => $v !== '')], null];
     }
 
     private function risorsa(string $uri): ?modResource
@@ -153,7 +169,7 @@ final class Importa
     /**
      * Confronta (e con $scrivi applica). Ritorna ['cambi' => n, 'schede' => n, 'errore' => ?string, 'ripristino' => ?path].
      */
-    public function esegui(bool $scrivi): array
+    public function esegui(bool $scrivi, bool $tecnici = true): array
     {
         $sito = $this->impostazione('retailtune.sito');
         if (!in_array($sito, ['kosgroup.com', 'anniazzurri.it'], true)) return $this->fine(0, 0, 'impostazione retailtune.sito non valida', null);
@@ -164,6 +180,10 @@ final class Importa
             $tvObj[$n] = $this->modx->getObject(modTemplateVar::class, ['name' => $n]);
             if (!$tvObj[$n]) return $this->fine(0, 0, "TV $n inesistente", null);
         }
+        $tvTec = [];
+        foreach (self::TECNICI as $n) if ($o = $this->modx->getObject(modTemplateVar::class, ['name' => $n])) $tvTec[$n] = $o;
+        if (count($tvTec) < count(self::TECNICI)) $this->righe[] = '  (campi tecnici: TV ' . implode(', ', array_diff(self::TECNICI, array_keys($tvTec))) . ' non installate, saltate)';
+        $cambiTec = 0;
         $this->righe[] = ($scrivi ? 'SCRITTURA' : 'SOLO CONFRONTO') . " — $sito, " . count($st) . ' strutture nell\'API';
         $rip = ['nome' => 'ripristino retailtune-import ' . date('Y-m-d H:i'), 'risorse' => []];
         $cambi = 0; $schede = 0; $perUri = [];
@@ -186,6 +206,20 @@ final class Importa
             $id = (int) $r->get('id');
             $att = [];
             foreach (self::CAMPI as $n) $att[$n] = str_replace("\r\n", "\n", (string) $tvObj[$n]->getValue($id));
+            // campi tecnici: confrontati e (con $tecnici) scritti su tutte le schede abbinate, anche con anagrafica vuota
+            $difTec = [];
+            foreach ($tvTec as $n => $o) {
+                $vecchio = (string) $o->getValue($id);
+                $nuovo = (string) ($v['tecnici'][$n] ?? '');
+                if ($nuovo !== '' && $vecchio !== $nuovo) $difTec[$n] = [$vecchio, $nuovo];
+            }
+            if ($difTec) {
+                $this->righe[] = "  · $id {$r->get('pagetitle')} ({$s['id']}): " . implode('; ', array_map(
+                    fn($n, $d) => "$n " . ($d[0] === '' ? '(vuota)' : $d[0]) . ' → ' . $d[1], array_keys($difTec), $difTec));
+                $cambiTec += count($difTec);
+                $rip['risorse'][] = ['id' => $id, 'tv' => array_map(fn($d) => $d[0], $difTec)];
+                if ($tecnici) foreach ($difTec as $n => $d) $r->setTVValue($n, $d[1]);
+            }
             if ($att['str.nome'] === '' && $att['str.via'] === '') {
                 $this->righe[] = "  - $chi: /{$v['uri']} con le TV anagrafiche vuote (scheda senza nodo struttura): non importata";
                 $schede--;
@@ -203,16 +237,18 @@ final class Importa
                 $this->righe[] = "      $n: " . ($att[$n] === '' ? '(vuota)' : str_replace("\n", ' ⏎ ', $att[$n])) . ' → ' . str_replace("\n", ' ⏎ ', $val);
             }
             $cambi += count($diff);
-            $rip['risorse'][] = ['id' => $id, 'tv' => array_intersect_key($att, $diff)];
+            if ($scrivi) $rip['risorse'][] = ['id' => $id, 'tv' => array_intersect_key($att, $diff)];
             if ($scrivi) foreach ($diff as $n => $val) $r->setTVValue($n, $val);
         }
+        if ($cambiTec) $this->righe[] = "  campi tecnici: $cambiTec valori " . ($tecnici ? 'scritti' : 'da scrivere');
         $file = null;
-        if ($scrivi && $rip['risorse']) {
+        if (($scrivi || ($tecnici && $cambiTec)) && $rip['risorse']) {
             $dir = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . date('Ymd-His') . '-retailtune';
             @mkdir($dir, 0775, true);
             $file = "$dir/ripristino.json";
             file_put_contents($file, json_encode($rip, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-            $this->modx->cacheManager->refresh(['resource' => []]);
+            // i campi tecnici non compaiono nelle pagine: cache svuotata solo se cambiano dati anagrafici (regola cache 14/12)
+            if ($scrivi && $cambi) $this->modx->cacheManager->refresh(['resource' => []]);
         }
         return $this->fine($cambi, $schede, null, $file);
     }

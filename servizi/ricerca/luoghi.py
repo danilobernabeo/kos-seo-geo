@@ -10,7 +10,12 @@ Regole:
 - un nome che nella ricerca fa parte di un nome di struttura («santo stefano porto potenza» → non Potenza) non conta;
 - comune: strutture entro RAGGIO_KM dal comune; se non ce ne sono, le PIU_VICINE più vicine con la distanza;
 - provincia e regione: strutture della provincia o della regione; se non ce ne sono, le più vicine al loro centro;
-- kosgroup.com mostra tutte le strutture (anche le residenze Anni Azzurri), anniazzurri.it solo le residenze.
+- kosgroup.com mostra tutte le strutture (anche le residenze Anni Azzurri), anniazzurri.it solo le residenze;
+- area (14/12): se la ricerca nomina un'area (RSA, riabilitazione, psichiatria, visite ed esami: AREE_PAROLE) si
+  mostrano solo le strutture di quell'area (TV str.aree dall'import RetailTune; senza aree: le residenze di
+  anniazzurri.it valgono come Residenze_per_anziani, le altre come strutture non residenziali);
+- distanza massima (14/12): senza strutture in zona, se la più vicina è oltre LONTANO_KM non si propone niente
+  («Non abbiamo residenze in Puglia»), solo la mappa.
 Il nome del luogo non va nei log (si registra solo il tipo).
 """
 import json
@@ -25,6 +30,34 @@ DATI = Path(__file__).parent / 'dati'
 RAGGIO_KM = 30
 MASSIMO = 6
 PIU_VICINE = 3
+LONTANO_KM = 100
+
+RESIDENZE = 'Residenze_per_anziani'
+NON_RESIDENZIALI = {'Ambulatori_e_medicina_specialistica', 'Riabilitazione', 'Psichiatria'}
+# radici (inizio di parola, testo normalizzato) che indicano l'area cercata
+AREE_PAROLE = {
+    RESIDENZE: ['rsa', 'rsd', 'residenz', 'anzian', 'casa di riposo', 'case di riposo', 'centro diurno', 'centri diurni',
+                'alzheimer', 'demenz', 'senior', 'non autosufficient'],
+    'Riabilitazione': ['riabilit', 'fisioterap', 'fisiatr', 'logoped', 'neuromotor', 'pavimento pelvico', 'idrokinesi'],
+    'Psichiatria': ['psichiatr', 'salute mentale', 'depress', 'anoress', 'bulimi', 'disturbi alimentari',
+                    'comportamento alimentare', 'dipendenz', 'comunita terapeutic', 'bipolar', 'schizofren', 'psicos'],
+    'Ambulatori_e_medicina_specialistica': ['poliambulator', 'ambulator', 'visit', 'esam', 'analisi', 'prelievi',
+                                            'prelievo', 'laboratori', 'radiolog', 'ecograf', 'risonanz', 'tac',
+                                            'dentist', 'odontoiatr', 'dentale', 'specialist', 'diagnostic', 'cardiolog',
+                                            'check up', 'medicina dello sport'],
+}
+_AREE_RE = {a: re.compile(r'\b(?:' + '|'.join(re.escape(p) for p in parole) + ')') for a, parole in AREE_PAROLE.items()}
+
+
+def aree_cercate(q):
+    t = normalizza(q)
+    return {a for a, r in _AREE_RE.items() if r.search(t)}
+
+
+def _aree(s):
+    if s.get('aree'):
+        return set(s['aree'].split(','))
+    return {RESIDENZE} if s['sito'] == 'anniazzurri' else set(NON_RESIDENZIALI)
 
 # comuni che sono anche parole comuni nelle ricerche (dalla prova di novembre, scripts/ricerca/misura.py, più altri)
 NON_LUOGHI = set('salve mese parenti posta carbone varsi sono cento fondi lavoro villa casa santa centro bella vita '
@@ -154,6 +187,11 @@ def strutture_vicine(sito, q):
         return None
     tipo, nome, voci = trovato
     elenco = [s for s in _STRUTTURE if sito == 'kosgroup' or s['sito'] == sito]
+    cercate = aree_cercate(q)
+    if cercate:
+        elenco = [s for s in elenco if _aree(s) & cercate]
+        if not elenco:
+            return None
     if tipo == 'comune':
         # omonimi («Calliano», «Castelfranco», «Civitanova»): quello con la sigla di provincia nella ricerca, poi il
         # capoluogo, poi quello più vicino a una struttura del sito
@@ -173,7 +211,8 @@ def strutture_vicine(sito, q):
             (lambda s: _REGIONE_DI_SIGLA.get(s['sp']) == nome)
     con_km = sorted(({**s, 'km': _km(lat, lon, s['lat'], s['lon'])} for s in elenco), key=lambda s: s['km'])
     zona = [s for s in con_km if (dentro(s) if dentro else s['km'] <= RAGGIO_KM)]
-    scelte = zona[:MASSIMO] if zona else con_km[:PIU_VICINE]
+    lontano = not zona and bool(con_km) and con_km[0]['km'] > LONTANO_KM
+    scelte = zona[:MASSIMO] if zona else ([] if lontano else con_km[:PIU_VICINE])
     # filtri dello store locator RetailTune nell'indirizzo della mappa (?province=MI, ?region=Lombardia)
     # (RetailTune usa il nome italiano delle regioni bilingui: «Trentino-Alto Adige», non «…/Südtirol»)
     # quante strutture mostra la mappa con il suo filtro (provincia o regione): per un comune la zona del riquadro
@@ -186,7 +225,7 @@ def strutture_vicine(sito, q):
         in_mappa = sum(1 for s in elenco if _REGIONE_DI_SIGLA.get(s['sp']) == regione)
     return {'nome': nome.split('/')[0], 'tipo': tipo, 'zona': bool(zona), 'totale_zona': len(zona), 'sigla': sigla,
             'regione': regione.split('/')[0], 'provincia': provincia.split('/')[0], 'totale_mappa': in_mappa,
-            'raggio_km': RAGGIO_KM,
+            'raggio_km': RAGGIO_KM, 'lontano': lontano, 'aree': sorted(cercate),
             'strutture': [_scheda(s) for s in scelte]}
 
 
@@ -217,7 +256,7 @@ def telefono_leggibile(numero):
 
 def _scheda(s):
     """Nome, indirizzo, telefono e orari di oggi per la scheda del riquadro (14/12). Campi vuoti se mancano nei dati."""
-    return {'nome': s['nome'], 'url': s['url'], 'citta': s['citta'], 'km': round(s['km']),
+    return {'nome': s['nome'], 'url': s['url'], 'citta': s['citta'], 'km': round(s['km']), 'codice': s.get('codice', ''),
             'via': s.get('via', ''), 'cap': s.get('cap', ''), 'sp': s.get('sp', ''), 'telefono': telefono_leggibile(s.get('telefono', '')),
             'tel': s.get('telefono', ''), 'oggi': oggi(s.get('orari', ''), s.get('orari_speciali', '')), 'place_id': s.get('place_id', ''),
             'lat': s['lat'], 'lon': s['lon']}
