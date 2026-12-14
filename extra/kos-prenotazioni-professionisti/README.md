@@ -49,12 +49,12 @@ Pagine in sitemap con link a TuoTempo, escluse `/it/centri/*` e `/it/prenota-onl
 
 | Pagine | Link | Esito |
 |---|---|---|
-| `/it/servizi-e-cure/ambulatori-e-medicina-specialistica/cardiologia` | 41 «PRENOTA» | **tutti rotti**: MyKOS risponde «Nessun risultato» |
+| `/it/servizi-e-cure/ambulatori-e-medicina-specialistica/cardiologia` | 41 «PRENOTA» | rotti («Nessun risultato»), ma **non visibili**: la tabella era dentro un commento HTML `<!-- -->`, che MODX esegue comunque (snippet e chiamata all'API TuoTempo a ogni generazione della pagina). Il 14/12 Danilo ha svuotato la TV `istanza` della pagina: tabella e chiamata non ci sono più (0 link alle 12:20) |
 | 12 pagine `/it/servizi-e-cure/psichiatria/*` (stessa tabella in tutte) | 40 «Prenota», Villa Sant'Alessandro | link corretti: la prestazione indicata si apre già selezionata; disponibilità vedi sotto |
 | `/it/servizi-e-cure/televisite` | 2 | corretti: aprono Villa Sant'Alessandro con l'elenco delle prestazioni da scegliere |
 | `/it/servizi-e-cure/homecare-academy` | 2 (Cinisello, Villalba) | corretti: aprono la struttura con i corsi HomeCare da scegliere |
 
-**Causa dei 41 link di Cardiologia.** La tabella la genera lo snippet `prenotaSpecializzazione`: legge le prestazioni
+**Causa dei 41 link di Cardiologia (non visibili, vedi sopra).** La tabella la genera lo snippet `prenotaSpecializzazione`: legge le prestazioni
 dall'API di TuoTempo per branca (`typologyTitle` = TV `istanza`, qui «Cardiologia») e costruisce il link con
 `&areaid=` + la stessa TV, cioè `areaid=Cardiologia`, che non è un identificativo di struttura. La tabella mescola
 inoltre prestazioni di strutture diverse (codici `C12`, `CAR40012`, `DOP40472`, `sc…`) senza dire dove si fanno.
