@@ -1,0 +1,31 @@
+# Bottoni di prenotazione dei professionisti (kosgroup.com)
+
+**Scopo.** Il 14/12 KOS segnala che i bottoni «PRENOTA» di alcune schede dei professionisti portano a TuoTempo
+(MyKOS) ma non permettono di prenotare. Censimento delle schede, verifica dei link, poi rimozione dei bottoni.
+
+**Elementi toccati.** Solo valori di risorsa: TV `prenotaProfessionista` delle schede (template `medici`, che la
+stampa in `<p>[[*prenotaProfessionista]]</p>` sotto l'H1). Template e snippet non cambiano.
+
+## Analisi del 14/12
+
+- Sito pubblico: 150 schede dei professionisti in sitemap, **9 con il bottone**, tutte di Villa Margherita
+  Arcugnano (VI), `areaid=sc16799e00462df3@tt_kosgroup_villamargherita`, link `search_activity.php?resourceid=…`:
+  nicola-bonetto, alessandra-cavuto, giuliana-ciampa, flavia-frighetto, giovanni-gottin, lisa-nalesso,
+  francesco-perini, antonio-rizzetto, daniele-volpe.
+- Verifica nel browser: **tutti e 9** aprono MyKOS con «Non è possibile selezionare la regione» e «Nessuna
+  prestazione trovata per questa ricerca» (Cerca disattivato). Nessuno è prenotabile.
+- La struttura invece è prenotabile per area (`index.php?…&areaid=sc16799e00462df3@…villamargherita`):
+  Dietologia, Elettromiografia, Neurologia, Terapia fisica.
+- Pagine dei servizi (campione, 40 pagine con link TuoTempo): `cardiologia` (`activityid=C12&areaid=Cardiologia`)
+  dà «Nessun risultato»; i link delle pagine di psichiatria (`activityid=sc15e577fe3aeb44`, Villa Sant'Alessandro)
+  aprono una prestazione di cardiologia (Holter); le televisite funzionano.
+
+## Censimento nel database
+
+`censimento.php /www`, sola lettura: risorse con la TV compilata (anche non pubblicate o nel cestino) e schede del
+template `medici` con link TuoTempo nel contenuto.
+
+## Rilasci
+
+| Data | Ambiente | Cosa | Ripristino |
+|---|---|---|---|
