@@ -30,6 +30,11 @@ template `medici` con link TuoTempo nel contenuto.
 | Data | Ambiente | Cosa | Ripristino |
 |---|---|---|---|
 
+Esito in produzione (14/12, 11:40): TV compilata in **15 risorse**, tutte di Villa Margherita con bottone «PRENOTA»
+e link `search_activity.php`: le 9 pubblicate, 5 non pubblicate (Giarrusso 835, Giust 836, Marchetto 838,
+Pegoraro 844, Stojanovic 849) e 1 nel cestino (Foscaro 833). Nessun'altra delle 182 risorse del template `medici`
+ha link TuoTempo nel contenuto. La rimozione le toglie tutte e 15, così una scheda ripubblicata non riporta il bottone.
+
 ## Rimozione (decisione di Danilo del 14/12: al posto del bottone non si mette nulla)
 
 `rimuovi.php /www` (prova) e `--scrivi`: cancella il valore della TV `prenotaProfessionista` dove contiene un link
