@@ -116,7 +116,7 @@ Via libera del referente l'11/11. Strumento: tag `scripts/collaudo/monitor/gtm-c
 |---|---|---|
 | A | dalla pubblicazione del tag (12/11) al 20/11 | attuale: «Mostra il messaggio di benvenuto, quindi apri il widget della chat al momento dell'attivazione» (7 s) |
 | B | 21/11-6/12 | «Mostra l'utilità di avvio della chat al caricamento della pagina, quindi mostra il messaggio di benvenuto quando si verifica la condizione di attivazione» |
-| A | 7 giorni dal giorno dopo il riscontro di Cerved/ProWeb sullo sprint 4 (spostata due volte, vedi sotto) | di nuovo l'attuale |
+| A | 15/12-21/12 (riscontro di Cerved/ProWeb arrivato il 14/12; spostata due volte, vedi sotto) | di nuovo l'attuale |
 
 A e B hanno 16 giorni ciascuna e la fase B sta in mezzo alle due A: l'andamento del periodo (avvicinamento a dicembre,
 ponte del 7-8/12, che cade in A) si divide fra le due impostazioni. Il telefono, che non cambia, fa da controllo.
@@ -213,3 +213,4 @@ Se la fase A cade a ridosso di Natale, l'analisi ne tiene conto: il telefono, ch
 stagionalità. Nella query `b_a` e `fine` sono segnaposti (31/12 e 8/1) finché non si conosce l'ora del cambio: fino ad
 allora tutti i giorni dopo il 23/11 contano come fase B.
 
+Aggiornamento del 14/12: il riscontro di Cerved/ProWeb sullo sprint 4 è arrivato il 14/12 (voci 13 e 22 di anniazzurri.it OK). Fase A dal 15/12 mattina al 21/12, analisi il 22/12 (promemoria spostato). L'ora esatta del cambio in HubSpot va annotata qui e in `b_a` della query.
