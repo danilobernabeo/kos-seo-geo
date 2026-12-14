@@ -69,6 +69,12 @@ class Trascrizioni
     private function conConsenso(array $j, string $videoId): array
     {
         $j['bloccata'] = !empty($j['testimonianza']) && !$this->consenso($videoId);
+        // Testimonianza senza consenso (14/12, nota al DPO): l'analisi serve solo a riconoscerla. Qui, appena arrivata la
+        // risposta di Gemini, si scarta tutto ciò che viene dal racconto: trascrizione, testi generati, nomi e termini «da
+        // controllare». Restano solo il riconoscimento e la frase generica scritta dal titolo. La risposta non passa mai
+        // da file, registri o TV: http() la tiene in memoria (cURL senza file temporanei) e rielabora() non la scrive.
+        if ($j['bloccata']) $j = ['testimonianza' => true, 'bloccata' => true, 'trascrizione' => [], 'descrizione' => '', 'description' => '',
+            'introduzione' => '', 'da_controllare' => [], 'neutra' => (string) ($j['neutra'] ?? ''), 'neutra_description' => (string) ($j['neutra_description'] ?? ''), 'token' => $j['token'] ?? 0];
         return $j;
     }
 

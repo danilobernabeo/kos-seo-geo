@@ -48,6 +48,17 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
   un familiare racconta la propria storia (`testimonianza`). In quel caso trascrizione e testi generati **non si scrivono**
   e la pagina va nell'elenco per la redazione con la nota «serve il consenso»; si pubblicano solo per i video il cui id è
   in `kos.youtube_trascrizione_consenso` (consenso confermato da KOS).
+- **Cosa resta di una testimonianza senza consenso** (verifica del 14/12, per la nota al DPO): **niente del racconto**.
+  Tutti i video della playlist vanno a Gemini; per le testimonianze l'analisi serve solo a riconoscerle. La risposta di
+  Gemini arriva in memoria (`Trascrizioni::http()`, cURL con `CURLOPT_RETURNTRANSFER`, nessun file temporaneo) e viene
+  ridotta in `Trascrizioni::conConsenso()`, subito dopo `rielabora()`: trascrizione, descrizione, description,
+  introduzione e nomi o termini «da controllare» vengono **scartati**; restano solo il riconoscimento (`testimonianza`)
+  e la frase generica scritta dal titolo. Quindi: TV `videoTrascrizione` non scritta; nessuna riga di trascrizione nei
+  registri (cron, MODX, output a riga di comando: solo id, indirizzo e la frase generica); in
+  `~/video-trascrizioni-esiti.json` solo `id video → "testimonianza"`; nell'elenco per la redazione solo titolo, indirizzo
+  e nota, senza «da controllare» né numero di paragrafi; i backup di ripristino contengono solo i testi precedenti della
+  pagina. Fino al 13/12 l'elenco per la redazione riportava anche i «da controllare» delle testimonianze: i file dello
+  stage e le copie locali sono stati cancellati o ripuliti il 14/12.
 - **Vincoli del progetto (11/12)**: niente trascrizioni in produzione finché la nota al DPO non è mandata (la scrive il
   progetto); sullo stage si procede. Etichetta `uso=video` su tutte le chiamate (il progetto aggiungerà un avviso di spesa
   filtrato). Prima prova: confrontare almeno una trascrizione con l'audio (letterale, non riassunto) e annotare la regione
@@ -79,11 +90,17 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
    ruolo **Agent Platform User** (`roles/aiplatform.user`, il vecchio «Vertex AI User»); chiave JSON incollata in `kos.vertex_account` (stage e produzione), poi cancellata dal PC.
    La nota al DPO (a cura del progetto) cita questo secondo uso, comprese le testimonianze dei pazienti nei video.
 
-3. Client OAuth di tipo **App desktop** per `playlist-sito.mjs` (una tantum, sul PC: crea e popola la playlist del sito,
-   permesso `youtube`, token solo in memoria). Se la schermata di consenso è **«Esterna» in modalità test**, l'account
-   che gestisce il canale va aggiunto agli **utenti di prova**.
+3. Client OAuth **App desktop** `playlist-sito-kosgroup`, usato il 13/12 da `playlist-sito.mjs` per creare e popolare la
+   playlist (permesso `youtube`, di scrittura; token solo in memoria). **Eliminato il 14/12** (decisione del progetto:
+   scrive sul canale e il giro notturno non lo usa); la schermata di consenso «Esterna» in test resta, con l'account gmail
+   del gestore del canale tra gli utenti di prova. `playlist-sito.mjs` resta nel repository per un nuovo popolamento: in
+   quel caso si ricrea un client App desktop (Google Auth Platform → Client → Crea client) e lo si elimina dopo l'uso.
 
-Facoltativo, solo per sottotitoli o playlist del sito «Privata» (oggi non serve: il giro notturno usa la sola chiave API):
+Facoltativo, solo per sottotitoli o playlist del sito «Privata» (oggi non serve: il giro notturno usa la sola chiave API).
+Per ricrearlo: client App desktop come al punto 3 e un permesso il più ristretto possibile. Attenzione: per leggere una
+playlist «Privata» basta **`youtube.readonly`**; per **scaricare i sottotitoli** (`captions.download`) YouTube richiede
+invece **`youtube.force-ssl`**, che è un permesso di gestione (oggi in `autorizza.mjs`). Quindi: playlist privata →
+`youtube.readonly`; sottotitoli → `youtube.force-ssl`, solo se decisi.
 
 4. Schermata di consenso OAuth: con una schermata **«Esterna» in modalità test il token scade dopo 7 giorni**; per un uso
    continuativo serve una schermata **«Interna»**, con l'account del canale nel Google Workspace di KOS (nessuna verifica,
@@ -168,6 +185,7 @@ produzione si rilancia `installa.php`.
 
 | Data | Ambiente | Esito | Ripristino |
 |---|---|---|---|
+| 14/12/2026 | — | testimonianze: tutto ciò che viene dal racconto scartato in `conConsenso()` (prima l'elenco per la redazione riportava i «da controllare»); `installa.php` controlla l'id della playlist del sito sull'API (formato `PL…` e lettura con la chiave); client OAuth `playlist-sito-kosgroup` da eliminare (Danilo) | — |
 | 13/12/2026 | stage (c0044) + canale YouTube | selezione per playlist del sito: reinstallazione (aggiunge `kos.youtube_playlist_sito`, toglie le due impostazioni di esclusione); `--elenco-sito` 126 video (105 bozze, 21 pubblicate); playlist «Sito kosgroup.com» creata da Danilo con `playlist-sito.mjs` (client OAuth «App desktop» `playlist-sito-kosgroup` in `kos-ricerca`, schermata «Esterna» in test con l'account gmail del gestore del canale tra gli utenti di prova): id `PLVKe4soLCpVk`, «Non in elenco», 126 video (un inserimento ha dato 409 e un ritardo di lettura, poi a posto). Verifica: playlist 126 = pagine 126, «nuovi: 0» | `kos.youtube_playlist_sito` vuota e `installa.php --ripristina` (rimette le esclusioni); la playlist si toglie da YouTube Studio |
 | 10/12/2026 | stage (c0044) | installazione: 3 file, 11 impostazioni (la chiave API presa dallo snippet `syncYoutubeVideos`, che ora legge dall'impostazione), TV `videoTrascrizione`, riga nel template `video`; cache svuotata | `php extra/kos-video-youtube/installa.php /www --ripristina /paas/c0044/backup-kos-seo-geo/20261210-200521-video-youtube-installa/ripristino.json --scrivi` |
 

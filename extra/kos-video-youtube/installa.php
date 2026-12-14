@@ -112,6 +112,21 @@ foreach ($IMP as $k => [$v, $xtype]) {
     echo "  + impostazione $k" . ($v === '' ? ' (vuota: da compilare dal pannello)' : " = «{$v}»") . "\n";
     $lavori['impostazioni'][] = $k;
 }
+// id della playlist del sito: controllo sull'API (14/12), non sulla lunghezza: la playlist creata il 13/12 ha un id di 13
+// caratteri (PLVKe4soLCpVk) letto correttamente dalla chiave API (126 video), mentre «PL + 32» vale per le playlist più vecchie
+if (($pl = trim((string) $modx->getOption('kos.youtube_playlist_sito', null, ''))) !== '') {
+    $errPl = '';
+    if (!preg_match('/^PL[\w-]{8,}$/', $pl)) $errPl = 'formato non valido (deve iniziare con PL ed essere l\'id intero, come dopo list= nell\'indirizzo della playlist)';
+    elseif (($key = trim((string) $modx->getOption('kos.youtube_api_key', null, ''))) !== '') {
+        $ch = curl_init('https://www.googleapis.com/youtube/v3/playlists?' . http_build_query(['part' => 'snippet,status,contentDetails', 'id' => $pl, 'key' => $key]));
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30]);
+        $j = json_decode((string) curl_exec($ch), true); curl_close($ch);
+        $it = $j['items'][0] ?? null;
+        if (!$it) $errPl = 'YouTube non la trova con la chiave API (id troncato o sbagliato, oppure playlist «Privata»)';
+        else echo "  = playlist del sito $pl: «{$it['snippet']['title']}», {$it['status']['privacyStatus']}, {$it['contentDetails']['itemCount']} video\n";
+    }
+    if ($errPl !== '') { echo "  ! kos.youtube_playlist_sito = «{$pl}»: $errPl — FERMO\n"; exit(2); }
+}
 foreach ($TOLTE as $k) {
     $o = $modx->getObject(modSystemSetting::class, $k);
     if (!$o) continue;
