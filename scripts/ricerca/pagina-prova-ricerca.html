@@ -125,14 +125,13 @@
     });
     h += '</ul>';
     var totale = l.zona ? l.totale_zona : elenco.length;
-    // il riquadro conta le strutture entro il raggio (comune) o nella provincia/regione; la mappa si apre filtrata sulla
-    // provincia o sulla regione, quindi per un comune può mostrarne di più: i due testi dicono ciascuno cosa contano (14/12)
-    if (totale > mostrate.length) h += '<p>Altre ' + (totale - mostrate.length) + ' strutture ' +
-      (l.tipo === 'comune' && l.zona ? 'entro ' + (l.raggio_km || 30) + ' km' : 'nella zona') + '.</p>';
+    // nella variante «schede» 3 strutture e poi solo la mappa, come i risultati locali di Google: niente «altre N»,
+    // perché il riquadro conta per distanza e la mappa filtra per provincia o regione (deciso con Danilo il 14/12)
+    if (!schede && totale > mostrate.length) h += '<p>Altre ' + (totale - mostrate.length) + ' strutture nella zona.</p>';
     var filtro = !l.zona ? '' : l.sigla ? '?province=' + encodeURIComponent(l.sigla) : '?region=' + encodeURIComponent(l.regione);
-    var etichetta = !filtro ? 'Vedi tutte le strutture sulla mappa' :
-      l.sigla ? 'Vedi sulla mappa le strutture della provincia' + (l.provincia ? ' di ' + l.provincia : '') :
-      'Vedi sulla mappa le strutture in ' + l.regione;
+    var etichetta = !filtro ? 'Esplora sulla mappa tutte le strutture' :
+      l.sigla ? 'Esplora sulla mappa le strutture nella provincia' + (l.provincia ? ' di ' + l.provincia : '') :
+      'Esplora sulla mappa le strutture in ' + l.regione;
     h += '<p><a href="' + esc(mappa + filtro) + '">' + esc(etichetta) + '</a></p>';
     riquadro.innerHTML = h; riquadro.hidden = false;
   }
