@@ -41,3 +41,30 @@ ha link TuoTempo nel contenuto. La rimozione le toglie tutte e 15, così una sch
 a TuoTempo, salva i valori in `~/backup-kos-seo-geo/<data>-prenota-professionisti/valori.json` e svuota solo la
 cache delle schede toccate. Ripristino: `rimuovi.php /www --ripristina=<cartella> --scrivi`.
 | 14/12 11:42 | produzione | TV svuotata in 15 schede (9 pubblicate, 5 non pubblicate, 1 nel cestino); cache svuotata solo per le 9 in cache. Verifica pubblica: 9 schede 200, nessun link TuoTempo, nessun «PRENOTA» | `php extra/kos-prenotazioni-professionisti/rimuovi.php /www --ripristina=/paas/c0095/backup-kos-seo-geo/20261214-114244-prenota-professionisti --scrivi` |
+
+## Analisi dei link di prenotazione fuori dalle schede di struttura e da Prenota online (14/12)
+
+Pagine in sitemap con link a TuoTempo, escluse `/it/centri/*` e `/it/prenota-online` (`/en/book-online`): 18 pagine,
+85 link di prenotazione distinti più i due link di servizio (Contattaci → `#contactus`, Ritiro referti → `#dossier`).
+
+| Pagine | Link | Esito |
+|---|---|---|
+| `/it/servizi-e-cure/ambulatori-e-medicina-specialistica/cardiologia` | 41 «PRENOTA» | **tutti rotti**: MyKOS risponde «Nessun risultato» |
+| 12 pagine `/it/servizi-e-cure/psichiatria/*` (stessa tabella in tutte) | 40 «Prenota», Villa Sant'Alessandro | link corretti: la prestazione indicata si apre già selezionata; disponibilità vedi sotto |
+| `/it/servizi-e-cure/televisite` | 2 | corretti: aprono Villa Sant'Alessandro con l'elenco delle prestazioni da scegliere |
+| `/it/servizi-e-cure/homecare-academy` | 2 (Cinisello, Villalba) | corretti: aprono la struttura con i corsi HomeCare da scegliere |
+
+**Causa dei 41 link di Cardiologia.** La tabella la genera lo snippet `prenotaSpecializzazione`: legge le prestazioni
+dall'API di TuoTempo per branca (`typologyTitle` = TV `istanza`, qui «Cardiologia») e costruisce il link con
+`&areaid=` + la stessa TV, cioè `areaid=Cardiologia`, che non è un identificativo di struttura. La tabella mescola
+inoltre prestazioni di strutture diverse (codici `C12`, `CAR40012`, `DOP40472`, `sc…`) senza dire dove si fanno.
+
+**Psichiatria.** La tabella riporta tutte le 40 prestazioni prenotabili di Villa Sant'Alessandro, comprese quelle di
+cardiologia e dietologia (Holter, ECG, visita nutrizionale): i link sono giusti, la scelta dei contenuti è da
+valutare. Prima che MyKOS limitasse le richieste (vedi sotto), 21 delle prime 27 prestazioni mostravano orari
+disponibili; «Primo colloquio psicologico online gratuito» risultava senza disponibilità.
+
+**Limite della verifica.** Dopo circa 30 ricerche ravvicinate MyKOS ha cominciato a rispondere «Servizio
+temporaneamente non disponibile» anche alla Visita psichiatrica, che pochi minuti prima aveva 346 orari: gli esiti
+«0 orari» e «Cerca disattivato» delle prestazioni psichiatriche dalla 27ª in poi (e le riprove) non sono affidabili
+e vanno ripetuti a distanza di tempo, una ricerca ogni 15-20 secondi.
