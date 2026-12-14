@@ -115,7 +115,9 @@
     if (!l || !l.strutture || (!l.strutture.length && !l.lontano)) { riquadro.hidden = true; riquadro.innerHTML = ''; return; }
     var dove = l.tipo === 'comune' ? 'a ' + l.nome + ' e dintorni' : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : 'in ' + l.nome;
     // «residenze» quando la ricerca chiede solo quelle, altrimenti «strutture» (area dalla ricerca, 14/12)
-    var cosa = l.aree && l.aree.length === 1 && l.aree[0] === 'Residenze_per_anziani' ? 'residenze' : 'strutture';
+    var NOMI_AREE = { Residenze_per_anziani: 'residenze', Riabilitazione: 'strutture di riabilitazione',
+      Psichiatria: 'strutture psichiatriche', Ambulatori_e_medicina_specialistica: 'poliambulatori e centri diagnostici' };
+    var cosa = l.aree && l.aree.length === 1 && NOMI_AREE[l.aree[0]] ? NOMI_AREE[l.aree[0]] : 'strutture';
     var titolo = l.zona ? 'Le nostre ' + cosa + ' ' + dove :
       l.lontano ? 'Non abbiamo ' + cosa + (l.tipo === 'comune' ? ' vicino a ' + l.nome : ' ' + dove) :
       'Non abbiamo ' + cosa + ' ' + dove + ': ecco le più vicine';
@@ -136,8 +138,7 @@
     if (l.zona) par.push(l.sigla ? 'province=' + encodeURIComponent(l.sigla) : 'region=' + encodeURIComponent(l.regione));
     // su kosgroup.com la mappa si filtra anche per l'area cercata, se è una sola (filtro types del widget, 14/12)
     if (sito === 'kosgroup' && l.aree && l.aree.length === 1) par.push('types=' + encodeURIComponent(l.aree[0]));
-    var conArea = sito === 'kosgroup' ? (l.aree && l.aree.length === 1) : true;
-    var nomeCosa = conArea ? cosa : 'strutture';
+    var nomeCosa = cosa;
     var etichetta = !l.zona ? 'Esplora sulla mappa tutte le ' + nomeCosa :
       l.sigla ? 'Esplora sulla mappa le ' + nomeCosa + ' nella provincia' + (l.provincia ? ' di ' + l.provincia : '') :
       'Esplora sulla mappa le ' + nomeCosa + ' in ' + l.regione;

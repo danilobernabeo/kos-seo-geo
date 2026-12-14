@@ -37,7 +37,7 @@ NON_RESIDENZIALI = {'Ambulatori_e_medicina_specialistica', 'Riabilitazione', 'Ps
 # radici (inizio di parola, testo normalizzato) che indicano l'area cercata
 AREE_PAROLE = {
     RESIDENZE: ['rsa', 'rsd', 'residenz', 'anzian', 'casa di riposo', 'case di riposo', 'centro diurno', 'centri diurni',
-                'alzheimer', 'demenz', 'senior', 'non autosufficient'],
+                'alzheimer', 'demenz', 'senior', 'non autosufficient', 'hospice', 'cure palliative'],
     'Riabilitazione': ['riabilit', 'fisioterap', 'fisiatr', 'logoped', 'neuromotor', 'pavimento pelvico', 'idrokinesi'],
     'Psichiatria': ['psichiatr', 'salute mentale', 'depress', 'anoress', 'bulimi', 'disturbi alimentari',
                     'comportamento alimentare', 'dipendenz', 'comunita terapeutic', 'bipolar', 'schizofren', 'psicos'],
@@ -47,6 +47,23 @@ AREE_PAROLE = {
                                             'check up', 'medicina dello sport'],
 }
 _AREE_RE = {a: re.compile(r'\b(?:' + '|'.join(re.escape(p) for p in parole) + ')') for a, parole in AREE_PAROLE.items()}
+
+
+# dentro le residenze per anziani: RSA, centri diurni e hospice si distinguono dal nome della scheda (14/12)
+_UNITA = {'centro_diurno': re.compile(r'\bcentr[oi] diurn'), 'hospice': re.compile(r'\bhospice\b')}
+
+
+def unita_cercata(q):
+    t = normalizza(q)
+    trovate = [u for u, r in _UNITA.items() if r.search(t)]
+    if trovate:
+        return trovate[0]
+    return 'residenza' if re.search(r'\b(?:rsa|rsd|residenz|casa di riposo|case di riposo)', t) else ''
+
+
+def _unita(s):
+    n = normalizza(s['nome'])
+    return next((u for u, r in _UNITA.items() if r.search(n)), 'residenza')
 
 
 def aree_cercate(q):
@@ -190,6 +207,9 @@ def strutture_vicine(sito, q):
     cercate = aree_cercate(q)
     if cercate:
         elenco = [s for s in elenco if _aree(s) & cercate]
+        unita = unita_cercata(q) if cercate == {RESIDENZE} else ''
+        if unita:
+            elenco = [s for s in elenco if RESIDENZE not in _aree(s) or _unita(s) == unita]
         if not elenco:
             return None
     if tipo == 'comune':
