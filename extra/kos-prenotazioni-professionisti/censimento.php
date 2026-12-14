@@ -26,17 +26,17 @@ $link = function (string $html): array {
 $stato = fn(modResource $r) => ($r->get('deleted') ? 'CESTINO' : ($r->get('published') ? 'pubblicata' : 'non pubblicata'))
     . ($r->get('hidemenu') ? ', nascosta dal menu' : '') . ($r->get('searchable') ? '' : ', non ricercabile');
 
-$tv = $modx->getObject(modTemplateVar, ['name' => 'prenotaProfessionista']);
+$tv = $modx->getObject(modTemplateVar::class, ['name' => 'prenotaProfessionista']);
 if (!$tv) { echo "TV prenotaProfessionista non trovata\n"; exit(1); }
-$tpl = $modx->getObject(modTemplate, ['templatename' => 'medici']);
+$tpl = $modx->getObject(modTemplate::class, ['templatename' => 'medici']);
 echo "== CENSIMENTO (sola lettura) — bottoni di prenotazione dei professionisti su {$modx->getOption('site_url')}\n";
 echo "   TV prenotaProfessionista id {$tv->get('id')}, default " . (trim((string) $tv->get('default_text')) === '' ? 'vuoto' : '«' . $tv->get('default_text') . '»') . "\n";
 
 $n = 0; $visti = [];
-foreach ($modx->getIterator(modTemplateVarResource, ['tmplvarid' => $tv->get('id')]) as $v) {
+foreach ($modx->getIterator(modTemplateVarResource::class, ['tmplvarid' => $tv->get('id')]) as $v) {
     $val = trim((string) $v->get('value'));
     if ($val === '') continue;
-    $r = $modx->getObject(modResource, $v->get('contentid'));
+    $r = $modx->getObject(modResource::class, $v->get('contentid'));
     if (!$r) continue;
     $n++; $visti[$r->get('id')] = true;
     $l = $link($val);
@@ -50,7 +50,7 @@ echo "\n== TV compilata in $n risorse\n";
 
 if ($tpl) {
     $m = 0; $tot = 0;
-    foreach ($modx->getIterator(modResource, ['template' => $tpl->get('id')]) as $r) {
+    foreach ($modx->getIterator(modResource::class, ['template' => $tpl->get('id')]) as $r) {
         $tot++;
         if (isset($visti[$r->get('id')])) continue;
         $l = $link((string) $r->get('content') . ' ' . (string) $r->get('introtext'));
