@@ -1,6 +1,142 @@
 [
  {
   "sito": "anniazzurri",
+  "url": "https://anniazzurri.it/appartamenti-anziani-bergamo",
+  "nome": "Anni Azzurri Senior Living",
+  "citta": "Bergamo",
+  "sp": "BG",
+  "lat": 45.676722,
+  "lon": 9.662112,
+  "via": "Via Colognola ai Colli, 9",
+  "cap": "24126",
+  "telefono": "+390350867487",
+  "orari": "",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS130",
+  "aree": "Residenze_per_anziani"
+ },
+ {
+  "sito": "anniazzurri",
+  "url": "https://anniazzurri.it/centro-diurno-alzheimer-san-giuseppe",
+  "nome": "Centro Diurno Alzheimer San Giuseppe",
+  "citta": "San Benedetto Del Tronto",
+  "sp": "AP",
+  "lat": 42.941796,
+  "lon": 13.885044,
+  "via": "Via Luigi Luciani 83",
+  "cap": "63074",
+  "telefono": "+390735780549",
+  "orari": "Mo-Fr 09:00-17:00",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS128",
+  "aree": "Residenze_per_anziani"
+ },
+ {
+  "sito": "anniazzurri",
+  "url": "https://anniazzurri.it/centro-diurno-anni-azzurri-la-limonaia",
+  "nome": "Centro Diurno Anni Azzurri La Limonaia",
+  "citta": "Borgo San Lorenzo",
+  "sp": "FI",
+  "lat": 43.939766,
+  "lon": 11.34633,
+  "via": "Via Faentina 63/A",
+  "cap": "50032",
+  "telefono": "+390558408720",
+  "orari": "Mo-Fr 08:30-16:00",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS125",
+  "aree": "Residenze_per_anziani"
+ },
+ {
+  "sito": "anniazzurri",
+  "url": "https://anniazzurri.it/centro-diurno-anni-azzurri-la-maremma",
+  "nome": "Centro Diurno Anni Azzurri Maremma",
+  "citta": "Grosseto",
+  "sp": "GR",
+  "lat": 42.7857,
+  "lon": 11.135071,
+  "via": "Via Genova, 17",
+  "cap": "58100",
+  "telefono": "+39056418211",
+  "orari": "",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS126",
+  "aree": "Residenze_per_anziani"
+ },
+ {
+  "sito": "anniazzurri",
+  "url": "https://anniazzurri.it/centro-diurno-integrato-anni-azzurri-biancospino",
+  "nome": "Centro Diurno Integrato Anni Azzurri Biancospino",
+  "citta": "Bagnolo In Piano",
+  "sp": "RE",
+  "lat": 44.758122,
+  "lon": 10.670239,
+  "via": "Via Giovan Battista Borri 5",
+  "cap": "42011",
+  "telefono": "+390522953888",
+  "orari": "Mo-Su 07:00-19:00",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS129",
+  "aree": "Residenze_per_anziani"
+ },
+ {
+  "sito": "anniazzurri",
+  "url": "https://anniazzurri.it/centro-diurno-integrato-anni-azzurri-san-rocco",
+  "nome": "Centro Diurno Integrato Anni Azzurri San Rocco",
+  "citta": "Segrate",
+  "sp": "MI",
+  "lat": 45.507216,
+  "lon": 9.294999,
+  "via": "Via Monviso 87",
+  "cap": "20054",
+  "telefono": "+390226952323",
+  "orari": "Mo-Fr 09:00-17:00",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS127",
+  "aree": "Residenze_per_anziani"
+ },
+ {
+  "sito": "anniazzurri",
+  "url": "https://anniazzurri.it/hospice-beati-coniugi-martin",
+  "nome": "Hospice Beati Coniugi Martin",
+  "citta": "Milano",
+  "sp": "MI",
+  "lat": 45.475824,
+  "lon": 9.241115,
+  "via": "Via San Faustino 27",
+  "cap": "20134",
+  "telefono": "+3902210861",
+  "orari": "",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS123",
+  "aree": "Residenze_per_anziani"
+ },
+ {
+  "sito": "anniazzurri",
+  "url": "https://anniazzurri.it/hospice-san-giorgio-a-colonica",
+  "nome": "Hospice San Giorgio a Colonica",
+  "citta": "Campi Bisenzio",
+  "sp": "FI",
+  "lat": 43.826605,
+  "lon": 11.103953,
+  "via": "Via delle Miccine 1 AC",
+  "cap": "50013",
+  "telefono": "+39055199751",
+  "orari": "Mo-Su 00:00-23:59",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS124",
+  "aree": "Residenze_per_anziani"
+ },
+ {
+  "sito": "anniazzurri",
   "url": "https://anniazzurri.it/residenza-anni-azzurri-abitare-il-tempo",
   "nome": "Residenza Anni Azzurri Abitare il Tempo",
   "citta": "Loreto",
@@ -12,7 +148,9 @@
   "telefono": "+3907175066",
   "orari": "Mo-Su 07:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJG1jZhtt5MhMRUqHaRP0nu88"
+  "place_id": "ChIJG1jZhtt5MhMRUqHaRP0nu88",
+  "codice": "ABT00_ABS",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -27,7 +165,9 @@
   "telefono": "+390184661666",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJfeyZ_a0K0hIR_FZnNs8VrlY"
+  "place_id": "ChIJfeyZ_a0K0hIR_FZnNs8VrlY",
+  "codice": "KCA00_SRE",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -42,7 +182,9 @@
   "telefono": "+390558408721",
   "orari": "Mo-Su 08:00-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJ-1i88h4DKxMRhc9So2A6Lz8"
+  "place_id": "ChIJ-1i88h4DKxMRhc9So2A6Lz8",
+  "codice": "KCA00_BEA",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -57,7 +199,9 @@
   "telefono": "+39032219821",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJFeI-eIxthkcR5V8QTh-o748"
+  "place_id": "ChIJFeI-eIxthkcR5V8QTh-o748",
+  "codice": "BGOMAN",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -67,12 +211,14 @@
   "sp": "FI",
   "lat": 43.834472,
   "lon": 11.108913,
-  "via": "1 AC, Via delle Miccine",
+  "via": "Via delle Miccine 1 AC",
   "cap": "50013",
   "telefono": "+39055199751",
   "orari": "Mo-Fr 09:00-17:30\nSa 08:30-13:30",
   "orari_speciali": "",
-  "place_id": "ChIJ45KuNEVZKhMRu96-ad5GnKw"
+  "place_id": "ChIJ45KuNEVZKhMRu96-ad5GnKw",
+  "codice": "RAACampiBisenzio",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -87,7 +233,9 @@
   "telefono": "+390119722540",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJq7oLEU8EiEcRZn5nI1qpIRE"
+  "place_id": "ChIJq7oLEU8EiEcRZn5nI1qpIRE",
+  "codice": "KCA00_CRM",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -102,7 +250,9 @@
   "telefono": "+390721716161",
   "orari": "Mo-Su 08:30-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ5_oIthwALRMRxqkot-l_184"
+  "place_id": "ChIJ5_oIthwALRMRxqkot-l_184",
+  "codice": "ABT00_ABA",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -117,7 +267,9 @@
   "telefono": "+3901851871770",
   "orari": "Mo-Su 10:00-16:00",
   "orari_speciali": "",
-  "place_id": "ChIJ96evWeei1BIRN4SN6xNFtYs"
+  "place_id": "ChIJ96evWeei1BIRN4SN6xNFtYs",
+  "codice": "KCA00_OMO3",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -132,7 +284,9 @@
   "telefono": "+390185370914",
   "orari": "Mo-Fr 08:30-18:30\nSa-Su 11:00-18:30",
   "orari_speciali": "",
-  "place_id": "ChIJI_owMXyi1BIRR5wKYaBJbaw"
+  "place_id": "ChIJI_owMXyi1BIRR5wKYaBJbaw",
+  "codice": "KCA00_CHI",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -147,7 +301,9 @@
   "telefono": "+390185975033",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJaXHx_j-m1BIR1__nfwx7ack"
+  "place_id": "ChIJaXHx_j-m1BIR1__nfwx7ack",
+  "codice": "KCA00_FVL",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -162,7 +318,9 @@
   "telefono": "+39011196851",
   "orari": "Mo-Su 08:30-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJiS8y8etsiEcRCFGLA_q-tm8"
+  "place_id": "ChIJiS8y8etsiEcRCFGLA_q-tm8",
+  "codice": "KCA00_TOR",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -177,7 +335,9 @@
   "telefono": "+390712180111",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJj51k8FJ_LRMRi-2Irr35A4o"
+  "place_id": "ChIJj51k8FJ_LRMRi-2Irr35A4o",
+  "codice": "KCA00_ANC",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -192,7 +352,9 @@
   "telefono": "+390712902601",
   "orari": "Mo-Fr 08:30-19:30\nSa-Su 09:00-19:30",
   "orari_speciali": "",
-  "place_id": "ChIJG1MTwFuALRMRpbVUN3uJDEs"
+  "place_id": "ChIJG1MTwFuALRMRpbVUN3uJDEs",
+  "codice": "KCA00_ORD",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -207,7 +369,9 @@
   "telefono": "+39059361384",
   "orari": "Mo-Su 08:30-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJxV59R0_vf0cRh8kn0SLXEqQ"
+  "place_id": "ChIJxV59R0_vf0cRh8kn0SLXEqQ",
+  "codice": "KCA00_DU1",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -222,7 +386,9 @@
   "telefono": "+39059341323",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJj139qmLlf0cRzKyDo6jxrv4"
+  "place_id": "ChIJj139qmLlf0cRzKyDo6jxrv4",
+  "codice": "KCA00_DU2",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -237,7 +403,9 @@
   "telefono": "+39051199201",
   "orari": "Mo-Su 09:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJj80NwcEtfkcRe423gwVtpvc"
+  "place_id": "ChIJj80NwcEtfkcRe423gwVtpvc",
+  "codice": "KCA00_CAT",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -252,7 +420,9 @@
   "telefono": "+390522953888",
   "orari": "Mo-Su 09:00-20:30",
   "orari_speciali": "",
-  "place_id": "ChIJzXl3z1UegEcRdwQ1WE-yyDA"
+  "place_id": "ChIJzXl3z1UegEcRdwQ1WE-yyDA",
+  "codice": "KCA00_BAG",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -267,7 +437,9 @@
   "telefono": "+39056418211",
   "orari": "",
   "orari_speciali": "",
-  "place_id": "ChIJZ9pz1xKxKRMRoucKhA5CFEI"
+  "place_id": "ChIJZ9pz1xKxKRMRoucKhA5CFEI",
+  "codice": "2081992527790767769",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -282,7 +454,9 @@
   "telefono": "+390172743175",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJua9DCNZVzRIR7V7jRj5eYbI"
+  "place_id": "ChIJua9DCNZVzRIR7V7jRj5eYbI",
+  "codice": "KCA00_MAR",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -297,7 +471,9 @@
   "telefono": "+390184480069",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJM1Cbg1hz0hIRJ-fk6ktcf8M"
+  "place_id": "ChIJM1Cbg1hz0hIRJ-fk6ktcf8M",
+  "codice": "KCA00_RIL",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -310,9 +486,11 @@
   "via": "Via Napoli 2",
   "cap": "20051",
   "telefono": "+390295341410",
-  "orari": "Mo-Fr 07:00-21:00\r\nSa-Su 07:00-22:00",
+  "orari": "Mo-Fr 07:00-21:00\nSa-Su 07:00-22:00",
   "orari_speciali": "",
-  "place_id": "ChIJr9A-veDJhkcR-ZcXWPjZIa0"
+  "place_id": "ChIJr9A-veDJhkcR-ZcXWPjZIa0",
+  "codice": "KCA00_MEL",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -327,7 +505,9 @@
   "telefono": "+390415017111",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJz5FXY4OzfkcRtzcAGkpql7o"
+  "place_id": "ChIJz5FXY4OzfkcRtzcAGkpql7o",
+  "codice": "KCA00_MST",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -342,7 +522,9 @@
   "telefono": "+390185234472",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ39XNxkmg1BIRkgOngD3mRnM"
+  "place_id": "ChIJ39XNxkmg1BIRkgOngD3mRnM",
+  "codice": "KCA00_RPL",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -357,7 +539,9 @@
   "telefono": "+3902576911",
   "orari": "Mo-Su 07:15-21:00",
   "orari_speciali": "",
-  "place_id": "ChIJL9LzPiHFhkcRpMGRcD-5qnk"
+  "place_id": "ChIJL9LzPiHFhkcRpMGRcD-5qnk",
+  "codice": "KCA00_MRS",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -372,7 +556,9 @@
   "telefono": "+390119193656",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ43-XfUF5iEcR7Tx3QoCTQLE"
+  "place_id": "ChIJ43-XfUF5iEcR7Tx3QoCTQLE",
+  "codice": "KCA00_MTA",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -387,7 +573,9 @@
   "telefono": "+3902833051",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJO_XmhvbDhkcRJS-_ddJqZDE"
+  "place_id": "ChIJO_XmhvbDhkcRJS-_ddJqZDE",
+  "codice": "KCA00_NVG",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -402,7 +590,9 @@
   "telefono": "+390322498820",
   "orari": "Mo-Sa 09:00-18:00\nSu 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJQyrLNM5vhkcRMAEyevFKwKU"
+  "place_id": "ChIJQyrLNM5vhkcRMAEyevFKwKU",
+  "codice": "KCA00_DRM",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -417,7 +607,9 @@
   "telefono": "+3906995071",
   "orari": "Mo-Fr 09:00-19:00\nSa-Su 10:00-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJqQ1w15FdLxMR3MUEAeHxu_A"
+  "place_id": "ChIJqQ1w15FdLxMR3MUEAeHxu_A",
+  "codice": "KCA00_OPV",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -432,7 +624,9 @@
   "telefono": "+390231826001",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJxVmz0kbBhkcRjBggaGoQJT0"
+  "place_id": "ChIJxVmz0kbBhkcRjBggaGoQJT0",
+  "codice": "KCA00_SEM",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -447,7 +641,9 @@
   "telefono": "+3902618371",
   "orari": "Mo-Su 08:00-19:30",
   "orari_speciali": "",
-  "place_id": ""
+  "place_id": "",
+  "codice": "KCA00_PGC",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -462,7 +658,9 @@
   "telefono": "+3902210861",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ5alrmV3GhkcRDCJTHHym7n0"
+  "place_id": "ChIJ5alrmV3GhkcRDCJTHHym7n0",
+  "codice": "KCA00_PGM",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -477,7 +675,9 @@
   "telefono": "+390422780692",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJzQ2ckP9MeUcRQjSOQ_0S9jk"
+  "place_id": "ChIJzQ2ckP9MeUcRQjSOQ_0S9jk",
+  "codice": "KCA00_QDA",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -492,7 +692,9 @@
   "telefono": "+3903025971",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJw7cfNwCcgUcR_DSBpQzRK74"
+  "place_id": "ChIJw7cfNwCcgUcR_DSBpQzRK74",
+  "codice": "KCA00_RZZ",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -507,7 +709,9 @@
   "telefono": "+390109857111",
   "orari": "Mo-Su 11:00-18:30",
   "orari_speciali": "",
-  "place_id": "ChIJhzPKjsZG0xIRrEetf8lM75Y"
+  "place_id": "ChIJhzPKjsZG0xIRrEetf8lM75Y",
+  "codice": "KCA00_RIV",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -522,7 +726,9 @@
   "telefono": "+390221095200",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJJ6_hmF3GhkcRr8rGr2e_kRM"
+  "place_id": "ChIJJ6_hmF3GhkcRr8rGr2e_kRM",
+  "codice": "KCA00_SFA",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -537,7 +743,9 @@
   "telefono": "+390735780549",
   "orari": "Mo-Fr 08:30-19:00\nSa-Su 09:00-19:00",
   "orari_speciali": "",
-  "place_id": ""
+  "place_id": "",
+  "codice": "KCA00_OSB",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -552,7 +760,9 @@
   "telefono": "+390163835048",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJKywEe3cVhkcRZs_MuQhoC2Y"
+  "place_id": "ChIJKywEe3cVhkcRZs_MuQhoC2Y",
+  "codice": "KCA00_GTN",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -567,7 +777,9 @@
   "telefono": "+3902582871",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJudJU4APEhkcRltvKZ8LLLBE"
+  "place_id": "ChIJudJU4APEhkcRltvKZ8LLLBE",
+  "codice": "KCA00_SLC",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -582,7 +794,9 @@
   "telefono": "+390238305297",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJHy5-fqrqhkcRMbbzfOHO3ZI"
+  "place_id": "ChIJHy5-fqrqhkcRMbbzfOHO3ZI",
+  "codice": "KCA00_BOL",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -597,7 +811,9 @@
   "telefono": "+3902945641",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ4TzaTwvIhkcR8tk_qkbizHM"
+  "place_id": "ChIJ4TzaTwvIhkcR8tk_qkbizHM",
+  "codice": "KCA00_SRC",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -612,7 +828,9 @@
   "telefono": "+3903508641",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJvy7E5aRRgUcRbYTi75EZYdY"
+  "place_id": "ChIJvy7E5aRRgUcRbYTi75EZYdY",
+  "codice": "KCA00_BER",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -627,7 +845,9 @@
   "telefono": "+3903501151",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJadCbcodRgUcRHJawOej4tqM"
+  "place_id": "ChIJadCbcodRgUcRHJawOej4tqM",
+  "codice": "5202618425469900374",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -642,7 +862,9 @@
   "telefono": "+390425908121",
   "orari": "Mo-Su 09:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJv_cuRODzfkcRrPFLt2XOfmw"
+  "place_id": "ChIJv_cuRODzfkcRrPFLt2XOfmw",
+  "codice": "KCA00_VLD",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -657,7 +879,9 @@
   "telefono": "+3907338681",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ_Q43sV1zMhMRdyItFDCk9pE"
+  "place_id": "ChIJ_Q43sV1zMhMRdyItFDCk9pE",
+  "codice": "KCA00_OMO",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -672,7 +896,9 @@
   "telefono": "+39028134696",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJKb2VJJPDhkcRPU0phWl5bhQ"
+  "place_id": "ChIJKb2VJJPDhkcRPU0phWl5bhQ",
+  "codice": "KCA00_SAB",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -687,7 +913,9 @@
   "telefono": "+3901194969111",
   "orari": "Mo-Su 08:30-13:30,14:00-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJc2w_wWIJiEcR8NOVsisOq5w"
+  "place_id": "ChIJc2w_wWIJiEcR8NOVsisOq5w",
+  "codice": "KCA00_SNT",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -702,7 +930,9 @@
   "telefono": "+390106420105",
   "orari": "",
   "orari_speciali": "",
-  "place_id": "ChIJbbAq-YFB0xIRUVdH0TOj9dw"
+  "place_id": "ChIJbbAq-YFB0xIRUVdH0TOj9dw",
+  "codice": "KCA00_SEP",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -712,12 +942,14 @@
   "sp": "AT",
   "lat": 45.12708,
   "lon": 7.993134,
-  "via": "Fraz. Mariano 6",
+  "via": "Frazione Mariano 6",
   "cap": "14027",
   "telefono": "+390141908181",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ6ZMY7dHbh0cRZ8O2RKMscAA"
+  "place_id": "ChIJ6ZMY7dHbh0cRZ8O2RKMscAA",
+  "codice": "KCA00_TNG",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -732,7 +964,9 @@
   "telefono": "+3907344481",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJAXwee00bMhMRPxkJ2eTEni8"
+  "place_id": "ChIJAXwee00bMhMRPxkJ2eTEni8",
+  "codice": "KCA00_OMO1",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -747,7 +981,9 @@
   "telefono": "+3903990171",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJuxYvqduxhkcRtkuMOk-XIKQ"
+  "place_id": "ChIJuxYvqduxhkcRtkuMOk-XIKQ",
+  "codice": "KCA00_OMO2",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -762,7 +998,9 @@
   "telefono": "+390317769601",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJr0G7muiZhkcRp0r9scqqTJs"
+  "place_id": "ChIJr0G7muiZhkcRp0r9scqqTJs",
+  "codice": "KCA00_CER",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -777,7 +1015,9 @@
   "telefono": "+390516701066",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJgUG8pMDYf0cRVs3FBaf6M3I"
+  "place_id": "ChIJgUG8pMDYf0cRVs3FBaf6M3I",
+  "codice": "VCI00_VCI",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -792,7 +1032,9 @@
   "telefono": "+39053618031",
   "orari": "Mo-Su 07:00-21:00",
   "orari_speciali": "",
-  "place_id": "ChIJSWzwDZG7KhMRzSMy_fCXIhU"
+  "place_id": "ChIJSWzwDZG7KhMRzSMy_fCXIhU",
+  "codice": "102",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -807,7 +1049,9 @@
   "telefono": "+390392722545",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ_6YNaT25hkcRDDbVS3h4KA8"
+  "place_id": "ChIJ_6YNaT25hkcRDDbVS3h4KA8",
+  "codice": "KCA00_MNZ",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -822,7 +1066,9 @@
   "telefono": "+390175274852",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJlQd6CSxMzRIRIB4aw3G-vWA"
+  "place_id": "ChIJlQd6CSxMzRIRIB4aw3G-vWA",
+  "codice": "KCA00_SCR",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -837,7 +1083,9 @@
   "telefono": "+390365336111",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJIx6g6WGFgUcRwmpWd5TvHjI"
+  "place_id": "ChIJIx6g6WGFgUcRwmpWd5TvHjI",
+  "codice": "KCA00_VLN",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "anniazzurri",
@@ -852,7 +1100,9 @@
   "telefono": "+390119826100",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJdwsenIx6iEcRVx4bFauYuHU"
+  "place_id": "ChIJdwsenIx6iEcRVx4bFauYuHU",
+  "codice": "KCA00_VPN",
+  "aree": "Residenze_per_anziani"
  },
  {
   "sito": "kosgroup",
@@ -867,7 +1117,9 @@
   "telefono": "+390248712273",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJOfa0BZzBhkcRV4rc4wOYmQA"
+  "place_id": "ChIJOfa0BZzBhkcRV4rc4wOYmQA",
+  "codice": "KCA00_CIM",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -882,7 +1134,9 @@
   "telefono": "+39019732252",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJBxF5_tTZ0hIRdMuqF2dEOmU"
+  "place_id": "ChIJBxF5_tTZ0hIRdMuqF2dEOmU",
+  "codice": "KCA00_MIO",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -897,7 +1151,9 @@
   "telefono": "+39019918675",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJPb34zych0xIR5OvR5Iazby0"
+  "place_id": "ChIJPb34zych0xIR5OvR5Iazby0",
+  "codice": "KCA00_PER",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -912,7 +1168,9 @@
   "telefono": "+390175977143",
   "orari": "Mo-Su 10:00-16:00",
   "orari_speciali": "",
-  "place_id": "ChIJacpB9YQlzRIRQFJqo8ZKQPo"
+  "place_id": "ChIJacpB9YQlzRIRQFJqo8ZKQPo",
+  "codice": "KCA00_SAM",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -927,7 +1185,9 @@
   "telefono": "+390184559508",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ_0EvffmLzRIRalFj6xgDfPs"
+  "place_id": "ChIJ_0EvffmLzRIRalFj6xgDfPs",
+  "codice": "KCA00_SRM",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -942,7 +1202,9 @@
   "telefono": "+39019727104",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ9w7AZLQY0xIRon_R5fbeyHM"
+  "place_id": "ChIJ9w7AZLQY0xIRon_R5fbeyHM",
+  "codice": "KCA00_SAS",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -957,7 +1219,9 @@
   "telefono": "+390382560119",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJCXAQ_iomh0cRvfmijeJtDwA"
+  "place_id": "ChIJCXAQ_iomh0cRvfmijeJtDwA",
+  "codice": "KCA00_MAU",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -972,7 +1236,9 @@
   "telefono": "+390736689601",
   "orari": "Mo-Fr 08:30-12:30,14:30-18:30",
   "orari_speciali": "",
-  "place_id": "ChIJZ4oyepv9MRMRI_zh8LRG6Xs"
+  "place_id": "ChIJZ4oyepv9MRMRI_zh8LRG6Xs",
+  "codice": "KCA00_OSG",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -987,7 +1253,9 @@
   "telefono": "+390737637394",
   "orari": "Mo-Fr 09:00-12:30,14:00-17:30\nSa 09:00-12:00",
   "orari_speciali": "",
-  "place_id": "ChIJsy_Fq-zbLRMRmhYcYG_66eA"
+  "place_id": "ChIJsy_Fq-zbLRMRmhYcYG_66eA",
+  "codice": "KCA00_ACA",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1002,7 +1270,9 @@
   "telefono": "+390733812772",
   "orari": "Mo-Fr 09:00-12:30,15:00-18:00",
   "orari_speciali": "",
-  "place_id": "ChIJp2JD4YFtMhMRD0rJe3EP7go"
+  "place_id": "ChIJp2JD4YFtMhMRD0rJe3EP7go",
+  "codice": "KCA00_ACM",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1017,7 +1287,9 @@
   "telefono": "+390732627871",
   "orari": "Mo-Fr 08:30-12:30,14:30-17:30",
   "orari_speciali": "",
-  "place_id": "ChIJCet2k3LJLRMR-Yp8BcFqplA"
+  "place_id": "ChIJCet2k3LJLRMR-Yp8BcFqplA",
+  "codice": "KCA00_AFA",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1032,7 +1304,9 @@
   "telefono": "+390717221677",
   "orari": "Mo-Fr 08:00-13:00,15:00-18:30",
   "orari_speciali": "",
-  "place_id": "ChIJe8ZYFqaRLRMR9bhZMw8p2i4"
+  "place_id": "ChIJe8ZYFqaRLRMR9bhZMw8p2i4",
+  "codice": "KCA00_AFI",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1047,7 +1321,9 @@
   "telefono": "+390731200217",
   "orari": "Mo-Fr 08:15-13:15,14:00-19:30\nSa 08:00-13:00",
   "orari_speciali": "",
-  "place_id": "ChIJHeXuSeCZLRMR69KKq6Z_PX0"
+  "place_id": "ChIJHeXuSeCZLRMR69KKq6Z_PX0",
+  "codice": "KCA00_AJE",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1057,12 +1333,14 @@
   "sp": "MC",
   "lat": 43.292249,
   "lon": 13.437975,
-  "via": "Via Jacopo Robusti, 37",
+  "via": "Via Jacopo Robusti 37",
   "cap": "62100",
   "telefono": "+39073330885",
   "orari": "Mo-Fr 09:00-12:30,15:00-18:00",
   "orari_speciali": "",
-  "place_id": "ChIJN9cVp0jzLRMRW_F-zmyGbmM"
+  "place_id": "ChIJN9cVp0jzLRMRW_F-zmyGbmM",
+  "codice": "KCA00_AMC",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1077,7 +1355,9 @@
   "telefono": "+390737787387",
   "orari": "Mo-Fr 09:00-12:30,14:00-17:30\nSa 09:00-12:00",
   "orari_speciali": "",
-  "place_id": "ChIJ2WBkRffFLRMR0DLbmkWK9Lo"
+  "place_id": "ChIJ2WBkRffFLRMR0DLbmkWK9Lo",
+  "codice": "KCA00_AMA",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1092,7 +1372,9 @@
   "telefono": "+390721400869",
   "orari": "Mo-Fr 08:30-13:00,13:30-19:30\nSa 09:30-13:30",
   "orari_speciali": "",
-  "place_id": "ChIJYbAAW7YeLRMRl4LAzPgUkI0"
+  "place_id": "ChIJYbAAW7YeLRMRl4LAzPgUkI0",
+  "codice": "KCA00_APS",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1107,7 +1389,9 @@
   "telefono": "+390733881249",
   "orari": "Mo-Fr 09:00-12:30,15:00-18:00",
   "orari_speciali": "",
-  "place_id": "ChIJqUipphdxMhMR2rUYryv3OL0"
+  "place_id": "ChIJqUipphdxMhMR2rUYryv3OL0",
+  "codice": "KCA00_APP",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1122,7 +1406,9 @@
   "telefono": "+390735432462",
   "orari": "Mo-Fr 08:00-12:30,14:00-18:00",
   "orari_speciali": "",
-  "place_id": "ChIJ7dGtdEr1MRMRFJB0Mijs8SY"
+  "place_id": "ChIJ7dGtdEr1MRMRFJB0Mijs8SY",
+  "codice": "KCA00_ASB",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1137,7 +1423,9 @@
   "telefono": "+390733639339",
   "orari": "Mo-Fr 09:00-13:00,15:00-19:00\nSa 09:00-12:00",
   "orari_speciali": "",
-  "place_id": "ChIJB7O0-SnpLRMRalacqhTgZOQ"
+  "place_id": "ChIJB7O0-SnpLRMRalacqhTgZOQ",
+  "codice": "KCA00_ASS",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1152,7 +1440,9 @@
   "telefono": "+390733969533",
   "orari": "Mo-Fr 09:00-12:30,15:00-18:00\nSa 09:00-12:00",
   "orari_speciali": "",
-  "place_id": "ChIJ_S2hnd3uLRMRZNnObT7DtnQ"
+  "place_id": "ChIJ_S2hnd3uLRMRZNnObT7DtnQ",
+  "codice": "KCA00_ATO",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1167,7 +1457,9 @@
   "telefono": "+390521820211",
   "orari": "Mo-Sa 07:30-20:30\nSu 09:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJL93t4iBdgEcRS9gMXZZbeAk"
+  "place_id": "ChIJL93t4iBdgEcRS9gMXZZbeAk",
+  "codice": "KCA00_OCF",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1182,7 +1474,9 @@
   "telefono": "+39029737941",
   "orari": "Mo-Fr 07:00-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJHfCyNBq5hkcRf6Wonnfg8DY"
+  "place_id": "ChIJHfCyNBq5hkcRf6Wonnfg8DY",
+  "codice": "108",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1197,7 +1491,9 @@
   "telefono": "+390742453200",
   "orari": "Mo-Th 09:00-16:30\nFr 09:00-13:00",
   "orari_speciali": "",
-  "place_id": "ChIJfXr3etCFLhMRazsn5id5DvI"
+  "place_id": "ChIJfXr3etCFLhMRazsn5id5DvI",
+  "codice": "KCA00_OFO",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1212,7 +1508,9 @@
   "telefono": "+390721786712",
   "orari": "Mo-Fr 09:00-15:30\nSa 09:00-12:30",
   "orari_speciali": "",
-  "place_id": "ChIJpao2ySZQLBMRO2qAb0QFRKE"
+  "place_id": "ChIJpao2ySZQLBMRO2qAb0QFRKE",
+  "codice": "KCA00_OAC",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1227,7 +1525,9 @@
   "telefono": "+39072273220",
   "orari": "Mo-Fr 08:30-18:30\nSa 08:30-12:30",
   "orari_speciali": "",
-  "place_id": "ChIJNxnV_QTzLBMRCbuX_MACSwQ"
+  "place_id": "ChIJNxnV_QTzLBMRCbuX_MACSwQ",
+  "codice": "KCA00_OBE",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1242,7 +1542,9 @@
   "telefono": "+3907366891",
   "orari": "Mo-Fr 08:30-18:30\nSa 08:30-12:30",
   "orari_speciali": "",
-  "place_id": "ChIJNe9n2yL9MRMR6KoCAU2CBRU"
+  "place_id": "ChIJNe9n2yL9MRMR6KoCAU2CBRU",
+  "codice": "106",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1257,7 +1559,9 @@
   "telefono": "+3907331930310",
   "orari": "Mo-Fr 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJtcEr_pNxMhMRw84gxtWg6tc"
+  "place_id": "ChIJtcEr_pNxMhMRw84gxtWg6tc",
+  "codice": "101",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1272,7 +1576,9 @@
   "telefono": "+393421819594",
   "orari": "Mo-Fr 08:30-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJmyvTCjFzMhMRZqcNTYumIyA"
+  "place_id": "ChIJmyvTCjFzMhMRZqcNTYumIyA",
+  "codice": "KOS131",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1282,12 +1588,14 @@
   "sp": "MC",
   "lat": 43.292252,
   "lon": 13.438208,
-  "via": "Via Jacopo Robusti, 37",
+  "via": "Via Jacopo Robusti 37",
   "cap": "62100",
   "telefono": "+3907331930310",
   "orari": "Mo 09:00-19:00\nTu 08:30-19:00\nWe 09:00-19:00\nTh 08:09-19:00\nFr 09:00-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJRxGDqpLzLRMRcIg7Iuh9JGw"
+  "place_id": "ChIJRxGDqpLzLRMRcIg7Iuh9JGw",
+  "codice": "100",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1302,7 +1610,9 @@
   "telefono": "+39019511394",
   "orari": "Mo-Su 09:00-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJcTOTmJHp0hIRAkuen0ssL4U"
+  "place_id": "ChIJcTOTmJHp0hIRAkuen0ssL4U",
+  "codice": "KCA00_TU1",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1317,7 +1627,9 @@
   "telefono": "+390185354959",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJq_XfsEuh1BIRw-kb7VnBOPQ"
+  "place_id": "ChIJq_XfsEuh1BIRw-kb7VnBOPQ",
+  "codice": "KCA00_TU2",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1332,7 +1644,9 @@
   "telefono": "+390733812466",
   "orari": "Mo-Fr 08:00-20:00\nSa 08:00-12:00",
   "orari_speciali": "",
-  "place_id": ""
+  "place_id": "",
+  "codice": "FID00_FIS",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1347,7 +1661,9 @@
   "telefono": "+3907336891",
   "orari": "Mo-Fr 08:00-17:00\nSa 08:00-15:00",
   "orari_speciali": "",
-  "place_id": "ChIJowJ2LKNxMhMR0LQIw08Jmx4"
+  "place_id": "ChIJowJ2LKNxMhMR0LQIw08Jmx4",
+  "codice": "KCA00_OSS",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1362,7 +1678,9 @@
   "telefono": "+390731202037",
   "orari": "Mo-Fr 08:00-20:30\nSa 07:30-13:30",
   "orari_speciali": "",
-  "place_id": ""
+  "place_id": "",
+  "codice": "JES00_JES",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1377,7 +1695,9 @@
   "telefono": "+390464586200",
   "orari": "Mo-Su 08:00-20:30",
   "orari_speciali": "",
-  "place_id": "ChIJbaqLb9cWgkcRcVT5TEQvpw4"
+  "place_id": "ChIJbaqLb9cWgkcRcVT5TEQvpw4",
+  "codice": "KCA00_OSP",
+  "aree": "Ambulatori_e_medicina_specialistica,Psichiatria,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1392,7 +1712,9 @@
   "telefono": "+390697610608",
   "orari": "Mo-Sa 09:00-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJe3DHLMNdLxMRtv1En9TSX64"
+  "place_id": "ChIJe3DHLMNdLxMRtv1En9TSX64",
+  "codice": "POLOVEIO",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1407,7 +1729,9 @@
   "telefono": "+390238306561",
   "orari": "Mo-Fr 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJO0nbwG_rhkcRtX73aeLAxoE"
+  "place_id": "ChIJO0nbwG_rhkcRtX73aeLAxoE",
+  "codice": "107",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1422,7 +1746,9 @@
   "telefono": "+3907331930310",
   "orari": "Mo-Fr 07:45-19:00\nSa 08:00-13:00",
   "orari_speciali": "",
-  "place_id": "ChIJgWgFn2JxMhMRbDqHTVjoZ5Y"
+  "place_id": "ChIJgWgFn2JxMhMRbDqHTVjoZ5Y",
+  "codice": "KCA00_APO",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1437,7 +1763,9 @@
   "telefono": "+390734448400",
   "orari": "Mo-Fr 10:00-18:00",
   "orari_speciali": "",
-  "place_id": "ChIJ_ZF5osgbMhMR69YGEEc-uEU"
+  "place_id": "ChIJ_ZF5osgbMhMR69YGEEc-uEU",
+  "codice": "1162064197903061649",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1452,7 +1780,26 @@
   "telefono": "+39059357460",
   "orari": "Tu 08:00-13:00,13:30-15:30\nTh-Fr 08:00-13:00,13:30-15:30",
   "orari_speciali": "",
-  "place_id": "ChIJ1V7954Lvf0cR43appJDl5PI"
+  "place_id": "ChIJ1V7954Lvf0cR43appJDl5PI",
+  "codice": "Temporary 1",
+  "aree": "Ambulatori_e_medicina_specialistica"
+ },
+ {
+  "sito": "kosgroup",
+  "url": "https://kosgroup.com/it/centri/poliambulatorio-villalba",
+  "nome": "Poliambulatorio Villalba",
+  "citta": "Macerata",
+  "sp": "MC",
+  "lat": 43.292394,
+  "lon": 13.433185,
+  "via": "Via Jacopo Robusti 37",
+  "cap": "62100",
+  "telefono": "+3907331930310",
+  "orari": "Mo-Fr 07:30-18:30\nSa 07:30-11:30",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "VPI00_VPM",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1467,7 +1814,9 @@
   "telefono": "+390737641578",
   "orari": "Mo 07:30-12:30,15:00-16:00\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:00\nTh-Sa 07:30-12:30",
   "orari_speciali": "",
-  "place_id": ""
+  "place_id": "",
+  "codice": "VPI00_DLB",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1482,7 +1831,9 @@
   "telefono": "+390719798989",
   "orari": "Mo 07:30-12:30,15:00-16:00\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:00\nTh-Sa 07:30-12:30",
   "orari_speciali": "",
-  "place_id": "ChIJ_QOYUHJ6MhMRdKS2GhPVndY"
+  "place_id": "ChIJ_QOYUHJ6MhMRdKS2GhPVndY",
+  "codice": "1009",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1497,7 +1848,9 @@
   "telefono": "+390721805501",
   "orari": "Mo 07:30-12:30,15:00-16:30\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:30\nTh 07:30-12:30\nFr 07:30-12:30,15:00-16:30\nSa 07:30-12:30",
   "orari_speciali": "",
-  "place_id": "ChIJ76L4-F8QLRMR4UpqwRh3H60"
+  "place_id": "ChIJ76L4-F8QLRMR4UpqwRh3H60",
+  "codice": "2067293087438676369",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1512,7 +1865,9 @@
   "telefono": "+390733184841",
   "orari": "Mo 07:30-12:30,15:00-16:00\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:00\nTh-Sa 07:30-12:30",
   "orari_speciali": "",
-  "place_id": "ChIJF21w9Kr0LRMR8oSYU6XDZcM"
+  "place_id": "ChIJF21w9Kr0LRMR8oSYU6XDZcM",
+  "codice": "VPI00_DLS",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1522,12 +1877,48 @@
   "sp": "PU",
   "lat": 43.726151,
   "lon": 12.640239,
-  "via": "2, Via Bocca Trabaria Sud",
+  "via": "Via Bocca Trabaria Sud 2",
   "cap": "61029",
   "telefono": "+390722911401",
   "orari": "Mo 07:30-12:30,15:00-16:30\nTu 07:30-12:30\nWe 07:30-12:30,15:00-16:30\nTh 07:30-12:30\nFr 07:30-12:30,15:00-16:30\nSa 07:30-12:30",
   "orari_speciali": "",
-  "place_id": "ChIJ36gLeEH5LBMRYLA2LYhryGE"
+  "place_id": "ChIJ36gLeEH5LBMRYLA2LYhryGE",
+  "codice": "PDUrbino",
+  "aree": "Ambulatori_e_medicina_specialistica"
+ },
+ {
+  "sito": "kosgroup",
+  "url": "https://kosgroup.com/it/centri/santo-stefano-casorate",
+  "nome": "Santo Stefano Casorate",
+  "citta": "Casorate Primo",
+  "sp": "PV",
+  "lat": 45.308845,
+  "lon": 9.014768,
+  "via": "Via Volontari del Sangue, 1",
+  "cap": "27022",
+  "telefono": "+3902900401",
+  "orari": "",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS121",
+  "aree": "Riabilitazione"
+ },
+ {
+  "sito": "kosgroup",
+  "url": "https://kosgroup.com/it/centri/santo-stefano-mede",
+  "nome": "Santo Stefano Mede",
+  "citta": "Mede",
+  "sp": "PV",
+  "lat": 45.09148,
+  "lon": 8.730737,
+  "via": "Viale dei Mille, 23",
+  "cap": "27035",
+  "telefono": "+3903848081",
+  "orari": "",
+  "orari_speciali": "",
+  "place_id": "",
+  "codice": "KOS122",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1542,7 +1933,9 @@
   "telefono": "+39071218951",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJr1G8sLp4LRMRKgqPBOWpj04"
+  "place_id": "ChIJr1G8sLp4LRMRKgqPBOWpj04",
+  "codice": "KCA00_OVA",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1557,7 +1950,9 @@
   "telefono": "+390666419000",
   "orari": "Mo-Fr 09:00-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJhzsXUoFfLxMRRv-wnTEkP10"
+  "place_id": "ChIJhzsXUoFfLxMRRv-wnTEkP10",
+  "codice": "Temporary 7",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1572,7 +1967,9 @@
   "telefono": "+390546978911",
   "orari": "Mo-Su 08:00-18:30",
   "orari_speciali": "",
-  "place_id": "ChIJD50yKDRIKxMRCh9aNXEncfc"
+  "place_id": "ChIJD50yKDRIKxMRCh9aNXEncfc",
+  "codice": "KCA00_OVZ",
+  "aree": "Ambulatori_e_medicina_specialistica,Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1585,9 +1982,11 @@
   "via": "Viale Dei Pini 31",
   "cap": "62012",
   "telefono": "+3907337861",
-  "orari": "Mo-Fr 08:00-19:00\r\nSa 08:00-13:00",
+  "orari": "Mo-Fr 08:00-19:00\nSa 08:00-13:00",
   "orari_speciali": "",
-  "place_id": "ChIJZamI43pyMhMRpg9eQjtZsCw"
+  "place_id": "ChIJZamI43pyMhMRpg9eQjtZsCw",
+  "codice": "VPI00_VPS",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1602,7 +2001,9 @@
   "telefono": "+39055221691",
   "orari": "Mo-Su 00:00-23:59",
   "orari_speciali": "",
-  "place_id": ""
+  "place_id": "",
+  "codice": "KCA00_OVP",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1617,7 +2018,9 @@
   "telefono": "+390721437501",
   "orari": "Mo-Su 07:30-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJKWN_nw4dLRMR4_Gx_f6RtG4"
+  "place_id": "ChIJKWN_nw4dLRMR4_Gx_f6RtG4",
+  "codice": "104",
+  "aree": "Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1632,7 +2035,9 @@
   "telefono": "+390731780684",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJU1nFWpi9LRMRYNinBftj0Ro"
+  "place_id": "ChIJU1nFWpi9LRMRYNinBftj0Ro",
+  "codice": "KCA00_OVJ",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1647,7 +2052,9 @@
   "telefono": "+390824354111",
   "orari": "Mo-Su 08:30-17:30",
   "orari_speciali": "",
-  "place_id": "ChIJR8MnbnEwOhMRm24bAR1ldBA"
+  "place_id": "ChIJR8MnbnEwOhMRm24bAR1ldBA",
+  "codice": "VMA00_OBN",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1662,7 +2069,9 @@
   "telefono": "+39053618031",
   "orari": "Mo-Su 07:00-21:00",
   "orari_speciali": "",
-  "place_id": "ChIJY8OWXEK7KhMRWg8gF_EwqpQ"
+  "place_id": "ChIJY8OWXEK7KhMRWg8gF_EwqpQ",
+  "codice": "KCA08202",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1677,7 +2086,9 @@
   "telefono": "+39059303034",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJb51KBWTvf0cRF6TS7ak_dY0"
+  "place_id": "ChIJb51KBWTvf0cRF6TS7ak_dY0",
+  "codice": "KCA00_DEG",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1692,7 +2103,9 @@
   "telefono": "+39059306335",
   "orari": "Mo-Fr 07:30-19:30\nSa 07:30-19:00",
   "orari_speciali": "",
-  "place_id": "ChIJiSDCmVLvf0cRGSJVxwDpr0U"
+  "place_id": "ChIJiSDCmVLvf0cRGSJVxwDpr0U",
+  "codice": "105",
+  "aree": "Ambulatori_e_medicina_specialistica"
  },
  {
   "sito": "kosgroup",
@@ -1707,7 +2120,9 @@
   "telefono": "+390316340555",
   "orari": "Mo-Fr 08:30-18:00",
   "orari_speciali": "",
-  "place_id": "ChIJcUtg1PehhkcRxdo0knUUzrs"
+  "place_id": "ChIJcUtg1PehhkcRxdo0knUUzrs",
+  "codice": "KCA00_ORE",
+  "aree": "Ambulatori_e_medicina_specialistica,Riabilitazione"
  },
  {
   "sito": "kosgroup",
@@ -1722,7 +2137,9 @@
   "telefono": "+390641400356",
   "orari": "Mo-Su 08:00-20:00",
   "orari_speciali": "",
-  "place_id": "ChIJ4QKDPkRlLxMROyXRQfAXjhQ"
+  "place_id": "ChIJ4QKDPkRlLxMROyXRQfAXjhQ",
+  "codice": "KCA00_OSA",
+  "aree": "Ambulatori_e_medicina_specialistica,Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1737,7 +2154,9 @@
   "telefono": "+39058354911",
   "orari": "Mo-Su 09:00-18:30",
   "orari_speciali": "",
-  "place_id": "ChIJy8g0Alyb1RIR1o_oZ7L5Rzs"
+  "place_id": "ChIJy8g0Alyb1RIR1o_oZ7L5Rzs",
+  "codice": "KCA00_OV1",
+  "aree": "Psichiatria"
  },
  {
   "sito": "kosgroup",
@@ -1752,6 +2171,8 @@
   "telefono": "+39044415851",
   "orari": "Mo-Fr 08:00-17:30",
   "orari_speciali": "",
-  "place_id": ""
+  "place_id": "",
+  "codice": "",
+  "aree": ""
  }
 ]
