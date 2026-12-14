@@ -18,9 +18,10 @@ $modx = MODX\Revolution\modX::getInstance();
 $modx->initialize('mgr');
 $imp = new KosRetailTune\Importa($modx);
 $a = array_slice($argv, 1);
-$scrivi = in_array('--scrivi', $a, true) || (!in_array('--prova', $a, true) && $imp->impostazione('retailtune.import_attivo') === '1');
+$prova = in_array('--prova', $a, true);   // --prova vince su tutto: niente scritture
+$scrivi = !$prova && (in_array('--scrivi', $a, true) || $imp->impostazione('retailtune.import_attivo') === '1');
 try {
-    $r = $imp->esegui($scrivi, !in_array('--prova', $a, true));
+    $r = $imp->esegui($scrivi, !$prova);
 } catch (Throwable $e) {
     $r = ['errore' => $e->getMessage(), 'cambi' => 0];
     $imp->righe[] = 'ERRORE: ' . $e->getMessage();

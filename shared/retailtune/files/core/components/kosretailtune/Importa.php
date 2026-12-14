@@ -19,8 +19,9 @@
  *    import_attivo = 0 (servono alla ricerca nel sito e ai filtri della mappa) e anche sulle schede con le TV
  *    anagrafiche vuote; se le TV non esistono ancora sul sito si saltano senza errore;
  *  - prudenza: con meno di 100 strutture nella risposta, o una risposta non valida, non si scrive nulla;
- *  - a ogni scrittura: manifest di ripristino per scripts/deploy/imposta-tv.php e svuotamento della sola cache delle
- *    risorse.
+ *  - a ogni scrittura di dati anagrafici: manifest di ripristino per scripts/deploy/imposta-tv.php e svuotamento della
+ *    cache delle risorse; i campi tecnici vanno in un manifest a parte (ripristino-tecnici.json, solo per archivio: li
+ *    riscrive l'import della notte dopo) e non svuotano la cache.
  * Credenziali solo nelle impostazioni di sistema (retailtune.stores_user, retailtune.stores_password), mai nel codice.
  */
 declare(strict_types=1);
@@ -98,7 +99,6 @@ final class Importa
         return implode("\n", $out);
     }
 
-    /** Coordinata con al più 7 decimali (l'API a volte restituisce 45.47582370000001). */
     /** Campo type della Stores API (stringa con virgole o elenco) -> «Psichiatria,Riabilitazione». */
     public static function aree($t): string
     {
@@ -108,6 +108,7 @@ final class Importa
         return implode(',', $v);
     }
 
+    /** Coordinata con al più 7 decimali (l'API a volte restituisce 45.47582370000001). */
     public static function coord($v): string
     {
         $v = trim((string) $v);
@@ -169,7 +170,7 @@ final class Importa
     /**
      * Confronta (e con $scrivi applica). Ritorna ['cambi' => n, 'schede' => n, 'errore' => ?string, 'ripristino' => ?path].
      */
-    public function esegui(bool $scrivi, bool $tecnici = true): array
+    public function esegui(bool $scrivi, bool $tecnici): array
     {
         $sito = $this->impostazione('retailtune.sito');
         if (!in_array($sito, ['kosgroup.com', 'anniazzurri.it'], true)) return $this->fine(0, 0, 'impostazione retailtune.sito non valida', null);
@@ -182,9 +183,12 @@ final class Importa
         }
         $tvTec = [];
         foreach (self::TECNICI as $n) if ($o = $this->modx->getObject(modTemplateVar::class, ['name' => $n])) $tvTec[$n] = $o;
-        if (count($tvTec) < count(self::TECNICI)) $this->righe[] = '  (campi tecnici: TV ' . implode(', ', array_diff(self::TECNICI, array_keys($tvTec))) . ' non installate, saltate)';
+        $notaTec = count($tvTec) < count(self::TECNICI)
+            ? '  (campi tecnici: TV ' . implode(', ', array_diff(self::TECNICI, array_keys($tvTec))) . ' non installate, saltate)' : '';
         $cambiTec = 0;
+        $ripTec = ['nome' => 'ripristino campi tecnici retailtune-import ' . date('Y-m-d H:i'), 'risorse' => []];
         $this->righe[] = ($scrivi ? 'SCRITTURA' : 'SOLO CONFRONTO') . " — $sito, " . count($st) . ' strutture nell\'API';
+        if ($notaTec) $this->righe[] = $notaTec;
         $rip = ['nome' => 'ripristino retailtune-import ' . date('Y-m-d H:i'), 'risorse' => []];
         $cambi = 0; $schede = 0; $perUri = [];
         foreach ($st as $s) {
@@ -209,16 +213,22 @@ final class Importa
             // campi tecnici: confrontati e (con $tecnici) scritti su tutte le schede abbinate, anche con anagrafica vuota
             $difTec = [];
             foreach ($tvTec as $n => $o) {
+                if (!$this->modx->getObject(modTemplateVarTemplate::class, ['tmplvarid' => $o->get('id'), 'templateid' => $r->get('template')])) continue;
                 $vecchio = (string) $o->getValue($id);
                 $nuovo = (string) ($v['tecnici'][$n] ?? '');
                 if ($nuovo !== '' && $vecchio !== $nuovo) $difTec[$n] = [$vecchio, $nuovo];
             }
             if ($difTec) {
-                $this->righe[] = "  · $id {$r->get('pagetitle')} ({$s['id']}): " . implode('; ', array_map(
+                $this->righe[] = "  · $id {$r->get('pagetitle')} (" . ($s['id'] ?? '') . '): ' . implode('; ', array_map(
                     fn($n, $d) => "$n " . ($d[0] === '' ? '(vuota)' : $d[0]) . ' → ' . $d[1], array_keys($difTec), $difTec));
-                $cambiTec += count($difTec);
-                $rip['risorse'][] = ['id' => $id, 'tv' => array_map(fn($d) => $d[0], $difTec)];
-                if ($tecnici) foreach ($difTec as $n => $d) $r->setTVValue($n, $d[1]);
+                if ($tecnici) {
+                    $scritti = [];
+                    foreach ($difTec as $n => $d) if ($r->setTVValue($n, $d[1])) $scritti[$n] = $d[0];
+                    $cambiTec += count($scritti);
+                    if ($scritti) $ripTec['risorse'][] = ['id' => $id, 'tv' => $scritti];
+                } else {
+                    $cambiTec += count($difTec);
+                }
             }
             if ($att['str.nome'] === '' && $att['str.via'] === '') {
                 $this->righe[] = "  - $chi: /{$v['uri']} con le TV anagrafiche vuote (scheda senza nodo struttura): non importata";
@@ -242,8 +252,12 @@ final class Importa
         }
         if ($cambiTec) $this->righe[] = "  campi tecnici: $cambiTec valori " . ($tecnici ? 'scritti' : 'da scrivere');
         $file = null;
-        if (($scrivi || ($tecnici && $cambiTec)) && $rip['risorse']) {
-            $dir = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . date('Ymd-His') . '-retailtune';
+        $dir = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . date('Ymd-His') . '-retailtune';
+        if ($ripTec['risorse']) {
+            @mkdir($dir, 0775, true);
+            file_put_contents("$dir/ripristino-tecnici.json", json_encode($ripTec, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        }
+        if ($scrivi && $rip['risorse']) {
             @mkdir($dir, 0775, true);
             $file = "$dir/ripristino.json";
             file_put_contents($file, json_encode($rip, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
@@ -256,7 +270,7 @@ final class Importa
     private function fine(int $cambi, int $schede, ?string $errore, ?string $file): array
     {
         if ($errore) $this->righe[] = "ERRORE: $errore — nessuna scrittura";
-        else $this->righe[] = "$schede schede confrontate, $cambi valori diversi" . ($file ? ", scritti. Ripristino: php scripts/deploy/imposta-tv.php /www $file --scrivi --forza" : '');
+        else $this->righe[] = "$schede schede confrontate, $cambi valori anagrafici diversi" . ($file ? ", scritti. Ripristino: php scripts/deploy/imposta-tv.php /www $file --scrivi --forza" : '');
         return ['cambi' => $cambi, 'schede' => $schede, 'errore' => $errore, 'ripristino' => $file];
     }
 
