@@ -40,3 +40,4 @@ ha link TuoTempo nel contenuto. La rimozione le toglie tutte e 15, così una sch
 `rimuovi.php /www` (prova) e `--scrivi`: cancella il valore della TV `prenotaProfessionista` dove contiene un link
 a TuoTempo, salva i valori in `~/backup-kos-seo-geo/<data>-prenota-professionisti/valori.json` e svuota solo la
 cache delle schede toccate. Ripristino: `rimuovi.php /www --ripristina=<cartella> --scrivi`.
+| 14/12 11:42 | produzione | TV svuotata in 15 schede (9 pubblicate, 5 non pubblicate, 1 nel cestino); cache svuotata solo per le 9 in cache. Verifica pubblica: 9 schede 200, nessun link TuoTempo, nessun «PRENOTA» | `php extra/kos-prenotazioni-professionisti/rimuovi.php /www --ripristina=/paas/c0095/backup-kos-seo-geo/20261214-114244-prenota-professionisti --scrivi` |
