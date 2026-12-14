@@ -3,7 +3,8 @@
  * strutture-luoghi.php — SOLA LETTURA. Strutture con coordinate per il riconoscimento dei luoghi della ricerca (linea C).
  *
  * Legge le schede pubblicate con le TV anagrafiche str.* (aggiornate ogni notte dall'importazione RetailTune) e scrive
- * un JSON con indirizzo della scheda, nome, città, sigla della provincia, coordinate e tipo. Non modifica niente.
+ * un JSON con indirizzo della scheda, nome, città, sigla della provincia, coordinate, tipo e (dal 14/12) via, CAP,
+ * telefono, orari e place_id di Google per le schede del riquadro dei luoghi. Non modifica niente.
  *
  *   php scripts/ricerca/strutture-luoghi.php /www --sito=kosgroup.com|anniazzurri.it --uscita=~/strutture-luoghi.json
  */
@@ -25,7 +26,8 @@ use MODX\Revolution\modX;
 $modx = modX::getInstance();
 $modx->initialize('mgr');
 $pre = $modx->getOption('table_prefix', null, 'modx_');
-$tv = ['str.nome', 'str.citta', 'str.provincia', 'str.lat', 'str.lng', 'str.tipo', 'str.marchio'];
+$tv = ['str.nome', 'str.citta', 'str.provincia', 'str.lat', 'str.lng', 'str.tipo', 'str.marchio',
+    'str.via', 'str.cap', 'str.telefono', 'str.orari', 'str.orari_speciali', 'str.place_id'];
 $in = implode(',', array_map(fn($n) => $modx->quote($n), $tv));
 $righe = $modx->query("SELECT c.id, c.uri, c.pagetitle, t.name, v.value
     FROM {$pre}site_content c
@@ -46,7 +48,11 @@ foreach ($per as $p) {
     if (!$lat || !$lng) continue;
     $out[] = ['url' => $base . ltrim($p['uri'], '/'), 'nome' => ($p['str.nome'] ?? '') ?: $p['titolo'],
         'citta' => $p['str.citta'] ?? '', 'sp' => strtoupper($p['str.provincia'] ?? ''), 'lat' => round($lat, 6),
-        'lon' => round($lng, 6), 'tipo' => $p['str.tipo'] ?? '', 'marchio' => $p['str.marchio'] ?? ''];
+        'lon' => round($lng, 6), 'tipo' => $p['str.tipo'] ?? '', 'marchio' => $p['str.marchio'] ?? '',
+        // scheda con nome, indirizzo, telefono e orari nel riquadro dei luoghi (14/12): dati pubblici delle schede
+        'via' => $p['str.via'] ?? '', 'cap' => $p['str.cap'] ?? '', 'telefono' => $p['str.telefono'] ?? '',
+        'orari' => $p['str.orari'] ?? '', 'orari_speciali' => $p['str.orari_speciali'] ?? '',
+        'place_id' => $p['str.place_id'] ?? ''];
 }
 usort($out, fn($a, $b) => strcmp($a['url'], $b['url']));
 $uscita = preg_replace('#^~#', (string) getenv('HOME'), $uscita);

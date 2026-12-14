@@ -131,3 +131,14 @@ def scorciatoia(sito, q):
             if ' ' + f + ' ' in n and (not intera or resto_vuoto(f)):
                 return pagine, resto_vuoto(f)
     return [], False
+
+
+# suffisso del marchio in fondo al titolo delle pagine («… | KOS», «… | Gruppo KOS», «… - Anni Azzurri»): nei risultati
+# della ricerca nel sito è ridondante (14/12). Si toglie solo se resta un titolo.
+_MARCHIO = re.compile(r'\s*[|\-–—]\s*(?:Gruppo\s+)?(?:KOS(?:\s+Group)?|Anni\s+Azzurri)\s*$', re.I)
+
+
+def senza_marchio(titolo):
+    pulito = _MARCHIO.sub('', titolo or '').strip()
+    return pulito or (titolo or '')
+

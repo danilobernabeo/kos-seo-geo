@@ -18,6 +18,7 @@ import math
 import re
 from pathlib import Path
 
+from orari import oggi
 from testo import normalizza
 
 DATI = Path(__file__).parent / 'dati'
@@ -147,7 +148,7 @@ def _centro(comuni):
 
 
 def strutture_vicine(sito, q):
-    """{'nome', 'tipo', 'zona', 'strutture': [{nome, url, citta, km}]} oppure None."""
+    """{'nome', 'tipo', 'zona', 'strutture': [{nome, url, citta, km, via, cap, telefono, oggi, …}]} oppure None."""
     trovato = trova_luogo(q)
     if not trovato:
         return None
@@ -176,5 +177,12 @@ def strutture_vicine(sito, q):
     # (RetailTune usa il nome italiano delle regioni bilingui: «Trentino-Alto Adige», non «…/Südtirol»)
     return {'nome': nome.split('/')[0], 'tipo': tipo, 'zona': bool(zona), 'totale_zona': len(zona), 'sigla': sigla,
             'regione': regione.split('/')[0],
-            'strutture': [{'nome': s['nome'], 'url': s['url'], 'citta': s['citta'], 'km': round(s['km'])}
-                          for s in scelte]}
+            'strutture': [_scheda(s) for s in scelte]}
+
+
+def _scheda(s):
+    """Nome, indirizzo, telefono e orari di oggi per la scheda del riquadro (14/12). Campi vuoti se mancano nei dati."""
+    return {'nome': s['nome'], 'url': s['url'], 'citta': s['citta'], 'km': round(s['km']),
+            'via': s.get('via', ''), 'cap': s.get('cap', ''), 'sp': s.get('sp', ''), 'telefono': s.get('telefono', ''),
+            'oggi': oggi(s.get('orari', ''), s.get('orari_speciali', '')), 'place_id': s.get('place_id', ''),
+            'lat': s['lat'], 'lon': s['lon']}

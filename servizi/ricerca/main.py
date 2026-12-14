@@ -29,7 +29,7 @@ from flask import Flask, jsonify, request
 from crisi import e_crisi
 from pulizia import pulisci
 from luoghi import strutture_vicine
-from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia
+from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
 LOCALITA = os.environ.get('LOCALITA', 'eu')
@@ -177,7 +177,7 @@ def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, 
         # se Vertex non dà un estratto, la description della pagina
         meta = ((d.get('pagemap') or {}).get('metatags') or [{}])[0]
         descrizione = meta.get('description') or meta.get('og:description') or ''
-        risultati.append({'titolo': d.get('title', ''), 'url': d.get('link', ''),
+        risultati.append({'titolo': senza_marchio(d.get('title', '')), 'url': d.get('link', ''),
                           'estratto': frammenti[0] if frammenti else descrizione[:300]})
     esito = {'risultati': risultati, 'totale': j.get('totalSize', 0), 'correzione': j.get('correctedQuery', '')}
     if ignorati:

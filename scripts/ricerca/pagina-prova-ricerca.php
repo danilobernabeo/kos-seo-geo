@@ -8,6 +8,8 @@
  *
  *   php scripts/ricerca/pagina-prova-ricerca.php /www --sito=kosgroup.com --servizio=https://ricerca-….run.app [--scrivi]
  *   php scripts/ricerca/pagina-prova-ricerca.php /www --sito=kosgroup.com --togli --scrivi
+ * Con --variante=schede crea la pagina separata «prova-ricerca-schede» (14/12): nel riquadro dei luoghi le schede con
+ * indirizzo, telefono, orari di oggi e indicazioni, da confrontare con «prova-ricerca».
  * Si ferma sui cloud di produzione (c0095 kosgroup.com, c0072 anniazzurri.it).
  */
 declare(strict_types=1);
@@ -19,6 +21,8 @@ foreach (array_slice($argv, 1) as $a) {
 $web = rtrim((string) ($pos[0] ?? ''), '/');
 $sito = (string) ($opt['sito'] ?? '');
 $scrivi = isset($opt['scrivi']);
+$variante = (string) ($opt['variante'] ?? '');
+if (!in_array($variante, ['', 'schede'], true)) { fwrite(STDERR, "FERMO: --variante=schede oppure niente\n"); exit(1); }
 $CONF = [
     // padre /it (template 6 della home): il template si prende da /it/strutture, pagina interna con testata semplice
     'kosgroup.com' => ['padre' => ['it', 'it/'], 'codice' => 'kosgroup', 'template' => null,
@@ -57,7 +61,7 @@ if ($CONF[$sito]['template']) {
     $tpl = (int) $t->get('id');
 }
 echo "  template: $tpl\n";
-$alias = 'prova-ricerca';
+$alias = $variante === 'schede' ? 'prova-ricerca-schede' : 'prova-ricerca';
 $r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => $alias]);
 
 if (isset($opt['togli'])) {
@@ -68,11 +72,11 @@ if (isset($opt['togli'])) {
 $servizio = rtrim((string) ($opt['servizio'] ?? ''), '/');
 if (!preg_match('#^https://[a-z0-9-]+\.europe-west8\.run\.app$#', $servizio)) { fwrite(STDERR, "FERMO: --servizio=https://….europe-west8.run.app\n"); exit(1); }
 
-$contenuto = str_replace(['%SERVIZIO%', '%SITO%', '%COLORE%'], [$servizio, $CONF[$sito]['codice'], $CONF[$sito]['colore']],
+$contenuto = str_replace(['%SERVIZIO%', '%SITO%', '%COLORE%', '%SCHEDE%'], [$servizio, $CONF[$sito]['codice'], $CONF[$sito]['colore'], $variante === 'schede' ? '1' : '0'],
     (string) file_get_contents(__DIR__ . '/pagina-prova-ricerca.html'));
 if (strpos($contenuto, '[[') !== false) { fwrite(STDERR, "FERMO: il contenuto contiene [[ (MODX lo eseguirebbe)\n"); exit(1); }
-$titolo = 'Prova ricerca nel sito';
-$uriAtteso = $CONF[$sito]['uri'] ?? null;
+$titolo = $variante === 'schede' ? 'Prova ricerca nel sito (schede)' : 'Prova ricerca nel sito';
+$uriAtteso = isset($CONF[$sito]['uri']) ? $CONF[$sito]['uri'] . ($variante === 'schede' ? '-schede' : '') : null;
 if ($r && $r->get('content') === $contenuto && (int) $r->get('template') === $tpl && ($uriAtteso === null || $r->get('uri') === $uriAtteso)) { echo "  = /{$r->get('uri')} già aggiornata\n"; exit(0); }
 echo '  ' . ($r ? '~' : '+') . " $alias\n";
 if (!$scrivi) exit(0);

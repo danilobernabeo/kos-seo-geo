@@ -1,4 +1,4 @@
-<div class="kr" id="kr" data-servizio="%SERVIZIO%" data-sito="%SITO%">
+<div class="kr" id="kr" data-servizio="%SERVIZIO%" data-sito="%SITO%" data-schede="%SCHEDE%">
 <style>
 .kr{max-width:860px;margin:24px auto 48px;padding:0 16px;font-size:16px;line-height:1.5}
 .kr__avviso{font-size:13px;color:#555;margin:0 0 16px}
@@ -18,6 +18,14 @@
 .kr__luogo li{padding:4px 0}
 .kr__luogo .kr__km{color:#555;font-size:14px}
 .kr__luogo p{margin:8px 0 0;font-size:14px}
+.kr__luogo .kr__schede li{padding:12px 0;border-bottom:1px solid #d7e7ed}
+.kr__luogo .kr__schede li:last-child{border-bottom:0}
+.kr__luogo .kr__schede a.kr__nome{font-size:17px;font-weight:600;color:%COLORE%;text-decoration:none}
+.kr__luogo .kr__schede a.kr__nome:hover{text-decoration:underline}
+.kr__riga{font-size:14px;color:#333;margin:2px 0 0}
+.kr__azioni{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.kr__azioni a{font-size:14px;padding:5px 12px;border:1px solid #b8c3cc;border-radius:16px;color:%COLORE%;text-decoration:none;background:#fff}
+.kr__azioni a:hover{border-color:%COLORE%}
 .kr__nota{font-size:14px;color:#555;margin:0 0 12px}
 .kr__stato{font-size:14px;color:#555;margin:0 0 8px}
 .kr ol{list-style:none;padding:0;margin:0}
@@ -83,18 +91,41 @@
   // (per la prova le pagine dello store locator sugli stage; la mappa non si carica in questa pagina)
   var riquadro = document.getElementById('kr-luogo');
   var mappa = sito === 'kosgroup' ? '/it/strutture/prova-store-locator' : '/prova-store-locator';
+  // variante «schede» (14/12): per le prime 3 strutture nome, indirizzo, telefono, orari di oggi e indicazioni stradali
+  var schede = document.getElementById('kr').dataset.schede === '1';
+  function tel(n) { var d = String(n || '').replace(/[^\d+]/g, ''); return d && d.charAt(0) !== '+' ? '+39' + d : d; }
+  function scheda(s, conKm) {
+    var dove = [s.via, [s.cap, s.citta].filter(Boolean).join(' ') + (s.sp ? ' (' + s.sp + ')' : '')].filter(Boolean).join(', ');
+    var meta = encodeURIComponent([s.nome, s.via, [s.cap, s.citta].filter(Boolean).join(' ')].filter(Boolean).join(', '));
+    var strada = 'https://www.google.com/maps/dir/?api=1&destination=' + meta + (s.place_id ? '&destination_place_id=' + encodeURIComponent(s.place_id) : '');
+    var h = '<li><a class="kr__nome" href="' + esc(s.url) + '">' + esc(s.nome) + '</a>' +
+      (conKm ? ' <span class="kr__km">' + s.km + ' km</span>' : '') +
+      '<div class="kr__riga">' + esc(dove || s.citta) + '</div>';
+    var info = [];
+    if (s.telefono) info.push('<a href="tel:' + esc(tel(s.telefono)) + '">' + esc(s.telefono) + '</a>');
+    if (s.oggi) info.push('Oggi: ' + esc(s.oggi));
+    if (info.length) h += '<div class="kr__riga">' + info.join(' · ') + '</div>';
+    h += '<div class="kr__azioni"><a href="' + esc(strada) + '" target="_blank" rel="noopener">Indicazioni</a>' +
+      (s.telefono ? '<a href="tel:' + esc(tel(s.telefono)) + '">Chiama</a>' : '') +
+      '<a href="' + esc(s.url) + '">Scheda</a></div></li>';
+    return h;
+  }
   function luogo(j) {
     var l = j.luogo;
     if (!l || !l.strutture || !l.strutture.length) { riquadro.hidden = true; riquadro.innerHTML = ''; return; }
     var dove = l.tipo === 'comune' ? 'a ' + l.nome + ' e dintorni' : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : 'in ' + l.nome;
     var titolo = l.zona ? 'Le nostre strutture ' + dove : 'Non abbiamo strutture ' + dove + ': ecco le più vicine';
-    var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2><ul>';
-    l.strutture.filter(function (s) { return ammessi.test(s.url); }).forEach(function (s) {
-      h += '<li><a href="' + esc(s.url) + '">' + esc(s.nome) + '</a> <span class="kr__km">' + esc(s.citta) +
-        (l.tipo === 'comune' || !l.zona ? ' · ' + s.km + ' km' : '') + '</span></li>';
+    var conKm = l.tipo === 'comune' || !l.zona;
+    var elenco = l.strutture.filter(function (s) { return ammessi.test(s.url); });
+    var mostrate = schede ? elenco.slice(0, 3) : elenco;
+    var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2><ul' + (schede ? ' class="kr__schede"' : '') + '>';
+    mostrate.forEach(function (s) {
+      h += schede ? scheda(s, conKm) : '<li><a href="' + esc(s.url) + '">' + esc(s.nome) + '</a> <span class="kr__km">' + esc(s.citta) +
+        (conKm ? ' · ' + s.km + ' km' : '') + '</span></li>';
     });
     h += '</ul>';
-    if (l.totale_zona > l.strutture.length) h += '<p>Altre ' + (l.totale_zona - l.strutture.length) + ' strutture nella zona.</p>';
+    var totale = l.zona ? l.totale_zona : elenco.length;
+    if (totale > mostrate.length) h += '<p>Altre ' + (totale - mostrate.length) + ' strutture nella zona.</p>';
     // la mappa si apre filtrata sulla provincia (comune e provincia) o sulla regione; senza strutture in zona, intera
     var filtro = !l.zona ? '' : l.sigla ? '?province=' + encodeURIComponent(l.sigla) : '?region=' + encodeURIComponent(l.regione);
     h += '<p><a href="' + esc(mappa + filtro) + '">' + (filtro ? 'Vedi le strutture della zona sulla mappa' : 'Vedi tutte le strutture sulla mappa') + '</a></p>';
