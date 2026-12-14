@@ -29,3 +29,9 @@ template `medici` con link TuoTempo nel contenuto.
 
 | Data | Ambiente | Cosa | Ripristino |
 |---|---|---|---|
+
+## Rimozione (decisione di Danilo del 14/12: al posto del bottone non si mette nulla)
+
+`rimuovi.php /www` (prova) e `--scrivi`: cancella il valore della TV `prenotaProfessionista` dove contiene un link
+a TuoTempo, salva i valori in `~/backup-kos-seo-geo/<data>-prenota-professionisti/valori.json` e svuota solo la
+cache delle schede toccate. Ripristino: `rimuovi.php /www --ripristina=<cartella> --scrivi`.
