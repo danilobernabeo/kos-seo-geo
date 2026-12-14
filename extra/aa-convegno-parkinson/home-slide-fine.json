@@ -1,0 +1,11 @@
+{
+  "nome": "Extra aa-convegno-parkinson: tolta la slide del convegno (12/12, concluso) dal carosello della home; priorità di caricamento sulla nuova prima slide (Muba). Chunk heading-home2, elemento AA-18",
+  "elements": [
+    {
+      "type": "chunk",
+      "name": "heading-home2",
+      "file": "anniazzurri/elements/chunks/heading-home2.html",
+      "baseline": "anniazzurri/baseline/chunks/heading-home2.html"
+    }
+  ]
+}
