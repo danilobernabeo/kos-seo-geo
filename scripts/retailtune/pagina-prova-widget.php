@@ -140,6 +140,7 @@ if (isset($opt['togli'])) {
 
 $chiave = (string) ($opt['chiave'] ?? '');
 $s = $modx->getObject(modSystemSetting::class, 'retailtune.widget_apikey');
+$chiaveCambiata = false;
 if ($chiave !== '' && (!$s || $s->get('value') !== $chiave)) {
     echo '  ' . ($s ? '~' : '+') . ' retailtune.widget_apikey = ' . substr($chiave, 0, 8) . "…\n";
     if ($scrivi) {
@@ -149,6 +150,9 @@ if ($chiave !== '' && (!$s || $s->get('value') !== $chiave)) {
         }
         $s->set('value', $chiave);
         $s->save();
+        $chiaveCambiata = true;
+        // la mappa del contesto si rigenera dalla configurazione caricata all'avvio: va aggiornata anche lì
+        $modx->setOption('retailtune.widget_apikey', $chiave);
     }
 } elseif (!$s && $chiave === '') { fwrite(STDERR, "FERMO: manca --chiave=<chiave del widget>\n"); exit(1); }
 
@@ -175,4 +179,13 @@ foreach ($pagine as $alias => [$titolo, $contenuto]) {
     }
     $svuota($r, $nuova);
     echo "    → {$r->get('id')} {$siteUrl}{$r->get('uri')}\n";
+}
+// Nuova chiave (15/12, prima installazione in produzione): senza svuotare le impostazioni di sistema le pagine
+// uscivano con apiKey vuota. Si svuotano le impostazioni, la mappa del contesto e le due pagine.
+if ($scrivi && $chiaveCambiata) {
+    $modx->cacheManager->refresh(['system_settings' => [], 'context_settings' => ['contexts' => [$padre->get('context_key')]]]);
+    foreach ($pagine as $alias => $_) {
+        if ($r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => $alias])) $svuota($r, false);
+    }
+    echo "  cache: impostazioni di sistema, contesto e pagine della mappa svuotate\n";
 }
