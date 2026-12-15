@@ -36,6 +36,10 @@ class Luoghi(unittest.TestCase):
         r = strutture_vicine('anniazzurri', 'residenze anziani toscana')
         self.assertTrue(all('hospice' not in s['nome'].lower() and 'centro diurno' not in s['nome'].lower()
                             for s in r['strutture']))
+        r = strutture_vicine('anniazzurri', 'rsa lombardia')
+        self.assertTrue(all('senior living' not in s['nome'].lower() for s in r['strutture']))
+        r = strutture_vicine('anniazzurri', 'appartamenti per anziani bergamo')
+        self.assertEqual([s['nome'] for s in r['strutture']], ['Anni Azzurri Senior Living'])
         r = strutture_vicine('anniazzurri', 'centro diurno firenze')
         self.assertTrue(r['strutture'] and all('centro diurno' in s['nome'].lower() for s in r['strutture']))
 

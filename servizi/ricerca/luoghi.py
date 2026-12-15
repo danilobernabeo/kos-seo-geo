@@ -37,7 +37,8 @@ NON_RESIDENZIALI = {'Ambulatori_e_medicina_specialistica', 'Riabilitazione', 'Ps
 # radici (inizio di parola, testo normalizzato) che indicano l'area cercata
 AREE_PAROLE = {
     RESIDENZE: ['rsa', 'rsd', 'residenz', 'anzian', 'casa di riposo', 'case di riposo', 'centro diurno', 'centri diurni',
-                'alzheimer', 'demenz', 'senior', 'non autosufficient', 'hospice', 'cure palliative'],
+                'alzheimer', 'demenz', 'senior', 'non autosufficient', 'hospice', 'cure palliative', 'senior living', 'appartament',
+                'alloggi protett'],
     'Riabilitazione': ['riabilit', 'fisioterap', 'fisiatr', 'logoped', 'neuromotor', 'pavimento pelvico', 'idrokinesi'],
     'Psichiatria': ['psichiatr', 'salute mentale', 'depress', 'anoress', 'bulimi', 'disturbi alimentari',
                     'comportamento alimentare', 'dipendenz', 'comunita terapeutic', 'bipolar', 'schizofren', 'psicos'],
@@ -50,7 +51,9 @@ _AREE_RE = {a: re.compile(r'\b(?:' + '|'.join(re.escape(p) for p in parole) + ')
 
 
 # dentro le residenze per anziani: RSA, centri diurni e hospice si distinguono dal nome della scheda (14/12)
-_UNITA = {'centro_diurno': re.compile(r'\bcentr[oi] diurn'), 'hospice': re.compile(r'\bhospice\b')}
+_UNITA = {'centro_diurno': re.compile(r'\bcentr[oi] diurn'), 'hospice': re.compile(r'\bhospice\b'),
+          # appartamenti per anziani autosufficienti (Senior Living di Bergamo): unità socio-assistenziale, non RSA
+          'appartamenti': re.compile(r'\b(?:senior living|appartament|alloggi protett|autosufficient)')}
 
 
 def unita_cercata(q):
@@ -62,7 +65,7 @@ def unita_cercata(q):
 
 
 def _unita(s):
-    n = normalizza(s['nome'])
+    n = normalizza(s['nome'] + ' ' + s['url'].rsplit('/', 1)[-1].replace('-', ' '))
     return next((u for u, r in _UNITA.items() if r.search(n)), 'residenza')
 
 
@@ -149,10 +152,19 @@ def _km(a_lat, a_lon, b_lat, b_lon):
     return 6371 * 2 * math.asin(math.sqrt(d))
 
 
+# parole generiche accanto a un luogo: «anziani bergamo» non è il nome di una struttura anche se un indirizzo di
+# pagina lo contiene (appartamenti-anziani-bergamo, 15/12)
+_ACCANTO_GENERICHE = {'anziani', 'anziano', 'rsa', 'rsd', 'residenza', 'residenze', 'centro', 'centri', 'casa', 'case',
+                      'appartamenti', 'alloggi', 'riabilitazione', 'psichiatria', 'poliambulatorio', 'hospice', 'diurno',
+                      'per', 'a', 'di', 'in'}
+
+
 def _dentro_nome_struttura(parole, i, j):
     """Il luogo parole[i:j] fa parte, con la parola prima o dopo, del nome di una struttura nella ricerca."""
     for a, b in ((i - 1, j), (i, j + 1)):
         if a < 0 or b > len(parole):
+            continue
+        if parole[a if a < i else b - 1] in _ACCANTO_GENERICHE:
             continue
         frase = ' '.join(parole[a:b])
         if any(re.search(r'(^| )' + re.escape(frase) + r'( |$)', f) for f in _FRASI_STRUTTURE):
