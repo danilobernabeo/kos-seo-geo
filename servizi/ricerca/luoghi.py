@@ -69,6 +69,9 @@ def _unita(s):
     return next((u for u, r in _UNITA.items() if r.search(n)), 'residenza')
 
 
+_SENZA_SEDE = re.compile(r'\b(?:domicil|a casa|rsa aperta)')
+
+
 def aree_cercate(q):
     t = normalizza(q)
     return {a for a, r in _AREE_RE.items() if r.search(t)}
@@ -216,6 +219,9 @@ def strutture_vicine(sito, q):
         return None
     tipo, nome, voci = trovato
     elenco = [s for s in _STRUTTURE if sito == 'kosgroup' or s['sito'] == sito]
+    # servizi senza sede (assistenza domiciliare, RSA aperta): nessun riquadro di strutture (15/12)
+    if _SENZA_SEDE.search(normalizza(q)):
+        return None
     cercate = aree_cercate(q)
     if cercate:
         elenco = [s for s in elenco if _aree(s) & cercate]
@@ -231,6 +237,12 @@ def strutture_vicine(sito, q):
         c = next((x for x in voci if x['sp'].lower() in sigle), None) or next((x for x in voci if x['cap']), None) or \
             min(voci, key=lambda x: min(_km(x['lat'], x['lon'], s['lat'], s['lon']) for s in elenco))
         lat, lon = c['lat'], c['lon']
+        # nome di comune che è anche nel nome di una struttura lontana («villalba»: Villalba (CL), Poliambulatorio
+        # Villalba a Macerata): la ricerca parla della struttura, non del comune (15/12)
+        parola = normalizza(c['n'])
+        omonime = [x for x in _STRUTTURE if re.search(r'\b' + re.escape(parola) + r'\b', normalizza(x['nome']))]
+        if omonime and all(_km(lat, lon, x['lat'], x['lon']) > RAGGIO_KM for x in omonime):
+            return None
         nome = f"{c['n']} ({c['sp']})" if len(voci) > 1 else c['n']
         dentro = None
         sigla, regione, provincia = c['sp'], c['r'], c['p']

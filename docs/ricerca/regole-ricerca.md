@@ -1,6 +1,6 @@
 # Regole della ricerca nel sito (linea C)
 
-Documento interno, aggiornato al 15/12/2026. Elenca le regole con cui il servizio di ricerca (`servizi/ricerca`, Cloud Run) e la pagina di prova (`scripts/ricerca/pagina-prova-ricerca.html`) costruiscono la risposta. Le date rimandano al registro delle decisioni; dove c'è una costante, il valore è quello del codice.
+Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 ricerche di prova in `docs/ricerca/fotografia-20261215.txt`, base per i confronti delle regolazioni future. Elenca le regole con cui il servizio di ricerca (`servizi/ricerca`, Cloud Run) e la pagina di prova (`scripts/ricerca/pagina-prova-ricerca.html`) costruiscono la risposta. Le date rimandano al registro delle decisioni; dove c'è una costante, il valore è quello del codice.
 
 ## 1. Motore e archivi
 
@@ -44,7 +44,7 @@ Documento interno, aggiornato al 15/12/2026. Elenca le regole con cui il servizi
 
 ## 6. Riquadro dei luoghi (10/12, aggiornato il 14-15/12)
 
-**Quando compare:** la ricerca nomina un comune, una provincia o una regione italiana (elenco ISTAT con alias, per esempio Reggio Emilia, Forlì, Monza e Brianza). Non per le ricerche di crisi né per le scorciatoie di sola frase. Una parola di luogo che fa parte del nome di una struttura («santo stefano porto potenza») non conta, salvo che accanto ci sia una parola generica (anziani, rsa, residenze, centro, casa, appartamenti, per, a, di, in).
+**Quando compare:** la ricerca nomina un comune, una provincia o una regione italiana (elenco ISTAT con alias, per esempio Reggio Emilia, Forlì, Monza e Brianza). Non per le ricerche di crisi né per le scorciatoie di sola frase, né per i servizi senza sede (assistenza domiciliare, «a casa», RSA aperta). Un comune il cui nome compare nel nome di una struttura lontana più di 30 km non conta come luogo («villalba»: è il Poliambulatorio Villalba di Macerata, non Villalba in provincia di Caltanissetta). Una parola di luogo che fa parte del nome di una struttura («santo stefano porto potenza») non conta, salvo che accanto ci sia una parola generica (anziani, rsa, residenze, centro, casa, appartamenti, per, a, di, in).
 
 **Quali strutture:**
 1. Sito: kosgroup.com tutte le strutture, anche le residenze; anniazzurri.it solo le residenze.

@@ -43,6 +43,12 @@ class Luoghi(unittest.TestCase):
         r = strutture_vicine('anniazzurri', 'centro diurno firenze')
         self.assertTrue(r['strutture'] and all('centro diurno' in s['nome'].lower() for s in r['strutture']))
 
+    def test_nome_di_struttura_e_servizi_senza_sede(self):
+        self.assertIsNone(strutture_vicine('kosgroup', 'villalba'))
+        self.assertIsNone(strutture_vicine('anniazzurri', 'assistenza domiciliare milano'))
+        self.assertIsNotNone(strutture_vicine('kosgroup', 'riabilitazione pesaro'))
+        self.assertIsNotNone(strutture_vicine('anniazzurri', 'casa sanremo'))
+
     def test_area(self):
         r = strutture_vicine('kosgroup', 'riabilitazione lombardia')
         self.assertEqual(r['aree'], ['Riabilitazione'])

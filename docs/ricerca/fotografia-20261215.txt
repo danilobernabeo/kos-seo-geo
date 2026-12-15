@@ -1,0 +1,69 @@
+# Fotografia della ricerca nel sito, 15/12/2026 (servizio rilasciato il 15/12 mattina, dati delle strutture dagli stage)
+# 64 ricerche di prova (ricerche Yext ripulite, set del 10/12). Indici 0-54 kosgroup.com, 55-63 anniazzurri.it.
+# Formato: indice | ricerca | pulsanti di sezione | segni (* scorciatoia, C pagina servizio in cima, D risultati deboli, ~ correzione) |
+#          primi 3 risultati (sezione:ultimo tratto dell'indirizzo, 30 caratteri) | riquadro dei luoghi (luogo [area] prime strutture)
+# Prima della correzione del 15/12: «villalba» mostrava il riquadro «Villalba (lontano)» e «assistenza domiciliare milano» le RSA di Milano.
+0|villa dei pini civitanova|stru,news||cent:villa-dei-pini-civitanova;cent:clinica-dentale-villa-dei-pini;news:avviata-la-chirurgia-oculistic|
+1|villa margherita vicenza|stru,news||cent:villa-margherita-vicenza-riabi;cent:villa-margherita-vicenza-psich;?:villamargherita|
+2|santo stefano porto potenza|stru,news,vide,docu||cent:centro-ambulatoriale-santo-ste;cent:istituto-santo-stefano;news:pet-therapy-all-istituto-santo|
+3|villa pineta|stru,news,appr,vide||cent:villa-pineta;cent:poliambulatorio-villa-pineta;aa:residenza-anni-azzurri-villa-p|
+4|cardinal ferrari|stru,news,appr,vide||cent:centro-cardinal-ferrari;news:al-centro-cardinal-ferrari-tor;news:il-centro-cardinal-ferrari-per|
+5|villa adria|stru,news||cent:villa-adria;news:villa-adria-ruolo-guida-nella-;news:villa-adria-alla-conferenza-in|
+6|myolab|stru,news,appr||cent:myolab;news:myolab-sempre-piu-smart;news:trattamenti-riabilitativi-e-fi|
+7|ospedale san pancrazio|stru,news,appr,vide||cent:ospedale-san-pancrazio;news:ospedale-san-pancrazio-arrivan;news:reparto-di-riabilitazione-card|
+8|casa sanremo|stru||cent:casa-sanremo;aa:residenza-anni-azzurri-b-franc;serv:terapia-familiare|L:Sanremo[]Casa Sanremo;RAA B. Franchiolo;RAA Le Grange
+9|villalba|stru,news,docu||cent:poliambulatorio-villalba;cent:clinica-dentale-villalba;cent:punto-prelievi-salus-villalba|L:Villalba(lontano)[]
+10|villa azzurra|stru,news||cent:villa-azzurra;news:a-villa-azzurra-apre-il-nuovo-;stru:cliniche-psichiatriche|
+11|residenza anni azzurri volpiano|stru||aa:residenza-anni-azzurri-volpian;serv:residenze-per-anziani;stru:residenze-per-anziani|
+12|riabilazzazione santo stafano macerata|stru,serv,docu|~|cent:centro-ambulatoriale-santo-ste;cent:centro-santo-stefano-macerata-;stru:centri-riabilitazione|
+13|villa san giuseppe|stru,docu||cent:villa-san-giuseppe;stru:centri-riabilitazione;serv:residenze-per-anziani|
+14|rsa milano|stru,vide||aa:residenza-anni-azzurri-navigli;aa:residenza-anni-azzurri-santamb;aa:residenza-anni-azzurri-pgr-mil|L:Milano[Residenze_pe]RAA Parco Sempione;RAA San Luca;RAA Navigli
+15|casa di riposo torino|stru||aa:residenza-anni-azzurri-volpian;aa:residenza-anni-azzurri-cit-tur;aa:residenza-anni-azzurri-santena|L:Torino[Residenze_pe]RAA Cit Turin;RAA Santena;RAA Volpiano
+16|riabilitazione pesaro|stru,serv,news||cent:centro-ambulatoriale-santo-ste;cent:villa-fastiggi;news:inaugurata-a-pesaro-la-nuova-s|L:Pesaro[Riabilitazio]Villa Fastiggi;Centro Ambulatoria
+17|punto prelievi pesaro|stru||cent:punto-prelievi-selemar;cent:punto-prelievi-delta;cent:punto-prelievi-salus-villalba|L:Pesaro[Ambulatori_e]Laboratorio Analis;Punto Prelievi Sel
+18|psichiatria vicenza|stru,serv,news,appr||cent:villa-margherita-vicenza-psich;?:villamargherita;serv:disturbi-della-personalita|L:Vicenza[Psichiatria]Villa Margherita V
+19|civitanova|stru,serv,news||cent:centro-ambulatoriale-santo-ste;cent:villa-dei-pini-civitanova;news:punto-prelievi-centro-ambulato|L:Civitanova Marche (MC)[]Clinica Dentale Vi;Villa dei Pini Civ;Fidia
+20|fisioterapia|news,appr||news:open-day-osteopatia-e-fisioter;news:quando-la-fisioterapia-si-fa-i;news:open-day-osteopatia-e-fisioter|
+21|logopedia|appr||news:logopedista;chi-:miriam-vedrodyova;news:bambini-e-disturbi-comunicativ|
+22|riabilitazione neurologica|stru,serv,appr||serv:riabilitazione-neurologica;news:in-cosa-consiste-la-riabilitaz;news:il-centro-cardinal-ferrari-per|
+23|cardiologia|serv,appr,vide||serv:cardiologia;serv:riabilitazione-cardiologica;serv:cardiodiagnostica|
+24|risonanza magnetica|serv,news,appr||serv:risonanza-magnetica;news:risonanza-magnetica-funzionale;news:nuova-risonanza-magnetica-nucl|
+25|ecografia|serv||serv:diagnostica-ecografica;serv:ginecologia;chi-:gianluca-rampini|
+26|visita fisiatrica|serv,appr|C|serv:fisiatria;news:fisiatria;cent:villa-san-giuseppe|
+27|disturbi alimentari|serv,news,appr,vide|C|serv:disturbi-nutrizione-e-alimenta;news:come-aiutare-una-persona-con-d;news:il-ruolo-della-famiglia-nella-|
+28|comunità terapeutica|stru,appr||stru:comunita-terapeutiche-psichiat;stru:comunita-terapeutiche-riabilit;cent:casa-mioglia|
+29|alzheimer|stru,news,appr||news:giornata-mondiale-dell-alzheim;news:allenare-la-mente-per-prevenir;news:a-villa-margherita-uno-screeni|
+30|pavimento pelvico|serv,appr|C|serv:riabilitazione-urologica-e-del;news:riabilitazione-e-prevenzione-d;news:riabilitazione-del-pavimento-p|
+31|riabilitazione perineo|appr||serv:riabilitazione-urologica-e-del;news:riabilitazione-del-pavimento-p;news:riabilitazione-e-prevenzione-d|
+32|riabilitazione cardiologica|serv,news,appr,vide||serv:riabilitazione-cardiologica;news:riabilitazione-cardiologica-ri;news:cosa-e-la-riabilitazione-cardi|
+33|parkinson|serv,news,appr,vide||serv:parkinson-e-disordini-del-movi;news:parkinson-come-riconoscerlo;news:parkinson-e-riabilitazione|
+34|ictus|news,appr||news:ictus;news:riabilitazione-post-ictus-come;news:afasia-e-disfagia-tra-le-conse|
+35|prenotare una visita||*|pren:prenota-online;cent:centro-cardinal-ferrari;cent:check-up-prevenzione|
+36|ritiro referti||*|riti:ritiro-referti;cent:punto-prelievi-biemme;serv:reinserimento-sociale|
+37|orari prelievi|stru,news||cent:punto-prelievi-selemar;cent:punto-prelievi-biemme;cent:punto-prelievi-delta|
+38|allianz|conv||conv:allianz-partners;conv:allianz-health;conv:convenzioni|
+39|unisalute||D|conv:wsalute-di-alleanza-assicurazi;conv:fondo-salute;conv:credit-agricole-assicurazioni|
+40|contatti||*|cont:contattaci;cent:casa-varazze;cent:centro-residenziale-santo-stef|
+41|lavora con noi||*|lavo:posizioni-aperte;lavo:lavorare-in-kos;lavo:perche-lavorare-in-kos|
+42|infermiere|news,appr,vide||news:infermiere;news:giornata-internazionale-dell-i;news:giornata-internazionale-dell-i|
+43|lavora con noi oss montanaro||*|lavo:posizioni-aperte;lavo:lavorare-in-kos;lavo:perche-lavorare-in-kos|L:Montanaro[]RAA Montanaro;RAA Volpiano;RAA Tonengo D'Asti
+44|comunicati stampa||*|news:comunicati-stampa;news:news-e-media;news:news|
+45|bilancio|news||chi-:societa-trasparente;news:neuroni-in-festival;chi-:sostenibilita|
+46|codice etico||*|chi-:etica-e-compliance;chi-:sostenibilita;cent:villa-armonia|
+47|carta dei servizi villa pineta|stru||cent:villa-pineta;aa:residenza-anni-azzurri-villa-p;doc:carta-dei-servizi.pdf|
+48|gambini|medi||chi-:claudio-gambini;chi-:medici;cent:myolab|
+49|neurologo|serv,news,appr|C|serv:neurologia;news:neurologo;chi-:luigi-chiaramoni|
+50|tango terapia|vide||news:villa-pineta-tango-terapia-per;serv:terapia-occupazionale;serv:terapia-familiare|
+51|medicina del lavoro|||lavo:posizioni-aperte;serv:medicina-dello-sport;serv:televisite|
+52|dove posso ritirare i referti||*|riti:ritiro-referti;serv:laboratorio-analisi;pren:prenota-online|
+53|bilancio di sostenibilità|news||chi-:sostenibilita;chi-:societa-trasparente;news:neuroni-in-festival|
+54|lavoro di equipe||D|lavo:posizioni-aperte;lavo:perche-lavorare-in-kos;news:il-gruppo-multifamiliare-nel-s|
+55|quanto costa una rsa|||aa:quanto-costa-una-rsa;aa:quanto-costa-una-casa-di-ripos;aa:retta-casa-di-riposo-i-figli-s|
+56|rsa aperta|||aa:rsa-aperta-lombardia;aa:rsa-aperta;aa:rsa-aperta-la-cura-continua-an|
+57|centro diurno alzheimer|||aa:centro-diurno-alzheimer-san-gi;aa:centro-diurno-anni-azzurri-la-;aa:centri-diurni|
+58|assistenza domiciliare milano|||aa:assistenza-e-cure-domiciliari-;aa:assistenza-e-cure-domiciliari-;aa:cure-e-assistenza-domiciliare|L:Milano[]RAA Parco Sempione;RAA San Luca;RAA Navigli
+59|residenza anni azzurri san martino|||aa:residenza-anni-azzurri-san-mar;aa:residenza-anni-azzurri-b-franc;aa:documentazione|
+60|come scegliere una rsa|||aa:come-scegliere;aa:familiari-anziani-quando-valut;aa:cosa-aspettarsi|
+61|lavora con noi oss||*|aa:lavora-con-noi;aa:oss-lazio;aa:oss-emilia-romagna|
+62|rsa vicino a firenze|||aa:rsa-in-provincia-di-firenze;aa:residenza-anni-azzurri-campi-b;aa:rsa-in-toscana|L:Firenze[Residenze_pe]RAA Campi Bisenzio;RAA Beato Angelico
+63|visite ai parenti orari|||aa:visite-in-rsa-come-renderle-un;aa:via-libera-alle-visite-in-came;aa:Carta%20dei%20servizi.pdf|
