@@ -1,6 +1,7 @@
 <?php
 /**
- * pagina-prova-ricerca.php — pagina dei risultati di prova della nuova ricerca interna, SOLO sugli stage (linea C).
+ * pagina-prova-ricerca.php — pagina dei risultati di prova della nuova ricerca interna, sugli stage e, con --produzione,
+ * in produzione come pagina nascosta per la valutazione interna di KOS (15/12) (linea C).
  *
  * Crea (o aggiorna) la risorsa nascosta «prova-ricerca» (fuori dal menu, non ricercabile) che interroga il servizio
  * intermedio su Cloud Run (servizi/ricerca). La ricerca sta nel frammento dell'indirizzo (#q=…): il frammento non
@@ -10,7 +11,9 @@
  *   php scripts/ricerca/pagina-prova-ricerca.php /www --sito=kosgroup.com --togli --scrivi
  * Con --variante=schede crea la pagina separata «prova-ricerca-schede» (14/12): nel riquadro dei luoghi le schede con
  * indirizzo, telefono, orari di oggi e indicazioni, da confrontare con «prova-ricerca».
- * Si ferma sui cloud di produzione (c0095 kosgroup.com, c0072 anniazzurri.it).
+ * Sui cloud di produzione (c0095 kosgroup.com, c0072 anniazzurri.it) si ferma senza --produzione; sugli stage si
+ * ferma con --produzione. In produzione la pagina prende anche noindex (kosgroup.com: TV noindex; anniazzurri.it:
+ * casella «Ricercabile» spenta). Cache: solo la pagina e la mappa del contesto.
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -41,11 +44,26 @@ if ($web === '' || !is_file("$web/config.core.php") || !isset($CONF[$sito])) {
 require "$web/config.core.php";
 require MODX_CORE_PATH . 'vendor/autoload.php';
 use MODX\Revolution\{modX, modResource, modDocument, modTemplate};
+use xPDO\xPDO;
 $modx = modX::getInstance();
 $modx->initialize('mgr');
 $casa = (string) (getenv('HOME') ?: '');
-if ($casa === '' || preg_match('#/(c0095|c0072)(/|$)#', $casa)) { fwrite(STDERR, "FERMO: «{$casa}» non è uno stage.\n"); exit(1); }
-echo ($scrivi ? '== SCRITTURA' : '== PROVA (aggiungere --scrivi)') . " — $sito, https://stage.$sito/\n";
+if ($casa === '') { fwrite(STDERR, "FERMO: HOME vuota, non so se è uno stage.\n"); exit(1); }
+$prod = (bool) preg_match('#/(c0095|c0072)(/|$)#', $casa);
+if ($prod !== isset($opt['produzione'])) {
+    fwrite(STDERR, $prod ? "FERMO: cloud di produzione ({$casa}): serve --produzione.\n" : "FERMO: --produzione su uno stage ({$casa}).\n"); exit(1);
+}
+$base = $prod ? "https://$sito/" : "https://stage.$sito/";
+echo ($scrivi ? '== SCRITTURA' : '== PROVA (aggiungere --scrivi)') . " — $sito, $base\n";
+// Cache (regola del 14/12): solo il file della pagina e, se cambiano gli indirizzi, la mappa del contesto.
+$svuota = function (modResource $r, bool $indirizzi) use ($modx): void {
+    $modx->cacheManager->delete($r->getCacheKey(), [
+        xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource'),
+        xPDO::OPT_CACHE_HANDLER => $modx->getOption('cache_resource_handler', null, $modx->getOption(xPDO::OPT_CACHE_HANDLER)),
+        xPDO::OPT_CACHE_FORMAT => (int) $modx->getOption('cache_resource_format', null, $modx->getOption(xPDO::OPT_CACHE_FORMAT, null, 0)),
+    ]);
+    if ($indirizzi) $modx->cacheManager->refresh(['context_settings' => ['contexts' => [$r->get('context_key')]]]);
+};
 
 $padre = null;
 foreach ($CONF[$sito]['padre'] as $u) if ($padre = $modx->getObject(modResource::class, ['uri' => $u, 'deleted' => 0])) break;
@@ -66,7 +84,7 @@ $r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias
 
 if (isset($opt['togli'])) {
     echo $r ? "  - {$r->get('id')} /{$r->get('uri')}\n" : "  = $alias non c'è\n";
-    if ($r && $scrivi) { $r->remove(); $modx->cacheManager->refresh(); }
+    if ($r && $scrivi) { $svuota($r, true); $r->remove(); }
     exit(0);
 }
 $servizio = rtrim((string) ($opt['servizio'] ?? ''), '/');
@@ -77,7 +95,8 @@ $contenuto = str_replace(['%SERVIZIO%', '%SITO%', '%COLORE%', '%SCHEDE%'], [$ser
 if (strpos($contenuto, '[[') !== false) { fwrite(STDERR, "FERMO: il contenuto contiene [[ (MODX lo eseguirebbe)\n"); exit(1); }
 $titolo = $variante === 'schede' ? 'Prova ricerca nel sito (schede)' : 'Prova ricerca nel sito';
 $uriAtteso = isset($CONF[$sito]['uri']) ? $CONF[$sito]['uri'] . ($variante === 'schede' ? '-schede' : '') : null;
-if ($r && $r->get('content') === $contenuto && (int) $r->get('template') === $tpl && ($uriAtteso === null || $r->get('uri') === $uriAtteso)) { echo "  = /{$r->get('uri')} già aggiornata\n"; exit(0); }
+$noindexOk = !$prod || $sito !== 'kosgroup.com' || ($r && (string) $r->getTVValue('noindex') === '1');
+if ($r && $noindexOk && $r->get('content') === $contenuto && (int) $r->get('template') === $tpl && ($uriAtteso === null || $r->get('uri') === $uriAtteso)) { echo "  = /{$r->get('uri')} già aggiornata\n"; exit(0); }
 echo '  ' . ($r ? '~' : '+') . " $alias\n";
 if (!$scrivi) exit(0);
 if (!$r) {
@@ -86,6 +105,8 @@ if (!$r) {
         'published' => 1, 'hidemenu' => 1, 'searchable' => 0, 'richtext' => 0, 'cacheable' => 1,
         'class_key' => modDocument::class]);
 }
+$nuova = $r->isNew();
+$uriPrima = (string) $r->get('uri');
 $r->set('template', $tpl);
 $r->set('pagetitle', $titolo);
 $r->set('content', $contenuto);
@@ -96,5 +117,8 @@ if ($uriAtteso !== null) {
     $r->set('uri', $r->getAliasPath($alias));
 }
 $r->save();
-$modx->cacheManager->refresh();
-echo "    → {$r->get('id')} https://stage.$sito/{$r->get('uri')}\n";
+if ($prod && $sito === 'kosgroup.com') {
+    echo '    noindex: ' . ($r->setTVValue('noindex', 1) ? 'sì' : 'TV «noindex» non collegata al template, FERMARSI e verificare') . "\n";
+}
+$svuota($r, $nuova || $uriPrima !== (string) $r->get('uri'));
+echo "    → {$r->get('id')} $base{$r->get('uri')}\n";

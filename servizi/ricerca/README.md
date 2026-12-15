@@ -37,11 +37,12 @@ rm -rf ~/ricerca-servizio && mkdir ~/ricerca-servizio && cd ~/ricerca-servizio &
 gcloud run deploy ricerca --source . --region europe-west8 \
   --service-account ricerca-servizio@kos-ricerca.iam.gserviceaccount.com \
   --allow-unauthenticated --max-instances 3 --concurrency 20 --memory 256Mi --cpu 1 --timeout 30 \
-  --set-env-vars "^;^PROGETTO=kos-ricerca;LOCALITA=eu;APP_KOSGROUP=ricerca-kosgroup-schede-aa;APP_ANNIAZZURRI=ricerca-anniazzurri;ORIGINI=https://stage.kosgroup.com,https://stage.anniazzurri.it;LIMITE_GIORNO=3000"
+  --set-env-vars "^;^PROGETTO=kos-ricerca;LOCALITA=eu;APP_KOSGROUP=ricerca-kosgroup-schede-aa;APP_ANNIAZZURRI=ricerca-anniazzurri;ORIGINI=https://stage.kosgroup.com,https://stage.anniazzurri.it,https://kosgroup.com,https://anniazzurri.it;LIMITE_GIORNO=3000"
 ```
 
-Fino alla messa online `ORIGINI` contiene solo gli stage. Alla messa online: app di produzione create con le
-statistiche spente e `ORIGINI` con `https://kosgroup.com,https://anniazzurri.it` (scheda del DPO, paragrafo 7).
+Dal 15/12 `ORIGINI` contiene anche i domini di produzione, per le pagine di prova nascoste usate dal referente KOS
+(`docs/ricerca/regole-ricerca.md` §8): è ancora una prova, non la messa online. Alla messa online: app di produzione
+create con le statistiche spente (scheda del DPO, paragrafo 7).
 
 Prova dopo il rilascio (dal PC, sostituendo l'indirizzo stampato da `gcloud run deploy`):
 

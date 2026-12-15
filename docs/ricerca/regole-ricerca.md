@@ -70,4 +70,11 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 ## 7. Dati del servizio
 
 - `dati/comuni.json`: 7.894 comuni ISTAT con un punto interno a ogni territorio (`scripts/ricerca/comuni-istat.py`).
-- `dati/strutture.json`: export delle TV `str.*` dei due siti (`scripts/ricerca/strutture-luoghi.php`, unione con `unisci-strutture.py`): nome, indirizzo, coordinate, telefono, orari, orari speciali, `place_id`, codice negozio e aree RetailTune. Va rifatto quando cambiano le schede; il 14/12 dagli stage, da rifare dalla produzione.
+- `dati/strutture.json`: export delle TV `str.*` dei due siti (`scripts/ricerca/strutture-luoghi.php`, unione con `unisci-strutture.py`): nome, indirizzo, coordinate, telefono, orari, orari speciali, `place_id`, codice negozio e aree RetailTune. Va rifatto quando cambiano le schede. Dal 15/12 l'anagrafica viene dalla produzione; codice e aree, finché le TV `str.codice` e `str.aree` ci sono solo sugli stage, si prendono dal file precedente per indirizzo della scheda (`--tecnici-da`).
+
+## 8. Dove gira la prova
+
+- Stage: `stage.kosgroup.com/it/prova-ricerca`, `/it/prova-ricerca-schede`; `stage.anniazzurri.it/prova-ricerca`, `/prova-ricerca-schede`.
+- Produzione (dal 15/12, per la valutazione interna di KOS): solo la variante con le schede, `kosgroup.com/it/prova-ricerca-schede` e `anniazzurri.it/prova-ricerca-schede`, con le pagine della mappa `kosgroup.com/it/strutture/prova-store-locator` e `anniazzurri.it/prova-store-locator`. Pagine nascoste: fuori dal menu e dalla sitemap, con `noindex` (kosgroup.com: TV `noindex`; anniazzurri.it: casella «Ricercabile» spenta). Gli script vogliono `--produzione` sui cloud di produzione e la rifiutano sugli stage.
+- Il servizio risponde solo ai siti in `ORIGINI`: i due stage e, dal 15/12, `https://kosgroup.com` e `https://anniazzurri.it`. Il tetto di ricerche al giorno resta `LIMITE_GIORNO` per istanza; la registrazione delle ricerche è spenta finché il DPO non risponde.
+- Mappa senza consenso marketing: il widget RetailTune non carica Google Maps finché non c'è il consenso (correzione di RetailTune dopo la richiesta del 9/12).

@@ -1,6 +1,7 @@
 <?php
 /**
- * pagina-prova-widget.php — pagine di prova del widget store locator RetailTune, SOLO sugli stage (linea C).
+ * pagina-prova-widget.php — pagine di prova del widget store locator RetailTune, sugli stage e, con --produzione,
+ * in produzione come pagine nascoste per la valutazione interna di KOS (15/12) (linea C).
  *
  * Crea (o aggiorna) due risorse nascoste, fuori dal menu e non ricercabili, figlie della pagina indicata:
  *   - prova-store-locator           mappa generale (nessun filtro, tutto modificabile)
@@ -12,7 +13,9 @@
  * Uso (dalla cartella dell'archivio, sullo stage):
  *   php scripts/retailtune/pagina-prova-widget.php /www --sito=kosgroup.com --chiave=<chiave> [--scrivi]
  *   php scripts/retailtune/pagina-prova-widget.php /www --sito=kosgroup.com --togli --scrivi      cancella le due pagine
- * Si ferma sui cloud di produzione (c0095 kosgroup.com, c0072 anniazzurri.it).
+ * Sui cloud di produzione (c0095 kosgroup.com, c0072 anniazzurri.it) si ferma senza --produzione; sugli stage si
+ * ferma con --produzione. In produzione le pagine prendono anche noindex (kosgroup.com: TV noindex; anniazzurri.it:
+ * casella «Ricercabile» spenta, che dà noindex e uscita dalla sitemap). Cache: solo la pagina e la mappa del contesto.
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -40,12 +43,17 @@ if ($web === '' || !is_file("$web/config.core.php") || !isset($CONF[$sito])) {
 require "$web/config.core.php";
 require MODX_CORE_PATH . 'vendor/autoload.php';
 use MODX\Revolution\{modX, modResource, modDocument, modSystemSetting, modTemplate};
+use xPDO\xPDO;
 $modx = modX::getInstance();
 $modx->initialize('mgr');
 // da riga di comando site_url è vuoto: lo stage si riconosce dall'utente del cloud (produzione c0095 e c0072)
 $casa = (string) (getenv('HOME') ?: '');
-if ($casa === '' || preg_match('#/(c0095|c0072)(/|$)#', $casa)) { fwrite(STDERR, "FERMO: «{$casa}» non è uno stage.\n"); exit(1); }
-$siteUrl = "https://stage.$sito/";
+if ($casa === '') { fwrite(STDERR, "FERMO: HOME vuota, non so se è uno stage.\n"); exit(1); }
+$prod = (bool) preg_match('#/(c0095|c0072)(/|$)#', $casa);
+if ($prod !== isset($opt['produzione'])) {
+    fwrite(STDERR, $prod ? "FERMO: cloud di produzione ({$casa}): serve --produzione.\n" : "FERMO: --produzione su uno stage ({$casa}).\n"); exit(1);
+}
+$siteUrl = $prod ? "https://$sito/" : "https://stage.$sito/";
 echo ($scrivi ? '== SCRITTURA' : '== PROVA (aggiungere --scrivi)') . " — $sito, $siteUrl\n";
 
 $padre = null;
@@ -100,12 +108,21 @@ $altezza = "<style>\n"
     . "})();\n</script>\n";
 
 $codice = function (string $config) use ($sito, $altezza): string {
-    return "<p>Pagina di prova del widget store locator RetailTune (solo stage).</p>\n"
+    return "<p>Pagina di prova del widget store locator RetailTune (pagina nascosta).</p>\n"
         . $altezza
         . "<div id=\"rt-store-locator\"></div>\n"
         . "<script>\n const retailtune = {\n  apiKey: \"[[++retailtune.widget_apikey]]\", lang: \"it\", anchorId: \"rt-store-locator\",\n"
         . "  assetHostname: \"https://mappe.$sito\"" . ($config ? ",\n  $config" : '') . "\n };\n</script>\n"
         . "<script src=\"https://mappe.$sito/dist/storelocator.bundle.js\" defer></script>\n";
+};
+// Cache (regola del 14/12): solo il file della pagina e, se cambiano gli indirizzi, la mappa del contesto.
+$svuota = function (modResource $r, bool $indirizzi) use ($modx): void {
+    $modx->cacheManager->delete($r->getCacheKey(), [
+        xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource'),
+        xPDO::OPT_CACHE_HANDLER => $modx->getOption('cache_resource_handler', null, $modx->getOption(xPDO::OPT_CACHE_HANDLER)),
+        xPDO::OPT_CACHE_FORMAT => (int) $modx->getOption('cache_resource_format', null, $modx->getOption(xPDO::OPT_CACHE_FORMAT, null, 0)),
+    ]);
+    if ($indirizzi) $modx->cacheManager->refresh(['context_settings' => ['contexts' => [$r->get('context_key')]]]);
 };
 $pagine = [
     'prova-store-locator' => ['Prova store locator: mappa generale', $codice('')],
@@ -116,9 +133,8 @@ if (isset($opt['togli'])) {
     foreach ($pagine as $alias => $_) {
         $r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => $alias]);
         echo $r ? "  - {$r->get('id')} /{$r->get('uri')}\n" : "  = $alias non c'è\n";
-        if ($r && $scrivi) $r->remove();
+        if ($r && $scrivi) { $svuota($r, true); $r->remove(); }
     }
-    if ($scrivi) $modx->cacheManager->refresh();
     exit(0);
 }
 
@@ -138,7 +154,8 @@ if ($chiave !== '' && (!$s || $s->get('value') !== $chiave)) {
 
 foreach ($pagine as $alias => [$titolo, $contenuto]) {
     $r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => $alias]);
-    if ($r && $r->get('content') === $contenuto && $r->get('pagetitle') === $titolo && (int) $r->get('template') === $tpl) { echo "  = /{$r->get('uri')} già aggiornata\n"; continue; }
+    $noindexOk = !$prod || $sito !== 'kosgroup.com' || ($r && (string) $r->getTVValue('noindex') === '1');
+    if ($r && $noindexOk && $r->get('content') === $contenuto && $r->get('pagetitle') === $titolo && (int) $r->get('template') === $tpl) { echo "  = /{$r->get('uri')} già aggiornata\n"; continue; }
     echo '  ' . ($r ? '~' : '+') . " $alias ($titolo)\n";
     if (!$scrivi) continue;
     if (!$r) {
@@ -150,8 +167,12 @@ foreach ($pagine as $alias => [$titolo, $contenuto]) {
     $r->set('template', $tpl);
     $r->set('pagetitle', $titolo);
     $r->set('content', $contenuto);
+    $nuova = $r->isNew();
     $r->set('uri', $r->getAliasPath($alias));
     $r->save();
+    if ($prod && $sito === 'kosgroup.com') {
+        echo '    noindex: ' . ($r->setTVValue('noindex', 1) ? 'sì' : 'TV «noindex» non collegata al template, FERMARSI e verificare') . "\n";
+    }
+    $svuota($r, $nuova);
     echo "    → {$r->get('id')} {$siteUrl}{$r->get('uri')}\n";
 }
-if ($scrivi) $modx->cacheManager->refresh();
