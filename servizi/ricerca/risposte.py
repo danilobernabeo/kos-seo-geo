@@ -17,7 +17,7 @@ PAGINE = {
     'anniazzurri': [A + p for p in (
         'come-accedere', 'accesso-in-rsa-chi-puo-richiederlo-e-come-funziona', 'chi-decide-il-ricovero-in-una-casa-di-riposo',
         'documentazione', 'le-pratiche-burocratiche', 'come-scegliere',
-        'quanto-costa-una-rsa', 'quanto-costa-una-casa-di-riposo', 'cosa-comprende-la-retta', 'le-convenzioni',
+        'quanto-costa-una-rsa', 'cosa-comprende-la-retta', 'le-convenzioni',
         'ricovero-residenziale-temporaneo', 'ricovero-post-dimissioni-ospedaliere', 'ricovero-residenziale-di-lungodegenza',
         'dimissioni-protette-cosa-sono-e-come-funzionano', 'invalidita-civile-per-anziani-come-fare-domanda',
         'cure-e-assistenza-domiciliare', 'come-richiedere-assistenza-domiciliare-per-anziani',
@@ -27,9 +27,11 @@ PAGINE = {
         # aggiunte del 15/12 (verifica delle 1.146 pagine delle sitemap, confermate da Danilo): costi e aiuti, pratiche e
         # diritti, ingresso e vita in residenza, cure domiciliari, Sportello Sociale. Escluse apposta le notizie
         # superate (green pass 2023), le pagine di valutazione del caso e quelle emotive.
-        'aiuti-economici', 'aspetto-economico', 'posso-permettermelo', 'retta-casa-di-riposo-i-figli-sono-obbligati-a-pagarla',
-        'chi-va-in-casa-di-riposo-perde-indennita-di-accompagnamento', 'residenza-anagrafica-in-rsa-si-puo-spostare',
-        'cosa-dice-la-legge-104-sull-assistenza-dei-genitori-anziani', 'legge-104-permessi-e-tutele-per-chi-assiste-un-familiare',
+        # Revisione strategica del 15/12 (Fable): tolte aiuti-economici, chi-va-in-casa-di-riposo-perde-indennita-di-
+        # accompagnamento, cosa-dice-la-legge-104-… e posso-permettermelo (importi e norme sbagliati o datati, calcolatore
+        # con «TOTALE € 0»); sospesa quanto-costa-una-casa-di-riposo (cifra del 2023); in attesa della validazione legale
+        # di KOS retta-casa-di-riposo-i-figli-…, residenza-anagrafica-in-rsa-… e legge-104-permessi-e-tutele-… (IN_ATTESA).
+        'aspetto-economico',
         'mio-padre-non-riesce-piu-a-gestire-soldi-e-bollette-come-posso-aiutarlo', 'ingresso-in-rsa', 'la-vita-in-residenza',
         'una-giornata-tipo-in-rsa-cosa-aspettarsi', 'assistenza-notturna-in-rsa-come-funziona', 'menu-in-rsa-come-sono-gestiti-i-pasti',
         'quanto-durano-le-cure-domiciliari', 'badante-o-assistente-domiciliare-le-differenze',
@@ -38,6 +40,12 @@ PAGINE = {
         'prenota-online', 'ritiro-referti', 'contattaci', 'convenzioni', 'servizi-e-cure/televisite',
         'news-e-media/approfondimenti/come-richiedere-assistenza-domiciliare-per-anziani')],
 }
+
+
+# Pagine utili ma con contenuto legale o normativo: entrano nell'elenco solo dopo la validazione di KOS.
+IN_ATTESA = {'anniazzurri': [A + p for p in (
+    'retta-casa-di-riposo-i-figli-sono-obbligati-a-pagarla', 'residenza-anagrafica-in-rsa-si-puo-spostare',
+    'legge-104-permessi-e-tutele-per-chi-assiste-un-familiare', 'quanto-costa-una-casa-di-riposo')]}
 
 
 def _norm(t):
@@ -66,6 +74,10 @@ _PRATICHE = re.compile(r' (?:' + '|'.join((
     r'contatti ', r'contattare ', r'contattarvi', r'telefono ', r'numero (?:di )?(?:telefono|verde)', r'e ?mail ', r'indirizzo email',
     r'orari[o]? ', r'prenota', r'televisit', r'come arrivare', r'dove si trova', r'parcheggi[o]? ', r'visite (?:dei |ai )?(?:parenti|familiari)',
     r'sportello ', r'assistenza domiciliare', r'cure domiciliari', r'adi ',
+    # argomenti delle pagine aggiunte il 15/12 (vita in residenza, aspetti economici, cure domiciliari)
+    r'isee ', r'aiuti economic', r'agevolazion', r'pasti ', r'menu ', r'visite (?:in|nelle|alla) (?:rsa|residenz)',
+    r'giornata tipo', r'cosa aspettarsi (?:in|da una) (?:rsa|residenz)', r'assistenza notturna', r'vita in (?:rsa|residenza)', r'badante ', r'amministratore di sostegno',
+    r'quanto dur(?:a|ano) (?:le |la |il )?(?:cure domiciliari|assistenza domiciliare|ricovero (?:temporaneo|di sollievo))',
 )) + r')')
 
 # Esclusioni (offerta e DPO): sintomi, diagnosi, farmaci, terapie (anche dentro la parola: fisioterapia, psicoterapia,
@@ -76,7 +88,8 @@ _ESCLUSE = re.compile('|'.join((
     r'sintom', r'diagnos', r'farmac', r'medicin[ae]? ', r'medicinal', r'pastigl', r'compress', r'dosaggi', r'dosi ', r'posologi',
     r'effetti collateral', r'antidepress', r'psicofarmac', r'ansiolitic', r'antibiotic', r'vaccin', r'integrator', r'vitamin',
     r'terapi', r'terpia', r'tera?pia', r' cur[ae] (?:per|del|dell|della|delle|dei) ', r' come (?:si )?cura', r'curare', r'guari', r'rimedi',
-    r'prognos', r'aspettativa di vita', r'quanto vive', r'quanto dura', r'cosa aspettars', r'cosa succede', r'si muore',
+    r'prognos', r'aspettativa di vita', r'quanto vive', r'quanto dura(?!(?:no)? (?:le |la |il )?(?:cure domiciliari|assistenza domiciliare|ricovero (?:temporaneo|di sollievo)))',
+    r'cosa aspettars(?!i (?:in|da una) (?:rsa|residenz))', r'cosa succede', r'si muore',
     r'dolor', r'febbre', r'mal di ', r'intervent', r'operazion', r'valori', r'cosa significa', r' e grave', r' e normale',
     r' e contagios', r'devo preoccup', r' mi fa(?:nno)? male',
     # esami e referti da interpretare
@@ -85,6 +98,7 @@ _ESCLUSE = re.compile('|'.join((
     # situazioni personali
     r' (?:ho|ha|abbiamo|hanno) (?:l |un |una |il |la |lo |i |gli |le |dei |delle |mal |problemi|difficolta)',
     r' soffr', r' mi sento', r' mi hanno', r' sono (?:depress|ansios|malat)',
+    r'non ho (?:soldi|i soldi|abbastanza)', r'mi spett', r'ho diritto', r'devo pagare', r'sono obbligat', r'posso essere obbligat',
 )))
 
 
@@ -112,7 +126,9 @@ def preambolo(sito):
         "prenotazioni e referti. Non dare consigli medici, diagnosi, indicazioni su farmaci o terapie e non valutare "
         "il caso della persona: in quei casi invita a parlarne con il proprio medico o con la struttura. "
         "Non inventare cifre, prezzi, numeri di telefono, indirizzi o tempi: riportali solo se sono scritti nelle "
-        "pagine. Se le pagine non contengono la risposta, non rispondere.")
+        "pagine. Per leggi, agevolazioni, importi e diritti riporta le condizioni scritte nella pagina, non dire se "
+        "spettano al caso della persona e invita a verificare con INPS, patronato, CAF o Comune; non riportare importi "
+        "di prestazioni pubbliche. Se le pagine non contengono la risposta, non rispondere.")
 
 
 def corpo_risposta(sito, testo):

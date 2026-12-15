@@ -88,11 +88,17 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
   I nomi delle malattie da soli non escludono: «costi RSA per malati di Alzheimer» è una domanda pratica.
 - **Come.** La pagina chiede la risposta a `/risposta` dopo aver mostrato i risultati, quindi i risultati non aspettano l'AI. `/risposta` ripete tutti i controlli: origine, pulizia dei dati personali, crisi, domanda pratica e tetto giornaliero.
 - **Da dove.** Metodo `answer` di Vertex, filtrato (`siteSearch`) sull'elenco chiuso delle pagine:
-  - anniazzurri.it, 38 pagine: come accedere, documentazione, pratiche burocratiche, costi e rette, aiuti economici, convenzioni, legge 104, indennità di accompagnamento, residenza anagrafica, amministratore di sostegno, tipi di ricovero, ingresso e vita in residenza, dimissioni protette, invalidità civile, cure domiciliari, Sportello Sociale, contatti;
+  - anniazzurri.it, 30 pagine: come accedere, documentazione, pratiche burocratiche, ingresso e vita in residenza (giornata tipo, pasti, assistenza notturna), costi e rette, convenzioni, tipi di ricovero, dimissioni protette, invalidità civile, gestione del denaro di un genitore anziano, cure domiciliari (anche durata e differenza con la badante), Sportello Sociale, contatti;
   - kosgroup.com, 6 pagine: prenota online, ritiro referti, contattaci, convenzioni, televisite, come richiedere l'assistenza domiciliare.
 
-  Scelta del 15/12 dopo la verifica delle 1.146 pagine delle sitemap, con il criterio «più informazioni pratiche possibile, dentro il perimetro». Escluse apposta: notizie superate (green pass 2023), pagine di valutazione del caso («quando valutare l'ingresso»), pagine emotive, testi clinici. Le pagine con contenuti normativi (legge 104, accompagnamento, aiuti) vanno tenute aggiornate: la risposta è aggiornata quanto la pagina.
+  Scelta del 15/12: verifica delle 1.146 pagine delle sitemap con il criterio «più informazioni pratiche possibile, dentro il perimetro», poi revisione strategica indipendente (Fable). Dopo la revisione:
+  - **tolte** quattro pagine con importi e norme sbagliati o datati, che l'AI ripeterebbe: aiuti economici, perdita dell'accompagnamento, legge 104 del 2023, calcolatore «Posso permettermelo?» (che nel testo dà «TOTALE € 0»);
+  - **sospesa** `quanto-costa-una-casa-di-riposo`, con la cifra media del 2023, finché non viene aggiornata;
+  - **in attesa di validazione legale di KOS** (`IN_ATTESA`): retta e obbligo dei figli, residenza anagrafica in RSA, legge 104 del 2026.
 
+  Escluse apposta anche le notizie superate (green pass 2023), le pagine di valutazione del caso, quelle emotive e i testi clinici. `invalidita-civile-per-anziani-come-fare-domanda` va rivista a gennaio (riforma dal 1/1/2027).
+- **Leggi, importi, diritti.** Le istruzioni al modello chiedono di riportare le condizioni scritte nella pagina, di non dire se una prestazione spetta al caso della persona, di rimandare a INPS, patronato, CAF o Comune e di non riportare importi di prestazioni pubbliche. Le domande in prima persona su soldi e diritti («non ho soldi», «mi spetta», «ho diritto», «devo pagare») sono escluse dalla regola.
+- **Interruttore.** L'impostazione `RISPOSTE` del servizio accende le risposte per sito (`kosgroup,anniazzurri`); con `RISPOSTE=no` si spengono senza rilasciare il codice.
 - **Solo testo fondato** (revisione indipendente del 15/12): la risposta si mostra solo se Vertex la cita sulle pagine dell'elenco. Si scarta, e nel registro del servizio si annota il motivo, se:
   - non ha citazioni;
   - una fonte è fuori elenco;
@@ -114,7 +120,7 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
   - la dicitura «Risposta generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura».
 
   Il testo del modello entra come testo, mai come HTML. Una richiesta sola per ricerca: tornando indietro si riusa. Un avviso per i lettori di schermo segnala la risposta.
-- **Registro del servizio.** Solo l'esito («generata», «saltata» con i motivi di Google, «senza_citazioni», «testo_non_citato», «fonte_fuori_elenco», «poco_fondata», «non_prevista»), l'aderenza, il numero di fonti e i tempi, mai il testo.
+- **Registro del servizio.** Solo l'esito («generata», «saltata» con i motivi di Google, «senza_citazioni», «testo_non_citato», «fonte_fuori_elenco», «poco_fondata», «non_prevista»), l'aderenza, il numero e i percorsi delle pagine citate (pagine del sito, non testo dell'utente) e i tempi, mai il testo.
 - **Costi.** Si pagano solo le risposte delle domande pratiche, dentro il tetto giornaliero della ricerca.
 - **Quota di Google.** Al massimo 10 risposte al minuto per progetto (voce «LLM query requests … per minute»); oltre, Google rifiuta (`vertex 429`, `errore_risposta` nel registro del servizio) e il riquadro non compare. Chiesto l'aumento a 60 il 15/12.
 

@@ -37,6 +37,9 @@ LOCALITA = os.environ.get('LOCALITA', 'eu')
 APP = {'kosgroup': os.environ.get('APP_KOSGROUP', ''), 'anniazzurri': os.environ.get('APP_ANNIAZZURRI', '')}
 ORIGINI = {o.strip().rstrip('/') for o in os.environ.get('ORIGINI', '').split(',') if o.strip()}
 LIMITE_GIORNO = int(os.environ.get('LIMITE_GIORNO', '3000'))
+# interruttore delle risposte generate per sito (revisione del 15/12): RISPOSTE=kosgroup,anniazzurri (predefinito),
+# RISPOSTE=anniazzurri per una sola, RISPOSTE=no per spegnerle senza rilasciare il codice
+RISPOSTE = {s.strip() for s in os.environ.get('RISPOSTE', 'kosgroup,anniazzurri').split(',') if s.strip()}
 RISULTATI_PER_PAGINA = 10
 PAGINE_MASSIME = 5
 # Pulsanti di filtro (solo kosgroup.com, decisione del 10/12; anniazzurri.it resta senza): sezioni dell'albero delle
@@ -298,7 +301,7 @@ def cerca():
                         esito['luogo'] = luogo
                 # Risposta generata (15/12, perimetro dell'offerta e del DPO: risposte.py): la pagina la chiede a
                 # /risposta solo se qui è segnata come possibile, così i risultati non aspettano l'AI.
-                if not crisi and domanda_pratica(testo) and \
+                if sito in RISPOSTE and not crisi and domanda_pratica(testo) and \
                         (not esito.get('correzione') or domanda_pratica(esito['correzione'])):
                     esito['risposta'] = True
                 # Risultati deboli (terza valutazione, 10/12): ricerca di una o due parole, nessuna scorciatoia e
@@ -343,7 +346,7 @@ def risposta():
     testo, regole = pulisci(originale)
     # la correzione ortografica di Vertex arriva dalla pagina (da /cerca): deve passare la regola anche lei
     correzione, _ = pulisci(str(dati.get('correzione', ''))[:200])
-    if not testo or e_crisi(originale) or e_crisi(correzione) or not domanda_pratica(testo) or \
+    if sito not in RISPOSTE or not testo or e_crisi(originale) or e_crisi(correzione) or not domanda_pratica(testo) or \
             (correzione and not domanda_pratica(correzione)):
         registra(evento='risposta', sito=sito, esito='non_prevista')
         return jsonify(risposta=None)
@@ -366,7 +369,10 @@ def risposta():
         return jsonify(errore='risposta non disponibile'), 502
     a = j.get('answer') or {}
     registra(evento='risposta', sito=sito, esito=motivo, motivi=[str(m)[:40] for m in (a.get('answerSkippedReasons') or [])][:3],
-             aderenza=a.get('groundingScore'), fonti=len(esito['fonti']) if esito else 0, ms=round((time.time() - t0) * 1000))
+             aderenza=a.get('groundingScore'), fonti=len(esito['fonti']) if esito else 0,
+             # percorsi delle pagine citate (pagine del sito, non testo dell'utente): quali pagine rispondono di più
+             pagine=[f['url'].split('://', 1)[-1].split('/', 1)[-1] for f in esito['fonti']] if esito else [],
+             ms=round((time.time() - t0) * 1000))
     return jsonify(risposta=esito)
 
 
