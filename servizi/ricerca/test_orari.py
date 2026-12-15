@@ -4,7 +4,7 @@ import unittest
 
 from orari import ROMA, oggi
 from luoghi import telefono_leggibile
-from testo import senza_marchio
+from testo import estratto_pulito, evidenzia, senza_marchio
 
 LUN = datetime.datetime(2026, 12, 14, 10, 0, tzinfo=ROMA)
 SAB = datetime.datetime(2026, 12, 19, 10, 0, tzinfo=ROMA)
@@ -54,6 +54,33 @@ class Telefono(unittest.TestCase):
         self.assertEqual(telefono_leggibile('+390558408721'), '055 8408721')
         self.assertEqual(telefono_leggibile('+39 342 1819594'), '342 1819594')
         self.assertEqual(telefono_leggibile('+4930123'), '+4930123')
+
+
+
+class Estratti(unittest.TestCase):
+    TITOLO = 'La Riabilitazione Urologica e del Pavimento Pelvico'
+    DESC = "Scopri l'importanza della Riabilitazione Urologica & del Pavimento Pelvico con KOS."
+
+    def test_frammenti_ripuliti(self):
+        e = ('<b>Riabilitazione</b> del <b>Pavimento Pelvico</b> · Centro di <b>Riabilitazione</b> Santo Stefano di '
+             'Ascoli Piceno · incontinenza urinaria · <b>riabilitazione</b> del <b>pavimento pelvico</b> ...')
+        self.assertEqual(estratto_pulito(e, self.TITOLO, self.DESC, 'riabilitazione pavimento pelvico'),
+                         'Centro di <b>Riabilitazione</b> Santo Stefano di Ascoli Piceno · incontinenza urinaria …')
+
+    def test_troppo_poco_usa_description(self):
+        e = '<b>Pavimento pelvico</b> · Riabilitazione del pavimento pelvico · <b>pavimento pelvico</b>'
+        r = estratto_pulito(e, self.TITOLO, self.DESC, 'pavimento pelvico')
+        self.assertIn('<b>Pavimento</b> <b>Pelvico</b>', r)
+        self.assertIn('&amp;', r)
+
+    def test_frase_normale_invariata(self):
+        e = 'La <b>riabilitazione</b> del pavimento pelvico aiuta a recuperare il controllo...'
+        self.assertEqual(estratto_pulito(e, self.TITOLO, self.DESC, 'riabilitazione'), e)
+
+    def test_senza_estratto(self):
+        self.assertEqual(estratto_pulito('', 'X', '<b>Test</b> cardiologia', 'cardiologia'),
+                         '&lt;b&gt;Test&lt;/b&gt; <b>cardiologia</b>')
+        self.assertEqual(evidenzia('Cardiologo a Milano', 'cardiologia'), '<b>Cardiologo</b> a Milano')
 
 
 if __name__ == '__main__':

@@ -142,3 +142,56 @@ def senza_marchio(titolo):
     pulito = _MARCHIO.sub('', titolo or '').strip()
     return pulito or (titolo or '')
 
+
+# --- Estratti dei risultati (15/12) ----------------------------------------------------------------------------------
+# Regole (riportate in README, «Estratti dei risultati»):
+# 1. l'estratto di Vertex resta la prima scelta: è costruito sulla ricerca e mostra perché la pagina è uscita;
+# 2. se è un elenco di frammenti (2 o più separatori «·» o «•», di solito le parole in grassetto della pagina), si
+#    tolgono i frammenti ripetuti (senza distinguere maiuscole, accenti e grassetti) e quelli con tutte le parole
+#    significative già nel titolo;
+# 3. se dopo la pulizia resta meno di MINIMO_FRAMMENTI caratteri di testo, si usa la meta description della pagina,
+#    con le parole cercate in grassetto; senza description resta l'estratto ripulito (o quello di Vertex, se vuoto);
+# 4. senza estratto di Vertex: la meta description, troncata a 300 caratteri, con le parole cercate in grassetto;
+# 5. la description si scrive sempre con i caratteri HTML neutralizzati (l'estratto di Vertex arriva già come HTML).
+SEPARATORI = re.compile(r'\s*(?:·|•|&middot;|&bull;|&#183;|&#8226;)\s*')
+MINIMO_FRAMMENTI = 40
+
+
+def _solo_testo(html):
+    return re.sub(r'<[^>]+>', '', html or '').replace('&nbsp;', ' ').strip()
+
+
+def evidenzia(testo, q, massimo=300):
+    """Testo semplice -> HTML con le parole della ricerca in <b> (stesso criterio di parole(): radice per le lunghe)."""
+    import html as _html
+    t = (testo or '')[:massimo]
+    sicuro = _html.escape(t)
+    for radice, lunga in parole(q):
+        modello = r'\b(' + re.escape(radice) + (r'\w*' if lunga else '') + r')\b'
+        sicuro = re.sub(modello, r'<b>\1</b>', sicuro, flags=re.I)
+    return sicuro
+
+
+def estratto_pulito(estratto, titolo, descrizione, q):
+    if not estratto:
+        return evidenzia(descrizione, q) if descrizione else ''
+    if len(SEPARATORI.findall(estratto)) < 2:
+        return estratto
+    puntini = bool(re.search(r'(?:\.\.\.|…)\s*$', _solo_testo(estratto)))
+    titolo_n = normalizza(titolo)
+    visti, tenuti = set(), []
+    for f in SEPARATORI.split(estratto):
+        f = re.sub(r'\s*(?:\.\.\.|…)\s*$', '', f).strip()
+        n = normalizza(_solo_testo(f))
+        # «già nel titolo»: tutte le parole significative del frammento compaiono nel titolo
+        if not n or n in visti or set(n.split()) - VUOTE <= set(titolo_n.split()):
+            continue
+        visti.add(n)
+        tenuti.append(f)
+    testo = sum(len(_solo_testo(f)) for f in tenuti)
+    if testo < MINIMO_FRAMMENTI and descrizione:
+        return evidenzia(descrizione, q)
+    if not tenuti:
+        return estratto
+    return ' · '.join(tenuti) + (' …' if puntini else '')
+
