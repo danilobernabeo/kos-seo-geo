@@ -114,6 +114,7 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
   Il testo del modello entra come testo, mai come HTML. Una richiesta sola per ricerca: tornando indietro si riusa. Un avviso per i lettori di schermo segnala la risposta.
 - **Registro del servizio.** Solo l'esito («generata», «saltata» con i motivi di Google, «senza_citazioni», «testo_non_citato», «fonte_fuori_elenco», «poco_fondata», «non_prevista»), l'aderenza, il numero di fonti e i tempi, mai il testo.
 - **Costi.** Si pagano solo le risposte delle domande pratiche, dentro il tetto giornaliero della ricerca.
+- **Quota di Google.** Al massimo 10 risposte al minuto per progetto (voce «LLM query requests … per minute»); oltre, Google rifiuta (`vertex 429`, `errore_risposta` nel registro del servizio) e il riquadro non compare. Chiesto l'aumento a 60 il 15/12.
 
 ## 9. Dati del servizio
 
