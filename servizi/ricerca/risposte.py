@@ -11,12 +11,12 @@ import unicodedata
 
 A = 'https://anniazzurri.it/'
 K = 'https://kosgroup.com/it/'
-# Elenco chiuso delle pagine da cui l'AI può rispondere (proposta del 15/12, da confermare con Danilo). Indirizzi
+# Elenco chiuso delle pagine da cui l'AI può rispondere (confermato da Danilo il 15/12). Indirizzi
 # esatti delle pagine di produzione; nel filtro di Vertex ogni indirizzo è un siteSearch.
 PAGINE = {
     'anniazzurri': [A + p for p in (
         'come-accedere', 'accesso-in-rsa-chi-puo-richiederlo-e-come-funziona', 'chi-decide-il-ricovero-in-una-casa-di-riposo',
-        'documentazione', 'come-scegliere',
+        'documentazione', 'le-pratiche-burocratiche', 'come-scegliere',
         'quanto-costa-una-rsa', 'quanto-costa-una-casa-di-riposo', 'cosa-comprende-la-retta', 'le-convenzioni',
         'ricovero-residenziale-temporaneo', 'ricovero-post-dimissioni-ospedaliere', 'ricovero-residenziale-di-lungodegenza',
         'dimissioni-protette-cosa-sono-e-come-funzionano', 'invalidita-civile-per-anziani-come-fare-domanda',
