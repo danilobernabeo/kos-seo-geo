@@ -70,7 +70,7 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 ## 7. Dati del servizio
 
 - `dati/comuni.json`: 7.894 comuni ISTAT con un punto interno a ogni territorio (`scripts/ricerca/comuni-istat.py`).
-- `dati/strutture.json`: export delle TV `str.*` dei due siti (`scripts/ricerca/strutture-luoghi.php`, unione con `unisci-strutture.py`): nome, indirizzo, coordinate, telefono, orari, orari speciali, `place_id`, codice negozio e aree RetailTune. Va rifatto quando cambiano le schede. Dal 15/12 l'anagrafica viene dalla produzione; codice e aree, finché le TV `str.codice` e `str.aree` ci sono solo sugli stage, si prendono dal file precedente per indirizzo della scheda (`--tecnici-da`).
+- `dati/strutture.json`: export delle TV `str.*` dei due siti (`scripts/ricerca/strutture-luoghi.php`, unione con `unisci-strutture.py`): nome, indirizzo, coordinate, telefono, orari, orari speciali, `place_id`, codice negozio e aree RetailTune. Va rifatto quando cambiano le schede. Fino al passaggio a RetailTune si esporta dagli stage, dove l'importazione RetailTune scrive le TV ogni notte: in produzione le TV `str.*` sono ancora quelle precedenti (confronto del 15/12: 11 schede senza dati, tra cui hospice, centri diurni, Senior Living, Mede e Casorate, e indirizzi nel formato vecchio). Gli indirizzi delle schede nel file sono già quelli di produzione. Con `--tecnici-da` l'unione prende codice e aree da un file precedente, se mancano nell'export.
 
 ## 8. Dove gira la prova
 
