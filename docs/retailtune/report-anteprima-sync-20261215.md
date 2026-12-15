@@ -133,7 +133,7 @@ Da chiarire **Casa Sanfré**: su Google è aperta, in RetailTune non c'è.
 - **Seconda versione del file:** cambia solo il foglio dei servizi, con tre colonne nuove. I 591 servizi scritti da RetailTune sono già caricati nella piattaforma e nessuno è oggi su Google.
 - **Store locator in produzione giovedì 17/12:**
   - il widget si aggiorna al bisogno ogni 5 minuti dopo le modifiche in piattaforma, le API ogni 15 minuti;
-  - se il widget mostra i servizi, giovedì diventano pubblici i 591 testi non ancora approvati da KOS. Da chiarire con RetailTune, e semmai da far approvare prima.
+  - i 591 servizi per Google non compaiono nel widget (verifica del 15/12 sulle API del widget): il widget usa un elenco a parte di 92 voci di filtro senza descrizione («Visite specialistiche», «Tipi di riabilitazione», «Nuclei specialistici»…), collegate alle 128 strutture. Lo store locator quindi non pubblica testi da approvare.
 - **Piattaforma rilasciata senza scrittura su Google:** KOS lavora su RetailTune per store locator e siti, ma Google resta aggiornato da Yext. Fino al collegamento in scrittura ogni modifica che deve arrivare su Google va fatta anche in Yext o direttamente sul profilo, altrimenti RetailTune e Google si allontanano. Va detto chiaramente al gruppo di lavoro, che aveva capito «da domani solo RetailTune».
 - **Filtri del widget:** si potrà filtrare per `storeid`, per tipologia e per tutti i filtri. Con gli esempi di configurazione che RetailTune manda il 16/12, il link «Esplora sulla mappa» della ricerca potrà aprire la mappa sulle stesse strutture delle schede.
 
