@@ -42,6 +42,10 @@ class Luoghi(unittest.TestCase):
         self.assertEqual([s['nome'] for s in r['strutture']], ['Anni Azzurri Senior Living'])
         r = strutture_vicine('anniazzurri', 'centro diurno firenze')
         self.assertTrue(r['strutture'] and all('centro diurno' in s['nome'].lower() for s in r['strutture']))
+        # l'unità cercata torna alla pagina per il titolo del riquadro («centri diurni», non «residenze»)
+        self.assertEqual(r['unita'], 'centro_diurno')
+        self.assertEqual(strutture_vicine('anniazzurri', 'rsa torino')['unita'], 'residenza')
+        self.assertEqual(strutture_vicine('kosgroup', 'riabilitazione pesaro')['unita'], '')
 
     def test_nome_di_struttura_e_servizi_senza_sede(self):
         self.assertIsNone(strutture_vicine('kosgroup', 'villalba'))

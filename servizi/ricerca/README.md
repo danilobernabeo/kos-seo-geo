@@ -41,7 +41,7 @@ gcloud run deploy ricerca --source . --region europe-west8 \
 ```
 
 Dal 15/12 `ORIGINI` contiene anche i domini di produzione, per le pagine di prova nascoste usate dal referente KOS
-(`docs/ricerca/regole-ricerca.md` §8): è ancora una prova, non la messa online. App con le statistiche di Google spente
+(`docs/ricerca/regole-ricerca.md` §9): è ancora una prova, non la messa online. App con le statistiche di Google spente
 (scheda del DPO, paragrafo 7): `ricerca-kosgroup-schede-aa` (ricreata il 16/11) e, dal 15/12, `ricerca-anniazzurri-prod`
 (creata con `scripts/ricerca/crea-app-produzione.sh` copiando `ricerca-anniazzurri`, che aveva le statistiche attive).
 

@@ -1,0 +1,14 @@
+{
+  "nome": "Linea C ricerca: barra e pagina dei risultati della nuova ricerca al posto di Yext Answers (anniazzurri.it). Contenuto della pagina /cerca con scripts/ricerca/pagina-risultati.php",
+  "settings": [
+    {"key": "ricerca.servizio", "value": "https://ricerca-513243780908.europe-west8.run.app", "area": "ricerca"}
+  ],
+  "elements": [
+    {"type": "chunk", "name": "ricerca-barra", "file": "shared/chunks/ricerca-barra.html", "description": "Barra di ricerca del sito (linea C)"},
+    {"type": "chunk", "name": "ricerca-risultati", "file": "shared/chunks/ricerca-risultati.html", "description": "Pagina dei risultati della ricerca nel sito (linea C)"},
+    {"type": "chunk", "name": "head-ricerca", "file": "anniazzurri/elements/chunks/head-ricerca.html", "description": "Barra di ricerca nei contenitori .search_form (linea C)"},
+    {"type": "chunk", "name": "head-home", "file": "anniazzurri/elements/chunks/head-home.html", "baseline": "anniazzurri/baseline/chunks/head-home.html"},
+    {"type": "chunk", "name": "head-home2", "file": "anniazzurri/elements/chunks/head-home2.html", "baseline": "anniazzurri/baseline/chunks/head-home2.html"}
+  ],
+  "cache": {"risorse": [], "pagine_con": ["it-answer-anniazzurri"]}
+}

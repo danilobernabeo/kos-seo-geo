@@ -46,6 +46,10 @@ use MODX\Revolution\{modX, modResource, modDocument, modSystemSetting, modTempla
 use xPDO\xPDO;
 $modx = modX::getInstance();
 $modx->initialize('mgr');
+$tvCollegata = static function (\MODX\Revolution\modX $modx, int $template): bool {
+    $tv = $modx->getObject(\MODX\Revolution\modTemplateVar::class, ['name' => 'noindex']);
+    return $tv && (bool) $modx->getObject(\MODX\Revolution\modTemplateVarTemplate::class, ['tmplvarid' => $tv->get('id'), 'templateid' => $template]);
+};
 // da riga di comando site_url è vuoto: lo stage si riconosce dall'utente del cloud (produzione c0095 e c0072)
 $casa = (string) (getenv('HOME') ?: '');
 if ($casa === '') { fwrite(STDERR, "FERMO: HOME vuota, non so se è uno stage.\n"); exit(1); }
@@ -117,7 +121,7 @@ $codice = function (string $config) use ($sito, $altezza): string {
 };
 // Cache (regola del 14/12): solo il file della pagina e, se cambiano gli indirizzi, la mappa del contesto.
 $svuota = function (modResource $r, bool $indirizzi) use ($modx): void {
-    $modx->cacheManager->delete($r->getCacheKey(), [
+    $modx->cacheManager->delete($r->getCacheKey((string) $r->get('context_key')), [
         xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource'),
         xPDO::OPT_CACHE_HANDLER => $modx->getOption('cache_resource_handler', null, $modx->getOption(xPDO::OPT_CACHE_HANDLER)),
         xPDO::OPT_CACHE_FORMAT => (int) $modx->getOption('cache_resource_format', null, $modx->getOption(xPDO::OPT_CACHE_FORMAT, null, 0)),
@@ -175,7 +179,7 @@ foreach ($pagine as $alias => [$titolo, $contenuto]) {
     $r->set('uri', $r->getAliasPath($alias));
     $r->save();
     if ($prod && $sito === 'kosgroup.com') {
-        echo '    noindex: ' . ($r->setTVValue('noindex', 1) ? 'sì' : 'TV «noindex» non collegata al template, FERMARSI e verificare') . "\n";
+        echo '    noindex: ' . ($tvCollegata($modx, (int) $r->get('template')) && $r->setTVValue('noindex', 1) ? 'sì' : 'TV «noindex» non collegata al template, FERMARSI e verificare') . "\n";
     }
     $svuota($r, $nuova);
     echo "    → {$r->get('id')} {$siteUrl}{$r->get('uri')}\n";

@@ -47,6 +47,10 @@ use MODX\Revolution\{modX, modResource, modDocument, modTemplate};
 use xPDO\xPDO;
 $modx = modX::getInstance();
 $modx->initialize('mgr');
+$tvCollegata = static function (\MODX\Revolution\modX $modx, int $template): bool {
+    $tv = $modx->getObject(\MODX\Revolution\modTemplateVar::class, ['name' => 'noindex']);
+    return $tv && (bool) $modx->getObject(\MODX\Revolution\modTemplateVarTemplate::class, ['tmplvarid' => $tv->get('id'), 'templateid' => $template]);
+};
 $casa = (string) (getenv('HOME') ?: '');
 if ($casa === '') { fwrite(STDERR, "FERMO: HOME vuota, non so se è uno stage.\n"); exit(1); }
 $prod = (bool) preg_match('#/(c0095|c0072)(/|$)#', $casa);
@@ -57,7 +61,7 @@ $base = $prod ? "https://$sito/" : "https://stage.$sito/";
 echo ($scrivi ? '== SCRITTURA' : '== PROVA (aggiungere --scrivi)') . " — $sito, $base\n";
 // Cache (regola del 14/12): solo il file della pagina e, se cambiano gli indirizzi, la mappa del contesto.
 $svuota = function (modResource $r, bool $indirizzi) use ($modx): void {
-    $modx->cacheManager->delete($r->getCacheKey(), [
+    $modx->cacheManager->delete($r->getCacheKey((string) $r->get('context_key')), [
         xPDO::OPT_CACHE_KEY => $modx->getOption('cache_resource_key', null, 'resource'),
         xPDO::OPT_CACHE_HANDLER => $modx->getOption('cache_resource_handler', null, $modx->getOption(xPDO::OPT_CACHE_HANDLER)),
         xPDO::OPT_CACHE_FORMAT => (int) $modx->getOption('cache_resource_format', null, $modx->getOption(xPDO::OPT_CACHE_FORMAT, null, 0)),
@@ -90,8 +94,14 @@ if (isset($opt['togli'])) {
 $servizio = rtrim((string) ($opt['servizio'] ?? ''), '/');
 if (!preg_match('#^https://[a-z0-9-]+\.europe-west8\.run\.app$#', $servizio)) { fwrite(STDERR, "FERMO: --servizio=https://….europe-west8.run.app\n"); exit(1); }
 
-$contenuto = str_replace(['%SERVIZIO%', '%SITO%', '%COLORE%', '%SCHEDE%'], [$servizio, $CONF[$sito]['codice'], $CONF[$sito]['colore'], $variante === 'schede' ? '1' : '0'],
-    (string) file_get_contents(__DIR__ . '/pagina-prova-ricerca.html'));
+// stesso codice della pagina dei risultati definitiva (chunk shared/chunks/ricerca-risultati.html), con i valori scritti
+// al posto dei segnaposto MODX: la pagina di prova non dipende dall'impostazione ricerca.servizio
+$chunk = (string) file_get_contents(dirname(__DIR__, 2) . '/shared/chunks/ricerca-risultati.html');
+$chunk = preg_replace('/\[\[-.*?\]\]\s*/s', '', $chunk);
+$mappa = $sito === 'kosgroup.com' ? '/it/strutture/prova-store-locator' : '/prova-store-locator';
+$contenuto = str_replace(['[[++ricerca.servizio]]', '[[+sito]]', '[[+colore]]', '[[+schede]]', '[[+mappa]]', '[[+avviso]]'],
+    [$servizio, $CONF[$sito]['codice'], $CONF[$sito]['colore'], $variante === 'schede' ? '1' : '0', $mappa,
+     '<p class="kr__avviso">Pagina di prova della nuova ricerca nel sito.</p>'], $chunk);
 if (strpos($contenuto, '[[') !== false) { fwrite(STDERR, "FERMO: il contenuto contiene [[ (MODX lo eseguirebbe)\n"); exit(1); }
 $titolo = $variante === 'schede' ? 'Prova ricerca nel sito (schede)' : 'Prova ricerca nel sito';
 $uriAtteso = isset($CONF[$sito]['uri']) ? $CONF[$sito]['uri'] . ($variante === 'schede' ? '-schede' : '') : null;
@@ -118,7 +128,7 @@ if ($uriAtteso !== null) {
 }
 $r->save();
 if ($prod && $sito === 'kosgroup.com') {
-    echo '    noindex: ' . ($r->setTVValue('noindex', 1) ? 'sì' : 'TV «noindex» non collegata al template, FERMARSI e verificare') . "\n";
+    echo '    noindex: ' . ($tvCollegata($modx, (int) $r->get('template')) && $r->setTVValue('noindex', 1) ? 'sì' : 'TV «noindex» non collegata al template, FERMARSI e verificare') . "\n";
 }
 $svuota($r, $nuova || $uriPrima !== (string) $r->get('uri'));
 echo "    → {$r->get('id')} $base{$r->get('uri')}\n";

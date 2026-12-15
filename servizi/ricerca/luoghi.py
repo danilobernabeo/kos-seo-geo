@@ -223,6 +223,7 @@ def strutture_vicine(sito, q):
     if _SENZA_SEDE.search(normalizza(q)):
         return None
     cercate = aree_cercate(q)
+    unita = ''
     if cercate:
         elenco = [s for s in elenco if _aree(s) & cercate]
         unita = unita_cercata(q) if cercate == {RESIDENZE} else ''
@@ -269,7 +270,7 @@ def strutture_vicine(sito, q):
         in_mappa = sum(1 for s in elenco if _REGIONE_DI_SIGLA.get(s['sp']) == regione)
     return {'nome': nome.split('/')[0], 'tipo': tipo, 'zona': bool(zona), 'totale_zona': len(zona), 'sigla': sigla,
             'regione': regione.split('/')[0], 'provincia': provincia.split('/')[0], 'totale_mappa': in_mappa,
-            'raggio_km': RAGGIO_KM, 'lontano': lontano, 'aree': sorted(cercate),
+            'raggio_km': RAGGIO_KM, 'lontano': lontano, 'aree': sorted(cercate), 'unita': unita,
             'strutture': [_scheda(s) for s in scelte]}
 
 

@@ -1,6 +1,6 @@
 # Regole della ricerca nel sito (linea C)
 
-Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 ricerche di prova in `docs/ricerca/fotografia-20261215.txt`, base per i confronti delle regolazioni future. Elenca le regole con cui il servizio di ricerca (`servizi/ricerca`, Cloud Run) e la pagina di prova (`scripts/ricerca/pagina-prova-ricerca.html`) costruiscono la risposta. Le date rimandano al registro delle decisioni; dove c'è una costante, il valore è quello del codice.
+Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 ricerche di prova in `docs/ricerca/fotografia-20261215.txt`, base per i confronti delle regolazioni future. Elenca le regole con cui il servizio di ricerca (`servizi/ricerca`, Cloud Run) e la pagina dei risultati (chunk `shared/chunks/ricerca-risultati.html`, lo stesso codice delle pagine di prova) costruiscono la risposta. Le date rimandano al registro delle decisioni; dove c'è una costante, il valore è quello del codice.
 
 ## 1. Motore e archivi
 
@@ -58,7 +58,7 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 5. Il servizio restituisce al massimo 6 strutture (`MASSIMO`).
 
 **Come si mostra** (pagina `prova-ricerca-schede`):
-- titolo con il nome dell'area: «Le nostre strutture di riabilitazione in Lombardia», «Le nostre residenze a Milano e dintorni»;
+- titolo con il nome dell'area: «Le nostre strutture di riabilitazione in Lombardia», «Le nostre residenze a Milano e dintorni»; per le unità delle residenze il loro nome con l'articolo giusto (campo `unita` del servizio, 15/12): «I nostri centri diurni…», «I nostri hospice…», «I nostri appartamenti Senior Living…», e nel link alla mappa «… i centri diurni …», «… tutti gli hospice»;
 - 3 schede: nome con distanza, indirizzo, telefono in forma leggibile (link in formato internazionale), orari di oggi calcolati sull'ora italiana con gli orari speciali, pulsanti Indicazioni (Google Maps con il `place_id`), Chiama, Scheda;
 - un solo link alla mappa, senza conteggi: «Esplora sulla mappa le … nella provincia di …», «… in Lombardia» oppure «… tutte le …» se nella zona non ce ne sono. Il riquadro conta per distanza, la mappa filtra per provincia o regione; su kosgroup.com anche per area (`types`).
 
@@ -67,12 +67,22 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 - le aree vengono da RetailTune (il Centro Medico Riabilitativo risulta solo «Ambulatori»);
 - «aperto ora» non c'è: per ora solo gli orari di oggi.
 
-## 7. Dati del servizio
+## 7. Barra e pagina dei risultati (15/12, sullo stage)
+
+- Barra (chunk `ricerca-barra`, richiamato da `head-ricerca`): al posto della barra Yext Answers, negli stessi contenitori (`.search-form` sulle pagine 1, 3, 4, 983 di kosgroup.com, `.search_form` nelle pagine con `head-home` e `head-home2` di anniazzurri.it), con lo stesso aspetto (riquadro bianco, bordo grigio, lente a destra) e il carattere del sito. Testo segnaposto: «Cerca una specialità o una struttura» (kosgroup.com; in inglese sulla home inglese, con i risultati sui contenuti italiani), «Descrivi la tua necessità» (anniazzurri.it). Etichetta per i lettori di schermo e pulsante con nome.
+- L'invio porta alla pagina dei risultati con la ricerca nel frammento (`#q=…`): il testo non arriva al server né a Google Analytics. Senza testo non parte.
+- Pagina dei risultati: le pagine di Yext, `kosgroup.com/it/risultati` e `anniazzurri.it/cerca`, con il chunk `ricerca-risultati` al posto del codice Yext (`scripts/ricerca/pagina-risultati.php`, con backup e ripristino). `noindex` e fuori dalle sitemap (kosgroup.com: TV `noindex`; casella «Ricercabile» spenta su entrambi).
+- Tracciamento (verifica del 15/12 sulla pagina di prova di anniazzurri.it, con il consenso dato): GTM registra il cambio di indirizzo (`gtm.historyChange-v2`) ma GA4 e il pixel di Facebook ricevono l'indirizzo senza frammento, quindi senza la ricerca. All'invio del modulo partono però l'evento `form_submit` e una conversione di Google Ads (tag AW-366918822): da verificare ed escludere in GTM per i moduli di ricerca, altrimenti ogni ricerca conta come conversione. Da controllare anche Microsoft Clarity (registra la sessione) e kosgroup.com (GTM lato server) sullo stage.
+- Vecchi indirizzi della ricerca Yext (`?query=…`) e invii con `?q=`: la pagina sposta la ricerca nel frammento e ripulisce l'indirizzo.
+- Indirizzo del servizio nell'impostazione `ricerca.servizio`. Collegamento alla mappa dal parametro `&mappa` (sullo stage le pagine di prova dello store locator; al cambio la pagina definitiva).
+- Installazione: manifest `kosgroup/deploy/linea-c-ricerca.json` e `anniazzurri/deploy/linea-c-ricerca.json`, poi `pagina-risultati.php`. In produzione solo il giorno del cambio della ricerca; i chunk Yext (`head-ricerca-yext`, `yextSearchBar`, `yext-scripts`, `yext-search-bar`) restano inutilizzati fino alla dismissione di Yext.
+
+## 8. Dati del servizio
 
 - `dati/comuni.json`: 7.894 comuni ISTAT con un punto interno a ogni territorio (`scripts/ricerca/comuni-istat.py`).
 - `dati/strutture.json`: export delle TV `str.*` dei due siti (`scripts/ricerca/strutture-luoghi.php`, unione con `unisci-strutture.py`): nome, indirizzo, coordinate, telefono, orari, orari speciali, `place_id`, codice negozio e aree RetailTune. Va rifatto quando cambiano le schede. Fino al passaggio a RetailTune si esporta dagli stage, dove l'importazione RetailTune scrive le TV ogni notte: in produzione le TV `str.*` sono ancora quelle precedenti (confronto del 15/12: 11 schede senza dati, tra cui hospice, centri diurni, Senior Living, Mede e Casorate, e indirizzi nel formato vecchio). Gli indirizzi delle schede nel file sono già quelli di produzione. Con `--tecnici-da` l'unione prende codice e aree da un file precedente, se mancano nell'export.
 
-## 8. Dove gira la prova
+## 9. Dove gira la prova
 
 - Stage: `stage.kosgroup.com/it/prova-ricerca`, `/it/prova-ricerca-schede`; `stage.anniazzurri.it/prova-ricerca`, `/prova-ricerca-schede`.
 - Produzione (dal 15/12, per la valutazione interna di KOS): solo la variante con le schede, `kosgroup.com/it/prova-ricerca-schede` e `anniazzurri.it/prova-ricerca-schede`, con le pagine della mappa `kosgroup.com/it/strutture/prova-store-locator` e `anniazzurri.it/prova-store-locator`. Pagine nascoste: fuori dal menu e dalla sitemap, con `noindex` (kosgroup.com: TV `noindex`; anniazzurri.it: casella «Ricercabile» spenta). Gli script vogliono `--produzione` sui cloud di produzione e la rifiutano sugli stage.
