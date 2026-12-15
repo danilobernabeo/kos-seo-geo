@@ -96,12 +96,12 @@ Per Villa Margherita è probabile che i servizi ci siano nelle sottopagine, che 
 
 I testi di RetailTune sono brevi e descrittivi, per esempio: «Prelievi ed esami di laboratorio su sangue, urine e altri campioni biologici». Sono però testi sanitari pubblicati a nome di KOS su 116 schede, quindi serve l'approvazione di KOS. Le patologie psichiatriche nominate una per una (schizofrenia, psicosi, disturbi di personalità) sono quelle a cui fare più attenzione.
 
-**Importati da Yext, da sistemare prima della sincronizzazione:**
-- Villa Rosa Diagnostica, «Risonanza Magnetica (CHIUSA)»: andrebbe su Google con «(CHIUSA)» nel nome. Va tolto.
+**Importati da Yext.** Con la seconda versione del file (colonne «Presente in RetailTune» e «Ora su Google») si vede che 99 di questi servizi sono **già oggi su Google**: la sincronizzazione li lascia come sono, non li aggiunge. Il problema quindi c'è già adesso e non nasce dal passaggio, ma la pulizia va fatta comunque:
+- Villa Rosa Diagnostica, «Risonanza Magnetica (CHIUSA)»: è già su Google con «(CHIUSA)» nel nome. Va tolto subito, da Yext o dal profilo.
 - Myolab: «hydrotherapy (servizio predefinito di Google)» e «Idroterapia» sono lo stesso servizio due volte.
 - Poliambulatorio San Martino: 49 servizi importati, quasi tutti non presenti sul sito e molti in maiuscolo, presi dal nomenclatore delle prestazioni (plantari, ortesi, holter, «RICOSTRUZIONE UNGUEALE IN RESINA»…). Vanno ripuliti, scrivendoli normalmente e accorpandoli per branca.
 - Poliambulatorio Santo Stefano, Centro Santo Stefano Cagli, Poliambulatorio Villalba: servizi generici non presenti sul sito (Medicina estetica, Oncologia, Anestesia, Medicina dello sport, Consulenza nutrizionale…). Da confermare con KOS che ci siano davvero.
-- Villa dei Pini: 5 servizi che oggi non sono su Google tornerebbero, tra cui gioco d'azzardo, alcol, disturbi alimentari e Alzheimer/Parkinson. Da confermare con KOS.
+- Villa dei Pini: 5 servizi che oggi non sono su Google e la sincronizzazione aggiungerebbe, tra cui gioco d'azzardo, alcol, disturbi alimentari e Alzheimer/Parkinson. Da confermare con KOS.
 - Profilo «Villalba»: i servizi si chiamano come le unità (Clinica Dentale, Poliambulatorio, Residenza Anni Azzurri). Non sono servizi; la struttura non è gestita da RetailTune e quindi non viene toccata, ma il profilo va chiarito.
 
 **Descrizioni oltre i 300 caratteri:** 3 servizi sparirebbero da Google, cioè «Attività riabilitative, terapie manuali…» e «Ottimizzare i tempi di ritorno allo sport» di Myolab e il servizio psichiatrico ospedaliero intensivo di Villa Rosa. Vanno accorciati.
@@ -128,8 +128,17 @@ I testi di RetailTune sono brevi e descrittivi, per esempio: «Prelievi ed esami
 
 Da chiarire **Casa Sanfré**: su Google è aperta, in RetailTune non c'è.
 
-## 8. Prossimi passi
+## 8. Aggiornamento del 15/12 sera (mail di RetailTune)
 
-1. Nella call del 15/12 con RetailTune: punti 3, 5 e 6 e la proposta di non inviare i servizi alla prima sincronizzazione.
+- **Seconda versione del file:** cambia solo il foglio dei servizi, con tre colonne nuove. I 591 servizi scritti da RetailTune sono già caricati nella piattaforma e nessuno è oggi su Google.
+- **Store locator in produzione giovedì 17/12:**
+  - il widget si aggiorna al bisogno ogni 5 minuti dopo le modifiche in piattaforma, le API ogni 15 minuti;
+  - se il widget mostra i servizi, giovedì diventano pubblici i 591 testi non ancora approvati da KOS. Da chiarire con RetailTune, e semmai da far approvare prima.
+- **Piattaforma rilasciata senza scrittura su Google:** KOS lavora su RetailTune per store locator e siti, ma Google resta aggiornato da Yext. Fino al collegamento in scrittura ogni modifica che deve arrivare su Google va fatta anche in Yext o direttamente sul profilo, altrimenti RetailTune e Google si allontanano. Va detto chiaramente al gruppo di lavoro, che aveva capito «da domani solo RetailTune».
+- **Filtri del widget:** si potrà filtrare per `storeid`, per tipologia e per tutti i filtri. Con gli esempi di configurazione che RetailTune manda il 16/12, il link «Esplora sulla mappa» della ricerca potrà aprire la mappa sulle stesse strutture delle schede.
+
+## 9. Prossimi passi
+
+1. (Fatto) Nella call del 15/12 con RetailTune: punti 3, 5 e 6 e la proposta di non inviare i servizi alla prima sincronizzazione.
 2. A KOS: approvazione dei servizi, foto, Casorate, Casa Sanfré, i servizi importati di San Martino e dei poliambulatori Santo Stefano.
 3. Nuova anteprima di RetailTune con le correzioni, prima di fissare la data del passaggio.
