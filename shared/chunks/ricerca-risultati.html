@@ -19,6 +19,12 @@
 .kr__sezioni button{padding:6px 14px;border-radius:18px;background:#fff;color:[[+colore]];border:1px solid #b8c3cc;font-weight:500;font-size:14px}
 .kr__sezioni button[aria-pressed=true]{background:[[+colore]];color:#fff;border-color:[[+colore]]}
 .kr .kr__link{padding:0;border:0;background:none;color:[[+colore]];text-decoration:underline;font:inherit;cursor:pointer}
+.kr__risposta{border:1px solid #d9d2ea;border-radius:8px;padding:14px 18px;margin:0 0 20px;background:#f8f6fc}
+.kr__risposta h2{font-size:15px;margin:0 0 6px;color:#444}
+.kr__risposta p{margin:0 0 8px;line-height:1.5}
+.kr__risposta sup a{text-decoration:none;font-size:12px;padding:0 2px}
+.kr__risposta ol{margin:8px 0 0;padding-left:20px;font-size:14px}
+.kr__risposta small{display:block;margin-top:8px;color:#555;font-size:13px}
 .kr__luogo{border:1px solid #cfe3ea;border-radius:8px;padding:14px 18px;margin:0 0 20px;background:#f3f9fb}
 .kr__luogo h2{font-size:17px;margin:0 0 8px}
 .kr__luogo ul{list-style:none;margin:0;padding:0}
@@ -53,6 +59,8 @@
 </form>
 <div id="kr-crisi" class="kr__crisi" role="alert" hidden><strong>Se tu o una persona vicina a te siete in pericolo, chiama subito il 112.</strong>Se senti il bisogno di parlare con qualcuno: Telefono Amico Italia, 02 2327 2327 (tutti i giorni, dalle 9 alle 24).</div>
 <div id="kr-sezioni" class="kr__sezioni" role="group" aria-label="Filtra per sezione" hidden></div>
+<section id="kr-risposta" class="kr__risposta" aria-labelledby="kr-risposta-titolo" hidden></section>
+<p id="kr-annuncio" class="kr__etichetta" role="status"></p>
 <section id="kr-luogo" class="kr__luogo" aria-labelledby="kr-luogo-titolo" hidden></section>
 <p id="kr-nota" class="kr__nota" hidden>Per proteggere la tua privacy abbiamo tolto dalla ricerca alcuni dati personali (come numeri di telefono, email o codici).</p>
 <p id="kr-stato" class="kr__stato" aria-live="polite"></p>
@@ -97,7 +105,38 @@
   }
   // luogo nominato: strutture della zona o, se non ce ne sono, le più vicine con la distanza; collegamento alla mappa
   // (pagina dello store locator dal parametro &mappa; la mappa non si carica in questa pagina)
-  var riquadro = document.getElementById('kr-luogo');
+  var riquadro = document.getElementById('kr-luogo'), rispostaBox = document.getElementById('kr-risposta'),
+    annuncio = document.getElementById('kr-annuncio'), giaRisposte = {};
+  // Risposta generata (15/12): solo se il servizio la segna come possibile (domanda pratica), dopo i risultati, da
+  // /risposta. Testo come testo (niente HTML dal modello), grassetti **…** resi, numeri delle fonti come link.
+  function risposta(j, n) {
+    rispostaBox.hidden = true; rispostaBox.innerHTML = ''; annuncio.textContent = '';
+    if (!j.risposta || !j.q) return;
+    // una sola richiesta per ricerca: tornando alla prima pagina o indietro nella cronologia si riusa la risposta
+    var chiave = j.q + '|' + (j.correzione || '');
+    var richiesta = giaRisposte[chiave] || (giaRisposte[chiave] = fetch(servizio + '/risposta', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sito: sito, q: j.q, correzione: j.correzione || '' }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function (e) { delete giaRisposte[chiave]; throw e; }));
+    richiesta
+      .then(function (x) {
+        var a = x && x.risposta;
+        if (n !== giro || !a || !a.fonti || !a.fonti.length) return;
+        var fonti = a.fonti.filter(function (f) { return ammessi.test(f.url); });
+        if (fonti.length !== a.fonti.length) return;
+        var testo = a.pezzi.map(function (p) {
+          return esc(p.testo) + (p.fonti || []).map(function (k) {
+            return fonti[k - 1] ? '<sup><a href="' + esc(fonti[k - 1].url) + '" aria-label="Fonte ' + k + ': ' + esc(fonti[k - 1].titolo) + '">[' + k + ']</a></sup>' : '';
+          }).join('');
+        }).join('').replace(/\*\*([^*\n<]+)\*\*/g, '<strong>$1</strong>').replace(/\*\*/g, '').replace(/^\s*[*-] /gm, '• ').split(/\n{2,}/).map(function (t) { return '<p>' + t.replace(/\n/g, '<br>') + '</p>'; }).join('');
+        rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo">Risposta generata dall\'AI</h2>' + testo +
+          '<ol>' + fonti.map(function (f) { return '<li><a href="' + esc(f.url) + '">' + esc(f.titolo) + '</a></li>'; }).join('') + '</ol>' +
+          '<small>Risposta generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura.</small>';
+        rispostaBox.hidden = false;
+        annuncio.textContent = 'Sopra i risultati c\'è una risposta generata dall\'AI.';
+      })
+      .catch(function () { /* senza risposta restano i risultati */ });
+  }
   var mappa = box.getAttribute('data-mappa');
   // variante «schede» (14/12): per le prime 3 strutture nome, indirizzo, telefono, orari di oggi e indicazioni stradali
   var schede = box.getAttribute('data-schede') === '1';
@@ -157,7 +196,7 @@
     h += '<p><a href="' + esc(mappa + (par.length ? '?' + par.join('&') : '')) + '">' + esc(etichetta) + '</a></p>';
     riquadro.innerHTML = h; riquadro.hidden = false;
   }
-  function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = riquadro.hidden = true; }
+  function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = riquadro.hidden = rispostaBox.hidden = true; }
   function mostra(j, pagina) {
     crisi.hidden = !j.crisi;
     nota.hidden = !j.tolto;
@@ -196,6 +235,7 @@
     if (!q.trim()) { pulisciVista(); return; }
     if (q !== ultima) { visibili = null; ultima = q; }
     stato.textContent = 'Ricerca in corso…';
+    rispostaBox.hidden = true; annuncio.textContent = '';
     var n = ++giro;
     fetch(servizio + '/cerca', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sito: sito, q: q, pagina: pagina, sezione: sezione }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -204,7 +244,7 @@
         j.q = j.q || '';
         mostra(j, pagina);
         pulsanti(j);
-        if (pagina === 1 && !j.sezione) luogo(j); else riquadro.hidden = true;
+        if (pagina === 1 && !j.sezione) { luogo(j); risposta(j, n); } else { riquadro.hidden = true; rispostaBox.hidden = true; }
         campo.value = j.q; ultima = j.q;
         var dest = indirizzo(j.q, pagina, j.sezione);
         if (nuova) history.pushState(null, '', dest); else history.replaceState(null, '', dest);

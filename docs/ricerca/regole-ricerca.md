@@ -77,12 +77,50 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 - Indirizzo del servizio nell'impostazione `ricerca.servizio`. Collegamento alla mappa dal parametro `&mappa` (sullo stage le pagine di prova dello store locator; al cambio la pagina definitiva).
 - Installazione: manifest `kosgroup/deploy/linea-c-ricerca.json` e `anniazzurri/deploy/linea-c-ricerca.json`, poi `pagina-risultati.php`. In produzione solo il giorno del cambio della ricerca; i chunk Yext (`head-ricerca-yext`, `yextSearchBar`, `yext-scripts`, `yext-search-bar`) restano inutilizzati fino alla dismissione di Yext.
 
-## 8. Dati del servizio
+## 8. Risposte generate dall'AI (15-16/12, sullo stage)
+
+Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elenco chiuso di pagine, mai sintomi, diagnosi, farmaci e terapie. Codice in `servizi/ricerca/risposte.py`.
+
+- **Quando.** Il servizio segna la risposta come possibile (`risposta: true` in `/cerca`) solo alla prima pagina di «Tutti», fuori dalle ricerche di crisi, se la ricerca è una domanda pratica:
+  - riconosciute come pratiche: accesso e ricovero, costi, rette e convenzioni, documenti e moduli, contatti, orari, prenotazioni, referti, assistenza domiciliare;
+  - escluse anche se pratiche: sintomi, diagnosi, farmaci, terapie, prognosi, interventi, interpretazione di valori o referti, situazioni personali («ho la…», «mi fa male»). Le esclusioni prevalgono: «quanto costa la terapia…» non ha risposta.
+
+  I nomi delle malattie da soli non escludono: «costi RSA per malati di Alzheimer» è una domanda pratica.
+- **Come.** La pagina chiede la risposta a `/risposta` dopo aver mostrato i risultati, quindi i risultati non aspettano l'AI. `/risposta` ripete tutti i controlli: origine, pulizia dei dati personali, crisi, domanda pratica e tetto giornaliero.
+- **Da dove.** Metodo `answer` di Vertex, filtrato (`siteSearch`) sull'elenco chiuso delle pagine:
+  - anniazzurri.it, 20 pagine: come accedere, documentazione, costi e rette, convenzioni, tipi di ricovero, dimissioni protette, invalidità civile, cure domiciliari, contatti;
+  - kosgroup.com, 5 pagine: prenota online, ritiro referti, contattaci, convenzioni, televisite.
+
+- **Solo testo fondato** (revisione indipendente del 15/12): la risposta si mostra solo se Vertex la cita sulle pagine dell'elenco. Si scarta, e nel registro del servizio si annota il motivo, se:
+  - non ha citazioni;
+  - una fonte è fuori elenco;
+  - un tratto di testo non citato supera i 25 caratteri;
+  - l'aderenza complessiva alle fonti è sotto 0,6.
+
+  Si elencano solo le pagine citate.
+- **Istruzioni al modello.** In italiano, al massimo quattro frasi, solo dalle pagine fornite, niente consigli medici né valutazioni del caso, niente cifre, telefoni o indirizzi non scritti nelle pagine.
+- **Filtri di Google attivi:**
+  - domande manipolatorie, non di ricerca di una risposta, tentativi di aggirare le istruzioni, contenuti poco pertinenti;
+  - controllo di aderenza alle fonti al livello alto;
+  - filtro di sicurezza sui contenuti.
+
+  Modello: canale «stable» di Google (si aggiorna con il canale; la versione si può fissare se serve).
+- **Correzioni ortografiche e crisi:** anche la correzione ortografica di Vertex deve passare la regola delle domande pratiche. Le ricerche di crisi si riconoscono anche senza accenti («non voglio piu vivere»).
+- **Nella pagina.** Riquadro «Risposta generata dall'AI» sopra le strutture vicine e i risultati, con:
+  - i numeri delle fonti nel testo, con il nome per i lettori di schermo;
+  - l'elenco delle pagine citate;
+  - la dicitura «Risposta generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura».
+
+  Il testo del modello entra come testo, mai come HTML. Una richiesta sola per ricerca: tornando indietro si riusa. Un avviso per i lettori di schermo segnala la risposta.
+- **Registro del servizio.** Solo l'esito («generata», «saltata» con i motivi di Google, «senza_citazioni», «testo_non_citato», «fonte_fuori_elenco», «poco_fondata», «non_prevista»), l'aderenza, il numero di fonti e i tempi, mai il testo.
+- **Costi.** Si pagano solo le risposte delle domande pratiche, dentro il tetto giornaliero della ricerca.
+
+## 9. Dati del servizio
 
 - `dati/comuni.json`: 7.894 comuni ISTAT con un punto interno a ogni territorio (`scripts/ricerca/comuni-istat.py`).
 - `dati/strutture.json`: export delle TV `str.*` dei due siti (`scripts/ricerca/strutture-luoghi.php`, unione con `unisci-strutture.py`): nome, indirizzo, coordinate, telefono, orari, orari speciali, `place_id`, codice negozio e aree RetailTune. Va rifatto quando cambiano le schede. Fino al passaggio a RetailTune si esporta dagli stage, dove l'importazione RetailTune scrive le TV ogni notte: in produzione le TV `str.*` sono ancora quelle precedenti (confronto del 15/12: 11 schede senza dati, tra cui hospice, centri diurni, Senior Living, Mede e Casorate, e indirizzi nel formato vecchio). Gli indirizzi delle schede nel file sono già quelli di produzione. Con `--tecnici-da` l'unione prende codice e aree da un file precedente, se mancano nell'export.
 
-## 9. Dove gira la prova
+## 10. Dove gira la prova
 
 - Stage: `stage.kosgroup.com/it/prova-ricerca`, `/it/prova-ricerca-schede`; `stage.anniazzurri.it/prova-ricerca`, `/prova-ricerca-schede`.
 - Produzione (dal 15/12, per la valutazione interna di KOS): solo la variante con le schede, `kosgroup.com/it/prova-ricerca-schede` e `anniazzurri.it/prova-ricerca-schede`, con le pagine della mappa `kosgroup.com/it/strutture/prova-store-locator` e `anniazzurri.it/prova-store-locator`. Pagine nascoste: fuori dal menu e dalla sitemap, con `noindex` (kosgroup.com: TV `noindex`; anniazzurri.it: casella «Ricercabile» spenta). Gli script vogliono `--produzione` sui cloud di produzione e la rifiutano sugli stage.

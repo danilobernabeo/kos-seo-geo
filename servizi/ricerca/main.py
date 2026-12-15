@@ -29,6 +29,7 @@ from flask import Flask, jsonify, request
 from crisi import e_crisi
 from pulizia import pulisci
 from luoghi import strutture_vicine
+from risposte import corpo_risposta, domanda_pratica, leggi_risposta
 from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
@@ -295,6 +296,11 @@ def cerca():
                     luogo = strutture_vicine(sito, esito.get('correzione') or testo)
                     if luogo:
                         esito['luogo'] = luogo
+                # Risposta generata (15/12, perimetro dell'offerta e del DPO: risposte.py): la pagina la chiede a
+                # /risposta solo se qui è segnata come possibile, così i risultati non aspettano l'AI.
+                if not crisi and domanda_pratica(testo) and \
+                        (not esito.get('correzione') or domanda_pratica(esito['correzione'])):
+                    esito['risposta'] = True
                 # Risultati deboli (terza valutazione, 10/12): ricerca di una o due parole, nessuna scorciatoia e
                 # nessuno dei risultati (né dei 25 HIGH, per kosgroup) con le parole nel titolo, nell'indirizzo o
                 # nell'estratto: la pagina avvisa che sono solo i risultati più vicini («unisalute», «medicina del
@@ -313,8 +319,55 @@ def cerca():
         return jsonify(errore='ricerca non disponibile'), 502
     esito.pop('pertinenti', None)
     registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione, soglia=esito.get('soglia', ''),
-             deboli=bool(esito.get('deboli')), luogo=(esito.get('luogo') or {}).get('tipo', ''), pesi=pesi, crisi=crisi, ms=round((time.time() - t0) * 1000))
+             deboli=bool(esito.get('deboli')), luogo=(esito.get('luogo') or {}).get('tipo', ''), pesi=pesi, crisi=crisi,
+             risposta=bool(esito.get('risposta')), ms=round((time.time() - t0) * 1000))
     return jsonify(esito)
+
+
+@app.route('/risposta', methods=['POST', 'OPTIONS'])
+def risposta():
+    """Risposta generata dall'AI per le domande pratiche, da un elenco chiuso di pagine (risposte.py). Si ripetono i
+    controlli della ricerca (origine, pulizia, crisi, domanda pratica, limite): la pagina non può forzarla. Nei log
+    solo l'esito e i tempi, mai il testo."""
+    if request.method == 'OPTIONS':
+        return ('', 204)
+    origine = (request.headers.get('Origin') or '').rstrip('/')
+    if ORIGINI and origine not in ORIGINI:
+        registra(severity='WARNING', evento='origine_rifiutata')
+        return jsonify(errore='origine non ammessa'), 403
+    dati = request.get_json(silent=True, force=True) or {}
+    sito = dati.get('sito')
+    if sito not in APP or not APP[sito]:
+        return jsonify(errore='sito non valido'), 400
+    originale = str(dati.get('q', ''))[:200]
+    testo, regole = pulisci(originale)
+    # la correzione ortografica di Vertex arriva dalla pagina (da /cerca): deve passare la regola anche lei
+    correzione, _ = pulisci(str(dati.get('correzione', ''))[:200])
+    if not testo or e_crisi(originale) or e_crisi(correzione) or not domanda_pratica(testo) or \
+            (correzione and not domanda_pratica(correzione)):
+        registra(evento='risposta', sito=sito, esito='non_prevista')
+        return jsonify(risposta=None)
+    if not entro_il_limite():
+        registra(severity='WARNING', evento='limite_giornaliero', sito=sito)
+        return jsonify(errore='servizio momentaneamente non disponibile'), 429
+    t0 = time.time()
+    servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
+                f'{APP[sito]}/servingConfigs/default_search:answer')
+    try:
+        r = _sessione.post(servizio, json=corpo_risposta(sito, testo), timeout=25,
+                           headers={'Authorization': 'Bearer ' + credenziali(), 'x-goog-user-project': PROGETTO})
+        if r.status_code != 200:
+            raise RuntimeError(f'vertex {r.status_code}')
+        j = r.json()
+        esito, motivo = leggi_risposta(j, sito, senza_marchio)
+    except Exception as e:  # noqa: BLE001 - nel log solo il tipo e lo stato HTTP, mai messaggi che possano contenere testo
+        registra(severity='ERROR', evento='errore_risposta', sito=sito, tipo=type(e).__name__,
+                 dettaglio=str(e) if isinstance(e, RuntimeError) else '')
+        return jsonify(errore='risposta non disponibile'), 502
+    a = j.get('answer') or {}
+    registra(evento='risposta', sito=sito, esito=motivo, motivi=[str(m)[:40] for m in (a.get('answerSkippedReasons') or [])][:3],
+             aderenza=a.get('groundingScore'), fonti=len(esito['fonti']) if esito else 0, ms=round((time.time() - t0) * 1000))
+    return jsonify(risposta=esito)
 
 
 @app.route('/salute')

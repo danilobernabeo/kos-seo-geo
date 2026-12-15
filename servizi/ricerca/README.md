@@ -41,7 +41,7 @@ gcloud run deploy ricerca --source . --region europe-west8 \
 ```
 
 Dal 15/12 `ORIGINI` contiene anche i domini di produzione, per le pagine di prova nascoste usate dal referente KOS
-(`docs/ricerca/regole-ricerca.md` §9): è ancora una prova, non la messa online. App con le statistiche di Google spente
+(`docs/ricerca/regole-ricerca.md` §10): è ancora una prova, non la messa online. App con le statistiche di Google spente
 (scheda del DPO, paragrafo 7): `ricerca-kosgroup-schede-aa` (ricreata il 16/11) e, dal 15/12, `ricerca-anniazzurri-prod`
 (creata con `scripts/ricerca/crea-app-produzione.sh` copiando `ricerca-anniazzurri`, che aveva le statistiche attive).
 
@@ -50,3 +50,10 @@ Prova dopo il rilascio (dal PC, sostituendo l'indirizzo stampato da `gcloud run 
 ```powershell
 curl.exe -s -X POST -H "Origin: https://stage.anniazzurri.it" -H "Content-Type: application/json" --data '{\"sito\":\"anniazzurri\",\"q\":\"rsa milano\"}' https://ricerca-XXXX.europe-west8.run.app/cerca
 ```
+
+## Risposte generate (15-16/12)
+
+`POST /risposta` (`{sito, q}`): risposta dell'AI per le domande pratiche, dall'elenco chiuso di pagine di
+`risposte.py` (metodo `answer` di Vertex con filtro `siteSearch`). La pagina la chiede solo se `/cerca` ha restituito
+`risposta: true`; il servizio ripete comunque tutti i controlli. Regole in `docs/ricerca/regole-ricerca.md` §8, prove
+in `test_risposte.py`.
