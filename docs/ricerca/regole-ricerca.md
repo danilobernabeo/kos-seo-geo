@@ -88,8 +88,10 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
   I nomi delle malattie da soli non escludono: «costi RSA per malati di Alzheimer» è una domanda pratica.
 - **Come.** La pagina chiede la risposta a `/risposta` dopo aver mostrato i risultati, quindi i risultati non aspettano l'AI. `/risposta` ripete tutti i controlli: origine, pulizia dei dati personali, crisi, domanda pratica e tetto giornaliero.
 - **Da dove.** Metodo `answer` di Vertex, filtrato (`siteSearch`) sull'elenco chiuso delle pagine:
-  - anniazzurri.it, 21 pagine: come accedere, documentazione, pratiche burocratiche, costi e rette, convenzioni, tipi di ricovero, dimissioni protette, invalidità civile, cure domiciliari, contatti;
-  - kosgroup.com, 5 pagine: prenota online, ritiro referti, contattaci, convenzioni, televisite.
+  - anniazzurri.it, 38 pagine: come accedere, documentazione, pratiche burocratiche, costi e rette, aiuti economici, convenzioni, legge 104, indennità di accompagnamento, residenza anagrafica, amministratore di sostegno, tipi di ricovero, ingresso e vita in residenza, dimissioni protette, invalidità civile, cure domiciliari, Sportello Sociale, contatti;
+  - kosgroup.com, 6 pagine: prenota online, ritiro referti, contattaci, convenzioni, televisite, come richiedere l'assistenza domiciliare.
+
+  Scelta del 15/12 dopo la verifica delle 1.146 pagine delle sitemap, con il criterio «più informazioni pratiche possibile, dentro il perimetro». Escluse apposta: notizie superate (green pass 2023), pagine di valutazione del caso («quando valutare l'ingresso»), pagine emotive, testi clinici. Le pagine con contenuti normativi (legge 104, accompagnamento, aiuti) vanno tenute aggiornate: la risposta è aggiornata quanto la pagina.
 
 - **Solo testo fondato** (revisione indipendente del 15/12): la risposta si mostra solo se Vertex la cita sulle pagine dell'elenco. Si scarta, e nel registro del servizio si annota il motivo, se:
   - non ha citazioni;

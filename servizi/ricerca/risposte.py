@@ -23,9 +23,20 @@ PAGINE = {
         'cure-e-assistenza-domiciliare', 'come-richiedere-assistenza-domiciliare-per-anziani',
         'assistenza-e-cure-domiciliari-gratuite-con-il-servizio-sanitario',
         'assistenza-e-cure-domiciliari-in-regime-privato', 'sos-caregiver-orientamento-per-assistenza-anziani',
-        'contatti')],
+        'contatti',
+        # aggiunte del 15/12 (verifica delle 1.146 pagine delle sitemap, confermate da Danilo): costi e aiuti, pratiche e
+        # diritti, ingresso e vita in residenza, cure domiciliari, Sportello Sociale. Escluse apposta le notizie
+        # superate (green pass 2023), le pagine di valutazione del caso e quelle emotive.
+        'aiuti-economici', 'aspetto-economico', 'posso-permettermelo', 'retta-casa-di-riposo-i-figli-sono-obbligati-a-pagarla',
+        'chi-va-in-casa-di-riposo-perde-indennita-di-accompagnamento', 'residenza-anagrafica-in-rsa-si-puo-spostare',
+        'cosa-dice-la-legge-104-sull-assistenza-dei-genitori-anziani', 'legge-104-permessi-e-tutele-per-chi-assiste-un-familiare',
+        'mio-padre-non-riesce-piu-a-gestire-soldi-e-bollette-come-posso-aiutarlo', 'ingresso-in-rsa', 'la-vita-in-residenza',
+        'una-giornata-tipo-in-rsa-cosa-aspettarsi', 'assistenza-notturna-in-rsa-come-funziona', 'menu-in-rsa-come-sono-gestiti-i-pasti',
+        'quanto-durano-le-cure-domiciliari', 'badante-o-assistente-domiciliare-le-differenze',
+        'anni-azzurri-lancia-il-nuovo-servizio-sportello-sociale-per-famiglie-e-caregiver')],
     'kosgroup': [K + p for p in (
-        'prenota-online', 'ritiro-referti', 'contattaci', 'convenzioni', 'servizi-e-cure/televisite')],
+        'prenota-online', 'ritiro-referti', 'contattaci', 'convenzioni', 'servizi-e-cure/televisite',
+        'news-e-media/approfondimenti/come-richiedere-assistenza-domiciliare-per-anziani')],
 }
 
 
