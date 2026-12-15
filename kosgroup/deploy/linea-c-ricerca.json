@@ -1,13 +1,48 @@
 {
   "nome": "Linea C ricerca: barra e pagina dei risultati della nuova ricerca al posto di Yext Answers (kosgroup.com). Contenuto della pagina /it/risultati con scripts/ricerca/pagina-risultati.php",
   "settings": [
-    {"key": "ricerca.servizio", "value": "https://ricerca-513243780908.europe-west8.run.app", "area": "ricerca"}
+    {
+      "key": "ricerca.servizio",
+      "value": "https://ricerca-513243780908.europe-west8.run.app",
+      "area": "ricerca"
+    }
   ],
   "elements": [
-    {"type": "chunk", "name": "ricerca-barra", "file": "shared/chunks/ricerca-barra.html", "description": "Barra di ricerca del sito (linea C)"},
-    {"type": "chunk", "name": "ricerca-risultati", "file": "shared/chunks/ricerca-risultati.html", "description": "Pagina dei risultati della ricerca nel sito (linea C)"},
-    {"type": "chunk", "name": "head-ricerca", "file": "kosgroup/elements/chunks/head-ricerca.html", "description": "Barra di ricerca nelle pagine 1, 3, 4, 983 (linea C)"},
-    {"type": "chunk", "name": "head", "file": "kosgroup/elements/chunks/head.html", "baseline": "kosgroup/baseline/chunks/head.html"}
+    {
+      "type": "chunk",
+      "name": "ricerca-barra",
+      "file": "shared/chunks/ricerca-barra.html",
+      "description": "Barra di ricerca del sito (linea C)"
+    },
+    {
+      "type": "chunk",
+      "name": "ricerca-risultati",
+      "file": "shared/chunks/ricerca-risultati.html",
+      "description": "Pagina dei risultati della ricerca nel sito (linea C)"
+    },
+    {
+      "type": "chunk",
+      "name": "head-ricerca",
+      "file": "kosgroup/elements/chunks/head-ricerca.html",
+      "description": "Barra di ricerca nelle pagine 1, 3, 4, 983 (linea C)"
+    },
+    {
+      "type": "chunk",
+      "name": "head",
+      "file": "kosgroup/elements/chunks/head.html",
+      "baseline": "kosgroup/baseline/chunks/head.html"
+    }
   ],
-  "cache": {"risorse": [1, 3, 4, 983], "pagine_con": ["kos-care-search"]}
+  "cache": {
+    "risorse": [
+      1,
+      3,
+      4,
+      983
+    ],
+    "pagine_con": [
+      "kos-care-search",
+      "class=\"kr\" id=\"kr\""
+    ]
+  }
 }
