@@ -1,0 +1,88 @@
+<!-- Calcolatore delle spese di /posso-permettermelo (revisione del 16/12/2026, linea C ricerca).
+     Sostituisce nel contenuto della risorsa il vecchio blocco del calcolatore (div mb-5 con la tabella e lo script).
+     - Nel testo della pagina non c'è più «TOTALE € 0» né «Incluso» accanto a mutuo e tasse: i crawler, i motori di
+       ricerca e le risposte generate leggono frasi che si capiscono anche senza usare il calcolatore.
+     - Confronto con la retta: si inserisce anche la retta mensile della residenza scelta e si vede la differenza.
+     - Accessibilità: tabella con didascalia e intestazioni di riga, un'etichetta per campo, totale annunciato
+       (aria-live), id unici. Cifre all'italiana («1.200», «12,50»). Nessuna dipendenza da jQuery.
+     - data-nosnippet: Google non usa il calcolatore negli estratti dei risultati. -->
+<div class="mb-5 calc-spese" id="calc-spese" data-nosnippet>
+<style>
+.calc-spese table{width:100%;border-collapse:collapse}
+.calc-spese caption{caption-side:top;text-align:left;font-weight:600;padding:0 0 8px}
+.calc-spese th,.calc-spese td{padding:8px 6px;border-bottom:1px solid #e3e8ec;vertical-align:middle;text-align:left}
+.calc-spese thead th{font-size:14px}
+.calc-spese tbody th{font-weight:400}
+.calc-spese input{width:100%;max-width:160px;text-align:right}
+.calc-spese .calc-res{font-size:14px;color:#3b5560}
+.calc-spese tfoot th,.calc-spese tfoot td{font-weight:700;border-bottom:0}
+.calc-spese output{display:inline-block;min-width:7ch;text-align:right}
+.calc-spese .calc-nota{font-size:13px;color:#555;margin-top:8px}
+</style>
+<table>
+<caption>Calcolatore: spese mensili a casa e in residenza</caption>
+<thead>
+<tr><th scope="col">Spesa mensile a casa</th><th scope="col">Quanto spendi ora (€)</th><th scope="col">In una residenza Anni Azzurri</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mutuo o affitto della casa</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Mutuo o affitto della casa, euro al mese"></td><td class="calc-res">non serve un altro alloggio*</td></tr>
+<tr><th scope="row">Tasse sugli immobili</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Tasse sugli immobili, euro al mese"></td><td class="calc-res">restano solo se si tiene la casa*</td></tr>
+<tr><th scope="row">Assicurazioni sulla casa</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Assicurazioni sulla casa, euro al mese"></td><td class="calc-res">restano solo se si tiene la casa*</td></tr>
+<tr><th scope="row">Luce</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Luce, euro al mese"></td><td class="calc-res">compresa nella retta</td></tr>
+<tr><th scope="row">Gas</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Gas, euro al mese"></td><td class="calc-res">compreso nella retta</td></tr>
+<tr><th scope="row">Telefono</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Telefono, euro al mese"></td><td class="calc-res">compreso nella retta</td></tr>
+<tr><th scope="row">Acqua</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Acqua, euro al mese"></td><td class="calc-res">compresa nella retta</td></tr>
+<tr><th scope="row">Tassa sui rifiuti</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Tassa sui rifiuti, euro al mese"></td><td class="calc-res">restano solo se si tiene la casa*</td></tr>
+<tr><th scope="row">Canone TV</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Canone TV, euro al mese"></td><td class="calc-res">compreso nella retta</td></tr>
+<tr><th scope="row">Spese condominiali</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Spese condominiali, euro al mese"></td><td class="calc-res">restano solo se si tiene la casa*</td></tr>
+<tr><th scope="row">Manutenzione della casa</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Manutenzione della casa, euro al mese"></td><td class="calc-res">restano solo se si tiene la casa*</td></tr>
+<tr><th scope="row">Spesa alimentare</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Spesa alimentare, euro al mese"></td><td class="calc-res">pasti compresi nella retta</td></tr>
+<tr><th scope="row">Pulizie</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Pulizie, euro al mese"></td><td class="calc-res">comprese nella retta</td></tr>
+<tr><th scope="row">Badante</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Badante, euro al mese"></td><td class="calc-res">assistenza compresa nella retta</td></tr>
+<tr><th scope="row">Ore di <a href="/assistenza-e-cure-domiciliari-in-regime-privato">assistenza domiciliare</a></th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Assistenza domiciliare, euro al mese"></td><td class="calc-res">assistenza compresa nella retta</td></tr>
+<tr><th scope="row">Sistema salvavita con allarme</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Sistema salvavita con allarme, euro al mese"></td><td class="calc-res">assistenza 24 ore su 24 compresa</td></tr>
+<tr><th scope="row">Svago (feste, cinema, teatro)</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Svago, euro al mese"></td><td class="calc-res">animazione compresa nella retta</td></tr>
+<tr><th scope="row">Attività fisica e stimolazione cognitiva</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Attività fisica e stimolazione cognitiva, euro al mese"></td><td class="calc-res">comprese nella retta</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Totale delle spese a casa</th><td><output id="calc-totale" aria-live="polite">—</output></td><td></td></tr>
+<tr><th scope="row"><label for="calc-retta">Retta mensile della residenza scelta (dalla Carta dei Servizi)</label></th><td><input type="text" inputmode="decimal" autocomplete="off" id="calc-retta"></td><td></td></tr>
+<tr><th scope="row">Differenza al mese</th><td><output id="calc-differenza" aria-live="polite">—</output></td><td></td></tr>
+</tfoot>
+</table>
+<p class="calc-nota">* Se la casa resta di proprietà o in affitto, tasse, assicurazioni, condominio e manutenzione continuano a essere dovuti: in quel caso non vanno contati come risparmio. Il calcolatore è indicativo: per la retta e le eventuali agevolazioni chiedi alla residenza o ai servizi sociali.</p>
+<script>
+(function () {
+  var box = document.getElementById('calc-spese');
+  if (!box) return;
+  var euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  // «1.200», «1200», «12,50», «1.200,50» → numero; vuoto o non numerico → 0
+  function valore(t) {
+    t = String(t || '').replace(/[€\s]/g, '');
+    if (!t) return 0;
+    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    var n = parseFloat(t);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  var spese = box.querySelectorAll('tbody input');
+  var retta = document.getElementById('calc-retta');
+  var totale = document.getElementById('calc-totale');
+  var differenza = document.getElementById('calc-differenza');
+  function calcola() {
+    var somma = 0, usate = 0;
+    Array.prototype.forEach.call(spese, function (i) { var v = valore(i.value); somma += v; if (v) usate++; });
+    totale.textContent = usate ? euro.format(somma) : '—';
+    var r = valore(retta.value);
+    if (usate && r) {
+      var d = r - somma;
+      differenza.textContent = d > 0 ? 'la residenza costa ' + euro.format(d) + ' in più' :
+        d < 0 ? 'la residenza costa ' + euro.format(-d) + ' in meno' : 'stessa spesa';
+    } else {
+      differenza.textContent = '—';
+    }
+  }
+  box.addEventListener('input', calcola);
+})();
+</script>
+</div>
