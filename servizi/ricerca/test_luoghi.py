@@ -13,6 +13,10 @@ class Luoghi(unittest.TestCase):
 
     def test_provincia_regione(self):
         self.assertEqual(trova_luogo('residenze in provincia di cuneo')[0], 'provincia')
+        # 16/12: nomi comuni con «di» davanti non sono luoghi, dopo una parola di struttura sì
+        self.assertIsNone(trova_luogo("chi può chiedere l'amministratore di sostegno"))
+        self.assertIsNone(trova_luogo('progetto di vita'))
+        self.assertEqual(trova_luogo('rsa di prato')[1], 'Prato')
         self.assertEqual(trova_luogo('rsa toscana')[0], 'regione')
 
     def test_non_luoghi(self):

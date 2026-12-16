@@ -88,7 +88,12 @@ NON_LUOGHI = set('salve mese parenti posta carbone varsi sono cento fondi lavoro
                  'campo campi fiume lago scala forno capo prato rocca torre pieve corte castello medicina dello minori '
                  'front monti opera piscina viale piatto venosa dolce bono stella alto quarto mele falcone paola '
                  'tortorella ginestra cura cure lettere rose mezzane vita albi fara tre ville sale nus lu '
-                 'fisioterapia pace orta'.split())
+                 'fisioterapia pace orta sostegno'.split())
+# servizi che si scrivono con «di» davanti a un nome comune che è anche un comune: «amministratore di sostegno» non è
+# Sostegno (BI), «progetto di vita» non è Vita (TP). Per le parole di NON_LUOGHI «di» e «da» contano come indicatori
+# solo dopo una parola di struttura o di luogo («rsa di prato», «residenze di vita»), 16/12.
+_PRIMA_DI_LUOGO = {'rsa', 'rsd', 'residenza', 'residenze', 'struttura', 'strutture', 'centro', 'centri', 'casa', 'case',
+                   'poliambulatorio', 'hospice', 'diurno', 'comune', 'provincia', 'zona', 'anziani', 'riposo', 'vicino'}
 # parole che, subito prima, rendono un nome ambiguo comunque un luogo («rsa a prato», «residenze in provincia di cuneo»)
 INDICATORI = {'a', 'ad', 'in', 'di', 'da', 'vicino', 'presso', 'zona', 'provincia', 'regione', 'comune'}
 
@@ -186,6 +191,9 @@ def trova_luogo(q):
                 continue
             prima = parole[i - 1] if i else ''
             indicato = prima in INDICATORI
+            if n == 1 and chiave in NON_LUOGHI and prima in ('di', 'da') and \
+                    (parole[i - 2] if i >= 2 else '') not in _PRIMA_DI_LUOGO:
+                indicato = False
             if n == 1 and (chiave in NON_LUOGHI or len(chiave) < 4) and not indicato:
                 continue
             if _dentro_nome_struttura(parole, i, i + n):
