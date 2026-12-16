@@ -16,6 +16,7 @@
 .kr__mappa-consenso button{margin-left:6px;font:inherit;color:inherit;background:#fff;border:1px solid #bcc6cf;border-radius:16px;padding:2px 12px;cursor:pointer}
 .kr__salta{position:absolute;left:-9999px;font:inherit;font-size:14px;background:#fff;border:1px solid #bcc6cf;border-radius:16px;padding:2px 12px;margin-top:12px}
 .kr__salta:focus{position:static}
+.kr__fuori{font-size:14px;color:#444;margin:12px 0 0}
 .kr__altre{font:inherit;font-size:14px;color:inherit;background:#fff;border:1px solid #bcc6cf;border-radius:16px;padding:4px 14px;cursor:pointer}
 .kr form{display:flex;gap:8px;margin:0 0 20px}
 .kr input[type=search]{flex:1;min-width:0;padding:12px 16px;border:1px solid #b8c3cc;border-radius:24px;font:inherit}
@@ -189,9 +190,9 @@
     // preposizione delle regioni con l'articolo («nelle Marche», «nel Lazio», 16/12)
     function inRegione(r) { return r === 'Marche' ? 'nelle Marche' : r === 'Lazio' ? 'nel Lazio' : 'in ' + r; }
     // Un solo insieme di strutture per titolo, mappa, schede e link (Danilo, 16/12, come Yext e i risultati locali di
-    // Google): per un comune quelle del comune, o dei dintorni se nel comune sono meno di 3 (campo dintorni del
-    // servizio); per provincia e regione tutte quelle della zona; senza zona le più vicine. Mappa sopra, schede sotto.
-    var dove = l.tipo === 'comune' ? 'a ' + l.nome + (l.dintorni ? ' e dintorni' : '') : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : inRegione(l.nome);
+    // Google): per un comune quelle della sua provincia, in ordine di distanza dal comune (16/12 sera: il numero è quello
+    // delle pagine provincia del sito); per provincia e regione quelle della zona; senza zona le più vicine.
+    var dove = l.tipo === 'comune' ? 'in provincia di ' + (l.provincia || l.nome) : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : inRegione(l.nome);
     // «residenze» quando la ricerca chiede solo quelle, altrimenti «strutture» (area dalla ricerca, 14/12)
     // per le unità delle residenze il loro nome e l'articolo giusto («I nostri centri diurni», 15/12)
     var NOMI_AREE = { Residenze_per_anziani: 'residenze', Riabilitazione: 'strutture di riabilitazione',
@@ -221,6 +222,10 @@
         '<p><button type="button" class="kr__altre" aria-controls="kr-altre" aria-expanded="false">Mostra ' +
         (altre.length === 1 ? 'l\'altra' : 'le altre ' + altre.length) + '</button></p>';
     }
+    // la più vicina in assoluto, se sta in un'altra provincia ed è più vicina di quelle della provincia (fuori dal numero)
+    var vf = l.vicina_fuori;
+    if (vf && ammessi.test(vf.url)) h += '<p class="kr__fuori">Vicino, ma in un\'altra provincia: <a href="' + esc(vf.url) + '">' + esc(vf.nome) +
+      '</a>, ' + esc(vf.citta) + (vf.sp ? ' (' + esc(vf.sp) + ')' : '') + ', ' + esc(vf.km) + ' km</p>';
     // un solo link: lo store locator completo con le stesse strutture (o, senza id, con la provincia o la regione)
     var par = [];
     if (ids.length) par.push('storeids=' + ids.join(','));

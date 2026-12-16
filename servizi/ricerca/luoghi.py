@@ -8,7 +8,7 @@ Regole:
 - si cerca il nome più lungo (fino a 4 parole); i comuni che sono anche parole comuni (NON_LUOGHI) non contano, salvo
   dopo «a», «in», «di», «vicino», «provincia di»...;
 - un nome che nella ricerca fa parte di un nome di struttura («santo stefano porto potenza» → non Potenza) non conta;
-- comune: strutture entro RAGGIO_KM dal comune; se non ce ne sono, le PIU_VICINE più vicine con la distanza;
+- comune: strutture della sua provincia, per distanza dal comune (16/12 sera); se non ce ne sono, le PIU_VICINE più vicine;
 - provincia e regione: strutture della provincia o della regione; se non ce ne sono, le più vicine al loro centro;
 - kosgroup.com mostra tutte le strutture (anche le residenze Anni Azzurri), anniazzurri.it solo le residenze;
 - area (14/12): se la ricerca nomina un'area (RSA, riabilitazione, psichiatria, visite ed esami: AREE_PAROLE) si
@@ -29,7 +29,6 @@ from testo import normalizza
 DATI = Path(__file__).parent / 'dati'
 RAGGIO_KM = 30
 MASSIMO = 60  # schede restituite, tutte quelle della mappa: le prime 3 si vedono, le altre con «Mostra le altre» (16/12; prima 6)
-MINIMO_COMUNE = 3  # strutture nel comune sotto cui si allarga ai dintorni (16/12)
 PIU_VICINE = 3
 LONTANO_KM = 100
 
@@ -272,16 +271,15 @@ def strutture_vicine(sito, q):
         dentro = (lambda s: s['sp'] in sigle) if tipo == 'provincia' else \
             (lambda s: _REGIONE_DI_SIGLA.get(s['sp']) == nome)
     con_km = sorted(({**s, 'km': _km(lat, lon, s['lat'], s['lon'])} for s in elenco), key=lambda s: s['km'])
-    # un solo insieme per schede, mappa e link (Danilo, 16/12, come Yext e i risultati locali di Google): per un comune
-    # le strutture del comune; se sono meno di MINIMO_COMUNE, quelle entro RAGGIO_KM («e dintorni»)
-    dintorni = False
+    # un solo insieme per titolo, mappa, schede e link (Danilo, 16/12 sera): per un comune le strutture della sua
+    # provincia, in ordine di distanza dal comune, così il numero è quello delle pagine provincia del sito e della mappa
+    # filtrata per provincia (prima: il comune o 30 km). La struttura più vicina in assoluto, se sta in un'altra
+    # provincia ed è più vicina di quelle della provincia, si segnala a parte (vicina_fuori), fuori dal conteggio.
+    vicina_fuori = None
     if tipo == 'comune':
-        nel_comune = [s for s in con_km if normalizza(s['citta']) == normalizza(c['n'])]
-        if len(nel_comune) >= MINIMO_COMUNE:
-            zona = nel_comune
-        else:
-            zona = [s for s in con_km if s['km'] <= RAGGIO_KM]
-            dintorni = True
+        zona = [s for s in con_km if s['sp'] == sigla]
+        if zona and con_km and con_km[0]['sp'] != sigla and con_km[0]['km'] < zona[0]['km']:
+            vicina_fuori = _scheda(con_km[0])
     else:
         zona = [s for s in con_km if dentro(s)]
     lontano = not zona and bool(con_km) and con_km[0]['km'] > LONTANO_KM
@@ -298,7 +296,7 @@ def strutture_vicine(sito, q):
         in_mappa = sum(1 for s in elenco if _REGIONE_DI_SIGLA.get(s['sp']) == regione)
     return {'nome': nome.split('/')[0], 'tipo': tipo, 'zona': bool(zona), 'totale_zona': len(zona), 'sigla': sigla,
             'regione': regione.split('/')[0], 'provincia': provincia.split('/')[0], 'totale_mappa': in_mappa,
-            'raggio_km': RAGGIO_KM, 'lontano': lontano, 'dintorni': dintorni, 'aree': sorted(cercate), 'unita': unita,
+            'raggio_km': RAGGIO_KM, 'lontano': lontano, 'vicina_fuori': vicina_fuori, 'aree': sorted(cercate), 'unita': unita,
             'strutture': [_scheda(s) for s in scelte],
             # strutture della mappa compatta (id RetailTune, filtro storeids): tutta la zona del riquadro, con le stesse
             # aree e unità, o le più vicine se in zona non ce ne sono (16/12)

@@ -79,14 +79,16 @@ class MappaCompatta(unittest.TestCase):
         self.assertEqual(r['strutture'][0]['rt'], r['mappa_rt'][0])
 
     def test_un_solo_insieme(self):
-        # comune con almeno 3 strutture: solo quelle del comune; altrimenti i dintorni (16/12)
-        r = strutture_vicine('anniazzurri', 'rsa a milano')
-        self.assertFalse(r['dintorni'])
-        self.assertTrue(all(s['citta'] == 'Milano' for s in r['strutture']))
-        self.assertEqual(len(r['strutture']), len(r['mappa_rt']))
+        # comune: le strutture della provincia, in ordine di distanza (16/12 sera)
         r = strutture_vicine('anniazzurri', 'rsa a torino')
-        self.assertTrue(r['dintorni'])
+        self.assertTrue(all(s['sp'] == 'TO' for s in r['strutture']))
         self.assertEqual(len(r['strutture']), len(r['mappa_rt']))
+        r = strutture_vicine('anniazzurri', 'rsa a milano')
+        self.assertEqual(r['strutture'][0]['citta'], 'Milano')
+        # la più vicina fuori provincia, segnalata a parte
+        r = strutture_vicine('anniazzurri', 'rsa a novara')
+        self.assertTrue(all(s['sp'] == 'NO' for s in r['strutture']))
+        self.assertEqual((r['vicina_fuori'] or {}).get('sp'), 'VC')
 
 
 if __name__ == '__main__':

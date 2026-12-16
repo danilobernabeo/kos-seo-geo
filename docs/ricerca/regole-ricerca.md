@@ -52,16 +52,16 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 2. Area dalla ricerca (`AREE_PAROLE`): RSA e residenze; riabilitazione; psichiatria; poliambulatori, visite, esami, prelievi. Si confronta con le aree RetailTune della scheda (`str.aree`). Più aree nominate: unione. Nessuna area: tutte.
 3. Tipo di unità dentro le residenze, dal nome o dall'indirizzo della scheda: RSA, centro diurno, hospice, appartamenti per autosufficienti (Senior Living). «rsa» e «residenze» mostrano solo le RSA; «centro diurno», «hospice» e «appartamenti» solo quel tipo.
 4. Zona: un solo insieme di strutture per titolo, mappa, schede e link (Danilo, 16/12 sera, come Yext e i risultati locali di Google; prima schede, mappa e link usavano tre insiemi diversi):
-   - comune: le strutture del comune; se sono meno di 3 (`MINIMO_COMUNE`), quelle entro 30 km (`RAGGIO_KM`) e il titolo dice «e dintorni» (campo `dintorni` del servizio). Ordine per distanza;
+   - comune: le strutture della sua provincia, in ordine di distanza dal comune (Danilo, 16/12 sera: il numero è quello delle pagine provincia del sito, per esempio 5 in provincia di Torino; prima il comune o un raggio di 30 km). Se la struttura più vicina in assoluto sta in un'altra provincia ed è più vicina di quelle della provincia, una riga a parte, fuori dal numero: «Vicino, ma in un'altra provincia: Residenza San Lorenzo, Gattinara (VC), 28 km» (campo `vicina_fuori`);
    - provincia o regione: quelle della provincia o della regione;
    - nessuna in zona: le 3 più vicine (`PIU_VICINE`), con la distanza;
    - nessuna in zona e la più vicina oltre 100 km (`LONTANO_KM`): nessuna scheda, solo «Non abbiamo residenze vicino a …».
 5. Il servizio restituisce tutte le strutture dell'insieme (al massimo 60, `MASSIMO`) e i loro id RetailTune (`mappa_rt`).
 
 **Come si mostra** (pagina dei risultati, variante «schede»), in quest'ordine:
-- titolo con l'area e il numero: «Le nostre residenze a Milano (6)», «Le nostre residenze a Torino e dintorni (6)», «Le nostre strutture di riabilitazione nelle Marche (21)»; per le unità delle residenze il loro nome («I nostri centri diurni…», «I nostri hospice…»);
+- titolo con l'area e il numero: «Le nostre residenze in provincia di Torino (5)» (anche cercando «rsa a torino»), «Le nostre strutture di riabilitazione nelle Marche (21)», «Non abbiamo residenze in provincia di Biella: ecco le più vicine»; per le unità delle residenze il loro nome («I nostri centri diurni…», «I nostri hospice…»);
 - mappa compatta con le stesse strutture (dettagli sotto);
-- 3 schede, le più vicine: nome con distanza, indirizzo, telefono in forma leggibile (link in formato internazionale), orari di oggi calcolati sull'ora italiana con gli orari speciali, pulsanti Indicazioni (Google Maps con il `place_id`), Chiama, Scheda; poi «Mostra le altre N», che apre le altre schede nello stesso riquadro;
+- 3 schede, le più vicine: nome con distanza, indirizzo, telefono in forma leggibile (link in formato internazionale), orari di oggi calcolati sull'ora italiana con gli orari speciali, pulsanti Indicazioni (Google Maps con il `place_id`), Chiama, Scheda; poi «Mostra le altre N», che apre le altre schede nello stesso riquadro; poi, se c'è, la riga della struttura vicina in un'altra provincia;
 - un solo link, «Apri la mappa a tutto schermo»: lo store locator completo con le stesse strutture (`storeids`; senza id, la provincia o la regione).
 
 **Mappa compatta** (16/12, dagli esempi di RetailTune del 16/12):
