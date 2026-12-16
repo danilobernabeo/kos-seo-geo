@@ -118,8 +118,8 @@ class Strutture
     }
 
     /**
-     * residenze Anni Azzurri proposte da Gemini: tenute solo se il testo nomina la residenza («Residenza/RSA/Anni Azzurri
-     * <nome>») oppure il suo nome senza che esista una struttura kosgroup.com con lo stesso nome (Villa Pineta)
+     * residenze Anni Azzurri proposte da Gemini: scartate solo quando una struttura kosgroup.com ha lo stesso nome
+     * (Villa Pineta) e il testo non dice «Residenza/RSA/Anni Azzurri <nome>»
      */
     public function filtraResidenze(array $codici, string $testo): array
     {
@@ -129,7 +129,9 @@ class Strutture
         return array_values(array_filter($codici, function ($k) use ($c, $t, $dalTesto, $nomiK) {
             if (($k[0] ?? '') !== 'A' || in_array($k, $dalTesto, true) || !isset($c[$k])) return true;
             $nucleo = self::norm(preg_replace('/^Residenza Anni Azzurri\s+/iu', '', $c[$k]['nome']));
-            return str_contains($t, " $nucleo ") && !isset($nomiK[$nucleo]);
+            // solo il caso omonimo (Villa Pineta ospedale / Residenza Villa Pineta) richiede che il testo nomini la residenza;
+            // altrimenti vale Gemini, che riconosce anche sigle e città («PGR di Milano», «Centro diurno a Grosseto»)
+            return !isset($nomiK[$nucleo]);
         }));
     }
 

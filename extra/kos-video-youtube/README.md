@@ -234,8 +234,9 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
   `--strutture` interroga YouTube e Gemini (sola lettura).
 - **Prova sullo stage (16/12, 07:21):** 43 bozze con strutture. Corretti dopo la prova: un 429 di Vertex (quota al
   minuto) ora si ritenta fino a 4 volte con attese crescenti; Gemini aveva aggiunto la Residenza Anni Azzurri Villa
-  Pineta a un video dell'ospedale Villa Pineta: una residenza proposta da Gemini resta solo se il testo la nomina e
-  non esiste una struttura kosgroup.com con lo stesso nome.
+  Pineta a un video dell'ospedale Villa Pineta: una residenza proposta da Gemini si scarta solo se una struttura
+  kosgroup.com ha lo stesso nome e il testo non dice «Residenza/RSA/Anni Azzurri <nome>» (la prima versione del
+  filtro, più stretta, toglieva anche «PGR di Milano» e il Centro diurno di Grosseto).
 - **Nomi che sono l'inizio di un altro (Danilo, 16/12):** se titolo o descrizione contengono le parole in più del
   nome lungo, vale la struttura dal nome lungo («Villa Rosa … diagnostica» → Villa Rosa Diagnostica, non Villa Rosa;
   i video sulla stimolazione magnetica transcranica restano a Villa Rosa).
