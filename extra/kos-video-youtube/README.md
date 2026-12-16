@@ -165,7 +165,7 @@ Prima lo stage, poi la produzione; prima la prova, poi `--scrivi` (comandi pront
 4. da lì in poi la redazione aggiunge i video alla playlist da YouTube Studio; il giro (`--scrivi`, o il cron) crea le
    bozze; `--elenco` dà il CSV di tutti i video del canale con «nella playlist del sito sì/no»;
 5. cron (dal pannello di MODX Cloud o con `crontab -e`), una volta al giorno:
-   `17 6 * * * php /www/core/cron/kos-video-youtube.php >> $HOME/kos-video-youtube.log 2>&1`, poi `kos.youtube_attiva` = 1.
+   `20 6 * * * php /www/core/cron/kos-video-youtube.php >> /paas/c0095/kos-video-youtube.log 2>&1`, poi `kos.youtube_attiva` = 1.
 
 Sullo stage la sincronizzazione crea bozze nel database dello stage: dopo un riallineamento dallo stage dalla
 produzione si rilancia `installa.php`.
@@ -241,3 +241,7 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
   nome lungo, vale la struttura dal nome lungo («Villa Rosa … diagnostica» → Villa Rosa Diagnostica, non Villa Rosa;
   i video sulla stimolazione magnetica transcranica restano a Villa Rosa).
 - **Scrittura sullo stage (16/12, 07:49):** 44 bozze con il paragrafo. Verifica in anteprima: link interni risolti in `/it/centri/…` (200), link a anniazzurri.it validi (200), nessun `[[~` residuo. Ripristino: `php extra/kos-video-youtube/sincronizza.php /www --ripristina /paas/c0044/backup-kos-seo-geo/20261216-074925-video-strutture/ripristino.json --scrivi`
+- **Crontab di produzione (verifica del 16/12):** il cloud è sull'ora italiana (`date` → CET). Già presente
+  `0 18 * * * php /www/core/cron/sync-youtube.php`: esegue lo snippet `syncYoutubeVideos` (cache del carosello
+  «Parola ai nostri esperti», 5 playlist di specialità), non crea pagine e resta com'è. La nostra riga va alle 6:20,
+  dopo i sync di TuoTempo delle 6:00-6:15.

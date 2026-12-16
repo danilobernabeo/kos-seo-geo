@@ -4,7 +4,7 @@
  * (lavoro extra kos-video-youtube). Crea le bozze dei video nuovi (mai pubblicate) e compila la trascrizione (TV
  * videoTrascrizione) delle pagine video che non l'hanno; le altre parti delle pagine esistenti non si toccano.
  * Crontab del cloud di kosgroup.com (una volta al giorno):
- *   17 6 * * * php /www/core/cron/kos-video-youtube.php >> $HOME/kos-video-youtube.log 2>&1
+ *   20 6 * * * php /www/core/cron/kos-video-youtube.php >> /paas/c0095/kos-video-youtube.log 2>&1
  * Spenta finché l'impostazione kos.youtube_attiva non vale 1. Manifest di ogni giro con bozze create in
  * ~/backup-kos-seo-geo/<data>-video-youtube/ripristino.json (ripristino con extra/kos-video-youtube/sincronizza.php).
  */
