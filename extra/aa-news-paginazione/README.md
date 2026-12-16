@@ -95,3 +95,5 @@ plugin e nella regola della prima riga senza `lazy`: `(idx-2) mod 9 < 3`); dalla
 «Notizie e approfondimenti - pagina N di M» con la classe `h6` al posto di `h3`; pagina corrente e passaggio del mouse
 con lo sfondo del footer, `#003b77`. Il resto del README (12 per pagina, «Notizie - pagina N di M») descrive la versione
 collaudata prima di queste modifiche.
+
+**Collaudo dopo le modifiche (16/12, 11:15):** pagina 1 con 1 in testa + 9 (prima riga senza `lazy`, titolo «Altre notizie» h3); pagine 2-30 con 9 card (l'ultima 6), titolo «Notizie e approfondimenti - pagina N di 30» in `h6`, canonical `?page=N`, titolo «News - Pagina N | Anni Azzurri»; `?page=31` → 404; 267 notizie, 0 doppioni; `?page=0`, `abc`, `999` → 404. Ripristino dello stage: `php scripts/deploy/installa-elementi.php /www /paas/c0025/backup-kos-seo-geo/20261216-111426/ripristino.json --scrivi`.
