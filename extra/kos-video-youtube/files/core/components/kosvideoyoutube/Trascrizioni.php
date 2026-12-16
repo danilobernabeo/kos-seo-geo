@@ -239,7 +239,12 @@ TXT;
                     'descrizione' => ['type' => 'STRING'], 'description' => ['type' => 'STRING'], 'introduzione' => ['type' => 'STRING']]],
             ],
         ], JSON_UNESCAPED_UNICODE);
-        [$s, $c] = $this->http('POST', $url, ['Authorization: Bearer ' . $this->tokenVertex(), 'Content-Type: application/json'], $corpo, 300);
+        // 429 (quota al minuto) e 5xx: fino a 4 tentativi, con attese crescenti
+        for ($t = 0; ; $t++) {
+            [$s, $c] = $this->http('POST', $url, ['Authorization: Bearer ' . $this->tokenVertex(), 'Content-Type: application/json'], $corpo, 300);
+            if (($s === 429 || $s >= 500) && $t < 3) { sleep(20 * ($t + 1)); continue; }
+            break;
+        }
         $d = json_decode($c, true);
         if ($s !== 200) throw new \RuntimeException("Gemini: HTTP $s " . ($d['error']['message'] ?? ''));
         $testo = $d['candidates'][0]['content']['parts'][0]['text'] ?? '';
