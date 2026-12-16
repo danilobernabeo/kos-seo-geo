@@ -172,9 +172,19 @@ def evidenzia(testo, q, massimo=300):
     return sicuro
 
 
+def senza_grassetti_vuoti(html):
+    """Toglie il grassetto di Vertex dalle parole vuote (articoli, preposizioni: «una», «la», «di»…) e dalle parole di
+    meno di 3 lettere; resta sulle parole significative («costa», «rsa», «casa di riposo»). Segnalazione del 16/12."""
+    def sostituisci(m):
+        parole_b = normalizza(m.group(1)).split()
+        return m.group(1) if not parole_b or all(w in VUOTE or len(w) < 3 for w in parole_b) else m.group(0)
+    return re.sub(r'<b>([^<]*)</b>', sostituisci, html or '')
+
+
 def estratto_pulito(estratto, titolo, descrizione, q):
     if not estratto:
         return evidenzia(descrizione, q) if descrizione else ''
+    estratto = senza_grassetti_vuoti(estratto)
     if len(SEPARATORI.findall(estratto)) < 2:
         return estratto
     puntini = bool(re.search(r'(?:\.\.\.|…)\s*$', _solo_testo(estratto)))

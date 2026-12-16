@@ -85,3 +85,11 @@ class Estratti(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class GrassettiVuoti(unittest.TestCase):
+    """16/12: niente grassetto su articoli e preposizioni dell'estratto di Vertex."""
+    def test_vuote_senza_grassetto(self):
+        from testo import senza_grassetti_vuoti
+        self.assertEqual(senza_grassetti_vuoti('<b>costa</b> <b>una</b> <b>RSA</b>, <b>la</b> <b>casa di riposo</b> e <b>un</b> servizio'),
+                         '<b>costa</b> una <b>RSA</b>, la <b>casa di riposo</b> e un servizio')
