@@ -93,3 +93,5 @@ class GrassettiVuoti(unittest.TestCase):
         from testo import senza_grassetti_vuoti
         self.assertEqual(senza_grassetti_vuoti('<b>costa</b> <b>una</b> <b>RSA</b>, <b>la</b> <b>casa di riposo</b> e <b>un</b> servizio'),
                          '<b>costa</b> una <b>RSA</b>, la <b>casa di riposo</b> e un servizio')
+        self.assertEqual(senza_grassetti_vuoti('<b>quanto costa una</b> e <b>la casa di riposo</b>, <b>quanto costa una rsa</b>'),
+                         '<b>quanto costa</b> una e la <b>casa di riposo</b>, <b>quanto costa una rsa</b>')

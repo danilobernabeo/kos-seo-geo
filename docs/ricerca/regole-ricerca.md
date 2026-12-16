@@ -40,7 +40,7 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 3. Se dopo la pulizia restano meno di 40 caratteri di testo (`MINIMO_FRAMMENTI`), si usa la meta description della pagina con le parole cercate in grassetto; senza description resta l'estratto ripulito, o quello di Vertex se la pulizia non lascia niente.
 4. Senza estratto di Vertex: la meta description, fino a 300 caratteri, con le parole cercate in grassetto.
 5. La description si scrive sempre con i caratteri HTML neutralizzati; l'estratto di Vertex arriva già come HTML.
-6. Nell'estratto di Vertex si toglie il grassetto alle parole vuote (articoli, preposizioni, «come», «dove»…) e a quelle di meno di 3 lettere: Vertex evidenzia anche «una», «la», «un», che non aiutano a capire perché la pagina è uscita (16/12). Resta sulle parole significative e sui sinonimi («casa di riposo» per «rsa»).
+6. Nell'estratto di Vertex si toglie il grassetto alle parole vuote (articoli, preposizioni, «come», «dove»…) e a quelle di meno di 3 lettere: Vertex evidenzia anche «una», «la», «un», che non aiutano a capire perché la pagina è uscita (16/12). Quando Vertex evidenzia una frase intera, le parole vuote all'inizio e alla fine escono dal grassetto («**quanto costa** una», «la **casa di riposo**»), quelle in mezzo restano. Il grassetto resta sulle parole significative e sui sinonimi («casa di riposo» per «rsa»).
 7. Esempio: «riabilitazione pavimento pelvico» → «Centro di **Riabilitazione** Santo Stefano di Ascoli Piceno · incontinenza urinaria …».
 
 ## 6. Riquadro dei luoghi (10/12, aggiornato il 14-15/12)
