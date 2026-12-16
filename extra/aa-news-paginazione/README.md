@@ -99,3 +99,16 @@ collaudata prima di queste modifiche.
 **Collaudo dopo le modifiche (16/12, 11:15):** pagina 1 con 1 in testa + 9 (prima riga senza `lazy`, titolo «Altre notizie» h3); pagine 2-30 con 9 card (l'ultima 6), titolo «Notizie e approfondimenti - pagina N di 30» in `h6`, canonical `?page=N`, titolo «News - Pagina N | Anni Azzurri»; `?page=31` → 404; 267 notizie, 0 doppioni; `?page=0`, `abc`, `999` → 404. Ripristino dello stage: `php scripts/deploy/installa-elementi.php /www /paas/c0025/backup-kos-seo-geo/20261216-111426/ripristino.json --scrivi`.
 
 **Controllo indipendente sullo stage prima della produzione (16/12, 11:20, dal browser di Danilo):** 30 pagine, **268 notizie** (1 in testa + 9 + 28×9 + 6: il «267» del collaudo delle 11:15 era un errore di conteggio, l'ultima pagina ha davvero 6 card), 0 doppioni, nessuna notizia in testa dalla pagina 2, un solo canonical e `og:url` corretti su ogni pagina, titolo, description e titolo dell'elenco `h6` «pagina N di 30» corretti, un solo JSON-LD, prime 3 immagini senza `lazy` su ogni pagina; `?page=1` (anche con `utm_source`) redirect; `?page=0`, `abc`, `31`, `999`, `02`, vuoto → 404; `fbclid` non entra nei link; sitemap senza `?page=`; grafica della paginazione corretta. Pronto per la produzione.
+
+| 16/12/2026 11:22 | **produzione** (c0072) | come lo stage dopo le modifiche delle 11:12 (9 per pagina) | `php scripts/deploy/installa-elementi.php /www /paas/c0072/backup-kos-seo-geo/20261216-042214/ripristino.json --scrivi` (rimette template, chunk e plugin disattivato) |
+
+**Collaudo in produzione (16/12, `collaudo.py https://anniazzurri.it`): TUTTO OK.** Pagina 1: 1 in testa + 9, 69 KB
+(prima 524 KB); 32 pagine, l'ultima servita è la 32 e `?page=33` dà 404; **283 notizie, 0 doppioni, insieme identico
+all'elenco della vecchia pagina** (nessuna notizia persa né aggiunta); canonical e `og:url` corretti su pagina 1, 2-30;
+titolo «News - Pagina N | Anni Azzurri»; description « - Pagina N»; titolo dell'elenco `h6` «Notizie e
+approfondimenti - pagina 2 di 32»; `?page=1` → 301 `/news/`; `?page=0`, `abc`, `02`, vuoto, `999` → 404; sitemap senza
+`?page=`. Tempi misurati dal container: `/news/` e `?page=2` come la home (stessa rete, 530-710 ms).
+
+**Chiusura (16/12):** template `news`, chunk `news-list`, `news-list-item-pagina` e plugin `PaginationCanonical`
+restituiti al progetto (`docs/elementi-sotto-progetto.md`). Facoltativo non fatto: il bottone «Carica altre notizie»
+progressivo sopra i link.
