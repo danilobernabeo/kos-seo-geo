@@ -185,7 +185,9 @@
   function luogo(j) {
     var l = j.luogo;
     if (!l || !l.strutture || (!l.strutture.length && !l.lontano)) { riquadro.hidden = true; riquadro.innerHTML = ''; riquadro.removeAttribute('data-ultimo'); return; }
-    var dove = l.tipo === 'comune' ? 'a ' + l.nome + ' e dintorni' : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : 'in ' + l.nome;
+    // preposizione delle regioni con l'articolo («nelle Marche», «nel Lazio», 16/12)
+    function inRegione(r) { return r === 'Marche' ? 'nelle Marche' : r === 'Lazio' ? 'nel Lazio' : 'in ' + r; }
+    var dove = l.tipo === 'comune' ? 'a ' + l.nome + ' e dintorni' : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : inRegione(l.nome);
     // «residenze» quando la ricerca chiede solo quelle, altrimenti «strutture» (area dalla ricerca, 14/12)
     // per le unità delle residenze il loro nome e l'articolo giusto («I nostri centri diurni», 15/12)
     var NOMI_AREE = { Residenze_per_anziani: 'residenze', Riabilitazione: 'strutture di riabilitazione',
@@ -221,7 +223,7 @@
     var nomeCosa = cosa;
     var etichetta = !l.zona ? 'Esplora sulla mappa ' + u[2] + ' ' + nomeCosa :
       l.sigla ? 'Esplora sulla mappa ' + u[3] + ' ' + nomeCosa + ' nella provincia' + (l.provincia ? ' di ' + l.provincia : '') :
-      'Esplora sulla mappa ' + u[3] + ' ' + nomeCosa + ' in ' + l.regione;
+      'Esplora sulla mappa ' + u[3] + ' ' + nomeCosa + ' ' + inRegione(l.regione);
     h += '<p><a href="' + esc(mappa + (par.length ? '?' + par.join('&') : '')) + '">' + esc(etichetta) + '</a></p>';
     // stessa ricerca (indietro, pagina 1): il riquadro non si ricostruisce e la mappa non si ricarica
     if (riquadro.getAttribute('data-ultimo') === h && riquadro.innerHTML) { riquadro.hidden = false; return; }
