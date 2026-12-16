@@ -799,7 +799,7 @@ class Sincronizza
     {
         $cod = $this->st->dalTesto("$titolo\n$descrizione");
         if (!$this->tr->mancanti()) {
-            try { $cod = array_merge($cod, $this->tr->struttureCitate($titolo, $descrizione, $trascrizione, $this->st->perGemini())); }
+            try { $cod = array_merge($cod, $this->st->filtraResidenze($this->tr->struttureCitate($titolo, $descrizione, $trascrizione, $this->st->perGemini()), "$titolo\n$descrizione\n$trascrizione")); }
             catch (\Throwable $e) {
                 // Gemini non ha risposto: si aggiunge solo, il paragrafo già scritto non perde strutture
                 $cod = array_merge($this->st->codiciDaBlocco($contenuto), $cod);

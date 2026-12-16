@@ -117,6 +117,22 @@ class Strutture
         return array_keys($presi);
     }
 
+    /**
+     * residenze Anni Azzurri proposte da Gemini: tenute solo se il testo nomina la residenza («Residenza/RSA/Anni Azzurri
+     * <nome>») oppure il suo nome senza che esista una struttura kosgroup.com con lo stesso nome (Villa Pineta)
+     */
+    public function filtraResidenze(array $codici, string $testo): array
+    {
+        $c = $this->catalogo(); $t = ' ' . self::norm($testo) . ' ';
+        $dalTesto = $this->dalTesto($testo);
+        $nomiK = []; foreach ($c as $k => $s) if ($k[0] === 'K') $nomiK[self::norm($s['nome'])] = true;
+        return array_values(array_filter($codici, function ($k) use ($c, $t, $dalTesto, $nomiK) {
+            if (($k[0] ?? '') !== 'A' || in_array($k, $dalTesto, true) || !isset($c[$k])) return true;
+            $nucleo = self::norm(preg_replace('/^Residenza Anni Azzurri\s+/iu', '', $c[$k]['nome']));
+            return str_contains($t, " $nucleo ") && !isset($nomiK[$nucleo]);
+        }));
+    }
+
     /** codici validi del catalogo, nell'ordine dato, senza doppioni */
     public function validi(array $codici): array
     {

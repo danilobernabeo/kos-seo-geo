@@ -264,7 +264,7 @@ TXT;
         $istruzioni = <<<TXT
 Ricevi titolo, descrizione ed eventuale trascrizione di un video del Gruppo KOS e il catalogo delle sue strutture (codice = nome, città).
 Restituisci in "codici" i codici delle strutture del catalogo che il testo NOMINA esplicitamente (anche con una forma abbreviata o con la città: «Villa dei Pini di Civitanova», «il Cardinal Ferrari», «la residenza di Bagnolo» se il catalogo ha una sola residenza a Bagnolo).
-Non aggiungere strutture solo perché il tema è affine, né il Gruppo KOS o Anni Azzurri in generale. Se un nome corrisponde a più strutture e il testo non dice quale, non metterne nessuna. Al massimo 6 codici, nell'ordine in cui compaiono.
+Non aggiungere strutture solo perché il tema è affine, né il Gruppo KOS o Anni Azzurri in generale. Una «Residenza Anni Azzurri …» (codici A) solo se il testo parla di quella residenza (RSA, residenza, Anni Azzurri): un ospedale o centro con lo stesso nome (codici K, per esempio Villa Pineta) non è la residenza. Se un nome corrisponde a più strutture e il testo non dice quale, non metterne nessuna. Al massimo 6 codici, nell'ordine in cui compaiono.
 TXT;
         $testo = "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)')
             . ($trascrizione !== '' ? "\n\nTrascrizione:\n" . mb_substr($trascrizione, 0, 60000) : '') . "\n\nCatalogo:\n$catalogo";
@@ -275,7 +275,12 @@ TXT;
             'generationConfig' => ['temperature' => 0, 'maxOutputTokens' => 4096, 'responseMimeType' => 'application/json',
                 'responseSchema' => ['type' => 'OBJECT', 'required' => ['codici'], 'properties' => ['codici' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']]]]],
         ], JSON_UNESCAPED_UNICODE);
-        [$s, $c] = $this->http('POST', $url, ['Authorization: Bearer ' . $this->tokenVertex(), 'Content-Type: application/json'], $corpo, 120);
+        // 429 (quota al minuto) e 5xx: fino a 4 tentativi, con attese crescenti
+        for ($t = 0; ; $t++) {
+            [$s, $c] = $this->http('POST', $url, ['Authorization: Bearer ' . $this->tokenVertex(), 'Content-Type: application/json'], $corpo, 120);
+            if (($s === 429 || $s >= 500) && $t < 3) { sleep(10 * ($t + 1)); continue; }
+            break;
+        }
         $d = json_decode($c, true);
         if ($s !== 200) throw new \RuntimeException("Gemini (strutture): HTTP $s " . ($d['error']['message'] ?? ''));
         $j = json_decode($d['candidates'][0]['content']['parts'][0]['text'] ?? '', true);

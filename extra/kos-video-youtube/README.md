@@ -232,3 +232,7 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
   limite di 6. Privacy verificata: il racconto delle testimonianze senza consenso non arriva a Gemini in nessun percorso.
   Resta noto: un paragrafo cancellato a mano da una bozza ricompare al successivo `--strutture`; la prova di
   `--strutture` interroga YouTube e Gemini (sola lettura).
+- **Prova sullo stage (16/12, 07:21):** 43 bozze con strutture. Corretti dopo la prova: un 429 di Vertex (quota al
+  minuto) ora si ritenta fino a 4 volte con attese crescenti; Gemini aveva aggiunto la Residenza Anni Azzurri Villa
+  Pineta a un video dell'ospedale Villa Pineta: una residenza proposta da Gemini resta solo se il testo la nomina e
+  non esiste una struttura kosgroup.com con lo stesso nome.
