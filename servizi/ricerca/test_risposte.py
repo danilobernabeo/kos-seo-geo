@@ -18,7 +18,8 @@ class Pratiche(unittest.TestCase):
           'centro diurno bergamo', 'valori delle analisi del sangue',
           # prova del 16/12: luoghi e strutture, invalidità civile (pagina in attesa), temi fiscali
           'lista d attesa rsa milano', 'telefono villa dei pini', 'orari della residenza di mestre', 'quanto costa la rsa di Milano',
-          'invalidità civile anziani domanda', 'detrazioni fiscali per la retta', 'la retta si può scaricare dal 730']
+          'invalidità civile anziani domanda', 'detrazioni fiscali per la retta', 'la retta si può scaricare dal 730',
+          'costo televisita psichiatrica urgente']
 
     def test_si(self):
         for q in self.SI:

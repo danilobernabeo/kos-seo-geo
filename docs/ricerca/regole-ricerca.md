@@ -89,7 +89,8 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
 
   Escluse anche (prova del 16/12):
   - le ricerche con un luogo o una struttura («quanto costa la RSA di Milano», «orari della residenza di Mestre»): i risultati mostrano già le schede, e una risposta tratta da pagine generali non deve sembrare valida per quel luogo. Contano regioni, province, capoluoghi e comuni introdotti da «a», «in», «vicino a»…, più la parte distintiva del nome delle strutture;
-  - i temi fiscali (detrazioni, deduzioni, 730, IRPEF, tasse), finché l'ufficio legale di KOS non valida le pagine.
+  - i temi fiscali (detrazioni, deduzioni, 730, IRPEF, tasse), finché l'ufficio legale di KOS non valida le pagine;
+  - psichiatria e urgenze, vicine alle domande di crisi.
 - **Come.** La pagina chiede la risposta a `/risposta` dopo aver mostrato i risultati, quindi i risultati non aspettano l'AI. `/risposta` ripete tutti i controlli: origine, pulizia dei dati personali, crisi, domanda pratica e tetto giornaliero.
 - **Da dove.** Metodo `answer` di Vertex, filtrato (`siteSearch`) sull'elenco chiuso delle pagine:
   - anniazzurri.it, 28 pagine: come accedere, documentazione, pratiche burocratiche, ingresso in residenza (giornata tipo, pasti, assistenza notturna), costi e rette, convenzioni, tipi di ricovero, dimissioni protette, gestione del denaro di un genitore anziano, cure domiciliari (anche durata e differenza con la badante), Sportello Sociale, contatti;
@@ -137,7 +138,7 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
   - livello di aderenza di Google alto e basso danno quasi sempre lo stesso testo; resta l'alto, più prudente (con il basso la domanda sul telefono riportava anche i numeri regionali);
   - 30 risposte mostrate su 37 domande arrivate a Vertex, circa 3 secondi;
   - confronto con le pagine (revisione Fable): risposte fedeli, ma i problemi stanno nelle pagine (contenuti datati), nel piè di pagina e nelle condizioni omesse (zona, date, chiusure), da cui le regole aggiunte sopra;
-  - seconda prova con 10 domande in più e ogni domanda ripetuta 3 volte, per vedere se l'esito è stabile.
+  - seconda prova (59 domande, ognuna ripetuta 3 volte, dopo le correzioni): esiti identici nelle tre ripetizioni e aderenza stabile al millesimo; 27 risposte mostrate; scartate quella con i dati del piè di pagina (contatti di kosgroup.com) e una con un'aggiunta fiscale non richiesta; il numero verde ora esce con le chiusure delle feste, l'assistenza domiciliare privata con la sua zona; nessuna risposta con «Gentile utente» o con il «noi». Il filtro `siteSearch` di Vertex prende anche le sottopagine (per esempio le singole convenzioni sotto `/it/convenzioni`): il controllo sulle fonti le scarta. Dopo la prova: istruzione «rispondi solo a quello che la domanda chiede» (l'invito a INPS e CAF solo per domande su leggi e diritti) ed esclusione di psichiatria e urgenze.
 
 ## 9. Dati del servizio
 

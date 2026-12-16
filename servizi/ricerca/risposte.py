@@ -107,6 +107,8 @@ _ESCLUSE = re.compile('|'.join((
     r'non ho (?:soldi|i soldi|abbastanza)', r'mi spett', r'ho diritto', r'devo pagare', r'sono obbligat', r'posso essere obbligat',
     # temi fiscali (prova del 16/12): fuori finché l'ufficio legale di KOS non valida le pagine
     r'detra', r'deduc', r' 730 ', r'fiscal', r' tasse ', r'irpef', r'dichiarazione dei redditi', r'commercialist',
+    # psichiatria e urgenze (seconda prova del 16/12): vicine alle domande di crisi, nessuna risposta generata
+    r'psichiatr', r'urgen',
 )))
 
 # Nel testo generato (prova del 16/12, revisione Fable): un tema fiscale o un dato del piè di pagina (sede legale, fax,
@@ -176,9 +178,10 @@ def preambolo(sito):
         "prenotazioni e referti. Non dare consigli medici, diagnosi, indicazioni su farmaci o terapie e non valutare "
         "il caso della persona: in quei casi invita a parlarne con il proprio medico o con la struttura. "
         "Non inventare cifre, prezzi, numeri di telefono, indirizzi o tempi: riportali solo se sono scritti nelle "
-        "pagine. Per leggi, agevolazioni, importi e diritti riporta le condizioni scritte nella pagina, non dire se "
-        "spettano al caso della persona e invita a verificare con INPS, patronato, CAF o Comune; non riportare importi "
-        "di prestazioni pubbliche. Se le pagine non contengono la risposta, non rispondere.")
+        "pagine. Solo se la domanda riguarda leggi, agevolazioni, importi o diritti: riporta le condizioni scritte nella "
+        "pagina, non dire se spettano al caso della persona e invita a verificare con INPS, patronato, CAF o Comune; "
+        "non riportare importi di prestazioni pubbliche. Rispondi solo a quello che la domanda chiede, senza aggiungere "
+        "frasi su altri argomenti. Se le pagine non contengono la risposta, non rispondere.")
 
 
 def corpo_risposta(sito, testo):
