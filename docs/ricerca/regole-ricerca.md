@@ -117,7 +117,7 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
 - **Istruzioni al modello.** In italiano, al massimo quattro frasi, solo dalle pagine fornite, niente consigli medici né valutazioni del caso, niente cifre, telefoni o indirizzi non scritti nelle pagine. Dal 16/12 anche:
   - forma impersonale («è possibile»), senza saluti, senza «Gentile utente», senza «noi» e senza dare del tu o del lei;
   - niente nomi di persone né dati del piè di pagina;
-  - se la pagina limita un servizio, un numero o un orario a una zona, a un periodo o a una data, o indica giorni di chiusura, la condizione va riportata insieme al dato (per esempio l'assistenza domiciliare privata solo a Milano e provincia).
+  - se la pagina limita un servizio, un numero o un orario a una zona, a un periodo o a una data, o indica giorni di chiusura, la condizione va riportata insieme al dato (per esempio l'assistenza domiciliare privata solo a Milano e provincia); se le eccezioni o le chiusure sono più d'una vanno riportate tutte (prova sullo stage del 16/12: alla domanda sul 24 dicembre la risposta diceva che «negli altri giorni del periodo natalizio» il numero verde era attivo, mentre è chiuso anche il 25 e il 31).
 - **Filtri di Google attivi:**
   - domande manipolatorie, non di ricerca di una risposta, tentativi di aggirare le istruzioni, contenuti poco pertinenti;
   - controllo di aderenza alle fonti al livello alto;
