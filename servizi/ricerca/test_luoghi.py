@@ -69,5 +69,15 @@ class Luoghi(unittest.TestCase):
         self.assertTrue(all('anniazzurri.it' in s['url'] for s in r['strutture']))
 
 
+
+class MappaCompatta(unittest.TestCase):
+    """16/12: id RetailTune della zona per la mappa compatta dei risultati."""
+    def test_id_della_zona(self):
+        r = strutture_vicine('anniazzurri', 'rsa a milano')
+        self.assertTrue(r['mappa_rt'])
+        self.assertEqual(len(r['mappa_rt']), r['totale_zona'])
+        self.assertEqual(r['strutture'][0]['rt'], r['mappa_rt'][0])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -105,6 +105,14 @@ ALIAS = {'reggio emilia': "Reggio nell'Emilia", 'reggio calabria': 'Reggio di Ca
 def _carica():
     comuni = json.loads((DATI / 'comuni.json').read_text(encoding='utf-8'))
     strutture = json.loads((DATI / 'strutture.json').read_text(encoding='utf-8'))
+    # id dello store locator RetailTune per la mappa compatta dei risultati (filtro storeids, 16/12)
+    # (file assente o illeggibile: niente mappa compatta, la ricerca continua)
+    try:
+        rt = json.loads((DATI / 'retailtune-id.json').read_text(encoding='utf-8'))['id']
+    except (OSError, ValueError, KeyError):
+        rt = {}
+    for s in strutture:
+        s['rt'] = rt.get(s['url'])
     return comuni, strutture
 
 
@@ -279,7 +287,10 @@ def strutture_vicine(sito, q):
     return {'nome': nome.split('/')[0], 'tipo': tipo, 'zona': bool(zona), 'totale_zona': len(zona), 'sigla': sigla,
             'regione': regione.split('/')[0], 'provincia': provincia.split('/')[0], 'totale_mappa': in_mappa,
             'raggio_km': RAGGIO_KM, 'lontano': lontano, 'aree': sorted(cercate), 'unita': unita,
-            'strutture': [_scheda(s) for s in scelte]}
+            'strutture': [_scheda(s) for s in scelte],
+            # strutture della mappa compatta (id RetailTune, filtro storeids): tutta la zona del riquadro, con le stesse
+            # aree e unità, o le più vicine se in zona non ce ne sono (16/12)
+            'mappa_rt': [s['rt'] for s in (zona or scelte) if s.get('rt')]}
 
 
 # prefissi a 3 cifre (02 e 06 a 2, i cellulari 3xx a 3, gli altri fissi a 4)
@@ -312,4 +323,4 @@ def _scheda(s):
     return {'nome': s['nome'], 'url': s['url'], 'citta': s['citta'], 'km': round(s['km']), 'codice': s.get('codice', ''),
             'via': s.get('via', ''), 'cap': s.get('cap', ''), 'sp': s.get('sp', ''), 'telefono': telefono_leggibile(s.get('telefono', '')),
             'tel': s.get('telefono', ''), 'oggi': oggi(s.get('orari', ''), s.get('orari_speciali', '')), 'place_id': s.get('place_id', ''),
-            'lat': s['lat'], 'lon': s['lon']}
+            'lat': s['lat'], 'lon': s['lon'], 'rt': s.get('rt')}

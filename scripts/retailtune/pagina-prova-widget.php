@@ -6,6 +6,11 @@
  * Crea (o aggiorna) due risorse nascoste, fuori dal menu e non ricercabili, figlie della pagina indicata:
  *   - prova-store-locator           mappa generale (nessun filtro, tutto modificabile)
  *   - prova-store-locator-filtri    pagina di tipologia (kosgroup.com: punti prelievo; anniazzurri.it: centri diurni)
+ *   - prova-mappa-compatta          (16/12) widget in modalità «compact», pagina intera senza template (template 0, con
+ *                                   noindex nel codice): è la mappa che la pagina dei risultati della ricerca mostra in
+ *                                   un iframe sotto le schede, filtrata dall'indirizzo (?storeids=…). «Vedi tutte le
+ *                                   strutture» porta alla mappa generale; i link verso altre pagine si aprono nella
+ *                                   finestra principale.
  * Il contenuto è il codice del widget scritto a mano (prova provvisoria: l'elemento definitivo, in cache e comune
  * alle pagine, si fa dopo). La chiave del widget (pubblica, legata ai domini) sta nell'impostazione
  * retailtune.widget_apikey e il contenuto la legge con [[++retailtune.widget_apikey]].
@@ -128,9 +133,31 @@ $svuota = function (modResource $r, bool $indirizzi) use ($modx): void {
     ]);
     if ($indirizzi) $modx->cacheManager->refresh(['context_settings' => ['contexts' => [$r->get('context_key')]]]);
 };
+// indirizzo della mappa generale come lo calcola MODX (su anniazzurri.it le pagine non hanno il percorso del padre)
+$gen = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => 'prova-store-locator']);
+if (!$gen) { $gen = $modx->newObject(modDocument::class); $gen->fromArray(['parent' => $padre->get('id'), 'context_key' => $padre->get('context_key')]); }
+$generale = '/' . ($gen->get('uri') ?: $gen->getAliasPath('prova-store-locator'));
+$compatta = "<!DOCTYPE html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n"
+    . "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+    . "<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Mappa delle strutture</title>\n"
+    . "<style>html,body{margin:0;font-family:system-ui,sans-serif}</style>\n</head>\n<body>\n"
+    . "<div id=\"rt-store-locator\"></div>\n"
+    // revisione Fable del 16/12: niente <base target=_top> (porterebbe fuori anche i link interni del widget); i soli
+    // link verso un'altra pagina si aprono nella finestra principale. Il consenso è quello della pagina che contiene la
+    // mappa: la pagina dei risultati mostra l'iframe solo con il consenso marketing di Cookiebot.
+    . "<script>\n try { if (parent !== window && parent.Cookiebot) window.Cookiebot = parent.Cookiebot; } catch (e) {}\n"
+    . " document.addEventListener('click', function (e) {\n"
+    . "  var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target) return;\n"
+    . "  if (!/^https?:$/.test(a.protocol) || (a.origin === location.origin && a.pathname === location.pathname)) return;\n"
+    . "  a.target = '_top';\n }, true);\n</script>\n"
+    . "<script>\n const retailtune = {\n  apiKey: \"[[++retailtune.widget_apikey]]\", lang: \"it\", anchorId: \"rt-store-locator\",\n"
+    . "  assetHostname: \"https://mappe.$sito\",\n  mode: \"compact\",\n  allStoresUrl: \"$generale\"\n };\n</script>\n"
+    . "<script src=\"https://mappe.$sito/dist/storelocator.bundle.js\" defer></script>\n</body>\n</html>\n";
+// [titolo, contenuto, template] (null = template delle altre pagine)
 $pagine = [
-    'prova-store-locator' => ['Prova store locator: mappa generale', $codice('')],
-    'prova-store-locator-filtri' => [$CONF[$sito]['titolo_filtri'], $codice($CONF[$sito]['filtri'])],
+    'prova-store-locator' => ['Prova store locator: mappa generale', $codice(''), null],
+    'prova-store-locator-filtri' => [$CONF[$sito]['titolo_filtri'], $codice($CONF[$sito]['filtri']), null],
+    'prova-mappa-compatta' => ['Prova store locator: mappa compatta', $compatta, 0],
 ];
 
 if (isset($opt['togli'])) {
@@ -160,10 +187,12 @@ if ($chiave !== '' && (!$s || $s->get('value') !== $chiave)) {
     }
 } elseif (!$s && $chiave === '') { fwrite(STDERR, "FERMO: manca --chiave=<chiave del widget>\n"); exit(1); }
 
-foreach ($pagine as $alias => [$titolo, $contenuto]) {
+foreach ($pagine as $alias => [$titolo, $contenuto, $tplPagina]) {
+    $tplR = $tplPagina ?? $tpl;
     $r = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => $alias]);
-    $noindexOk = !$prod || $sito !== 'kosgroup.com' || ($r && (string) $r->getTVValue('noindex') === '1');
-    if ($r && $noindexOk && $r->get('content') === $contenuto && $r->get('pagetitle') === $titolo && (int) $r->get('template') === $tpl) { echo "  = /{$r->get('uri')} già aggiornata\n"; continue; }
+    // la pagina senza template ha il noindex nel codice: la TV non serve
+    $noindexOk = !$prod || $sito !== 'kosgroup.com' || $tplR === 0 || ($r && (string) $r->getTVValue('noindex') === '1');
+    if ($r && $noindexOk && $r->get('content') === $contenuto && $r->get('pagetitle') === $titolo && (int) $r->get('template') === $tplR) { echo "  = /{$r->get('uri')} già aggiornata\n"; continue; }
     echo '  ' . ($r ? '~' : '+') . " $alias ($titolo)\n";
     if (!$scrivi) continue;
     if (!$r) {
@@ -172,13 +201,13 @@ foreach ($pagine as $alias => [$titolo, $contenuto]) {
             'published' => 1, 'hidemenu' => 1, 'searchable' => 0,
             'richtext' => 0, 'cacheable' => 1, 'class_key' => modDocument::class]);
     }
-    $r->set('template', $tpl);
+    $r->set('template', $tplR);
     $r->set('pagetitle', $titolo);
     $r->set('content', $contenuto);
     $nuova = $r->isNew();
     $r->set('uri', $r->getAliasPath($alias));
     $r->save();
-    if ($prod && $sito === 'kosgroup.com') {
+    if ($prod && $sito === 'kosgroup.com' && $tplR !== 0) {
         echo '    noindex: ' . ($tvCollegata($modx, (int) $r->get('template')) && $r->setTVValue('noindex', 1) ? 'sì' : 'TV «noindex» non collegata al template, FERMARSI e verificare') . "\n";
     }
     $svuota($r, $nuova);

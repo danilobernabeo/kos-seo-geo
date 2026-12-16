@@ -1,14 +1,21 @@
 [[- Pagina dei risultati della ricerca nel sito (linea C, 15/12; dalla pagina di prova del 10-15/12).
      Parametri: &sito (kosgroup|anniazzurri), &colore, &mappa (pagina dello store locator RetailTune), &schede (1 = schede
-     nel riquadro dei luoghi), &avviso (testo in testa, solo per le pagine di prova). Servizio: impostazione ricerca.servizio.
+     nel riquadro dei luoghi), &compatta (pagina con la mappa compatta RetailTune, nell'iframe sotto le schede: 16/12), &avviso (testo in testa, solo per le pagine di prova). Servizio: impostazione ricerca.servizio.
      La ricerca sta nel frammento dell'indirizzo (#q=…): non arriva al server né a Google Analytics. Regole complete in
      docs/ricerca/regole-ricerca.md. Tutto in cache. ]]
-<div class="kr" id="kr" data-servizio="[[++ricerca.servizio]]" data-sito="[[+sito]]" data-schede="[[+schede]]" data-mappa="[[+mappa]]">
+<div class="kr" id="kr" data-servizio="[[++ricerca.servizio]]" data-sito="[[+sito]]" data-schede="[[+schede]]" data-mappa="[[+mappa]]" data-compatta="[[+compatta]]">
 <style>
 .kr{max-width:860px;margin:24px auto 48px;padding:0 16px;font-size:16px;line-height:1.5}
 .kr__etichetta{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .kr__titolo{font-size:28px;line-height:1.25;margin:0 0 16px}
 .kr__avviso{font-size:13px;color:#555;margin:0 0 16px}
+/* mappa compatta dello store locator sotto le schede (16/12): pagina del sito con il widget in modalità compact */
+.kr__mappa{display:block;width:100%;height:440px;border:1px solid #dfe5ea;border-radius:8px;margin:16px 0 8px;background:#f4f6f8}
+@media (max-width:600px){.kr__mappa{height:400px}}
+.kr__mappa-consenso{font-size:14px;color:#444;background:#f4f6f8;border-radius:8px;padding:12px 14px;margin:16px 0 8px}
+.kr__mappa-consenso button{margin-left:6px;font:inherit;color:inherit;background:#fff;border:1px solid #bcc6cf;border-radius:16px;padding:2px 12px;cursor:pointer}
+.kr__salta{position:absolute;left:-9999px;font:inherit;font-size:14px;background:#fff;border:1px solid #bcc6cf;border-radius:16px;padding:2px 12px;margin-top:12px}
+.kr__salta:focus{position:static}
 .kr form{display:flex;gap:8px;margin:0 0 20px}
 .kr input[type=search]{flex:1;min-width:0;padding:12px 16px;border:1px solid #b8c3cc;border-radius:24px;font:inherit}
 .kr button{padding:12px 22px;border:0;border-radius:24px;background:[[+colore]];color:#fff;font:inherit;font-weight:600;cursor:pointer}
@@ -155,7 +162,7 @@
       })
       .catch(function () { senzaSintesi(); /* senza risposta restano i risultati */ });
   }
-  var mappa = box.getAttribute('data-mappa');
+  var mappa = box.getAttribute('data-mappa'), compatta = box.getAttribute('data-compatta');
   // variante «schede» (14/12): per le prime 3 strutture nome, indirizzo, telefono, orari di oggi e indicazioni stradali
   var schede = box.getAttribute('data-schede') === '1';
   function tel(n) { var d = String(n || '').replace(/[^\d+]/g, ''); return d && d.charAt(0) !== '+' ? '+39' + d : d; }
@@ -177,7 +184,7 @@
   }
   function luogo(j) {
     var l = j.luogo;
-    if (!l || !l.strutture || (!l.strutture.length && !l.lontano)) { riquadro.hidden = true; riquadro.innerHTML = ''; return; }
+    if (!l || !l.strutture || (!l.strutture.length && !l.lontano)) { riquadro.hidden = true; riquadro.innerHTML = ''; riquadro.removeAttribute('data-ultimo'); return; }
     var dove = l.tipo === 'comune' ? 'a ' + l.nome + ' e dintorni' : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : 'in ' + l.nome;
     // «residenze» quando la ricerca chiede solo quelle, altrimenti «strutture» (area dalla ricerca, 14/12)
     // per le unità delle residenze il loro nome e l'articolo giusto («I nostri centri diurni», 15/12)
@@ -203,6 +210,10 @@
     // nella variante «schede» 3 strutture e poi solo la mappa, come i risultati locali di Google: niente «altre N»,
     // perché il riquadro conta per distanza e la mappa filtra per provincia o regione (deciso con Danilo il 14/12)
     if (!schede && totale > mostrate.length) h += '<p>Altri risultati nella zona: ' + (totale - mostrate.length) + '.</p>';
+    // mappa compatta (16/12): le strutture della zona del riquadro, per id RetailTune, in un iframe della stessa origine
+    var ids = (l.mappa_rt || []).filter(function (x) { return /^\d+$/.test(String(x)); });
+    var src = schede && compatta && ids.length ? compatta + '?storeids=' + ids.join(',') : '';
+    if (src) h += '<button type="button" class="kr__salta">Salta la mappa</button><div id="kr-mappa"></div>';
     var par = [];
     if (l.zona) par.push(l.sigla ? 'province=' + encodeURIComponent(l.sigla) : 'region=' + encodeURIComponent(l.regione));
     // su kosgroup.com la mappa si filtra anche per l'area cercata, se è una sola (filtro types del widget, 14/12)
@@ -212,7 +223,46 @@
       l.sigla ? 'Esplora sulla mappa ' + u[3] + ' ' + nomeCosa + ' nella provincia' + (l.provincia ? ' di ' + l.provincia : '') :
       'Esplora sulla mappa ' + u[3] + ' ' + nomeCosa + ' in ' + l.regione;
     h += '<p><a href="' + esc(mappa + (par.length ? '?' + par.join('&') : '')) + '">' + esc(etichetta) + '</a></p>';
+    // stessa ricerca (indietro, pagina 1): il riquadro non si ricostruisce e la mappa non si ricarica
+    if (riquadro.getAttribute('data-ultimo') === h && riquadro.innerHTML) { riquadro.hidden = false; return; }
+    riquadro.setAttribute('data-ultimo', h);
     riquadro.innerHTML = h; riquadro.hidden = false;
+    if (src) {
+      riquadro.querySelector('.kr__salta').addEventListener('click', function () { lista.setAttribute('tabindex', '-1'); lista.focus(); });
+      mappaCompatta(src, titolo, ids.length);
+    }
+  }
+  // Consenso (revisione Fable, 16/12): la mappa carica Google Maps e le statistiche di RetailTune, quindi parte solo con
+  // il consenso marketing di Cookiebot (o senza Cookiebot), come i video; senza consenso un invito che riapre il banner.
+  function consensoMappa() { var cb = window.Cookiebot; return !cb || !cb.consent || !!cb.consent.marketing; }
+  var mappaInAttesa = null;
+  window.addEventListener('CookiebotOnAccept', function () { if (mappaInAttesa && consensoMappa()) { var m = mappaInAttesa; mappaInAttesa = null; mappaCompatta(m[0], m[1], m[2]); } });
+  function mappaCompatta(src, titolo, quante) {
+    var posto = document.getElementById('kr-mappa');
+    if (!posto) return;
+    if (!consensoMappa()) {
+      posto.innerHTML = '<p class="kr__mappa-consenso">La mappa usa Google Maps: per vederla serve il consenso ai cookie di marketing.' +
+        '<button type="button">Mostra la mappa</button></p>';
+      posto.querySelector('button').addEventListener('click', function () {
+        mappaInAttesa = [src, titolo, quante];
+        if (window.Cookiebot && Cookiebot.renew) Cookiebot.renew();
+      });
+      return;
+    }
+    var f = document.createElement('iframe');
+    f.className = 'kr__mappa'; f.src = src; f.title = 'Mappa: ' + titolo; f.setAttribute('referrerpolicy', 'same-origin');
+    // id non più validi: il widget li ignora e mostra tutte le strutture; se le schede della mappa sono più di quelle
+    // chieste, la mappa si toglie e resta il link «Esplora sulla mappa»
+    f.addEventListener('load', function () {
+      var giri = 0;
+      (function controlla() {
+        var n = 0;
+        try { n = f.contentDocument.querySelectorAll('li[data-store-id]').length; } catch (e) { return; }
+        if (n > quante) { var p = f.parentNode; if (p) { p.innerHTML = ''; var b = riquadro.querySelector('.kr__salta'); if (b) b.remove(); } return; }
+        if (!n && ++giri < 20) setTimeout(controlla, 500);
+      })();
+    });
+    posto.innerHTML = ''; posto.appendChild(f);
   }
   function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = riquadro.hidden = rispostaBox.hidden = true; }
   function mostra(j, pagina) {

@@ -6,7 +6,9 @@
  * entrambi i siti, che la toglie anche dalle sitemap). Su kosgroup.com imposta anche il titolo lungo «Risultati della ricerca | KOS»
  * (16/12: il titolo della scheda era solo «risultati»; stessa forma «… | KOS» delle altre pagine).
  *
- *   php scripts/ricerca/pagina-risultati.php /www --sito=kosgroup.com [--mappa=/it/strutture/…] [--scrivi]
+ *   php scripts/ricerca/pagina-risultati.php /www --sito=kosgroup.com [--mappa=/it/strutture/…] [--compatta=/it/strutture/…] [--scrivi]
+ * --compatta (16/12): pagina con la mappa compatta RetailTune che il riquadro dei luoghi mostra in un iframe sotto le
+ * schede; sugli stage, se non indicata, la pagina di prova dello script pagina-prova-widget.php, se esiste.
  *   php scripts/ricerca/pagina-risultati.php /www --sito=kosgroup.com --ripristina=<backup.json> --scrivi
  * Sui cloud di produzione (c0095, c0072) serve --produzione (giorno del cambio della ricerca).
  * Si ferma se il contenuto attuale non è né il codice Yext atteso né quello di questo script (salvo --forza).
@@ -23,9 +25,9 @@ $sito = (string) ($opt['sito'] ?? '');
 $scrivi = isset($opt['scrivi']);
 $CONF = [
     'kosgroup.com' => ['uri' => 'it/risultati', 'codice' => 'kosgroup', 'colore' => '#115974',
-        'mappa' => '/it/strutture/prova-store-locator', 'tv_noindex' => true, 'longtitle' => 'Risultati della ricerca | KOS'],
+        'mappa' => '/it/strutture/prova-store-locator', 'compatta' => '/it/strutture/prova-mappa-compatta', 'tv_noindex' => true, 'longtitle' => 'Risultati della ricerca | KOS'],
     'anniazzurri.it' => ['uri' => 'cerca', 'codice' => 'anniazzurri', 'colore' => '#115974',
-        'mappa' => '/prova-store-locator', 'tv_noindex' => false, 'longtitle' => null],
+        'mappa' => '/prova-store-locator', 'compatta' => '/prova-mappa-compatta', 'tv_noindex' => false, 'longtitle' => null],
 ];
 if ($web === '' || !is_file("$web/config.core.php") || !isset($CONF[$sito])) {
     fwrite(STDERR, "Uso: php pagina-risultati.php /www --sito=kosgroup.com|anniazzurri.it [--mappa=…] [--scrivi] | --ripristina=<file> --scrivi\n");
@@ -89,7 +91,17 @@ if (!preg_match('#^/[a-z0-9/_-]+$#', $mappa)) { fwrite(STDERR, "FERMO: --mappa d
 if (!$modx->getObject(modResource::class, ['uri' => ltrim($mappa, '/'), 'deleted' => 0, 'published' => 1])) {
     fwrite(STDERR, "FERMO: la pagina della mappa $mappa non esiste o non è pubblicata\n"); exit(1);
 }
-$nuovo = "[[\$ricerca-risultati? &sito=`{$c['codice']}` &colore=`{$c['colore']}` &schede=`1` &mappa=`$mappa` &avviso=``]]";
+// mappa compatta: in produzione solo se indicata; sullo stage la pagina di prova, se c'è (altrimenti niente iframe)
+$compatta = (string) ($opt['compatta'] ?? ($prod ? '' : $c['compatta']));
+if ($compatta !== '') {
+    if (!preg_match('#^/[a-z0-9/_-]+$#', $compatta)) { fwrite(STDERR, "FERMO: --compatta deve essere un percorso del sito (/…)\n"); exit(1); }
+    if (!$modx->getObject(modResource::class, ['uri' => ltrim($compatta, '/'), 'deleted' => 0, 'published' => 1])) {
+        if (isset($opt['compatta'])) { fwrite(STDERR, "FERMO: la pagina della mappa compatta $compatta non esiste o non è pubblicata\n"); exit(1); }
+        echo "  ! mappa compatta $compatta non trovata: il riquadro resta senza mappa (crearla con pagina-prova-widget.php)\n";
+        $compatta = '';
+    }
+}
+$nuovo = "[[\$ricerca-risultati? &sito=`{$c['codice']}` &colore=`{$c['colore']}` &schede=`1` &mappa=`$mappa` &compatta=`$compatta` &avviso=``]]";
 if ($c['tv_noindex'] && !$tvCollegata($modx, (int) $r->get('template'))) {
     fwrite(STDERR, "FERMO: la TV noindex non è collegata al template {$r->get('template')} della pagina\n"); exit(1);
 }
