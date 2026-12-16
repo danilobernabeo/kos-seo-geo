@@ -125,10 +125,10 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche (ricovero, 
 
   Modello: canale «stable» di Google (si aggiorna con il canale; la versione si può fissare se serve).
 - **Correzioni ortografiche e crisi:** anche la correzione ortografica di Vertex deve passare la regola delle domande pratiche. Le ricerche di crisi si riconoscono anche senza accenti («non voglio piu vivere»).
-- **Nella pagina.** Riquadro «Risposta generata dall'AI» sopra le strutture vicine e i risultati, con:
+- **Nella pagina.** Riquadro «In breve» con l'etichetta «Sintesi generata dall'AI» accanto al titolo (dal 16/12, decisione di Danilo: prima il titolo era «Risposta generata dall'AI»; l'indicazione dell'AI resta in testa, prima del testo, per la trasparenza verso chi legge e per l'articolo 50 dell'AI Act), sopra le strutture vicine e i risultati, con:
   - i numeri delle fonti nel testo, con il nome per i lettori di schermo;
   - l'elenco delle pagine citate;
-  - la dicitura «Risposta generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura».
+  - la dicitura «Sintesi generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura».
 
   Il testo del modello entra come testo, mai come HTML. Una richiesta sola per ricerca: tornando indietro si riusa. Un avviso per i lettori di schermo segnala la risposta.
 - **Registro del servizio.** Solo l'esito («generata», «saltata» con i motivi di Google, «senza_citazioni», «testo_non_citato», «fonte_fuori_elenco», «poco_fondata», «senza_aderenza», «tema_fiscale», «piede_pagina», «non_prevista»), l'aderenza, il numero e i percorsi delle pagine citate (pagine del sito, non testo dell'utente) e i tempi, mai il testo.

@@ -21,6 +21,7 @@
 .kr .kr__link{padding:0;border:0;background:none;color:[[+colore]];text-decoration:underline;font:inherit;cursor:pointer}
 .kr__risposta{border:1px solid #d9d2ea;border-radius:8px;padding:14px 18px;margin:0 0 20px;background:#f8f6fc}
 .kr__risposta h2{font-size:15px;margin:0 0 6px;color:#444}
+.kr__risposta h2 .kr__ai{font-size:12px;font-weight:400;color:#5c5470;background:#ece7f6;border-radius:10px;padding:1px 8px;margin-left:8px;white-space:nowrap}
 .kr__risposta p{margin:0 0 8px;line-height:1.5}
 .kr__risposta sup a{text-decoration:none;font-size:12px;padding:0 2px}
 .kr__risposta ol{margin:8px 0 0;padding-left:22px;font-size:14px;list-style:decimal}
@@ -130,11 +131,11 @@
             return fonti[k - 1] ? '<sup><a href="' + esc(fonti[k - 1].url) + '" aria-label="Fonte ' + k + ': ' + esc(fonti[k - 1].titolo) + '">[' + k + ']</a></sup>' : '';
           }).join('');
         }).join('').replace(/\*\*([^*\n<]+)\*\*/g, '<strong>$1</strong>').replace(/\*\*/g, '').replace(/^\s*[*-] /gm, '• ').split(/\n{2,}/).map(function (t) { return '<p>' + t.replace(/\n/g, '<br>') + '</p>'; }).join('');
-        rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo">Risposta generata dall\'AI</h2>' + testo +
+        rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo">In breve <span class="kr__ai">Sintesi generata dall\'AI</span></h2>' + testo +
           '<ol>' + fonti.map(function (f) { return '<li><a href="' + esc(f.url) + '">' + esc(f.titolo) + '</a></li>'; }).join('') + '</ol>' +
-          '<small>Risposta generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura.</small>';
+          '<small>Sintesi generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura.</small>';
         rispostaBox.hidden = false;
-        annuncio.textContent = 'Sopra i risultati c\'è una risposta generata dall\'AI.';
+        annuncio.textContent = 'Sopra i risultati c\'è una sintesi generata dall\'AI.';
       })
       .catch(function () { /* senza risposta restano i risultati */ });
   }
