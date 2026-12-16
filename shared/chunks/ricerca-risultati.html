@@ -198,7 +198,9 @@
     var NOMI_AREE = { Residenze_per_anziani: 'residenze', Riabilitazione: 'strutture di riabilitazione',
       Psichiatria: 'strutture psichiatriche', Ambulatori_e_medicina_specialistica: 'poliambulatori e centri diagnostici' };
     var UNITA = { centro_diurno: ['centri diurni', 'I nostri'], hospice: ['hospice', 'I nostri'], appartamenti: ['appartamenti Senior Living', 'I nostri'] };
-    var u = UNITA[l.unita] || [l.aree && l.aree.length === 1 && NOMI_AREE[l.aree[0]] ? NOMI_AREE[l.aree[0]] : 'strutture', 'Le nostre'];
+    var area = l.aree && l.aree.length === 1 && NOMI_AREE[l.aree[0]] ? NOMI_AREE[l.aree[0]] : 'strutture';
+    // articolo dal nome dell'area: «I nostri poliambulatori…», «Le nostre residenze…» (16/12)
+    var u = UNITA[l.unita] || [area, /^poliambulatori/.test(area) ? 'I nostri' : 'Le nostre'];
     var cosa = u[0];
     var elenco = l.strutture.filter(function (s) { return ammessi.test(s.url); });
     var titolo = l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' :
