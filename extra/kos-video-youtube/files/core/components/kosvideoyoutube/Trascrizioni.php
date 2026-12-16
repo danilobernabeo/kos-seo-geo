@@ -272,14 +272,15 @@ TXT;
             'labels' => ['uso' => 'video'],
             'systemInstruction' => ['parts' => [['text' => $istruzioni]]],
             'contents' => [['role' => 'user', 'parts' => [['text' => $testo]]]],
-            'generationConfig' => ['temperature' => 0, 'maxOutputTokens' => 1024, 'responseMimeType' => 'application/json',
+            'generationConfig' => ['temperature' => 0, 'maxOutputTokens' => 4096, 'responseMimeType' => 'application/json',
                 'responseSchema' => ['type' => 'OBJECT', 'required' => ['codici'], 'properties' => ['codici' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']]]]],
         ], JSON_UNESCAPED_UNICODE);
         [$s, $c] = $this->http('POST', $url, ['Authorization: Bearer ' . $this->tokenVertex(), 'Content-Type: application/json'], $corpo, 120);
         $d = json_decode($c, true);
         if ($s !== 200) throw new \RuntimeException("Gemini (strutture): HTTP $s " . ($d['error']['message'] ?? ''));
         $j = json_decode($d['candidates'][0]['content']['parts'][0]['text'] ?? '', true);
-        return array_map('strval', (array) ($j['codici'] ?? []));
+        if (!is_array($j) || !isset($j['codici']) || !is_array($j['codici'])) throw new \RuntimeException('Gemini (strutture): risposta senza codici (' . ($d['candidates'][0]['finishReason'] ?? '?') . ')');
+        return array_map('strval', $j['codici']);
     }
 
     /** endpoint di generateContent: regione (es. europe-west8) o multiregione UE «eu» (aiplatform.eu.rep.googleapis.com) */

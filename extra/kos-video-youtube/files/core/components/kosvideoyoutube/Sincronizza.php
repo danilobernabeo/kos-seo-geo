@@ -394,8 +394,9 @@ class Sincronizza
             $grezzo = fn(array $par) => implode("\n", array_map(fn($x) => '<p>' . htmlspecialchars(trim($x), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>', $par));
             $prime = [$db($grezzo(self::testoVecchio($v['descrizione']))), $db($this->contenutoGrezzo(self::testo($v['descrizione'], false)))];
             $nuovo = $this->contenuto(self::testo($v['descrizione']));
-            $blk = preg_match('#\R?' . preg_quote(Strutture::INIZIO, '#') . '.*?' . preg_quote(Strutture::FINE, '#') . '#s', (string) $r->get('content'), $mb) ? $mb[0] : '';
-            $c = Strutture::senzaBlocco((string) $r->get('content'));
+            $originale = (string) $r->get('content');
+            $c = Strutture::senzaBlocco($originale);
+            $codBlk = $this->st->codiciDaBlocco($originale);
             $descNuova = self::frase(self::senzaLink(self::testo($v['descrizione'])[0] ?? (string) $r->get('pagetitle')), 155);
             $descDb = (string) $r->get('description');
             $descPrime = [$db(self::frase(self::testoVecchio($v['descrizione'])[0] ?? '', 155)), $db(self::frase(self::senzaLink(self::testo($v['descrizione'], false)[0] ?? ''), 155))];
@@ -404,8 +405,9 @@ class Sincronizza
             if ($nuovo !== $c && !in_array($c, $prime, true)) { $this->righe[] = "= {$p['id']} /{$p['uri']}: testo modificato dopo l'importazione, non lo tocco"; continue; }
             $this->righe[] = "~ {$p['id']} /{$p['uri']}: " . ($nuovo !== $c ? 'testo (link a kosgroup.com, emoji e lettere stilizzate)' : '') . ($cambiaDesc ? ($nuovo !== $c ? ' e ' : '') . 'description' : '');
             if (!$scrivi) continue;
-            $prima = ['content' => $c . $blk, 'description' => $descDb, 'introtext' => (string) $r->get('introtext'), 'tv' => $this->tv($p['id'], Trascrizioni::TV)];
-            if ($nuovo !== $c) $r->set('content', $nuovo . $blk);
+            $prima = ['content' => $originale, 'description' => $descDb, 'introtext' => (string) $r->get('introtext'), 'tv' => $this->tv($p['id'], Trascrizioni::TV)];
+            // stesso paragrafo delle strutture, senza le strutture che il testo nuovo collega già
+            if ($nuovo !== $c) $r->set('content', $this->st->applica($nuovo, $codBlk));
             if ($cambiaDesc) $r->set('description', $descNuova);
             $r->save();
             foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
@@ -748,7 +750,7 @@ class Sincronizza
                         // pagina senza testo: descrizione generica, senza dati personali; la trascrizione resta fuori
                         $this->tr->segnaEsito($yt, 'testimonianza');
                         $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
-                        $r->set('content', $this->st->applica('<p>' . Trascrizioni::html((string) $gen['neutra']) . '</p>', $p['pubblicata'] ? [] : $this->strutturePer((string) $r->get('pagetitle'), (string) ($dv['descrizione'] ?? ''), '')));
+                        $r->set('content', $this->st->applica('<p>' . Trascrizioni::html((string) $gen['neutra']) . '</p>', $p['pubblicata'] ? [] : $this->strutturePer((string) $r->get('pagetitle'), (string) ($dv['descrizione'] ?? ''), '', $c)));
                         if (in_array(trim((string) $r->get('description')), ['', trim((string) $r->get('pagetitle'))], true)) $r->set('description', self::frase(Trascrizioni::bmp((string) ($gen['neutra_description'] ?: $gen['neutra'])), 155));
                         $r->save();
                         foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
@@ -770,8 +772,8 @@ class Sincronizza
                 $senzaTesto = trim(strip_tags($cb)) === '';
                 $nuovoC = $senzaTesto ? '<p>' . Trascrizioni::html((string) $gen['descrizione']) . '</p>' : $c;
                 // strutture citate, ora anche dalla trascrizione: solo sulle bozze (16/12)
-                if (!$p['pubblicata']) $nuovoC = $this->st->applica($nuovoC, $this->strutturePer((string) $r->get('pagetitle'), (string) ($dv['descrizione'] ?? ''), implode("\n", $gen['trascrizione'])));
-                elseif ($senzaTesto) $nuovoC = $this->st->applica($nuovoC, []) . (preg_match('#' . preg_quote(Strutture::INIZIO, '#') . '.*?' . preg_quote(Strutture::FINE, '#') . '#s', $c, $mb) ? "\n" . $mb[0] : '');
+                if (!$p['pubblicata']) $nuovoC = $this->st->applica($nuovoC, $this->strutturePer((string) $r->get('pagetitle'), (string) ($dv['descrizione'] ?? ''), implode("\n", $gen['trascrizione']), $c));
+                elseif ($senzaTesto && Strutture::blocco($c) !== '') $nuovoC .= "\n" . ltrim(Strutture::blocco($c));
                 if ($nuovoC !== $c) $r->set('content', $nuovoC);
                 if (trim((string) $r->get('description')) === '') $r->set('description', $gen['description']);
                 if (trim((string) $r->get('introtext')) === '') $r->set('introtext', $gen['introduzione']);
@@ -793,12 +795,16 @@ class Sincronizza
      * Codici delle strutture citate: riconoscimento dal titolo e dalla descrizione YouTube più Gemini sul testo
      * (titolo, descrizione e trascrizione; trascrizione vuota per le testimonianze senza consenso).
      */
-    public function strutturePer(string $titolo, string $descrizione, string $trascrizione): array
+    public function strutturePer(string $titolo, string $descrizione, string $trascrizione, string $contenuto = ''): array
     {
         $cod = $this->st->dalTesto("$titolo\n$descrizione");
         if (!$this->tr->mancanti()) {
             try { $cod = array_merge($cod, $this->tr->struttureCitate($titolo, $descrizione, $trascrizione, $this->st->perGemini())); }
-            catch (\Throwable $e) { $this->righe[] = "  ! strutture citate: {$e->getMessage()} (solo il riconoscimento dal testo)"; }
+            catch (\Throwable $e) {
+                // Gemini non ha risposto: si aggiunge solo, il paragrafo già scritto non perde strutture
+                $cod = array_merge($this->st->codiciDaBlocco($contenuto), $cod);
+                $this->righe[] = "  ! strutture citate: {$e->getMessage()} (solo il riconoscimento dal testo; il paragrafo esistente resta)";
+            }
         }
         return $this->st->validi($cod);
     }
@@ -816,7 +822,7 @@ class Sincronizza
             $tv = $this->tv($p['id'], Trascrizioni::TV);
             $racconto = $this->tr->esito($yt) === 'testimonianza' && !$this->tr->consenso($yt);
             $trascr = $racconto ? '' : trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br'], ["\n", "\n<br"], $tv)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-            $cod = $this->strutturePer((string) $r->get('pagetitle'), (string) $v['descrizione'], $trascr);
+            $cod = $this->strutturePer((string) $r->get('pagetitle'), (string) $v['descrizione'], $trascr, $c);
             $nuovo = $this->st->applica($c, $cod);
             if ($nuovo === $c) continue;
             $this->righe[] = "~ {$p['id']} /{$p['uri']}: " . ($this->st->nomi($cod) ?: 'paragrafo tolto') . ($racconto ? ' (testimonianza: solo titolo e descrizione)' : '');

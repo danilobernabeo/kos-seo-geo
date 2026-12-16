@@ -205,3 +205,30 @@ Tutte le 126 pagine video dello stage passate (105 bozze + 21 pubblicate): 92 tr
 13/12: il database di MODX è utf8 a 3 byte, quindi emoji e lettere «stilizzate» Unicode delle descrizioni YouTube (𝐭𝐞𝐫𝐚𝐩𝐢𝐚) diventavano «????». Ora le lettere stilizzate tornano normali (NFKC solo su quel blocco) ed emoji e caratteri fuori dal piano base si tolgono (`Trascrizioni::bmp`, su descrizioni, titoli e trascrizioni). `--aggiorna-testi` sistema anche le bozze già create (testo e description, solo se non modificati).
 13/12, stage: `--aggiorna-testi --scrivi` su 24 + 7 bozze (ripristini `/paas/c0044/backup-kos-seo-geo/20261213-074212-video-testi/` e `20261213-074646-video-testi/`). Verifica su tutte le 126 pagine video: nessun «????»; link `[[~id]]` risolti (HomeCare Academy → /it/servizi-e-cure/homecare-academy, 200).
 13/12: testimonianze bloccate con la pagina **senza testo** (nessuna descrizione su YouTube): Gemini scrive solo una descrizione generica (`neutra`, 1-2 frasi: tema, struttura o servizio, tipo di contenuto; niente nomi di pazienti o familiari, malattie, diagnosi, terapie, età, citazioni, niente oltre il titolo) e la `description`; la trascrizione resta fuori. Nell'elenco della redazione con la nota «descrizione generica, da rileggere». Per le pagine esistenti: `sincronizza.php /www --descrizioni-neutre --max=50 [--scrivi]`. Da segnalare al progetto per la nota al DPO.
+
+## Strutture citate nel video (16/12)
+
+Decisione di Danilo: in fondo al testo della pagina video un paragrafo «Struttura/Strutture citate nel video: …» con
+i link alle schede: `[[~id]]` per le strutture di kosgroup.com (`/it/centri/<alias>`, lette dal database), link
+esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores API RetailTune del 4/12).
+
+- **Fonti:** titolo e descrizione YouTube, con un riconoscimento per nome prudente (nome intero, anche con «di/a/in»
+  e la città della TV `str.citta`; senza attraversare la punteggiatura; almeno una parola maiuscola; per le residenze
+  serve «Residenza», «RSA» o «Anni Azzurri» davanti; esclusi i nomi generici, uguali tra loro o che sono l'inizio di
+  un altro nome, come «Villa Rosa» / «Villa Rosa Diagnostica», che restano a Gemini),
+  più Gemini su testo soltanto (titolo, descrizione, trascrizione già fatta; nessun nuovo invio del video), che
+  sceglie i codici dal catalogo. Testimonianze senza consenso: a Gemini solo titolo e descrizione.
+- **Dove:** bozze e video nuovi (creazione e giro delle trascrizioni); le pagine pubblicate non si toccano.
+- **Forma:** `<p class="strutture-citate">` fra `<!-- inizio strutture -->` e `<!-- fine strutture -->` (riconosciuto
+  anche dalla classe se l'editor toglie i commenti); al massimo 6 strutture; le strutture già collegate nel testo
+  (link della descrizione YouTube) non si ripetono; senza strutture il paragrafo non c'è.
+- **Bozze esistenti:** `sincronizza.php /www --strutture [--id=<risorsa>]` (prova) e `--scrivi`, con backup e
+  ripristino; svuota la cache delle sole bozze toccate.
+- **Gemini non risponde:** si usa il solo riconoscimento dal testo e il paragrafo esistente non perde strutture.
+  `--aggiorna-testi` rifà il testo e rimette lo stesso paragrafo, senza le strutture che il testo nuovo collega già.
+- **Revisione indipendente (16/12, Fable):** corretti prima del rilascio i link sbagliati per nomi che sono l'inizio di
+  altri, i falsi positivi da accenti e punteggiatura («casa, però» → Casa Pero), la perdita del paragrafo con Gemini
+  in errore, la città mancante nel catalogo, il paragrafo doppio senza marcatori, il confronto parziale degli URL e il
+  limite di 6. Privacy verificata: il racconto delle testimonianze senza consenso non arriva a Gemini in nessun percorso.
+  Resta noto: un paragrafo cancellato a mano da una bozza ricompare al successivo `--strutture`; la prova di
+  `--strutture` interroga YouTube e Gemini (sola lettura).

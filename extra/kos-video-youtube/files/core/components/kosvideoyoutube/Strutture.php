@@ -8,7 +8,8 @@
  * testo soltanto (titolo, descrizione e trascrizione già fatta): sceglie dal catalogo le strutture nominate. Per le
  * testimonianze senza consenso Gemini riceve solo titolo e descrizione, mai il racconto.
  *
- * Il paragrafo sta fra <!-- inizio strutture --> e <!-- fine strutture -->: si aggiorna o si toglie senza toccare il resto.
+ * Il paragrafo (<p class="strutture-citate">) sta fra <!-- inizio strutture --> e <!-- fine strutture -->: si aggiorna o si
+ * toglie senza toccare il resto; se l'editor ha tolto i commenti, lo si riconosce dalla classe.
  * Le strutture già collegate nel testo (per esempio dai link della descrizione YouTube) non si ripetono.
  */
 
@@ -21,7 +22,8 @@ class Strutture
     public const INIZIO = '<!-- inizio strutture -->';
     public const FINE = '<!-- fine strutture -->';
     /** nomi troppo generici per il riconoscimento dal testo: solo Gemini, che vede il contesto */
-    private const GENERICI = ['centro medico riabilitativo', 'fidia'];
+    private const GENERICI = ['centro medico riabilitativo', 'fidia', 'casa pero'];
+    public const MAX = 6;
 
     private ?array $catalogo = null;
 
@@ -37,16 +39,10 @@ class Strutture
             $uri = trim((string) $r->get('uri'), '/');
             if (substr_count($uri, '/') !== 2) continue;              // solo le schede: it/centri/<alias>
             $nome = trim((string) $r->get('pagetitle'));
-            $chiavi = [];
-            $n = self::norm($nome);
-            if (!in_array($n, self::GENERICI, true)) {
-                $chiavi[] = $n;
-                // «Villa dei Pini Civitanova» detto «Villa dei Pini di Civitanova»: preposizione fra nome e città
-                $p = explode(' ', $n);
-                for ($i = 2; $i < count($p); $i++) foreach (['di', 'a', 'in'] as $prep) $chiavi[] = implode(' ', array_slice($p, 0, $i)) . " $prep " . implode(' ', array_slice($p, $i));
-            }
-            $c['K' . $r->get('id')] = ['nome' => $nome, 'citta' => '', 'href' => '[[~' . (int) $r->get('id') . ']]', 'id' => (int) $r->get('id'), 'chiavi' => $chiavi];
+            $citta = trim((string) $r->getTVValue('str.citta'));
+            $c['K' . $r->get('id')] = ['nome' => $nome, 'citta' => $citta, 'href' => '[[~' . (int) $r->get('id') . ']]', 'id' => (int) $r->get('id'), 'chiavi' => []];
         }
+        $c = self::conChiavi($c);
         $aa = json_decode((string) @file_get_contents(__DIR__ . '/strutture-aa.json'), true)['strutture'] ?? [];
         foreach ($aa as $i => $s) {
             $nucleo = self::norm(preg_replace('/^Residenza Anni Azzurri\s+/iu', '', $s['nome']));
@@ -58,6 +54,29 @@ class Strutture
         return $this->catalogo = $c;
     }
 
+    /** chiavi del riconoscimento per nome delle strutture kosgroup.com (codici K…) */
+    public static function conChiavi(array $c): array
+    {
+        // chiavi del riconoscimento per nome, solo per i nomi non ambigui: un nome uguale a un altro o che è l'inizio di un
+        // altro («Villa Rosa» / «Villa Rosa Diagnostica», «Villa dei Pini» / «… Civitanova») resta a Gemini
+        $nomi = array_map(fn($x) => self::norm($x['nome']), array_filter($c, fn($k) => $k[0] === 'K', ARRAY_FILTER_USE_KEY));
+        foreach ($c as $k => &$s) {
+            if ($k[0] !== 'K') continue;
+            $n = $nomi[$k];
+            if (in_array($n, self::GENERICI, true)) continue;
+            foreach ($nomi as $k2 => $n2) if ($k2 !== $k && ($n2 === $n || str_starts_with($n2, "$n "))) continue 2;
+            $s['chiavi'][] = $n;
+            // «Villa dei Pini Civitanova» detto «Villa dei Pini di Civitanova» o «… di Civitanova Marche»
+            $p = explode(' ', $n);
+            for ($i = 2; $i < count($p); $i++) foreach (['di', 'a', 'in'] as $prep) $s['chiavi'][] = implode(' ', array_slice($p, 0, $i)) . " $prep " . implode(' ', array_slice($p, $i));
+            $ci = self::norm($s['citta']);
+            if ($ci !== '' && !str_contains(" $n ", " $ci ")) foreach (['di', 'a', 'in'] as $prep) $s['chiavi'][] = "$n $prep $ci";
+            if ($ci !== '') foreach ($p as $i => $w) if ($i >= 2 && str_starts_with($ci, implode(' ', array_slice($p, $i)) . ' ')) { $s['chiavi'][] = implode(' ', array_slice($p, 0, $i)) . " $ci"; foreach (['di', 'a', 'in'] as $prep) $s['chiavi'][] = implode(' ', array_slice($p, 0, $i)) . " $prep $ci"; }
+        }
+        unset($s);
+        return $c;
+    }
+
     public static function norm(string $t): string
     {
         $t = mb_strtolower(html_entity_decode(strip_tags($t), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
@@ -65,14 +84,29 @@ class Strutture
         return trim(preg_replace('/[^a-z0-9]+/', ' ', $t));
     }
 
-    /** riconoscimento dal testo: corrispondenza di un nome intero; fra due corrispondenze sovrapposte vince la più lunga */
+    /**
+     * riconoscimento dal testo: un nome intero, senza attraversare la punteggiatura, con almeno una parola maiuscola
+     * («a casa, però» non è Casa Pero); fra due corrispondenze sovrapposte vince la più lunga
+     */
     public function dalTesto(string $testo): array
     {
-        $t = ' ' . self::norm($testo) . ' ';
+        $testo = html_entity_decode(strip_tags($testo), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        preg_match_all("/[\\p{L}\\p{N}]+|[^\\p{L}\\p{N}\\s'’\\-–—]+/u", $testo, $m);
+        $t = ' '; $inizio = [];   // posizione nel testo normalizzato => la parola originale inizia con la maiuscola
+        foreach ($m[0] as $w) {
+            if (!preg_match('/^[\\p{L}\\p{N}]/u', $w)) { $t .= '| '; continue; }   // punteggiatura: barriera
+            $inizio[strlen($t)] = (bool) preg_match('/^\\p{Lu}/u', $w);
+            $t .= self::norm($w) . ' ';
+        }
         $trovati = [];
         foreach ($this->catalogo() as $cod => $s) foreach ($s['chiavi'] as $k) {
             $pos = 0;
-            while (($i = strpos($t, " $k ", $pos)) !== false) { $trovati[] = [$cod, $i, $i + strlen($k) + 1]; $pos = $i + 1; }
+            while (($i = strpos($t, " $k ", $pos)) !== false) {
+                $fine = $i + strlen($k) + 1; $maiuscola = false;
+                foreach ($inizio as $x => $u) if ($u && $x > $i && $x < $fine) { $maiuscola = true; break; }
+                if ($maiuscola) $trovati[] = [$cod, $i, $fine];
+                $pos = $i + 1;
+            }
         }
         usort($trovati, fn($a, $b) => ($b[2] - $b[1]) <=> ($a[2] - $a[1]));
         $presi = []; $spazi = [];
@@ -87,7 +121,7 @@ class Strutture
     public function validi(array $codici): array
     {
         $c = $this->catalogo();
-        return array_values(array_unique(array_filter($codici, fn($k) => isset($c[$k]))));
+        return array_slice(array_values(array_unique(array_filter($codici, fn($k) => isset($c[$k])))), 0, self::MAX);
     }
 
     /** elenco per Gemini: una riga per struttura */
@@ -98,9 +132,25 @@ class Strutture
         return implode("\n", $r);
     }
 
+    private const RE = '#\R?(?:<!-- inizio strutture -->.*?<!-- fine strutture -->|<p class="strutture-citate">.*?</p>)#s';
+
     public static function senzaBlocco(string $c): string
     {
-        return rtrim(preg_replace('#\R?' . preg_quote(self::INIZIO, '#') . '.*?' . preg_quote(self::FINE, '#') . '#s', '', $c));
+        return rtrim(preg_replace(self::RE, '', $c));
+    }
+
+    public static function blocco(string $c): string
+    {
+        return preg_match(self::RE, $c, $m) ? $m[0] : '';
+    }
+
+    /** codici delle strutture già nel paragrafo (per rifarlo uguale dopo un cambio del testo) */
+    public function codiciDaBlocco(string $c): array
+    {
+        $b = self::blocco($c); $out = [];
+        if ($b === '') return [];
+        foreach ($this->catalogo() as $k => $s) if (str_contains($b, 'href="' . $s['href'] . '"')) $out[] = $k;
+        return $out;
     }
 
     /** contenuto con il paragrafo aggiornato (o tolto se non resta nessuna struttura da collegare) */
@@ -114,12 +164,12 @@ class Strutture
         foreach ($this->validi($codici) as $k) {
             $s = $c[$k];
             if ($s['id'] && in_array($s['id'], $gia, true)) continue;
-            if (!$s['id'] && str_contains($base, $s['href'])) continue;
+            if (!$s['id'] && str_contains($base, 'href="' . $s['href'] . '"')) continue;
             $link[] = '<a href="' . $s['href'] . '">' . htmlspecialchars($s['nome'], ENT_QUOTES) . '</a>';
         }
         if (!$link) return $base;
         $etichetta = count($link) === 1 ? 'Struttura citata nel video' : 'Strutture citate nel video';
-        return ($base !== '' ? "$base\n" : '') . self::INIZIO . "\n<p>$etichetta: " . implode(', ', $link) . ".</p>\n" . self::FINE;
+        return ($base !== '' ? "$base\n" : '') . self::INIZIO . "\n<p class=\"strutture-citate\">$etichetta: " . implode(', ', $link) . ".</p>\n" . self::FINE;
     }
 
     /** nomi dei codici, per i messaggi */
