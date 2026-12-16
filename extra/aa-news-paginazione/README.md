@@ -81,3 +81,11 @@ minificatore che togliesse i commenti la farebbe ricomparire: `collaudo.py` lo c
 disattivata grigia sulla prima e sull'ultima pagina), colori Anni Azzurri (`--bs-primary` #003b77 per testo, pagina
 corrente e passaggio del mouse). Stile nel chunk `news-list` (blocco `<style>` con selettori sotto `.news-page
 [stripe-news] .aa-paginazione`), per non toccare `custom.css` e `kos-seo-geo.css` del progetto.
+
+**Collaudo sullo stage dopo le correzioni (16/12, 09:01, dal browser):** pagina 1 con 1 in testa + 12 (prima riga senza
+`lazy`), pagine 2-23 senza testa, ultima con 3 card, `?page=24` → 404, **267 notizie, 0 doppioni** (2 in meno di
+prima: le notizie nascoste, ora escluse anche dall'elenco come dalla notizia in testa e dal conteggio); description e
+`og:title` « - Pagina N» dalla 2; con `?page=2&fbclid=ZZ` il parametro non entra nei link; `?page=1&utm_source=x` →
+301 `Location: /news/?utm_source=x` (curl di Danilo). Tempo alla prima risposta senza la cache di pdoTools: 200-270 ms
+contro 165-200 ms di una pagina interamente in cache (home, una news): circa +50 ms. Ripristino dello stage:
+`php scripts/deploy/installa-elementi.php /www /paas/c0025/backup-kos-seo-geo/20261216-090118/ripristino.json --scrivi`.
