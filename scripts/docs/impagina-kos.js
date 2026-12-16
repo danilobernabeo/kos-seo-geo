@@ -17,7 +17,7 @@ const grezze=md.split('\n'), lines=[]; let inCode=false;
 for(const r of grezze){
   if(r.startsWith('```')) inCode=!inCode;
   const prev=lines.length?lines[lines.length-1]:'';
-  const cont=!inCode && r.trim() && !/^(#|\||- |\d+\. |```|&#91;)/.test(r) && prev.trim() && !/^(#|\||```)/.test(prev) && lines.length>=3;
+  const cont=!inCode && r.trim() && !/^(#|\||\s*- |\s*\d+\. |```|&#91;)/.test(r) && prev.trim() && !/^(#|\||```)/.test(prev) && lines.length>=3;
   if(cont) lines[lines.length-1]=prev.replace(/\s+$/,'')+' '+r.trim(); else lines.push(r);
 }
 // inline parser: **bold**, `code`, [t](u)
@@ -89,10 +89,13 @@ while(i<lines.length){
     kids.push(new Paragraph({spacing:{after:120},children:[]})); continue; }
   if(l.startsWith('&#91;embedded content')){ const img=(process.argv[5]||'').split(',')[nImg]; const dim=(process.argv[6]||'600x494').split(','); const dimN=dim[nImg]||dim[0]; nImg++; if(img&&fs.existsSync(img)){ const [w,h]=dimN.split('x').map(Number);
       kids.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:120},children:[new ImageRun({type:'png',data:fs.readFileSync(img),transformation:{width:w,height:h}})]})); } i++; continue; }
-  if(l.startsWith('|')){ if(/^(\d+\.|- )/.test(lines[i-2]||'')) kids.push(new Paragraph({spacing:{after:60},children:[]})); const rows=[]; while(i<lines.length&&lines[i].startsWith('|')){ const cells=lines[i].slice(1,-1).split(/ (?<!\\)\| /).map(s=>s.trim().replace(/\\\|/g,'|')); if(!/^-+$/.test(cells[0])) rows.push(cells); i++; }
+  if(l.startsWith('|')){ if(/^(\d+\.|- )/.test(lines[i-2]||'')) kids.push(new Paragraph({spacing:{after:60},children:[]})); const rows=[]; while(i<lines.length&&lines[i].startsWith('|')){ const cells=lines[i].slice(1,-1).split(/ (?<!\\)\| /).map(s=>s.trim().replace(/\\\|/g,'|')); if(!/^\|[\s:|-]+\|$/.test(lines[i])) rows.push(cells); i++; }
     kids.push(table(rows)); kids.push(new Paragraph({spacing:{after:60},children:[]})); continue; }
   // ogni elenco numerato riparte da 1 (instance nuova quando la riga precedente non è una voce numerata)
-  if(/^\d+\. /.test(l)){ if(!/^\d+\. /.test(lines[i-1]||'')) numInst++;
+  // voci annidate (due spazi + «- ») e paragrafi rientrati dentro un elenco
+  if(/^\s{2,}- /.test(l)){ kids.push(new Paragraph({numbering:{reference:'bul',level:1},spacing:{after:50,line:280},alignment:AlignmentType.JUSTIFIED,children:runs(l.trim().slice(2))})); prevList=true; i++; continue; }
+  if(/^\s{2,}\S/.test(l)){ kids.push(new Paragraph({...body,indent:{left:360},children:runs(l.trim())})); prevList=true; i++; continue; }
+  if(/^\d+\. /.test(l)){ let j=i-1; while(j>=0&&(/^\s{2,}\S/.test(lines[j])||!lines[j].trim())) j--; if(!/^\d+\. /.test(lines[j]||'')) numInst++;
     kids.push(new Paragraph({numbering:{reference:'num',level:0,instance:numInst},spacing:{after:70,line:290},alignment:AlignmentType.JUSTIFIED,children:runs(l.replace(/^\d+\. /,''))})); i++; continue; }
   if(l.startsWith('- ')){ kids.push(new Paragraph({numbering:{reference:'bul',level:0},spacing:{after:70,line:290},alignment:AlignmentType.JUSTIFIED,children:runs(l.slice(2))})); i++; continue; }
   kids.push(new Paragraph({...body,spacing:{...body.spacing,before:_w?180:0},children:runs(l)})); i++;
@@ -101,7 +104,8 @@ const doc=new Document({
   creator:'Danilo Bernabeo',title,
   styles:{default:{document:{run:{font:F,size:21,color:INK}}}},
   numbering:{config:[
-    {reference:'bul',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:360,hanging:240}}}}]},
+    {reference:'bul',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:360,hanging:240}}}},
+      {level:1,format:LevelFormat.BULLET,text:'–',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:720,hanging:240}}}}]},
     {reference:'num',levels:[{level:0,format:LevelFormat.DECIMAL,text:'%1.',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:360,hanging:300}}}}]}]},
   sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1300,right:1134,bottom:1134,left:1134,header:560,footer:500}}},
     headers:{default:new Header({children:[new Paragraph({children:[new TextRun({text:process.env.INTESTAZIONE||'Documento riservato - destinato a Gruppo KOS e Cerved/ProWeb.',font:F,color:GREY,size:15})]})]})},
