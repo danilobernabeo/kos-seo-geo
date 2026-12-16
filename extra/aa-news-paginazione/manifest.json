@@ -1,0 +1,38 @@
+{
+  "nome": "Extra aa-news-paginazione: /news/ di anniazzurri.it paginata con pdoPage (12 per pagina, ?page=N), notizia in testa solo nella pagina 1, plugin PaginationCanonical attivo (canonical, og:url, titolo, 301 per ?page=1, 404 per pagine inesistenti)",
+  "elements": [
+    {
+      "type": "template",
+      "name": "news",
+      "file": "anniazzurri/elements/templates/news.html",
+      "baseline": "anniazzurri/baseline/templates/news.html"
+    },
+    {
+      "type": "chunk",
+      "name": "news-list",
+      "file": "anniazzurri/elements/chunks/news-list.html",
+      "baseline": "anniazzurri/baseline/chunks/news-list.html"
+    },
+    {
+      "type": "chunk",
+      "name": "news-list-item-pagina",
+      "file": "anniazzurri/elements/chunks/news-list-item-pagina.html"
+    },
+    {
+      "type": "plugin",
+      "name": "PaginationCanonical",
+      "file": "anniazzurri/elements/plugins/PaginationCanonical.php",
+      "baseline": "anniazzurri/baseline/plugins/PaginationCanonical.php",
+      "disabled": false,
+      "events": [
+        "OnLoadWebDocument",
+        "OnWebPagePrerender"
+      ]
+    }
+  ],
+  "cache": {
+    "risorse": [
+      8
+    ]
+  }
+}

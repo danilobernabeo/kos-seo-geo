@@ -1,22 +1,39 @@
-<div stripe-news="" class="container pb-4 pb-lg-5">
+<div stripe-news="" id="altre-notizie" class="container pb-4 pb-lg-5">
   <div class="row">
     <div class="row">
       <div class="col-12">
-        <h2 class="h3 text-primary mb-0">Altre notizie</h2>
+        <h2 class="h3 text-primary mb-0"><!-- titolo-elenco -->Altre notizie<!-- /titolo-elenco --></h2>
       </div>
     </div>
     <div class="row mt-2 mt-lg-4 gy-md-4 gy-3">
 
-[[getResources?
+[[!pdoPage?
+    &element=`pdoResources`
     &parents=`8`
-    &limit=`1000`
+    &limit=`12`
+    &maxLimit=`12`
     &offset=`1`
     &where=`[[buildWhereExclude]]`
-    &tpl=`news-list-item`
-    &includeTVs=`1`
-    &includeTVList=`newsImage`
-    &sortby=`{"publishedon":"DESC"}`
+    &tpl=`news-list-item-pagina`
+    &includeTVs=`newsImage`
+    &sortby=`{"publishedon":"DESC","id":"DESC"}`
+    &cache=`1`
+    &cacheTime=`86400`
+    &strictMode=`0`
+    &scheme=`abs`
+    &pageLimit=`5`
+    &tplPageWrapper=`@INLINE <nav aria-label="Paginazione" class="mt-5"><ul class="pagination justify-content-center flex-wrap">[[+prev]][[+pages]][[+next]]</ul></nav>`
+    &tplPage=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]">[[+pageNo]]</a></li>`
+    &tplPageActive=`@INLINE <li class="page-item active"><a class="page-link" href="[[+href]]" aria-current="page">[[+pageNo]]</a></li>`
+    &tplPagePrev=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]" rel="prev">« precedente</a></li>`
+    &tplPageNext=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]" rel="next">successiva »</a></li>`
+    &tplPagePrevEmpty=``
+    &tplPageNextEmpty=``
+    &tplPageFirst=``
+    &tplPageLast=``
+    &tplPageSkip=`@INLINE <li class="page-item disabled"><span class="page-link">…</span></li>`
 ]]
     </div>
+[[!+page.nav]]
   </div>
 </div>

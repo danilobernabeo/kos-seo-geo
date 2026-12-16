@@ -1,53 +1,91 @@
 <?php
 /**
  * PaginationCanonical — anniazzurri.it
- * Evento: OnWebPagePrerender
+ * Eventi: OnLoadWebDocument, OnWebPagePrerender
  *
- * Pagine con elenco paginato (pdoPage, parametro "page"):
- * - pagina 1 (o ?page=1): canonical sulla pagina senza parametri;
- * - pagina N > 1: canonical su se stessa, "?page=N", senza altri parametri
- *   (utm, gclid... non entrano mai nel canonical);
- * - titolo "... - Pagina N" dalla pagina 2 in poi, per evitare titoli duplicati.
- * Le pagine successive restano indicizzabili: è la pratica raccomandata da Google
- * (niente canonical verso la pagina 1, che nasconderebbe gli articoli più vecchi).
+ * Pagine con elenco paginato (pdoPage, parametro "page"; oggi solo /news/, risorsa 8, lavoro extra
+ * aa-news-paginazione del 16/12/2026):
+ *
+ * OnLoadWebDocument (prima dell'elaborazione, anche con la pagina in cache)
+ * - ?page=1 → 301 verso la pagina senza parametri (gli altri parametri, utm…, restano);
+ * - ?page non valido (0, negativo, non numerico, zeri davanti, vuoto) o oltre l'ultima pagina → 404, mai 200
+ *   (regola del progetto: nessuna risposta 200 a indirizzi inesistenti). L'ultima pagina si calcola con la stessa
+ *   selezione dell'elenco: figli di 8 pubblicati, non nascosti, senza le esclusioni di buildWhereExclude, meno la
+ *   notizia in testa, 12 per pagina.
+ *
+ * OnWebPagePrerender
+ * - pagina 1: canonical sulla pagina senza parametri;
+ * - pagina N > 1: canonical su se stessa con il solo "?page=N" (utm, gclid… mai nel canonical), mai verso la
+ *   pagina 1 (le pagine successive restano indicizzabili, pratica raccomandata da Google); og:url uguale al canonical
+ *   (stessa regola di kosgroup.com, MultiPaginationCanonical del 24/11);
+ * - titolo "News - Pagina N | Anni Azzurri" dalla pagina 2;
+ * - dalla pagina 2 la notizia in testa (fra <!-- news-top --> e <!-- /news-top -->) si toglie e il titolo
+ *   dell'elenco diventa "Notizie - pagina N di M".
  *
  * Base canonica dall'impostazione aa.canonical_base (stessa di aaSchema).
- * Sostituisce la versione disattivata, che usava host e query string della richiesta.
  */
-if ($modx->event->name !== 'OnWebPagePrerender') return;
-
-// id risorsa => parametro di pagina e formato del titolo
 $pagine = [
-    8 => ['param' => 'page', 'titolo' => '%s - Pagina %d'],   // News
+    8 => ['param' => 'page', 'titolo' => 'News - Pagina %d', 'per_pagina' => 12, 'in_testa' => 1],   // News
 ];
 
+if (!$modx->resource) return;
 $id = (int) $modx->resource->get('id');
 if (!isset($pagine[$id])) return;
 $conf = $pagine[$id];
+$p = $conf['param'];
 
-$n = isset($_GET[$conf['param']]) ? (int) $_GET[$conf['param']] : 1;
-if ($n < 1) $n = 1;
+/** numero di pagine dell'elenco: stessa selezione del chunk news-list (pdoPage) */
+$numeroPagine = function () use ($modx, $id, $conf): int {
+    $where = json_decode((string) $modx->runSnippet('buildWhereExclude'), true) ?: [];
+    $figli = $modx->getChildIds($id, 10, ['context' => $modx->resource->get('context_key')]);
+    if (!$figli) return 1;
+    $c = $modx->newQuery(MODX\Revolution\modResource::class);
+    $c->where(['id:IN' => $figli, 'published' => 1, 'deleted' => 0, 'hidemenu' => 0]);
+    if ($where) $c->where($where);
+    $n = (int) $modx->getCount(MODX\Revolution\modResource::class, $c) - $conf['in_testa'];
+    return max(1, (int) ceil($n / $conf['per_pagina']));
+};
+
+if ($modx->event->name === 'OnLoadWebDocument') {
+    if (!array_key_exists($p, $_GET)) return;
+    $v = is_string($_GET[$p]) ? $_GET[$p] : '';
+    if ($v === '1') {
+        $q = $_GET; unset($q[$p]);
+        $url = $modx->makeUrl($id, '', $q, 'abs');
+        $modx->sendRedirect($url, ['responseCode' => 'HTTP/1.1 301 Moved Permanently']);
+        return;
+    }
+    if (!preg_match('/^[1-9][0-9]{0,4}$/', $v) || (int) $v > $numeroPagine()) $modx->sendErrorPage();
+    return;
+}
+
+if ($modx->event->name !== 'OnWebPagePrerender') return;
+
+$n = isset($_GET[$p]) && is_string($_GET[$p]) && preg_match('/^[1-9][0-9]{0,4}$/', $_GET[$p]) ? (int) $_GET[$p] : 1;
 
 $base = rtrim($modx->getOption('aa.canonical_base', null, 'https://anniazzurri.it'), '/');
-$uri  = $modx->resource->get('uri');               // es. "news/"
-$url  = $base . '/' . ltrim($uri, '/');
-if ($n > 1) $url .= '?' . $conf['param'] . '=' . $n;
+$url  = $base . '/' . ltrim((string) $modx->resource->get('uri'), '/');
+if ($n > 1) $url .= '?' . $p . '=' . $n;
+$u = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
 
 $output = &$modx->resource->_output;
-$tag = '<link rel="canonical" href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '" />';
 
 // un solo canonical: toglie quelli presenti e inserisce il nuovo prima di </head>
 $output = preg_replace('/<link\b[^>]*\brel=["\']canonical["\'][^>]*>\s*/i', '', $output);
-$output = preg_replace('/<\/head>/i', $tag . "\n</head>", $output, 1);
+$output = preg_replace('/<\/head>/i', '<link rel="canonical" href="' . $u . '" />' . "\n</head>", $output, 1);
+// og:url uguale al canonical
+$output = preg_replace('/<meta\s+property=["\']og:url["\'][^>]*>/i', '<meta property="og:url" content="' . $u . '">', $output);
 
 if ($n > 1) {
     $output = preg_replace_callback('/<title>(.*?)<\/title>/is', function ($m) use ($conf, $n) {
         $t = trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
-        // "News | Anni Azzurri" -> "News - Pagina 3 | Anni Azzurri"
+        // "Notizie, eventi… | Anni Azzurri" -> "News - Pagina 3 | Anni Azzurri"
         $pos = strrpos($t, ' | ');
-        $nuovo = $pos === false ? sprintf($conf['titolo'], $t, $n)
-                                : sprintf($conf['titolo'], substr($t, 0, $pos), $n) . substr($t, $pos);
+        $nuovo = sprintf($conf['titolo'], $n) . ($pos === false ? '' : substr($t, $pos));
         return '<title>' . htmlspecialchars($nuovo, ENT_QUOTES, 'UTF-8') . '</title>';
     }, $output, 1);
+    $output = preg_replace('/<!-- news-top -->.*?<!-- \/news-top -->/s', '', $output, 1);
+    $tot = (int) $modx->getPlaceholder('pageCount');
+    $output = preg_replace('/<!-- titolo-elenco -->.*?<!-- \/titolo-elenco -->/s', 'Notizie - pagina ' . $n . ($tot ? ' di ' . $tot : ''), $output, 1);
 }
 return;
