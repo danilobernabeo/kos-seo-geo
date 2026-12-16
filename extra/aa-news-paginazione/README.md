@@ -53,3 +53,16 @@ browser, per la Basic Auth).
 
 | Data | Ambiente | Cosa | Ripristino |
 |---|---|---|---|
+| 16/12/2026 08:41 | stage (c0025) | template `news`, chunk `news-list`, chunk nuovo `news-list-item-pagina`, plugin `PaginationCanonical` attivo con `OnLoadWebDocument` | `php scripts/deploy/installa-elementi.php /www --ripristina /paas/c0025/backup-kos-seo-geo/20261216-084107/ --scrivi` (manifest di ripristino nella cartella) |
+
+**Collaudo sullo stage (16/12, dal browser):** pagina 1: 1 in testa + 12 card, canonical e `og:url`
+`https://anniazzurri.it/news/`, nav con 1-5 e «successiva»; pagine 2-23: 12 card (l'ultima 4), nessuna in testa,
+canonical e `og:url` con il solo `?page=N`, titolo «News - Pagina N | Anni Azzurri», titolo dell'elenco «Notizie -
+pagina N di 23»; 269 notizie in 23 pagine, **0 doppioni**; `?page=24` → 404; `?page=0`, `abc`, `02`, vuoto, `999` → 404;
+`?page=1` (anche con `utm_source`) → redirect; un solo JSON-LD; sitemap senza `?page=`. Confronto con l'elenco di
+produzione (283 notizie con la vecchia pagina): differenze solo per notizie che lo stage non ha ancora (14) o che in
+produzione sono nascoste (1, fuori anche dalla sitemap di produzione): esclusioni invariate. Peso HTML pagina 1:
+**524 KB → 68 KB** (pagine successive 64-66 KB). Tempo alla prima risposta sullo stage: pagina 1 150-190 ms, pagina 2
+e 15 160-220 ms (prima richiesta 216 ms, poi dalla cache di pdoTools). Corretto dopo il collaudo: la prima riga senza
+`loading="lazy"` era sbagliata (`idx` di pdoTools conta anche l'offset: 2..13 in pagina 1, 14..25 in pagina 2):
+ora `(idx-2) mod 12 < 3`.
