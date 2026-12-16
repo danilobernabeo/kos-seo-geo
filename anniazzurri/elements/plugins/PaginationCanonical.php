@@ -47,15 +47,21 @@ $numeroPagine = function () use ($modx, $id, $conf): int {
 };
 
 if ($modx->event->name === 'OnLoadWebDocument') {
-    if (!array_key_exists($p, $_GET)) return;
-    $v = is_string($_GET[$p]) ? $_GET[$p] : '';
+    // per pdoPage restano solo il parametro di pagina e quello interno di MODX: altri parametri (fbclid, utm…) non
+    // finiscono nei link di paginazione; l'indirizzo visto dal browser (e da Analytics) non cambia
+    $alias = $modx->getOption('request_param_alias', null, 'q');
+    $v = array_key_exists($p, $_GET) ? (is_string($_GET[$p]) ? $_GET[$p] : '') : null;
     if ($v === '1') {
-        // senza il parametro interno di MODX con il percorso richiesto (request_param_alias, «q»)
-        $q = $_GET; unset($q[$p], $q[$modx->getOption('request_param_alias', null, 'q')]);
+        // 301 verso la pagina senza ?page, con gli altri parametri (utm…) ma senza quello interno di MODX («q»)
+        $q = $_GET; unset($q[$p], $q[$alias]);
         $url = $modx->makeUrl($id, '', $q, 'abs');
         $modx->sendRedirect($url, ['responseCode' => 'HTTP/1.1 301 Moved Permanently']);
         return;
     }
+    foreach (array_keys($_GET) as $k) if ($k !== $p && $k !== $alias) unset($_GET[$k], $_REQUEST[$k]);
+    unset($_POST[$p]); unset($_REQUEST[$p]);
+    if ($v === null) return;
+    $_REQUEST[$p] = $_GET[$p];
     if (!preg_match('/^[1-9][0-9]{0,4}$/', $v) || (int) $v > $numeroPagine()) $modx->sendErrorPage();
     return;
 }
@@ -72,10 +78,10 @@ $u = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
 $output = &$modx->resource->_output;
 
 // un solo canonical: toglie quelli presenti e inserisce il nuovo prima di </head>
-$output = preg_replace('/<link\b[^>]*\brel=["\']canonical["\'][^>]*>\s*/i', '', $output);
-$output = preg_replace('/<\/head>/i', '<link rel="canonical" href="' . $u . '" />' . "\n</head>", $output, 1);
+$output = preg_replace('/<link\b[^>]*\brel=["\']canonical["\'][^>]*>\s*/i', '', $output) ?? $output;
+$output = preg_replace('/<\/head>/i', '<link rel="canonical" href="' . $u . '" />' . "\n</head>", $output, 1) ?? $output;
 // og:url uguale al canonical
-$output = preg_replace('/<meta\s+property=["\']og:url["\'][^>]*>/i', '<meta property="og:url" content="' . $u . '">', $output);
+$output = preg_replace('/<meta\s+property=["\']og:url["\'][^>]*>/i', '<meta property="og:url" content="' . $u . '">', $output) ?? $output;
 
 if ($n > 1) {
     $output = preg_replace_callback('/<title>(.*?)<\/title>/is', function ($m) use ($conf, $n) {
@@ -84,9 +90,12 @@ if ($n > 1) {
         $pos = strrpos($t, ' | ');
         $nuovo = sprintf($conf['titolo'], $n) . ($pos === false ? '' : substr($t, $pos));
         return '<title>' . htmlspecialchars($nuovo, ENT_QUOTES, 'UTF-8') . '</title>';
-    }, $output, 1);
-    $output = preg_replace('/<!-- news-top -->.*?<!-- \/news-top -->/s', '', $output, 1);
+    }, $output, 1) ?? $output;
+    // meta description, og:title e og:description diverse dalla pagina 1
+    $output = preg_replace_callback('/(<meta\s+(?:name="description"|property="og:(?:title|description)")\s+content=")([^"]*)(")/i',
+        fn($m) => $m[1] . $m[2] . ' - Pagina ' . $n . $m[3], $output) ?? $output;
+    $output = preg_replace('/<!-- news-top -->.*?<!-- \/news-top -->/s', '', $output, 1) ?? $output;
     $tot = (int) $modx->getPlaceholder('pageCount');
-    $output = preg_replace('/<!-- titolo-elenco -->.*?<!-- \/titolo-elenco -->/s', 'Notizie - pagina ' . $n . ($tot ? ' di ' . $tot : ''), $output, 1);
+    $output = preg_replace('/<!-- titolo-elenco -->.*?<!-- \/titolo-elenco -->/s', 'Notizie - pagina ' . $n . ($tot ? ' di ' . $tot : ''), $output, 1) ?? $output;
 }
 return;

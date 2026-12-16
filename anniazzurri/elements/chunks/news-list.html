@@ -17,18 +17,19 @@
     &tpl=`news-list-item-pagina`
     &includeTVs=`newsImage`
     &sortby=`{"publishedon":"DESC","id":"DESC"}`
-    &cache=`1`
-    &cacheTime=`86400`
+    &showHidden=`0`
+    &showUnpublished=`0`
+    &cache=`0`
     &strictMode=`0`
     &scheme=`abs`
     &pageLimit=`5`
-    &tplPageWrapper=`@INLINE <nav aria-label="Paginazione" class="mt-5"><ul class="pagination justify-content-center flex-wrap">[[+prev]][[+pages]][[+next]]</ul></nav>`
-    &tplPage=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]">[[+pageNo]]</a></li>`
-    &tplPageActive=`@INLINE <li class="page-item active"><a class="page-link" href="[[+href]]" aria-current="page">[[+pageNo]]</a></li>`
-    &tplPagePrev=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]" rel="prev">« precedente</a></li>`
-    &tplPageNext=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]" rel="next">successiva »</a></li>`
-    &tplPagePrevEmpty=``
-    &tplPageNextEmpty=``
+    &tplPageWrapper=`@INLINE <nav aria-label="Paginazione" class="aa-paginazione"><ul class="pagination">[[+prev]][[+pages]][[+next]]</ul></nav>`
+    &tplPage=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]" aria-label="Pagina [[+pageNo]]">[[+pageNo]]</a></li>`
+    &tplPageActive=`@INLINE <li class="page-item active"><a class="page-link" href="[[+href]]" aria-current="page" aria-label="Pagina [[+pageNo]], pagina corrente">[[+pageNo]]</a></li>`
+    &tplPagePrev=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]" rel="prev" aria-label="Pagina precedente"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>`
+    &tplPageNext=`@INLINE <li class="page-item"><a class="page-link" href="[[+href]]" rel="next" aria-label="Pagina successiva"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>`
+    &tplPagePrevEmpty=`@INLINE <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left"></i></span></li>`
+    &tplPageNextEmpty=`@INLINE <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right"></i></span></li>`
     &tplPageFirst=``
     &tplPageLast=``
     &tplPageSkip=`@INLINE <li class="page-item disabled"><span class="page-link">…</span></li>`
@@ -37,3 +38,13 @@
 [[!+page.nav]]
   </div>
 </div>
+<style>
+/* paginazione delle news con la grafica di kosgroup.com (quadrati 48x48 senza bordo), colori Anni Azzurri */
+.news-page [stripe-news] .aa-paginazione{margin-top:68px;margin-bottom:40px}
+.news-page [stripe-news] .aa-paginazione .pagination{justify-content:center;flex-wrap:wrap;gap:4px}
+.news-page [stripe-news] .aa-paginazione .pagination .page-item{width:auto;height:auto;margin:0}
+.news-page [stripe-news] .aa-paginazione .pagination .page-item .page-link{width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:.25rem;background:transparent;color:var(--bs-primary,#003b77);font-size:16px;font-weight:500;line-height:24px;text-decoration:none}
+.news-page [stripe-news] .aa-paginazione .pagination .page-item .page-link:hover,.news-page [stripe-news] .aa-paginazione .pagination .page-item.active .page-link{background-color:var(--bs-primary,#003b77);color:#fff}
+.news-page [stripe-news] .aa-paginazione .pagination .page-item .page-link:focus-visible{outline:2px solid var(--bs-azure,#1d9bf0);outline-offset:2px;box-shadow:none}
+.news-page [stripe-news] .aa-paginazione .pagination .page-item.disabled .page-link{color:#6c757d;background:transparent}
+</style>

@@ -67,3 +67,17 @@ e 15 160-220 ms (prima richiesta 216 ms, poi dalla cache di pdoTools). Corretto 
 `loading="lazy"` era sbagliata (`idx` di pdoTools conta anche l'offset: 2..13 in pagina 1, 14..25 in pagina 2):
 ora `(idx-2) mod 12 < 3`.
 Corretto dopo il controllo con curl (16/12): il 301 di `?page=1` portava anche il parametro interno di MODX (`Location: /news/?q=news%2F&utm_source=x`); ora si toglie `request_param_alias`.
+
+**Revisione indipendente (16/12, Fable) e correzioni:** `&showHidden=0` e `&showUnpublished=0` espliciti (elenco e
+conteggio del plugin con la stessa selezione); `&cache=0` (la cache di pdoTools non si svuota alla pubblicazione di una
+notizia e non dava vantaggio misurabile); per la risorsa 8 il plugin lascia a pdoPage solo `page` e il parametro interno
+di MODX (altri parametri, fbclid o utm, non entrano nei link di paginazione; un `page` in POST si ignora); sostituzioni
+con ripiego se una regex fallisce; dalle pagine 2 meta description, `og:title` e `og:description` con « - Pagina N»;
+`aria-label` sui link. Annotato: il JSON-LD (`CollectionPage` di aaSchema) resta con `url` `/news/` anche sulle pagine
+2+, senza `ItemList`; la notizia in testa si toglie dalla pagina 2 cercando i commenti `<!-- news-top -->` (un
+minificatore che togliesse i commenti la farebbe ricomparire: `collaudo.py` lo controlla).
+
+**Grafica (Danilo, 16/12):** come la paginazione di kosgroup.com (quadrati 48×48 senza bordo, frecce a chevron, freccia
+disattivata grigia sulla prima e sull'ultima pagina), colori Anni Azzurri (`--bs-primary` #003b77 per testo, pagina
+corrente e passaggio del mouse). Stile nel chunk `news-list` (blocco `<style>` con selettori sotto `.news-page
+[stripe-news] .aa-paginazione`), per non toccare `custom.css` e `kos-seo-geo.css` del progetto.
