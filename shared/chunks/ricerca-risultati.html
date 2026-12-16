@@ -27,6 +27,14 @@
 .kr__risposta ol{margin:8px 0 0;padding-left:22px;font-size:14px;list-style:decimal}
 .kr__risposta ol li{padding:2px 0}
 .kr__risposta small{display:block;margin-top:8px;color:#555;font-size:13px}
+/* attesa della sintesi (16/12): riquadro compatto con tre pallini che pulsano */
+.kr__risposta--attesa{display:flex;align-items:center;gap:12px;padding:10px 18px}
+.kr__risposta--attesa h2{margin:0}
+.kr__puntini{display:inline-flex;gap:6px;margin:0 auto}
+.kr__puntini i{width:8px;height:8px;border-radius:50%;background:#8a7bb0;animation:kr-pulsa 1.2s infinite ease-in-out}
+.kr__puntini i:nth-child(2){animation-delay:.2s}.kr__puntini i:nth-child(3){animation-delay:.4s}
+@keyframes kr-pulsa{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.kr__puntini i{animation:none;opacity:.6}}
 .kr__luogo{border:1px solid #cfe3ea;border-radius:8px;padding:14px 18px;margin:0 0 20px;background:#f3f9fb}
 .kr__luogo h2{font-size:17px;margin:0 0 8px}
 .kr__luogo ul{list-style:none;margin:0;padding:0}
@@ -112,8 +120,14 @@
   // Risposta generata (15/12): solo se il servizio la segna come possibile (domanda pratica), dopo i risultati, da
   // /risposta. Testo come testo (niente HTML dal modello), grassetti **…** resi, numeri delle fonti come link.
   function risposta(j, n) {
-    rispostaBox.hidden = true; rispostaBox.innerHTML = ''; annuncio.textContent = '';
+    rispostaBox.hidden = true; rispostaBox.innerHTML = ''; rispostaBox.className = 'kr__risposta'; rispostaBox.removeAttribute('aria-busy'); annuncio.textContent = '';
     if (!j.risposta || !j.q) return;
+    // attesa: riquadro compatto subito, sostituito dalla sintesi o tolto se non arriva
+    rispostaBox.className = 'kr__risposta kr__risposta--attesa'; rispostaBox.setAttribute('aria-busy', 'true');
+    rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo">In breve <span class="kr__ai">Sintesi generata dall\'AI</span></h2>' +
+      '<span class="kr__puntini" aria-hidden="true"><i></i><i></i><i></i></span>';
+    rispostaBox.hidden = false;
+    function senzaSintesi() { if (n !== giro) return; rispostaBox.hidden = true; rispostaBox.innerHTML = ''; rispostaBox.className = 'kr__risposta'; rispostaBox.removeAttribute('aria-busy'); }
     // una sola richiesta per ricerca: tornando alla prima pagina o indietro nella cronologia si riusa la risposta
     var chiave = j.q + '|' + (j.correzione || '');
     var richiesta = giaRisposte[chiave] || (giaRisposte[chiave] = fetch(servizio + '/risposta', { method: 'POST',
@@ -123,9 +137,10 @@
     richiesta
       .then(function (x) {
         var a = x && x.risposta;
-        if (n !== giro || !a || !a.fonti || !a.fonti.length) return;
+        if (n !== giro) return;
+        if (!a || !a.fonti || !a.fonti.length) return senzaSintesi();
         var fonti = a.fonti.filter(function (f) { return ammessi.test(f.url); });
-        if (fonti.length !== a.fonti.length) return;
+        if (fonti.length !== a.fonti.length) return senzaSintesi();
         var testo = a.pezzi.map(function (p) {
           return esc(p.testo) + (p.fonti || []).map(function (k) {
             return fonti[k - 1] ? '<sup><a href="' + esc(fonti[k - 1].url) + '" aria-label="Fonte ' + k + ': ' + esc(fonti[k - 1].titolo) + '">[' + k + ']</a></sup>' : '';
@@ -134,10 +149,11 @@
         rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo">In breve <span class="kr__ai">Sintesi generata dall\'AI</span></h2>' + testo +
           '<ol>' + fonti.map(function (f) { return '<li><a href="' + esc(f.url) + '">' + esc(f.titolo) + '</a></li>'; }).join('') + '</ol>' +
           '<small>Sintesi generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura.</small>';
+        rispostaBox.className = 'kr__risposta'; rispostaBox.removeAttribute('aria-busy');
         rispostaBox.hidden = false;
         annuncio.textContent = 'Sopra i risultati c\'è una sintesi generata dall\'AI.';
       })
-      .catch(function () { /* senza risposta restano i risultati */ });
+      .catch(function () { senzaSintesi(); /* senza risposta restano i risultati */ });
   }
   var mappa = box.getAttribute('data-mappa');
   // variante «schede» (14/12): per le prime 3 strutture nome, indirizzo, telefono, orari di oggi e indicazioni stradali
