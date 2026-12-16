@@ -1,0 +1,9 @@
+{
+ "sito": "aa",
+ "descrizione": "16/12: pieghevole «Anni Azzurri a casa» (2022: assistente familiare tramite agenzie partner, valutazione infermieristica, teleassistenza per un mese, supporto al caregiver). Nessuna pagina pubblicata lo richiama (lo richiamavano solo la risorsa 197 «cure-domiciliari-in-regime-privato», nel cestino, e la 198 «ado», non pubblicata); nessun link esterno trovato. Danilo: togliere con un 301 sotto le cure domiciliari; destinazione scelta dal contenuto (servizio privato a pagamento): /assistenza-e-cure-domiciliari-in-regime-privato, che ha preso il posto della risorsa 197.",
+ "pdf": [],
+ "sospesi": [],
+ "rimuovi": [
+  {"p": "/assets/doc/anniazzurri-a-casa-servizio-di-assistenza-domiciliare.pdf", "motivo": "pieghevole del 2022 superato; 301 verso /assistenza-e-cure-domiciliari-in-regime-privato"}
+ ]
+}
