@@ -74,7 +74,7 @@ _PRATICHE = re.compile(r' (?:' + '|'.join((
     r'ticket ', r'ssn ', r'ssr ', r'a carico (?:del|della|dell)', r'regime privat', r'solvent[ei] ', r'integrazione (?:della |delle )?rett',
     # documenti e moduli
     r'modul(?:o|i|istica) (?:per|di|d|da|della|del|ingresso|richiesta) ', r'modulistica', r'document(?:i|o|azione) (?:per|necessar|da|richiest|di ingresso)',
-    r'documentazione ', r'certificat[oi] (?:per|di|medico per)', r'impegnativ[ae] ', r'cartella clinica',
+    r'documentazione ', r'(?:quali|che) document', r'document[io] (?:serv|occorr|bisogn)', r'certificat[oi] (?:per|di|medico per)', r'impegnativ[ae] ', r'cartella clinica',
     r'(?:ritiro|ritirare|scaricare|consegna) (?:dei |del |i |il )?refert', r'referti online', r'referto online',
     # contatti, orari, prenotazioni
     r'contatti ', r'contattare ', r'contattarvi', r'telefono ', r'numero (?:di )?(?:telefono|verde)', r'e ?mail ', r'indirizzo email',
