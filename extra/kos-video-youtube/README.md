@@ -240,3 +240,4 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
 - **Nomi che sono l'inizio di un altro (Danilo, 16/12):** se titolo o descrizione contengono le parole in più del
   nome lungo, vale la struttura dal nome lungo («Villa Rosa … diagnostica» → Villa Rosa Diagnostica, non Villa Rosa;
   i video sulla stimolazione magnetica transcranica restano a Villa Rosa).
+- **Scrittura sullo stage (16/12, 07:49):** 44 bozze con il paragrafo. Verifica in anteprima: link interni risolti in `/it/centri/…` (200), link a anniazzurri.it validi (200), nessun `[[~` residuo. Ripristino: `php extra/kos-video-youtube/sincronizza.php /www --ripristina /paas/c0044/backup-kos-seo-geo/20261216-074925-video-strutture/ripristino.json --scrivi`
