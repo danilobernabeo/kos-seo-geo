@@ -78,6 +78,16 @@ class MappaCompatta(unittest.TestCase):
         self.assertEqual(len(r['mappa_rt']), r['totale_zona'])
         self.assertEqual(r['strutture'][0]['rt'], r['mappa_rt'][0])
 
+    def test_un_solo_insieme(self):
+        # comune con almeno 3 strutture: solo quelle del comune; altrimenti i dintorni (16/12)
+        r = strutture_vicine('anniazzurri', 'rsa a milano')
+        self.assertFalse(r['dintorni'])
+        self.assertTrue(all(s['citta'] == 'Milano' for s in r['strutture']))
+        self.assertEqual(len(r['strutture']), len(r['mappa_rt']))
+        r = strutture_vicine('anniazzurri', 'rsa a torino')
+        self.assertTrue(r['dintorni'])
+        self.assertEqual(len(r['strutture']), len(r['mappa_rt']))
+
 
 if __name__ == '__main__':
     unittest.main()

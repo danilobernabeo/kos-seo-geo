@@ -51,29 +51,30 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 1. Sito: kosgroup.com tutte le strutture, anche le residenze; anniazzurri.it solo le residenze.
 2. Area dalla ricerca (`AREE_PAROLE`): RSA e residenze; riabilitazione; psichiatria; poliambulatori, visite, esami, prelievi. Si confronta con le aree RetailTune della scheda (`str.aree`). Più aree nominate: unione. Nessuna area: tutte.
 3. Tipo di unità dentro le residenze, dal nome o dall'indirizzo della scheda: RSA, centro diurno, hospice, appartamenti per autosufficienti (Senior Living). «rsa» e «residenze» mostrano solo le RSA; «centro diurno», «hospice» e «appartamenti» solo quel tipo.
-4. Zona:
-   - comune: strutture entro 30 km (`RAGGIO_KM`), per distanza;
+4. Zona: un solo insieme di strutture per titolo, mappa, schede e link (Danilo, 16/12 sera, come Yext e i risultati locali di Google; prima schede, mappa e link usavano tre insiemi diversi):
+   - comune: le strutture del comune; se sono meno di 3 (`MINIMO_COMUNE`), quelle entro 30 km (`RAGGIO_KM`) e il titolo dice «e dintorni» (campo `dintorni` del servizio). Ordine per distanza;
    - provincia o regione: quelle della provincia o della regione;
    - nessuna in zona: le 3 più vicine (`PIU_VICINE`), con la distanza;
    - nessuna in zona e la più vicina oltre 100 km (`LONTANO_KM`): nessuna scheda, solo «Non abbiamo residenze vicino a …».
-5. Il servizio restituisce al massimo 6 strutture (`MASSIMO`).
+5. Il servizio restituisce tutte le strutture dell'insieme (al massimo 60, `MASSIMO`) e i loro id RetailTune (`mappa_rt`).
 
-**Come si mostra** (pagina `prova-ricerca-schede`):
-- titolo con il nome dell'area: «Le nostre strutture di riabilitazione in Lombardia», «Le nostre residenze a Milano e dintorni»; per le unità delle residenze il loro nome con l'articolo giusto (campo `unita` del servizio, 15/12): «I nostri centri diurni…», «I nostri hospice…», «I nostri appartamenti Senior Living…», e nel link alla mappa «… i centri diurni …», «… tutti gli hospice»;
-- 3 schede: nome con distanza, indirizzo, telefono in forma leggibile (link in formato internazionale), orari di oggi calcolati sull'ora italiana con gli orari speciali, pulsanti Indicazioni (Google Maps con il `place_id`), Chiama, Scheda;
-- un solo link alla mappa, senza conteggi: «Esplora sulla mappa le … nella provincia di …», «… in Lombardia» oppure «… tutte le …» se nella zona non ce ne sono. Il riquadro conta per distanza, la mappa filtra per provincia o regione; su kosgroup.com anche per area (`types`).
-- mappa compatta (16/12, dagli esempi di RetailTune del 16/12) sotto le schede, prima del link:
-  - il widget in modalità `compact` in una pagina del sito senza template (`prova-mappa-compatta`, creata da `scripts/retailtune/pagina-prova-widget.php`, `noindex` nel codice), mostrata in un iframe della stessa origine;
-  - filtro `storeids` con gli id RetailTune delle strutture della zona del riquadro, con le stesse aree e unità (o le più vicine se in zona non ce ne sono): campo `mappa_rt` del servizio, id in `servizi/ricerca/dati/retailtune-id.json` (128 su 128, letti il 16/12 da `mappe.kosgroup.com` e verificati su `mappe.anniazzurri.it`; da riallineare se RetailTune ricrea le strutture);
-  - **solo con il consenso marketing di Cookiebot** (carica Google Maps e le statistiche di RetailTune): senza consenso un invito «Mostra la mappa» che riapre il banner; le schede restano sempre. Nella pagina dell'iframe `Cookiebot` è quello della pagina che la contiene;
-  - se la mappa mostra più strutture di quelle chieste (id non più validi: il widget li ignora e mostra tutto) si toglie da sola e resta il link;
-  - «Vedi tutte le strutture» porta alla mappa generale; i link verso altre pagine si aprono nella finestra principale (niente `<base target=_top>`, che porterebbe fuori anche i link interni del widget); pulsante «Salta la mappa» per chi usa la tastiera;
-  - la stessa ricerca (indietro, pagina 1) non ricarica la mappa.
-  - solo la mappa (Danilo, 16/12): la pagina sceglie da sola la vista «Mappa» del widget e nasconde scelta della vista, elenco e ricerca, perché le schede sono già nel riquadro; restano il numero di strutture e «Vedi tutte le strutture».
-  Revisione Fable del 16/12 applicata. Prima della produzione: verifica sullo stage con consenso negato e dato (richieste a Google Maps, `rt_analytics_sdk.php`, `insights/events`, cookie), domanda a RetailTune sul consenso e sull'indirizzo che le statistiche inviano (contiene `storeids`, cioè la zona cercata), dichiarazione Cookiebot e passaggio dal DPO; alias definitivo al posto di `prova-…`.
+**Come si mostra** (pagina dei risultati, variante «schede»), in quest'ordine:
+- titolo con l'area e il numero: «Le nostre residenze a Milano (6)», «Le nostre residenze a Torino e dintorni (6)», «Le nostre strutture di riabilitazione nelle Marche (21)»; per le unità delle residenze il loro nome («I nostri centri diurni…», «I nostri hospice…»);
+- mappa compatta con le stesse strutture (dettagli sotto);
+- 3 schede, le più vicine: nome con distanza, indirizzo, telefono in forma leggibile (link in formato internazionale), orari di oggi calcolati sull'ora italiana con gli orari speciali, pulsanti Indicazioni (Google Maps con il `place_id`), Chiama, Scheda; poi «Mostra le altre N», che apre le altre schede nello stesso riquadro;
+- un solo link, «Apri la mappa a tutto schermo»: lo store locator completo con le stesse strutture (`storeids`; senza id, la provincia o la regione).
+
+**Mappa compatta** (16/12, dagli esempi di RetailTune del 16/12):
+- il widget in modalità `compact` in una pagina del sito senza template (`prova-mappa-compatta`, creata da `scripts/retailtune/pagina-prova-widget.php`, `noindex` nel codice), mostrata in un iframe della stessa origine;
+- filtro `storeids` con gli id RetailTune dell'insieme: id in `servizi/ricerca/dati/retailtune-id.json` (128 su 128, letti il 16/12 da `mappe.kosgroup.com` e verificati su `mappe.anniazzurri.it`; da riallineare se RetailTune ricrea le strutture);
+- solo la mappa: la pagina sceglie da sola la vista «Mappa» del widget e nasconde scelta della vista, elenco, ricerca e la barra «N strutture · Vedi tutte» (il numero è nel titolo, il link sotto);
+- **solo con il consenso marketing di Cookiebot** (carica Google Maps e le statistiche di RetailTune): senza consenso un invito «Mostra la mappa» che riapre il banner; titolo, schede e link restano. Nella pagina dell'iframe `Cookiebot` è quello della pagina che la contiene, e il widget lo legge (senza, mostra un suo avviso di consenso);
+- se la mappa mostra più strutture di quelle chieste (id non più validi: il widget li ignora e mostra tutto) si toglie da sola;
+- i link verso altre pagine si aprono nella finestra principale (niente `<base target=_top>`, che porterebbe fuori anche i link interni del widget); pulsante «Salta la mappa» per chi usa la tastiera; la stessa ricerca (indietro, pagina 1) non ricarica la mappa.
+- Revisione Fable del 16/12 applicata. Prima della produzione: verifica sullo stage con consenso negato e dato (richieste a Google Maps, `rt_analytics_sdk.php`, `insights/events`, cookie), domanda a RetailTune sul consenso e sull'indirizzo che le statistiche inviano (contiene `storeids`, cioè la zona cercata), dichiarazione Cookiebot e passaggio dal DPO; alias definitivo al posto di `prova-…`.
 
 **Limiti noti:**
-- nell'iframe (al massimo 860 px) il widget usa la disposizione stretta, con elenco e mappa alternati (si mostra solo la mappa); altezza fissa (440 px, 400 su telefono) finché il widget non rispetta l'altezza del contenitore (chiesto a RetailTune il 9/12);
+- altezza fissa della mappa (440 px, 400 su telefono) finché il widget non rispetta l'altezza del contenitore (chiesto a RetailTune il 9/12);
 - le aree vengono da RetailTune (il Centro Medico Riabilitativo risulta solo «Ambulatori»);
 - «aperto ora» non c'è: per ora solo gli orari di oggi.
 

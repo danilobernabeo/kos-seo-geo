@@ -16,6 +16,7 @@
 .kr__mappa-consenso button{margin-left:6px;font:inherit;color:inherit;background:#fff;border:1px solid #bcc6cf;border-radius:16px;padding:2px 12px;cursor:pointer}
 .kr__salta{position:absolute;left:-9999px;font:inherit;font-size:14px;background:#fff;border:1px solid #bcc6cf;border-radius:16px;padding:2px 12px;margin-top:12px}
 .kr__salta:focus{position:static}
+.kr__altre{font:inherit;font-size:14px;color:inherit;background:#fff;border:1px solid #bcc6cf;border-radius:16px;padding:4px 14px;cursor:pointer}
 .kr form{display:flex;gap:8px;margin:0 0 20px}
 .kr input[type=search]{flex:1;min-width:0;padding:12px 16px;border:1px solid #b8c3cc;border-radius:24px;font:inherit}
 .kr button{padding:12px 22px;border:0;border-radius:24px;background:[[+colore]];color:#fff;font:inherit;font-weight:600;cursor:pointer}
@@ -187,50 +188,56 @@
     if (!l || !l.strutture || (!l.strutture.length && !l.lontano)) { riquadro.hidden = true; riquadro.innerHTML = ''; riquadro.removeAttribute('data-ultimo'); return; }
     // preposizione delle regioni con l'articolo («nelle Marche», «nel Lazio», 16/12)
     function inRegione(r) { return r === 'Marche' ? 'nelle Marche' : r === 'Lazio' ? 'nel Lazio' : 'in ' + r; }
-    var dove = l.tipo === 'comune' ? 'a ' + l.nome + ' e dintorni' : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : inRegione(l.nome);
+    // Un solo insieme di strutture per titolo, mappa, schede e link (Danilo, 16/12, come Yext e i risultati locali di
+    // Google): per un comune quelle del comune, o dei dintorni se nel comune sono meno di 3 (campo dintorni del
+    // servizio); per provincia e regione tutte quelle della zona; senza zona le più vicine. Mappa sopra, schede sotto.
+    var dove = l.tipo === 'comune' ? 'a ' + l.nome + (l.dintorni ? ' e dintorni' : '') : l.tipo === 'provincia' ? 'in provincia di ' + l.nome : inRegione(l.nome);
     // «residenze» quando la ricerca chiede solo quelle, altrimenti «strutture» (area dalla ricerca, 14/12)
     // per le unità delle residenze il loro nome e l'articolo giusto («I nostri centri diurni», 15/12)
     var NOMI_AREE = { Residenze_per_anziani: 'residenze', Riabilitazione: 'strutture di riabilitazione',
       Psichiatria: 'strutture psichiatriche', Ambulatori_e_medicina_specialistica: 'poliambulatori e centri diagnostici' };
-    var UNITA = { centro_diurno: ['centri diurni', 'I nostri', 'tutti i', 'i'], hospice: ['hospice', 'I nostri', 'tutti gli', 'gli'],
-      appartamenti: ['appartamenti Senior Living', 'I nostri', 'tutti gli', 'gli'] };
-    var u = UNITA[l.unita] || [l.aree && l.aree.length === 1 && NOMI_AREE[l.aree[0]] ? NOMI_AREE[l.aree[0]] : 'strutture', 'Le nostre', 'tutte le', 'le'];
+    var UNITA = { centro_diurno: ['centri diurni', 'I nostri'], hospice: ['hospice', 'I nostri'], appartamenti: ['appartamenti Senior Living', 'I nostri'] };
+    var u = UNITA[l.unita] || [l.aree && l.aree.length === 1 && NOMI_AREE[l.aree[0]] ? NOMI_AREE[l.aree[0]] : 'strutture', 'Le nostre'];
     var cosa = u[0];
-    var titolo = l.zona ? u[1] + ' ' + cosa + ' ' + dove :
+    var elenco = l.strutture.filter(function (s) { return ammessi.test(s.url); });
+    var titolo = l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' :
       l.lontano ? 'Non abbiamo ' + cosa + (l.tipo === 'comune' ? ' vicino a ' + l.nome : ' ' + dove) :
       'Non abbiamo ' + cosa + ' ' + dove + ': ecco le più vicine';
     var conKm = l.tipo === 'comune' || !l.zona;
-    var elenco = l.strutture.filter(function (s) { return ammessi.test(s.url); });
-    var mostrate = schede ? elenco.slice(0, 3) : elenco;
-    var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2>' + (mostrate.length ? '<ul' + (schede ? ' class="kr__schede"' : '') + '>' : '');
-    mostrate.forEach(function (s) {
-      h += schede ? scheda(s, conKm) : '<li><a href="' + esc(s.url) + '">' + esc(s.nome) + '</a> <span class="kr__km">' + esc(s.citta) +
-        (conKm ? ' · ' + esc(s.km) + ' km' : '') + '</span></li>';
-    });
-    if (mostrate.length) h += '</ul>';
-    var totale = l.zona ? l.totale_zona : elenco.length;
-    // nella variante «schede» 3 strutture e poi solo la mappa, come i risultati locali di Google: niente «altre N»,
-    // perché il riquadro conta per distanza e la mappa filtra per provincia o regione (deciso con Danilo il 14/12)
-    if (!schede && totale > mostrate.length) h += '<p>Altri risultati nella zona: ' + (totale - mostrate.length) + '.</p>';
-    // mappa compatta (16/12): le strutture della zona del riquadro, per id RetailTune, in un iframe della stessa origine
+    // mappa compatta: le stesse strutture, per id RetailTune, in un iframe della stessa origine
     var ids = (l.mappa_rt || []).filter(function (x) { return /^\d+$/.test(String(x)); });
     var src = schede && compatta && ids.length ? compatta + '?storeids=' + ids.join(',') : '';
+    var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2>';
     if (src) h += '<button type="button" class="kr__salta">Salta la mappa</button><div id="kr-mappa"></div>';
+    function voce(s) {
+      return schede ? scheda(s, conKm) : '<li><a href="' + esc(s.url) + '">' + esc(s.nome) + '</a> <span class="kr__km">' + esc(s.citta) +
+        (conKm ? ' · ' + esc(s.km) + ' km' : '') + '</span></li>';
+    }
+    var prime = schede ? elenco.slice(0, 3) : elenco, altre = schede ? elenco.slice(3) : [];
+    var cls = schede ? ' class="kr__schede"' : '';
+    if (prime.length) h += '<ul' + cls + '>' + prime.map(voce).join('') + '</ul>';
+    if (altre.length) {
+      h += '<ul' + cls + ' id="kr-altre" hidden>' + altre.map(voce).join('') + '</ul>' +
+        '<p><button type="button" class="kr__altre" aria-controls="kr-altre" aria-expanded="false">Mostra ' +
+        (altre.length === 1 ? 'l\'altra' : 'le altre ' + altre.length) + '</button></p>';
+    }
+    // un solo link: lo store locator completo con le stesse strutture (o, senza id, con la provincia o la regione)
     var par = [];
-    if (l.zona) par.push(l.sigla ? 'province=' + encodeURIComponent(l.sigla) : 'region=' + encodeURIComponent(l.regione));
-    // su kosgroup.com la mappa si filtra anche per l'area cercata, se è una sola (filtro types del widget, 14/12)
-    if (sito === 'kosgroup' && l.aree && l.aree.length === 1) par.push('types=' + encodeURIComponent(l.aree[0]));
-    var nomeCosa = cosa;
-    var etichetta = !l.zona ? 'Esplora sulla mappa ' + u[2] + ' ' + nomeCosa :
-      l.sigla ? 'Esplora sulla mappa ' + u[3] + ' ' + nomeCosa + ' nella provincia' + (l.provincia ? ' di ' + l.provincia : '') :
-      'Esplora sulla mappa ' + u[3] + ' ' + nomeCosa + ' ' + inRegione(l.regione);
-    h += '<p><a href="' + esc(mappa + (par.length ? '?' + par.join('&') : '')) + '">' + esc(etichetta) + '</a></p>';
+    if (ids.length) par.push('storeids=' + ids.join(','));
+    else if (l.zona) par.push(l.sigla ? 'province=' + encodeURIComponent(l.sigla) : 'region=' + encodeURIComponent(l.regione));
+    if (elenco.length) h += '<p><a href="' + esc(mappa + (par.length ? '?' + par.join('&') : '')) + '">Apri la mappa a tutto schermo</a></p>';
     // stessa ricerca (indietro, pagina 1): il riquadro non si ricostruisce e la mappa non si ricarica
     if (riquadro.getAttribute('data-ultimo') === h && riquadro.innerHTML) { riquadro.hidden = false; return; }
     riquadro.setAttribute('data-ultimo', h);
     riquadro.innerHTML = h; riquadro.hidden = false;
+    var bAltre = riquadro.querySelector('.kr__altre');
+    if (bAltre) bAltre.addEventListener('click', function () {
+      var ul = document.getElementById('kr-altre'), aperte = ul.hidden;
+      ul.hidden = !aperte; bAltre.setAttribute('aria-expanded', String(aperte));
+      bAltre.textContent = aperte ? 'Mostra meno' : 'Mostra ' + (altre.length === 1 ? 'l\'altra' : 'le altre ' + altre.length);
+    });
     if (src) {
-      riquadro.querySelector('.kr__salta').addEventListener('click', function () { lista.setAttribute('tabindex', '-1'); lista.focus(); });
+      riquadro.querySelector('.kr__salta').addEventListener('click', function () { var p = riquadro.querySelector('.kr__schede') || lista; p.setAttribute('tabindex', '-1'); p.focus(); });
       mappaCompatta(src, titolo, ids.length);
     }
   }

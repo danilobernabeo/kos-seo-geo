@@ -8,8 +8,8 @@
  *   - prova-store-locator-filtri    pagina di tipologia (kosgroup.com: punti prelievo; anniazzurri.it: centri diurni)
  *   - prova-mappa-compatta          (16/12) widget in modalità «compact», pagina intera senza template (template 0, con
  *                                   noindex nel codice): è la mappa che la pagina dei risultati della ricerca mostra in
- *                                   un iframe sotto le schede, filtrata dall'indirizzo (?storeids=…). «Vedi tutte le
- *                                   strutture» porta alla mappa generale; i link verso altre pagine si aprono nella
+ *                                   un iframe sopra le schede, filtrata dall'indirizzo (?storeids=…). Senza barra
+ *                                   «N strutture · Vedi tutte» (16/12 sera); i link verso altre pagine si aprono nella
  *                                   finestra principale. Solo la vista «Mappa» (16/12): elenco, scelta della vista
  *                                   e ricerca del widget nascosti.
  * Il contenuto è il codice del widget scritto a mano (prova provvisoria: l'elemento definitivo, in cache e comune
@@ -134,17 +134,14 @@ $svuota = function (modResource $r, bool $indirizzi) use ($modx): void {
     ]);
     if ($indirizzi) $modx->cacheManager->refresh(['context_settings' => ['contexts' => [$r->get('context_key')]]]);
 };
-// indirizzo della mappa generale come lo calcola MODX (su anniazzurri.it le pagine non hanno il percorso del padre)
-$gen = $modx->getObject(modResource::class, ['parent' => $padre->get('id'), 'alias' => 'prova-store-locator']);
-if (!$gen) { $gen = $modx->newObject(modDocument::class); $gen->fromArray(['parent' => $padre->get('id'), 'context_key' => $padre->get('context_key')]); }
-$generale = '/' . ($gen->get('uri') ?: $gen->getAliasPath('prova-store-locator'));
 $compatta = "<!DOCTYPE html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n"
     . "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
     . "<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Mappa delle strutture</title>\n"
     // solo la mappa (Danilo, 16/12): le schede sono già nel riquadro dei risultati. Si sceglie la vista «Mappa» del
     // widget e si nascondono scelta della vista, elenco e ricerca; restano il numero di strutture e «Vedi tutte».
     . "<style>html,body{margin:0;font-family:system-ui,sans-serif}\n"
-    . "#rt-store-locator .rt-view-switch,#rt-store-locator .rt-list-container,#rt-store-locator .rt-controls{display:none!important}</style>\n"
+    // 16/12 sera: tolta anche la barra «N strutture · Vedi tutte» (numero nel titolo del riquadro, un solo link sotto)
+    . "#rt-store-locator .rt-view-switch,#rt-store-locator .rt-list-container,#rt-store-locator .rt-controls,#rt-store-locator .rt-fixed-filter{display:none!important}</style>\n"
     . "</head>\n<body>\n"
     . "<div id=\"rt-store-locator\"></div>\n"
     // revisione Fable del 16/12: niente <base target=_top> (porterebbe fuori anche i link interni del widget); i soli
@@ -160,7 +157,7 @@ $compatta = "<!DOCTYPE html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\
     . "  if (r) { o.disconnect(); if (!r.checked) r.click(); }\n"
     . " }).observe(document.documentElement, { childList: true, subtree: true });\n</script>\n"
     . "<script>\n const retailtune = {\n  apiKey: \"[[++retailtune.widget_apikey]]\", lang: \"it\", anchorId: \"rt-store-locator\",\n"
-    . "  assetHostname: \"https://mappe.$sito\",\n  mode: \"compact\",\n  allStoresUrl: \"$generale\"\n };\n</script>\n"
+    . "  assetHostname: \"https://mappe.$sito\",\n  mode: \"compact\"\n };\n</script>\n"
     . "<script src=\"https://mappe.$sito/dist/storelocator.bundle.js\" defer></script>\n</body>\n</html>\n";
 // [titolo, contenuto, template] (null = template delle altre pagine)
 $pagine = [
