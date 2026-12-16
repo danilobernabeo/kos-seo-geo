@@ -29,7 +29,7 @@ def esito(c, msg):
 s1, _, h1 = get()
 t1, e1 = card(h1)
 esito(s1 == 200, f'/news/ 200 ({len(h1.encode())} byte)')
-esito(len(t1) == 1 and len(e1) == 12, f'pagina 1: in testa {len(t1)}, elenco {len(e1)}')
+esito(len(t1) == 1 and len(e1) == 9, f'pagina 1: in testa {len(t1)}, elenco {len(e1)}')
 nav = re.search(r'<nav aria-label="Paginazione"[\s\S]*?</nav>', h1)
 esito(bool(nav), 'nav di paginazione nell\'HTML servito')
 pagine = sorted({int(x) for x in re.findall(r'href="/news/\?page=(\d+)"', nav.group(0) if nav else '')})

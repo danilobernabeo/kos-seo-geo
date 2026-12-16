@@ -89,3 +89,9 @@ prima: le notizie nascoste, ora escluse anche dall'elenco come dalla notizia in 
 301 `Location: /news/?utm_source=x` (curl di Danilo). Tempo alla prima risposta senza la cache di pdoTools: 200-270 ms
 contro 165-200 ms di una pagina interamente in cache (home, una news): circa +50 ms. Ripristino dello stage:
 `php scripts/deploy/installa-elementi.php /www /paas/c0025/backup-kos-seo-geo/20261216-090118/ripristino.json --scrivi`.
+
+**Modifiche di Danilo prima della produzione (16/12, 11:12):** 9 notizie per pagina (multiplo di 3; anche nel conteggio del
+plugin e nella regola della prima riga senza `lazy`: `(idx-2) mod 9 < 3`); dalla pagina 2 il titolo dell'elenco è
+«Notizie e approfondimenti - pagina N di M» con la classe `h6` al posto di `h3`; pagina corrente e passaggio del mouse
+con lo sfondo del footer, `#003b77`. Il resto del README (12 per pagina, «Notizie - pagina N di M») descrive la versione
+collaudata prima di queste modifiche.

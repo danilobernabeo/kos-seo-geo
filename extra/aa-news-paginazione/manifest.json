@@ -1,5 +1,5 @@
 {
-  "nome": "Extra aa-news-paginazione: /news/ di anniazzurri.it paginata con pdoPage (12 per pagina, ?page=N), notizia in testa solo nella pagina 1, plugin PaginationCanonical attivo (canonical, og:url, titolo, 301 per ?page=1, 404 per pagine inesistenti)",
+  "nome": "Extra aa-news-paginazione: /news/ di anniazzurri.it paginata con pdoPage (9 per pagina, ?page=N), notizia in testa solo nella pagina 1, plugin PaginationCanonical attivo (canonical, og:url, titolo, 301 per ?page=1, 404 per pagine inesistenti)",
   "elements": [
     {
       "type": "template",

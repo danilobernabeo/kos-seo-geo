@@ -11,7 +11,7 @@
  * - ?page non valido (0, negativo, non numerico, zeri davanti, vuoto) o oltre l'ultima pagina → 404, mai 200
  *   (regola del progetto: nessuna risposta 200 a indirizzi inesistenti). L'ultima pagina si calcola con la stessa
  *   selezione dell'elenco: figli di 8 pubblicati, non nascosti, senza le esclusioni di buildWhereExclude, meno la
- *   notizia in testa, 12 per pagina.
+ *   notizia in testa, 9 per pagina.
  *
  * OnWebPagePrerender
  * - pagina 1: canonical sulla pagina senza parametri;
@@ -20,12 +20,12 @@
  *   (stessa regola di kosgroup.com, MultiPaginationCanonical del 24/11);
  * - titolo "News - Pagina N | Anni Azzurri" dalla pagina 2;
  * - dalla pagina 2 la notizia in testa (fra <!-- news-top --> e <!-- /news-top -->) si toglie e il titolo
- *   dell'elenco diventa "Notizie - pagina N di M".
+ *   dell'elenco diventa "Notizie e approfondimenti - pagina N di M" (classe h6).
  *
  * Base canonica dall'impostazione aa.canonical_base (stessa di aaSchema).
  */
 $pagine = [
-    8 => ['param' => 'page', 'titolo' => 'News - Pagina %d', 'per_pagina' => 12, 'in_testa' => 1],   // News
+    8 => ['param' => 'page', 'titolo' => 'News - Pagina %d', 'per_pagina' => 9, 'in_testa' => 1],   // News
 ];
 
 if (!$modx->resource) return;
@@ -96,6 +96,8 @@ if ($n > 1) {
         fn($m) => $m[1] . $m[2] . ' - Pagina ' . $n . $m[3], $output) ?? $output;
     $output = preg_replace('/<!-- news-top -->.*?<!-- \/news-top -->/s', '', $output, 1) ?? $output;
     $tot = (int) $modx->getPlaceholder('pageCount');
-    $output = preg_replace('/<!-- titolo-elenco -->.*?<!-- \/titolo-elenco -->/s', 'Notizie - pagina ' . $n . ($tot ? ' di ' . $tot : ''), $output, 1) ?? $output;
+    // titolo dell'elenco: «Notizie e approfondimenti - pagina N di M», in corpo h6 (Danilo, 16/12)
+    $output = preg_replace('/(<h2\b[^>]*class="[^"]*)\bh3\b([^"]*"[^>]*>)\s*<!-- titolo-elenco -->.*?<!-- \/titolo-elenco -->/s',
+        '${1}h6${2}Notizie e approfondimenti - pagina ' . $n . ($tot ? ' di ' . $tot : ''), $output, 1) ?? $output;
 }
 return;
