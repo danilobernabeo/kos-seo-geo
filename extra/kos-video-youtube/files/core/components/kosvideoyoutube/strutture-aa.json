@@ -1,0 +1,290 @@
+{
+ "nota": "Residenze Anni Azzurri (anniazzurri.it) per i link alle strutture citate nei video: da strutture-rt-20261204.json (linea C, 57 schede)",
+ "strutture": [
+  {
+   "nome": "Residenza Anni Azzurri Abitare il Tempo",
+   "citta": "Loreto",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-abitare-il-tempo"
+  },
+  {
+   "nome": "Residenza Anni Azzurri B. Franchiolo",
+   "citta": "Sanremo",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-b-franchiolo"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Beato Angelico",
+   "citta": "Borgo San Lorenzo",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-beato-angelico"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Borgomanero",
+   "citta": "Borgomanero",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-borgomanero"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Campi Bisenzio",
+   "citta": "Campi Bisenzio",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-campi-bisenzio"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Carmagnola",
+   "citta": "Carmagnola",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-carmagnola"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Casa Argento",
+   "citta": "Fossombrone",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-casa-argento"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Casa Serena",
+   "citta": "Carasco",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-casa-serena"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Castagnola",
+   "citta": "Chiavari",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-castagnola"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Casteldonino",
+   "citta": "Favale Di Malvaro",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-casteldonino"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Cit Turin",
+   "citta": "Torino",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-cit-turin"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Conero",
+   "citta": "Ancona",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-conero"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Dorica",
+   "citta": "Ancona",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-dorica"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Ducale 1",
+   "citta": "Modena",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-ducale-1"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Ducale 2 - 3",
+   "citta": "Modena",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-ducale-2-3"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Idice",
+   "citta": "Castenaso",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-idice"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Il Giardino",
+   "citta": "Bagnolo In Piano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-il-giardino"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Il Poggione",
+   "citta": "Grosseto",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-il-poggione"
+  },
+  {
+   "nome": "Residenza Anni Azzurri La Corte",
+   "citta": "Marene",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-la-corte"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Le Grange",
+   "citta": "Riva Ligure",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-le-grange"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Melograno",
+   "citta": "Cassina De' Pecchi",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-melograno"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Mestre",
+   "citta": "Favaro Veneto",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-mestre"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Minerva",
+   "citta": "Rapallo",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-minerva"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Mirasole",
+   "citta": "Noverasco - Opera",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-mirasole"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Montanaro",
+   "citta": "Montanaro",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-montanaro"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Navigli",
+   "citta": "Milano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-navigli"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Palladio",
+   "citta": "Dormelletto",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-palladio"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Parco Sempione",
+   "citta": "Milano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-parco-sempione"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Parco di Veio",
+   "citta": "Roma",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-parco-di-veio"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Polo Geriatrico Riabilitativo Cinisello",
+   "citta": "Cinisello Balsamo",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-pgr-cinisello"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Polo Geriatrico Riabilitativo Milano",
+   "citta": "Milano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-pgr-milano"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Quarto d'Altino",
+   "citta": "Quarto D'Altino",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-quarto-d-altino"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Rezzato",
+   "citta": "Rezzato",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-rezzato"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Sacra Famiglia",
+   "citta": "Rivarolo",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-sacra-famiglia"
+  },
+  {
+   "nome": "Residenza Anni Azzurri San Faustino",
+   "citta": "Milano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-san-faustino"
+  },
+  {
+   "nome": "Residenza Anni Azzurri San Giuseppe",
+   "citta": "San Benedetto Del Tronto",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-san-giuseppe"
+  },
+  {
+   "nome": "Residenza Anni Azzurri San Lorenzo",
+   "citta": "Gattinara",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-san-lorenzo"
+  },
+  {
+   "nome": "Residenza Anni Azzurri San Luca",
+   "citta": "Milano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-san-luca"
+  },
+  {
+   "nome": "Residenza Anni Azzurri San Martino",
+   "citta": "Bollate",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-san-martino"
+  },
+  {
+   "nome": "Residenza Anni Azzurri San Rocco",
+   "citta": "Segrate",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-san-rocco"
+  },
+  {
+   "nome": "Residenza Anni Azzurri San Sisto",
+   "citta": "Bergamo",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-san-sisto"
+  },
+  {
+   "nome": "Residenza Anni Azzurri San Sisto 2",
+   "citta": "Bergamo",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-san-sisto-2"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Sant'Ambrogio",
+   "citta": "Milano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-santambrogio"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Sant'Anna",
+   "citta": "Villadose",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-sant-anna"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Santa Maria in Chienti",
+   "citta": "Montecosaro Scalo",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-santa-maria-in-chienti"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Santena",
+   "citta": "Santena",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-santena"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Sestri Ponente",
+   "citta": "Genova",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-sestri-ponente"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Tonengo D'Asti",
+   "citta": "Tonengo D'Asti",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-tonengo"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Valdaso",
+   "citta": "Campofilone",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-valdaso"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Vico Mercati",
+   "citta": "Vimercate",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-vico-mercati"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Villa Clarice",
+   "citta": "Cermenate",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-villa-clarice"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Villa Pineta",
+   "citta": "Pavullo nel Frignano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-villa-pineta"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Villa Reale",
+   "citta": "Monza",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-villa-reale"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Villa San Vincenzo",
+   "citta": "Scarnafigi",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-villa-san-vincenzo"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Villa dei Ciliegi",
+   "citta": "Valsamoggia",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-villa-dei-ciliegi"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Villaggio San Francesco",
+   "citta": "Villanuova Sul Clisi",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-villaggio-san-francesco"
+  },
+  {
+   "nome": "Residenza Anni Azzurri Volpiano",
+   "citta": "Volpiano",
+   "url": "https://anniazzurri.it/residenza-anni-azzurri-volpiano"
+  }
+ ]
+}

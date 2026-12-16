@@ -25,6 +25,7 @@ namespace KosVideoYoutube;
 use MODX\Revolution\{modX, modResource, modTemplate, modTemplateVarResource, modTemplateVar};
 
 require_once __DIR__ . '/Trascrizioni.php';
+require_once __DIR__ . '/Strutture.php';
 
 class Sincronizza
 {
@@ -35,6 +36,7 @@ class Sincronizza
     /** @var string[] registro della sincronizzazione (righe leggibili) */
     public array $righe = [];
     public Trascrizioni $tr;
+    public Strutture $st;
 
     public function __construct(modX $modx, array $opz = [])
     {
@@ -55,6 +57,7 @@ class Sincronizza
             'gruppo_tag'      => 1,   // gruppo Tagger delle categorie dei video (snippet prepareVideo)
         ], $opz);
         $this->tr = new Trascrizioni($modx);
+        $this->st = new Strutture($modx);
     }
 
     /* ------------------------------------------------------------------------------------------- YouTube */
@@ -391,7 +394,8 @@ class Sincronizza
             $grezzo = fn(array $par) => implode("\n", array_map(fn($x) => '<p>' . htmlspecialchars(trim($x), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>', $par));
             $prime = [$db($grezzo(self::testoVecchio($v['descrizione']))), $db($this->contenutoGrezzo(self::testo($v['descrizione'], false)))];
             $nuovo = $this->contenuto(self::testo($v['descrizione']));
-            $c = (string) $r->get('content');
+            $blk = preg_match('#\R?' . preg_quote(Strutture::INIZIO, '#') . '.*?' . preg_quote(Strutture::FINE, '#') . '#s', (string) $r->get('content'), $mb) ? $mb[0] : '';
+            $c = Strutture::senzaBlocco((string) $r->get('content'));
             $descNuova = self::frase(self::senzaLink(self::testo($v['descrizione'])[0] ?? (string) $r->get('pagetitle')), 155);
             $descDb = (string) $r->get('description');
             $descPrime = [$db(self::frase(self::testoVecchio($v['descrizione'])[0] ?? '', 155)), $db(self::frase(self::senzaLink(self::testo($v['descrizione'], false)[0] ?? ''), 155))];
@@ -400,8 +404,8 @@ class Sincronizza
             if ($nuovo !== $c && !in_array($c, $prime, true)) { $this->righe[] = "= {$p['id']} /{$p['uri']}: testo modificato dopo l'importazione, non lo tocco"; continue; }
             $this->righe[] = "~ {$p['id']} /{$p['uri']}: " . ($nuovo !== $c ? 'testo (link a kosgroup.com, emoji e lettere stilizzate)' : '') . ($cambiaDesc ? ($nuovo !== $c ? ' e ' : '') . 'description' : '');
             if (!$scrivi) continue;
-            $prima = ['content' => $c, 'description' => $descDb, 'introtext' => (string) $r->get('introtext'), 'tv' => $this->tv($p['id'], Trascrizioni::TV)];
-            if ($nuovo !== $c) $r->set('content', $nuovo);
+            $prima = ['content' => $c . $blk, 'description' => $descDb, 'introtext' => (string) $r->get('introtext'), 'tv' => $this->tv($p['id'], Trascrizioni::TV)];
+            if ($nuovo !== $c) $r->set('content', $nuovo . $blk);
             if ($cambiaDesc) $r->set('description', $descNuova);
             $r->save();
             foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
@@ -596,7 +600,7 @@ class Sincronizza
             'longtitle'   => mb_strlen($lungo) <= 65 ? $lungo : '',
             'description' => $desc,
             'introtext'   => $gen && !self::testo($v['descrizione']) ? (string) $gen['introduzione'] : '',
-            'content'     => $this->contenuto($par),
+            'content'     => $this->st->applica($this->contenuto($par), $this->strutturePer($titolo, (string) $v['descrizione'], $gen ? implode("\n", $gen['trascrizione']) : '')),
             'alias'       => $alias,
             'parent'      => (int) $cartella->get('id'),
             'published'   => 0,
@@ -707,6 +711,7 @@ class Sincronizza
                 if ($p['cestino'] || ($soloId && $p['id'] !== $soloId)) continue;
                 $r = $this->modx->getObject(modResource::class, $p['id']);
                 $c = (string) $r->get('content');
+                $cb = Strutture::senzaBlocco($c);   // il testo senza il paragrafo delle strutture citate
                 $tvPrima = $this->tv($p['id'], Trascrizioni::TV);
                 if (trim($tvPrima) !== '' && !$rifai) continue;
                 $es = $rifai ? null : $this->tr->esito($yt);
@@ -715,9 +720,9 @@ class Sincronizza
                     if ($this->tr->esito($yt) !== 'testimonianza' || $this->tr->consenso($yt)) continue;
                     // già con la descrizione generica ma con la description uguale al titolo (prima versione, 13/12): la description
                     // si ricava dal testo, senza richiamare Gemini
-                    if (trim(strip_tags($c)) !== '') {
+                    if (trim(strip_tags($cb)) !== '') {
                         if (trim((string) $r->get('description')) === trim((string) $r->get('pagetitle')) && $tvPrima === '') {
-                            $d = self::frase(html_entity_decode(strip_tags($c), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 155);
+                            $d = self::frase(html_entity_decode(strip_tags($cb), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 155);
                             $this->righe[] = "~ {$p['id']} /{$p['uri']}: description dal testo generico: «$d»";
                             if ($scrivi) {
                                 $fatte[] = [$p['id'], ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima]];
@@ -737,13 +742,13 @@ class Sincronizza
                     $idCanale ??= $this->canale()[0];
                     $dv = $this->dettagli([$yt])[$yt] ?? [];
                     if (($dv['canale'] ?? '') !== $idCanale || ($dv['privacy'] ?? '') !== 'public') { $this->righe[] = "= {$p['id']} /{$p['uri']}: video non del canale KOS o non pubblico, niente trascrizione"; continue; }
-                    $gen = $this->tr->trascrivi($yt, (string) $r->get('pagetitle'), trim(html_entity_decode(strip_tags((string) $r->get('introtext') . ' ' . $c), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+                    $gen = $this->tr->trascrivi($yt, (string) $r->get('pagetitle'), trim(html_entity_decode(strip_tags((string) $r->get('introtext') . ' ' . $cb), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
                     if (!$gen) { $this->righe[] = "= {$p['id']} /{$p['uri']}: trascrizione non disponibile"; continue; }
-                    if ($gen['bloccata'] && trim(strip_tags($c)) === '' && trim((string) ($gen['neutra'] ?? '')) !== '') {
+                    if ($gen['bloccata'] && trim(strip_tags($cb)) === '' && trim((string) ($gen['neutra'] ?? '')) !== '') {
                         // pagina senza testo: descrizione generica, senza dati personali; la trascrizione resta fuori
                         $this->tr->segnaEsito($yt, 'testimonianza');
                         $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
-                        $r->set('content', '<p>' . Trascrizioni::html((string) $gen['neutra']) . '</p>');
+                        $r->set('content', $this->st->applica('<p>' . Trascrizioni::html((string) $gen['neutra']) . '</p>', $p['pubblicata'] ? [] : $this->strutturePer((string) $r->get('pagetitle'), (string) ($dv['descrizione'] ?? ''), '')));
                         if (in_array(trim((string) $r->get('description')), ['', trim((string) $r->get('pagetitle'))], true)) $r->set('description', self::frase(Trascrizioni::bmp((string) ($gen['neutra_description'] ?: $gen['neutra'])), 155));
                         $r->save();
                         foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
@@ -762,8 +767,12 @@ class Sincronizza
                     $this->righe[] = "! {$p['id']} /{$p['uri']}: {$e->getMessage()}"; continue;
                 }
                 $prima = ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tvPrima];
-                $senzaTesto = trim(strip_tags($c)) === '';
-                if ($senzaTesto) $r->set('content', '<p>' . Trascrizioni::html((string) $gen['descrizione']) . '</p>');
+                $senzaTesto = trim(strip_tags($cb)) === '';
+                $nuovoC = $senzaTesto ? '<p>' . Trascrizioni::html((string) $gen['descrizione']) . '</p>' : $c;
+                // strutture citate, ora anche dalla trascrizione: solo sulle bozze (16/12)
+                if (!$p['pubblicata']) $nuovoC = $this->st->applica($nuovoC, $this->strutturePer((string) $r->get('pagetitle'), (string) ($dv['descrizione'] ?? ''), implode("\n", $gen['trascrizione'])));
+                elseif ($senzaTesto) $nuovoC = $this->st->applica($nuovoC, []) . (preg_match('#' . preg_quote(Strutture::INIZIO, '#') . '.*?' . preg_quote(Strutture::FINE, '#') . '#s', $c, $mb) ? "\n" . $mb[0] : '');
+                if ($nuovoC !== $c) $r->set('content', $nuovoC);
                 if (trim((string) $r->get('description')) === '') $r->set('description', $gen['description']);
                 if (trim((string) $r->get('introtext')) === '') $r->set('introtext', $gen['introduzione']);
                 $r->save();
@@ -775,6 +784,48 @@ class Sincronizza
             }
         }
         if (!$n) $this->righe[] = $soloId ? "trascrizioni: la pagina $soloId ha già la trascrizione, ha un esito registrato (senza parlato, testimonianza) o non è una pagina video" : 'trascrizioni: tutte le pagine video hanno già la trascrizione o un esito registrato';
+        return $fatte;
+    }
+
+    /* ------------------------------------------------------------------------------------------- strutture citate */
+
+    /**
+     * Codici delle strutture citate: riconoscimento dal titolo e dalla descrizione YouTube più Gemini sul testo
+     * (titolo, descrizione e trascrizione; trascrizione vuota per le testimonianze senza consenso).
+     */
+    public function strutturePer(string $titolo, string $descrizione, string $trascrizione): array
+    {
+        $cod = $this->st->dalTesto("$titolo\n$descrizione");
+        if (!$this->tr->mancanti()) {
+            try { $cod = array_merge($cod, $this->tr->struttureCitate($titolo, $descrizione, $trascrizione, $this->st->perGemini())); }
+            catch (\Throwable $e) { $this->righe[] = "  ! strutture citate: {$e->getMessage()} (solo il riconoscimento dal testo)"; }
+        }
+        return $this->st->validi($cod);
+    }
+
+    /** --strutture: paragrafo delle strutture citate sulle bozze (le pagine pubblicate non si toccano, 16/12) */
+    public function aggiornaStrutture(bool $scrivi, int $soloId = 0): array
+    {
+        $bozze = [];
+        foreach ($this->videoSito() as $yt => $pagine) foreach ($pagine as $p)
+            if (!$p['pubblicata'] && !$p['cestino'] && (!$soloId || $p['id'] === $soloId)) $bozze[$yt] = $p;
+        $fatte = [];
+        foreach ($this->dettagli(array_keys($bozze)) as $yt => $v) {
+            $p = $bozze[$yt]; $r = $this->modx->getObject(modResource::class, $p['id']);
+            $c = (string) $r->get('content');
+            $tv = $this->tv($p['id'], Trascrizioni::TV);
+            $racconto = $this->tr->esito($yt) === 'testimonianza' && !$this->tr->consenso($yt);
+            $trascr = $racconto ? '' : trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br'], ["\n", "\n<br"], $tv)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            $cod = $this->strutturePer((string) $r->get('pagetitle'), (string) $v['descrizione'], $trascr);
+            $nuovo = $this->st->applica($c, $cod);
+            if ($nuovo === $c) continue;
+            $this->righe[] = "~ {$p['id']} /{$p['uri']}: " . ($this->st->nomi($cod) ?: 'paragrafo tolto') . ($racconto ? ' (testimonianza: solo titolo e descrizione)' : '');
+            if (!$scrivi) continue;
+            $fatte[] = [$p['id'], ['content' => $c, 'description' => (string) $r->get('description'), 'introtext' => (string) $r->get('introtext'), 'tv' => $tv]];
+            $r->set('content', $nuovo); $r->save();
+            foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$p['id']}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$p['id']}.cache.php") ?: [])) as $f) @unlink($f);
+        }
+        if (!$fatte && !$this->righe) $this->righe[] = 'nessuna bozza da aggiornare';
         return $fatte;
     }
 

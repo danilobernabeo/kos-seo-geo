@@ -254,6 +254,34 @@ TXT;
         return $j;
     }
 
+    /**
+     * Strutture del Gruppo KOS nominate nel testo di un video (16/12): Gemini su testo soltanto, senza il video. $trascrizione
+     * vuota per le testimonianze senza consenso: il racconto non si manda. Restituisce i codici del catalogo.
+     */
+    public function struttureCitate(string $titolo, string $descrizioneYoutube, string $trascrizione, string $catalogo): array
+    {
+        $url = self::urlModello($this->o('kos.vertex_progetto'), $this->o('kos.vertex_regione', 'europe-west3'), $this->o('kos.vertex_modello', 'gemini-3.5-flash'));
+        $istruzioni = <<<TXT
+Ricevi titolo, descrizione ed eventuale trascrizione di un video del Gruppo KOS e il catalogo delle sue strutture (codice = nome, città).
+Restituisci in "codici" i codici delle strutture del catalogo che il testo NOMINA esplicitamente (anche con una forma abbreviata o con la città: «Villa dei Pini di Civitanova», «il Cardinal Ferrari», «la residenza di Bagnolo» se il catalogo ha una sola residenza a Bagnolo).
+Non aggiungere strutture solo perché il tema è affine, né il Gruppo KOS o Anni Azzurri in generale. Se un nome corrisponde a più strutture e il testo non dice quale, non metterne nessuna. Al massimo 6 codici, nell'ordine in cui compaiono.
+TXT;
+        $testo = "Titolo: $titolo\nDescrizione su YouTube: " . ($descrizioneYoutube !== '' ? $descrizioneYoutube : '(nessuna)')
+            . ($trascrizione !== '' ? "\n\nTrascrizione:\n" . mb_substr($trascrizione, 0, 60000) : '') . "\n\nCatalogo:\n$catalogo";
+        $corpo = json_encode([
+            'labels' => ['uso' => 'video'],
+            'systemInstruction' => ['parts' => [['text' => $istruzioni]]],
+            'contents' => [['role' => 'user', 'parts' => [['text' => $testo]]]],
+            'generationConfig' => ['temperature' => 0, 'maxOutputTokens' => 1024, 'responseMimeType' => 'application/json',
+                'responseSchema' => ['type' => 'OBJECT', 'required' => ['codici'], 'properties' => ['codici' => ['type' => 'ARRAY', 'items' => ['type' => 'STRING']]]]],
+        ], JSON_UNESCAPED_UNICODE);
+        [$s, $c] = $this->http('POST', $url, ['Authorization: Bearer ' . $this->tokenVertex(), 'Content-Type: application/json'], $corpo, 120);
+        $d = json_decode($c, true);
+        if ($s !== 200) throw new \RuntimeException("Gemini (strutture): HTTP $s " . ($d['error']['message'] ?? ''));
+        $j = json_decode($d['candidates'][0]['content']['parts'][0]['text'] ?? '', true);
+        return array_map('strval', (array) ($j['codici'] ?? []));
+    }
+
     /** endpoint di generateContent: regione (es. europe-west8) o multiregione UE «eu» (aiplatform.eu.rep.googleapis.com) */
     public static function urlModello(string $prog, string $reg, string $mod): string
     {

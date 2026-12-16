@@ -39,7 +39,7 @@ $modx = modX::getInstance();
 $modx->initialize('mgr');
 $dest = fn(string $rel) => MODX_CORE_PATH . substr($rel, 5);   // files/core/... → cartella core di MODX
 
-$FILE = ['core/components/kosvideoyoutube/Sincronizza.php', 'core/components/kosvideoyoutube/Trascrizioni.php', 'core/cron/kos-video-youtube.php'];
+$FILE = ['core/components/kosvideoyoutube/Sincronizza.php', 'core/components/kosvideoyoutube/Trascrizioni.php', 'core/components/kosvideoyoutube/Strutture.php', 'core/components/kosvideoyoutube/strutture-aa.json', 'core/cron/kos-video-youtube.php'];
 $TV = 'videoTrascrizione';
 $RIGA_TPL = '[[*videoTrascrizione]]';
 $IMP = [

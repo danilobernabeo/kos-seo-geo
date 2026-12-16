@@ -15,6 +15,7 @@
  *        quali modelli Gemini rispondono in quali regioni UE (solo lettura, pochi token)
  *   php extra/kos-video-youtube/sincronizza.php /www --trascrizioni [--max=10] [--id=<risorsa>] [--rifai] [--scrivi]
  *        trascrizione (TV videoTrascrizione) delle pagine video che non l'hanno, dai sottotitoli via Gemini
+ *   php extra/kos-video-youtube/sincronizza.php /www --strutture [--id=<risorsa>] [--scrivi]   paragrafo «Strutture citate nel video» sulle bozze
  *   php extra/kos-video-youtube/sincronizza.php /www --ripristina <backup>/ripristino.json [--scrivi]
  *        toglie le bozze create in quel giro (solo se ancora non pubblicate), le miniature e le cartelle rimaste vuote;
  *        rimette testo, description, introtext e trascrizione delle pagine toccate dal giro delle trascrizioni
@@ -121,6 +122,19 @@ if (isset($opt['aggiorna-testi'])) {
     echo implode('', array_map(fn($x) => "  $x\n", $s->righe));
     if ($fatte) {
         $bk = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-testi';
+        @mkdir($bk, 0700, true);
+        file_put_contents("$bk/ripristino.json", json_encode(['pagine' => $fatte], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        echo '== ' . count($fatte) . " bozze aggiornate.\n== Ripristino: php extra/kos-video-youtube/sincronizza.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
+    }
+    exit(0);
+}
+if (isset($opt['strutture'])) {
+    echo ($scrivi ? '== STRUTTURE CITATE NELLE BOZZE' : '== PROVA DELLE STRUTTURE CITATE NELLE BOZZE (aggiungere --scrivi)') . ' — ' . $modx->getOption('site_url') . "\n";
+    $s = new KosVideoYoutube\Sincronizza($modx);
+    try { $fatte = $s->aggiornaStrutture($scrivi, (int) ($opt['id'] ?? 0)); } catch (Throwable $e) { echo "  ! {$e->getMessage()}\n"; exit(2); }
+    echo implode('', array_map(fn($x) => "  $x\n", $s->righe));
+    if ($fatte) {
+        $bk = rtrim((string) (getenv('HOME') ?: '.'), '/') . '/backup-kos-seo-geo/' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Ymd-His') . '-video-strutture';
         @mkdir($bk, 0700, true);
         file_put_contents("$bk/ripristino.json", json_encode(['pagine' => $fatte], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
         echo '== ' . count($fatte) . " bozze aggiornate.\n== Ripristino: php extra/kos-video-youtube/sincronizza.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
