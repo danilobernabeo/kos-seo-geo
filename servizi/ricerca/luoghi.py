@@ -102,13 +102,29 @@ ALIAS = {'reggio emilia': "Reggio nell'Emilia", 'reggio calabria': 'Reggio di Ca
          'bolzano bozen': 'Bolzano', 'forli': 'Forlì', 'pesaro urbino': 'Pesaro'}
 
 
+# tipo di struttura ambulatoriale dalla ricerca (16/12): «punto prelievi pesaro» mostra solo i punti prelievo, non tutta
+# l'area Ambulatori di RetailTune (che comprende poliambulatori, cliniche dentali e centri di riabilitazione ambulatoriale)
+_TIPI_AMB = {}
+_TIPI_AMB_RE = [('punti_prelievo', re.compile(r'\b(?:prelie|analisi del sangue|esami del sangue)')),
+                ('cliniche_dentali', re.compile(r'\b(?:dentist|dental|odontoiatr|ortodon|implantolog)')),
+                ('poliambulatori', re.compile(r'\bpoliambulator'))]
+
+
+def tipo_ambulatoriale(q):
+    t = normalizza(q)
+    return next((k for k, r in _TIPI_AMB_RE if r.search(t)), '')
+
+
 def _carica():
     comuni = json.loads((DATI / 'comuni.json').read_text(encoding='utf-8'))
     strutture = json.loads((DATI / 'strutture.json').read_text(encoding='utf-8'))
     # id dello store locator RetailTune per la mappa compatta dei risultati (filtro storeids, 16/12)
     # (file assente o illeggibile: niente mappa compatta, la ricerca continua)
+    global _TIPI_AMB
     try:
-        rt = json.loads((DATI / 'retailtune-id.json').read_text(encoding='utf-8'))['id']
+        dati_rt = json.loads((DATI / 'retailtune-id.json').read_text(encoding='utf-8'))
+        rt = dati_rt['id']
+        _TIPI_AMB = {k: set(v) for k, v in (dati_rt.get('tipi_ambulatoriali') or {}).items() if not k.startswith('_')}
     except (OSError, ValueError, KeyError):
         rt = {}
     for s in strutture:
@@ -245,6 +261,12 @@ def strutture_vicine(sito, q):
         unita = unita_cercata(q) if cercate == {RESIDENZE} else ''
         if unita:
             elenco = [s for s in elenco if RESIDENZE not in _aree(s) or _unita(s) == unita]
+        if not elenco:
+            return None
+    tipo_amb = tipo_ambulatoriale(q) if sito == 'kosgroup' else ''
+    if tipo_amb and _TIPI_AMB.get(tipo_amb):
+        elenco = [s for s in elenco if s.get('rt') in _TIPI_AMB[tipo_amb]]
+        unita = tipo_amb
         if not elenco:
             return None
     if tipo == 'comune':

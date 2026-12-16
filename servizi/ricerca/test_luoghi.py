@@ -90,6 +90,14 @@ class MappaCompatta(unittest.TestCase):
         self.assertTrue(all(s['sp'] == 'NO' for s in r['strutture']))
         self.assertEqual((r['vicina_fuori'] or {}).get('sp'), 'VC')
 
+    def test_tipo_ambulatoriale(self):
+        # kosgroup.com: «punto prelievi» solo i punti prelievo, «dentista» solo le cliniche dentali (16/12)
+        r = strutture_vicine('kosgroup', 'punto prelievi pesaro')
+        self.assertEqual(r['unita'], 'punti_prelievo')
+        self.assertTrue(all('Cagli' not in s['nome'] for s in r['strutture']))
+        r = strutture_vicine('kosgroup', 'dentista macerata')
+        self.assertTrue(r['strutture'] and all('Dentale' in s['nome'] for s in r['strutture']))
+
 
 if __name__ == '__main__':
     unittest.main()

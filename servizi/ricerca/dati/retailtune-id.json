@@ -129,5 +129,35 @@
   "https://kosgroup.com/it/centri/villa-sant-alessandro": 39,
   "https://kosgroup.com/it/centri/ville-di-nozzano": 22,
   "https://kosgroup.com/villamargherita": 65
+ },
+ "tipi_ambulatoriali": {
+  "_nota": "Gruppo 2 «Tipo di struttura ambulatoriale» dello store locator (attributes[2]: 3 punti prelievo, 5 cliniche dentali, 2 poliambulatori, 4 ospedali), id letti il 16/12/2026 da mappe.kosgroup.com con il filtro dell'indirizzo.",
+  "punti_prelievo": [
+   17,
+   64,
+   104,
+   85,
+   118,
+   107
+  ],
+  "cliniche_dentali": [
+   131,
+   111,
+   113
+  ],
+  "poliambulatori": [
+   102,
+   114,
+   101,
+   120,
+   115,
+   117,
+   119,
+   93,
+   31
+  ],
+  "ospedali": [
+   63
+  ]
  }
 }

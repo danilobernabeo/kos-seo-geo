@@ -197,15 +197,18 @@
     // per le unità delle residenze il loro nome e l'articolo giusto («I nostri centri diurni», 15/12)
     var NOMI_AREE = { Residenze_per_anziani: 'residenze', Riabilitazione: 'strutture di riabilitazione',
       Psichiatria: 'strutture psichiatriche', Ambulatori_e_medicina_specialistica: 'poliambulatori e centri diagnostici' };
-    var UNITA = { centro_diurno: ['centri diurni', 'I nostri'], hospice: ['hospice', 'I nostri'], appartamenti: ['appartamenti Senior Living', 'I nostri'] };
+    // [nome, articolo, «più vicini/e»]; su kosgroup.com anche i tipi di struttura ambulatoriale (16/12)
+    var UNITA = { centro_diurno: ['centri diurni', 'I nostri', 'i più vicini'], hospice: ['hospice', 'I nostri', 'i più vicini'],
+      appartamenti: ['appartamenti Senior Living', 'I nostri', 'i più vicini'], punti_prelievo: ['punti prelievo', 'I nostri', 'i più vicini'],
+      cliniche_dentali: ['cliniche dentali', 'Le nostre', 'le più vicine'], poliambulatori: ['poliambulatori', 'I nostri', 'i più vicini'] };
     var area = l.aree && l.aree.length === 1 && NOMI_AREE[l.aree[0]] ? NOMI_AREE[l.aree[0]] : 'strutture';
     // articolo dal nome dell'area: «I nostri poliambulatori…», «Le nostre residenze…» (16/12)
-    var u = UNITA[l.unita] || [area, /^poliambulatori/.test(area) ? 'I nostri' : 'Le nostre'];
+    var u = UNITA[l.unita] || (/^poliambulatori/.test(area) ? [area, 'I nostri', 'i più vicini'] : [area, 'Le nostre', 'le più vicine']);
     var cosa = u[0];
     var elenco = l.strutture.filter(function (s) { return ammessi.test(s.url); });
     var titolo = l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' :
       l.lontano ? 'Non abbiamo ' + cosa + (l.tipo === 'comune' ? ' vicino a ' + l.nome : ' ' + dove) :
-      'Non abbiamo ' + cosa + ' ' + dove + ': ecco le più vicine';
+      'Non abbiamo ' + cosa + ' ' + dove + ': ecco ' + u[2];
     var conKm = l.tipo === 'comune' || !l.zona;
     // mappa compatta: le stesse strutture, per id RetailTune, in un iframe della stessa origine
     var ids = (l.mappa_rt || []).filter(function (x) { return /^\d+$/.test(String(x)); });
