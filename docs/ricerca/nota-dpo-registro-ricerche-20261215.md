@@ -54,3 +54,8 @@ Quando l'utente clicca un risultato, la pagina invia al servizio la ricerca e la
 1. Conferma della registrazione del testo delle ricerche con le regole dei paragrafi 2-4.
 2. Conferma del periodo di conservazione del dettaglio: 60 giorni (in alternativa 30) e degli aggregati mensili con la soglia di 5 ricerche.
 3. Se serve aggiornare l'informativa privacy dei due siti per citare il registro delle ricerche; se sì, preparo il testo da sottoporre.
+
+## 8. Precisazione sulle risposte generate
+
+Nelle prove abbiamo ampliato le pagine da cui l'AI può rispondere con alcune informazioni pratiche sulla vita in residenza: giornata tipo, pasti, assistenza notturna, differenza tra badante e assistente domiciliare. Per questo la descrizione del perimetro diventa «domande pratiche: ricovero, costi, moduli, contatti e servizi offerti nelle residenze». Le esclusioni restano invariate (sintomi, diagnosi, farmaci, terapie, situazioni personali, domande di crisi) e il trattamento dei dati non cambia.
+

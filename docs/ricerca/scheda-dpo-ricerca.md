@@ -90,7 +90,7 @@ indicherà KOS.
   misurazione avanzata è spenta; verifica in DebugView prima della messa in produzione. GA4 riceve solo l'evento di
   ricerca con il numero di risultati.
 - **Risposte generate dall'AI**: su anniazzurri.it e su kosgroup.com, solo per domande pratiche (ricovero, costi,
-  moduli, contatti), da un elenco chiuso di pagine, escluse le domande su sintomi, diagnosi, farmaci e terapie.
+  moduli, contatti e servizi offerti nelle residenze; precisazione del 16/12), da un elenco chiuso di pagine, escluse le domande su sintomi, diagnosi, farmaci e terapie.
 - **Domande di crisi** (es. autolesionismo): riquadro fisso con il 112 e i numeri di emergenza sopra i risultati, nessuna
   risposta generata.
 - **«Vicino a me»**: posizione dal browser solo con il consenso dell'utente, usata per ordinare i risultati e non

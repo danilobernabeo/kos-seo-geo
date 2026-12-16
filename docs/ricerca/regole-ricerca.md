@@ -79,7 +79,7 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 
 ## 8. Risposte generate dall'AI (15-16/12, sullo stage)
 
-Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elenco chiuso di pagine, mai sintomi, diagnosi, farmaci e terapie. Codice in `servizi/ricerca/risposte.py`.
+Perimetro dell'offerta e della scheda del DPO: solo domande pratiche (ricovero, costi, moduli, contatti e, dal 16/12, servizi offerti nelle residenze), da un elenco chiuso di pagine, mai sintomi, diagnosi, farmaci e terapie. Codice in `servizi/ricerca/risposte.py`.
 
 - **Quando.** Il servizio segna la risposta come possibile (`risposta: true` in `/cerca`) solo alla prima pagina di «Tutti», fuori dalle ricerche di crisi, se la ricerca è una domanda pratica:
   - riconosciute come pratiche: accesso e ricovero, costi, rette e convenzioni, documenti e moduli, contatti, orari, prenotazioni, referti, assistenza domiciliare;
