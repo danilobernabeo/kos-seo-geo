@@ -37,6 +37,14 @@ require MODX_CORE_PATH . 'vendor/autoload.php';
 use MODX\Revolution\{modX, modSnippet, modSystemSetting, modTemplate, modTemplateVar, modTemplateVarTemplate};
 $modx = modX::getInstance();
 $modx->initialize('mgr');
+// cache (regola del 14/12): impostazioni ed elementi, più le sole pagine con il template video; niente svuotamento del sito
+$svuotaVideo = function () use ($modx): int {
+    $modx->cacheManager->refresh(['system_settings' => [], 'scripts' => []]);
+    $t = $modx->getObject(modTemplate::class, ['templatename' => 'video']); $n = 0;
+    if ($t) foreach ($modx->getIterator(MODX\Revolution\modResource::class, ['template' => $t->get('id')]) as $r)
+        foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$r->get('id')}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$r->get('id')}.cache.php") ?: [])) as $f) if (@unlink($f)) $n++;
+    return $n;
+};
 $dest = fn(string $rel) => MODX_CORE_PATH . substr($rel, 5);   // files/core/... → cartella core di MODX
 
 $FILE = ['core/components/kosvideoyoutube/Sincronizza.php', 'core/components/kosvideoyoutube/Trascrizioni.php', 'core/components/kosvideoyoutube/Strutture.php', 'core/components/kosvideoyoutube/strutture-aa.json', 'core/cron/kos-video-youtube.php'];
@@ -93,7 +101,7 @@ if (isset($opt['ripristina'])) {
         echo "  ~ snippet syncYoutubeVideos: versione di prima (con la chiave nel codice)\n";
         if ($scrivi && ($sn = $modx->getObject(modSnippet::class, ['name' => 'syncYoutubeVideos']))) { $sn->set('snippet', (string) file_get_contents($R['snippet'])); $sn->save(); }
     }
-    if ($scrivi) { $modx->cacheManager->refresh(); echo "== Fatto, cache svuotata (poi lo scaldacache).\n"; }
+    if ($scrivi) echo '== Fatto. Cache: impostazioni, elementi e ' . $svuotaVideo() . " pagine video (niente scaldacache).\n";
     exit(0);
 }
 
@@ -220,7 +228,7 @@ if ($lavori['snippet'] !== null) {
     $sn->set('snippet', $lavori['snippet']); $sn->save();
 }
 // il template cambia l'HTML delle pagine video: cache di tutto il sito solo se è cambiato il template
-if ($lavori['template'] !== null) { $modx->cacheManager->refresh(); echo "== Cache svuotata (template video cambiato): poi lo scaldacache.\n"; }
+if ($lavori['template'] !== null) echo '== Cache: impostazioni, elementi e ' . $svuotaVideo() . " pagine video (template video cambiato; niente scaldacache).\n";
 else $modx->cacheManager->refresh(['system_settings' => [], 'scripts' => []]);
 echo "== Installato. Ripristino: php extra/kos-video-youtube/installa.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
 echo "== Poi: prova di sincronizzazione con php extra/kos-video-youtube/sincronizza.php $webroot\n";
