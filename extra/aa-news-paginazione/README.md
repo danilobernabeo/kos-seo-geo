@@ -53,7 +53,7 @@ browser, per la Basic Auth).
 
 | Data | Ambiente | Cosa | Ripristino |
 |---|---|---|---|
-| 16/12/2026 08:41 | stage (c0025) | template `news`, chunk `news-list`, chunk nuovo `news-list-item-pagina`, plugin `PaginationCanonical` attivo con `OnLoadWebDocument` | `php scripts/deploy/installa-elementi.php /www --ripristina /paas/c0025/backup-kos-seo-geo/20261216-084107/ --scrivi` (manifest di ripristino nella cartella) |
+| 16/12/2026 08:41 | stage (c0025) | template `news`, chunk `news-list`, chunk nuovo `news-list-item-pagina`, plugin `PaginationCanonical` attivo con `OnLoadWebDocument` | `php scripts/deploy/installa-elementi.php /www /paas/c0025/backup-kos-seo-geo/20261216-084107/ripristino.json --scrivi` (rimette template, chunk e plugin disattivato; il chunk nuovo e l'evento restano, inerti) |
 
 **Collaudo sullo stage (16/12, dal browser):** pagina 1: 1 in testa + 12 card, canonical e `og:url`
 `https://anniazzurri.it/news/`, nav con 1-5 e «successiva»; pagine 2-23: 12 card (l'ultima 4), nessuna in testa,
