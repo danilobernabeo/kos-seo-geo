@@ -1,0 +1,56 @@
+{
+ "sito": "aa",
+ "descrizione": "Richiesta del 16/12 (cartella aggiornamento11): pieghevoli 2026 di sei residenze, tutti al posto del «Pieghevole informativo» già pubblicato, stessi percorsi. Campi Bisenzio arrivato con i crocini di stampa: pagina ritagliata al formato finale (TrimBox) prima della pubblicazione.",
+ "pdf": [
+  {
+   "s": "RAA CAMPI BISENZIO 6INO 2026 ESE.pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-campi-bisenzio/Pieghevole informativo.pdf",
+   "t": "Pieghevole informativo – Residenza Anni Azzurri Campi Bisenzio",
+   "d": "Pieghevole della Residenza Anni Azzurri Campi Bisenzio (FI): servizi, spazi, équipe, sede e contatti, edizione 2026.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  },
+  {
+   "s": "RAA CIT TURIN 6INO 2026 ESE.pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-cit-turin/Pieghevole informativo.pdf",
+   "t": "Pieghevole informativo – Residenza Anni Azzurri Cit Turin",
+   "d": "Pieghevole della Residenza Anni Azzurri Cit Turin di Torino: servizi, spazi, équipe, sede e contatti, edizione 2026.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  },
+  {
+   "s": "RAA MINERVA 6INO 2026 ESE.pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-minerva/Pieghevole informativo.pdf",
+   "t": "Pieghevole informativo – Residenza Anni Azzurri Minerva",
+   "d": "Pieghevole della Residenza Anni Azzurri Minerva di Rapallo (GE): servizi, spazi, équipe, sede e contatti, edizione 2026.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  },
+  {
+   "s": "RAA SACRA FAMIGLIA 6INO 2026 ESE.pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-sacra-famiglia/Pieghevole informativo.pdf",
+   "t": "Pieghevole informativo – Residenza Anni Azzurri Sacra Famiglia",
+   "d": "Pieghevole della Residenza Anni Azzurri Sacra Famiglia di Rivarolo (Genova): servizi, spazi, équipe, sede e contatti, edizione 2026.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  },
+  {
+   "s": "RAA VICO MERCATI 6INO 2026 ESE.pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-vico-mercati/Pieghevole informativo.pdf",
+   "t": "Pieghevole informativo – Residenza Anni Azzurri Vico Mercati",
+   "d": "Pieghevole della Residenza Anni Azzurri Vico Mercati di Vimercate (MB): servizi, spazi, équipe, sede e contatti, edizione 2026.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  },
+  {
+   "s": "RAA VILLAGGIO SAN FRANCESCO 6INO 2026 ESE.pdf",
+   "p": "/assets/doc/strutture/residenza-anni-azzurri-villaggio-san-francesco/Pieghevole informativo.pdf",
+   "t": "Pieghevole informativo – Residenza Anni Azzurri Villaggio San Francesco",
+   "d": "Pieghevole della Residenza Anni Azzurri Villaggio San Francesco di Villanuova sul Clisi (BS): servizi, spazi, équipe, sede e contatti, edizione 2026.",
+   "a": "Anni Azzurri",
+   "l": "it-IT"
+  }
+ ],
+ "sospesi": [],
+ "rimuovi": []
+}
