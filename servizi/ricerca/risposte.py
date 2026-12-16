@@ -19,7 +19,7 @@ PAGINE = {
         'documentazione', 'le-pratiche-burocratiche', 'come-scegliere',
         'quanto-costa-una-rsa', 'cosa-comprende-la-retta', 'le-convenzioni',
         'ricovero-residenziale-temporaneo', 'ricovero-post-dimissioni-ospedaliere', 'ricovero-residenziale-di-lungodegenza',
-        'dimissioni-protette-cosa-sono-e-come-funzionano', 'invalidita-civile-per-anziani-come-fare-domanda',
+        'dimissioni-protette-cosa-sono-e-come-funzionano',
         'cure-e-assistenza-domiciliare', 'come-richiedere-assistenza-domiciliare-per-anziani',
         'assistenza-e-cure-domiciliari-gratuite-con-il-servizio-sanitario',
         'assistenza-e-cure-domiciliari-in-regime-privato', 'sos-caregiver-orientamento-per-assistenza-anziani',
@@ -32,12 +32,12 @@ PAGINE = {
         # con «TOTALE € 0»); sospesa quanto-costa-una-casa-di-riposo (cifra del 2023); in attesa della validazione legale
         # di KOS retta-casa-di-riposo-i-figli-…, residenza-anagrafica-in-rsa-… e legge-104-permessi-e-tutele-… (IN_ATTESA).
         'aspetto-economico',
-        'mio-padre-non-riesce-piu-a-gestire-soldi-e-bollette-come-posso-aiutarlo', 'ingresso-in-rsa', 'la-vita-in-residenza',
+        'mio-padre-non-riesce-piu-a-gestire-soldi-e-bollette-come-posso-aiutarlo', 'ingresso-in-rsa',
         'una-giornata-tipo-in-rsa-cosa-aspettarsi', 'assistenza-notturna-in-rsa-come-funziona', 'menu-in-rsa-come-sono-gestiti-i-pasti',
         'quanto-durano-le-cure-domiciliari', 'badante-o-assistente-domiciliare-le-differenze',
         'anni-azzurri-lancia-il-nuovo-servizio-sportello-sociale-per-famiglie-e-caregiver')],
     'kosgroup': [K + p for p in (
-        'prenota-online', 'ritiro-referti', 'contattaci', 'convenzioni', 'servizi-e-cure/televisite',
+        'prenota-online', 'ritiro-referti', 'contattaci', 'convenzioni',
         'news-e-media/approfondimenti/come-richiedere-assistenza-domiciliare-per-anziani')],
 }
 
@@ -45,7 +45,13 @@ PAGINE = {
 # Pagine utili ma con contenuto legale o normativo: entrano nell'elenco solo dopo la validazione di KOS.
 IN_ATTESA = {'anniazzurri': [A + p for p in (
     'retta-casa-di-riposo-i-figli-sono-obbligati-a-pagarla', 'residenza-anagrafica-in-rsa-si-puo-spostare',
-    'legge-104-permessi-e-tutele-per-chi-assiste-un-familiare', 'quanto-costa-una-casa-di-riposo')]}
+    'legge-104-permessi-e-tutele-per-chi-assiste-un-familiare', 'quanto-costa-una-casa-di-riposo',
+    # prova del 16/12 e revisione Fable: invalidita-civile superata dalla riforma in vigore ovunque dal 1/1/2027 (da
+    # aggiornare); la-vita-in-residenza con le regole delle visite del periodo Covid (da aggiornare)
+    'invalidita-civile-per-anziani-come-fare-domanda', 'la-vita-in-residenza')],
+    # servizio di psichiatria a distanza, vicino alle domande di crisi, con il nome di una dipendente nella pagina:
+    # fuori finché il DPO e KOS non decidono (16/12)
+    'kosgroup': [K + 'servizi-e-cure/televisite']}
 
 
 def _norm(t):
@@ -61,21 +67,21 @@ _PRATICHE = re.compile(r' (?:' + '|'.join((
     r'accesso (?:in|alla|alle|al|ai|a|nelle|nella|nei) (?:rsa|residenz|struttur|casa|case|centr|cure|riabilit|servizi)',
     r'accedere (?:a|al|alla|alle|in) ', r'ammission[ei] ', r'ingresso (?:in|alla|nella|nelle) (?:rsa|residenz|struttur|casa|case)',
     r'inseriment[oi] (?:in|nella|nelle) ', r'list[ae] d attesa', r'ricover[oi] (?:in|temporane|di sollievo|post|residenzial|di lungodegenza)',
-    r'ricoverare ', r'dimissioni protette', r'chi decide', r'requisiti (?:per|di accesso)', r'fare domanda', r'domanda di (?:ingresso|ricovero|accesso|invalidita|assistenza)',
+    r'ricoverare ', r'dimissioni protette', r'chi decide', r'requisiti (?:per|di accesso)', r'fare domanda', r'domanda di (?:ingresso|ricovero|accesso|assistenza)',
     # costi
     r'cost[oi] ', r'costa(?:no)? ', r'quanto (?:si )?(?:paga|spende|viene)', r'prezz[oi] ', r'rett[ae] ', r'tariff[ae] ', r'pagament[oi] ',
     r'gratuit[oaie] ', r'convenzion[ei] ', r'convenzionat[oaie] ', r'assicurazion[ei] ', r'rimbors[oi] ', r'detrazion[ei] ', r'detraibil',
     r'ticket ', r'ssn ', r'ssr ', r'a carico (?:del|della|dell)', r'regime privat', r'solvent[ei] ', r'integrazione (?:della |delle )?rett',
     # documenti e moduli
     r'modul(?:o|i|istica) (?:per|di|d|da|della|del|ingresso|richiesta) ', r'modulistica', r'document(?:i|o|azione) (?:per|necessar|da|richiest|di ingresso)',
-    r'documentazione ', r'certificat[oi] (?:per|di|medico per)', r'impegnativ[ae] ', r'invalidita civile', r'cartella clinica',
+    r'documentazione ', r'certificat[oi] (?:per|di|medico per)', r'impegnativ[ae] ', r'cartella clinica',
     r'(?:ritiro|ritirare|scaricare|consegna) (?:dei |del |i |il )?refert', r'referti online', r'referto online',
     # contatti, orari, prenotazioni
     r'contatti ', r'contattare ', r'contattarvi', r'telefono ', r'numero (?:di )?(?:telefono|verde)', r'e ?mail ', r'indirizzo email',
     r'orari[o]? ', r'prenota', r'televisit', r'come arrivare', r'dove si trova', r'parcheggi[o]? ', r'visite (?:dei |ai )?(?:parenti|familiari)',
     r'sportello ', r'assistenza domiciliare', r'cure domiciliari', r'adi ',
     # argomenti delle pagine aggiunte il 15/12 (vita in residenza, aspetti economici, cure domiciliari)
-    r'isee ', r'aiuti economic', r'agevolazion', r'pasti ', r'menu ', r'visite (?:in|nelle|alla) (?:rsa|residenz)',
+    r'aiuti economic', r'agevolazion', r'pasti ', r'menu ', r'visite (?:in|nelle|alla) (?:rsa|residenz)',
     r'giornata tipo', r'cosa aspettarsi (?:in|da una) (?:rsa|residenz)', r'assistenza notturna', r'vita in (?:rsa|residenza)', r'badante ', r'amministratore di sostegno',
     r'quanto dur(?:a|ano) (?:le |la |il )?(?:cure domiciliari|assistenza domiciliare|ricovero (?:temporaneo|di sollievo))',
 )) + r')')
@@ -99,15 +105,54 @@ _ESCLUSE = re.compile('|'.join((
     r' (?:ho|ha|abbiamo|hanno) (?:l |un |una |il |la |lo |i |gli |le |dei |delle |mal |problemi|difficolta)',
     r' soffr', r' mi sento', r' mi hanno', r' sono (?:depress|ansios|malat)',
     r'non ho (?:soldi|i soldi|abbastanza)', r'mi spett', r'ho diritto', r'devo pagare', r'sono obbligat', r'posso essere obbligat',
+    # temi fiscali (prova del 16/12): fuori finché l'ufficio legale di KOS non valida le pagine
+    r'detra', r'deduc', r' 730 ', r'fiscal', r' tasse ', r'irpef', r'dichiarazione dei redditi', r'commercialist',
 )))
+
+# Nel testo generato (prova del 16/12, revisione Fable): un tema fiscale o un dato del piè di pagina (sede legale, fax,
+# capitale sociale, partita IVA) fa scartare la risposta, qualunque sia la domanda.
+_TESTO_FISCALE = re.compile(r'detra|deduc|\b730\b|fiscal|irpef', re.I)
+_TESTO_PIEDE = re.compile(r'sede legale|\bfax\b|capitale sociale|partita iva|p\. ?iva|codice fiscale|via durini', re.I)
+
+
+def luogo_o_struttura(testo):
+    """True se la ricerca nomina un comune, una provincia, una regione o una struttura: i risultati mostrano già le
+    schede, e una risposta generata da pagine generali non deve sembrare valida per quel luogo (prova del 16/12)."""
+    from luoghi import trova_luogo  # import tardivo: luoghi carica i dati dei comuni
+    t = _norm(testo)
+    luogo = trova_luogo(testo)
+    if luogo:
+        tipo, nome, voci = luogo
+        # un comune conta se è capoluogo o se è introdotto da «a», «in», «vicino»...: «amministratore di sostegno» non
+        # è Sostegno (BI)
+        if tipo != 'comune' or any(v.get('cap') for v in voci) or \
+                re.search(r' (?:a|ad|in|vicino a|presso|zona|comune di|provincia di) ' + re.escape(_norm(nome).strip()) + ' ', t):
+            return True
+    return any(f' {n} ' in t for n in _nomi_strutture())
+
+
+_NOMI_STRUTTURE = None
+
+
+def _nomi_strutture():
+    """Parte distintiva dei nomi delle strutture («villa reale», «mestre»), senza «residenza anni azzurri», «rsa»..."""
+    global _NOMI_STRUTTURE
+    if _NOMI_STRUTTURE is None:
+        from luoghi import _FRASI_STRUTTURE
+        generico = re.compile(r'^(?:residenza anni azzurri|anni azzurri|residenza|rsa|centro diurno|poliambulatorio|'
+                              r'casa di cura|centro|istituto|ospedale|clinica|punto prelievi)\s+')
+        _NOMI_STRUTTURE = {n for n in (generico.sub('', f).strip() for f in _FRASI_STRUTTURE)
+                           if len(n) >= 5 and n not in {'anni azzurri', 'gruppo kos', 'kos'}}
+    return _NOMI_STRUTTURE
 
 
 def domanda_pratica(testo):
-    """True se la ricerca è una domanda pratica fuori dalle esclusioni (la crisi si controlla prima, a parte)."""
+    """True se la ricerca è una domanda pratica fuori dalle esclusioni e senza un luogo o una struttura (la crisi si
+    controlla prima, a parte)."""
     t = _norm(testo)
     if len(t.split()) < 2:
         return False
-    return bool(_PRATICHE.search(t)) and not _ESCLUSE.search(t)
+    return bool(_PRATICHE.search(t)) and not _ESCLUSE.search(t) and not luogo_o_struttura(testo)
 
 
 def filtro_pagine(sito):
@@ -122,6 +167,11 @@ def preambolo(sito):
     return (
         f"Sei il servizio di ricerca del sito di {NOMI[sito]}. Rispondi in italiano, con un tono cortese e semplice, "
         "in non più di quattro frasi, usando solo le informazioni delle pagine fornite. "
+        "Scrivi in forma impersonale (per esempio «è possibile», «si può»): niente saluti iniziali, niente «Gentile "
+        "utente», niente prima persona plurale («il nostro», «vi invitiamo»), non dare del tu né del lei. "
+        "Non riportare nomi di persone né i dati del piè di pagina (sede legale, fax, capitale sociale, partita IVA). "
+        "Se la pagina limita un servizio, un numero o un orario a una zona, a un periodo o a una data, oppure indica "
+        "giorni di chiusura, riporta sempre quella condizione insieme al dato. "
         "Rispondi solo a domande pratiche: accesso e ricovero, costi e rette, documenti e moduli, contatti, orari, "
         "prenotazioni e referti. Non dare consigli medici, diagnosi, indicazioni su farmaci o terapie e non valutare "
         "il caso della persona: in quei casi invita a parlarne con il proprio medico o con la struttura. "
@@ -175,10 +225,16 @@ def leggi_risposta(j, sito, senza_marchio=lambda t: t):
     if a.get('state') not in (None, 'SUCCEEDED') or not a.get('answerText'):
         return None, 'vuota'
     punteggio = a.get('groundingScore')
-    if punteggio is not None and float(punteggio) < ADERENZA_MIN:
+    if punteggio is None:
+        return None, 'senza_aderenza'
+    if float(punteggio) < ADERENZA_MIN:
         return None, 'poco_fondata'
     riferimenti = a.get('references') or []
     testo = a['answerText']
+    if _TESTO_FISCALE.search(testo):
+        return None, 'tema_fiscale'
+    if _TESTO_PIEDE.search(testo):
+        return None, 'piede_pagina'
     b = testo.encode('utf-8')
     tratti = []
     for c in a.get('citations') or []:

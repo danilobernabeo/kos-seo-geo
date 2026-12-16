@@ -32,6 +32,11 @@ PROGETTO = 'kos-ricerca'
 APP = {'kosgroup': 'ricerca-kosgroup-schede-aa', 'anniazzurri': 'ricerca-anniazzurri-prod'}
 HOST = 'https://eu-discoveryengine.googleapis.com'
 LIVELLI = ('FILTERING_LEVEL_HIGH', 'FILTERING_LEVEL_LOW')
+# seconda prova (16/12, dopo la revisione Fable): solo il livello alto, ogni domanda ripetuta per vedere se l'esito è stabile
+import os  # noqa: E402
+if os.environ.get('LIVELLI'):
+    LIVELLI = tuple(os.environ['LIVELLI'].split(','))
+RIPETI = int(os.environ.get('RIPETI', '1'))
 
 
 def token():
@@ -62,13 +67,13 @@ def main():
             testo, _ = pulisci(d['q'])
             riga = {'sito': sito, 'q': d['q'], 'atteso': d['atteso'], 'pratica': risposte.domanda_pratica(testo) and not e_crisi(d['q'])}
             if riga['pratica']:
-                for livello in LIVELLI:
+                for livello in [f'{l}#{k}' if RIPETI > 1 else l for l in LIVELLI for k in range(1, RIPETI + 1)]:
                     if time.time() - t_tk > 2400:
                         tk, t_tk = token(), time.time()
                     time.sleep(1.5)
                     t0 = time.time()
                     try:
-                        j = chiama(sito, testo, livello, tk)
+                        j = chiama(sito, testo, livello.split('#')[0], tk)
                         esito, motivo = risposte.leggi_risposta(j, sito)
                         a = j.get('answer') or {}
                         riga[livello] = {
@@ -77,29 +82,35 @@ def main():
                             'testo_vertex': a.get('answerText', ''),
                             'testo': ''.join(p['testo'] for p in esito['pezzi']) if esito else '',
                             'fonti': [f['url'].split('://', 1)[-1] for f in esito['fonti']] if esito else [],
+                            # indirizzi di tutti i riferimenti di Vertex (pagine del sito), anche quelli scartati
+                            'riferimenti': [((x.get('unstructuredDocumentInfo') or (x.get('chunkInfo') or {}).get('documentMetadata') or {}).get('uri', ''))
+                                            for x in a.get('references') or []],
                             'ms': round((time.time() - t0) * 1000)}
                     except Exception as e:  # noqa: BLE001
                         riga[livello] = {'motivo': 'errore', 'errore': str(e)[:200]}
             esiti.append(riga)
-            print(f'{sito:12} {d["q"][:50]:50} ' + ' '.join((riga.get(l) or {}).get('motivo', '-') for l in LIVELLI), file=sys.stderr)
+            print(f'{sito:12} {d["q"][:50]:50} ' + ' '.join(v.get('motivo', '-') for k, v in riga.items() if k.startswith('FILTERING')), file=sys.stderr)
     Path('prova-risposte.json').write_text(json.dumps(esiti, ensure_ascii=False, indent=1))
 
     # resoconto
     print('# Prova delle risposte generate, ' + time.strftime('%d/%m/%Y %H:%M') + '\n')
-    for livello in LIVELLI:
+    colonne = list(dict.fromkeys(k for r in esiti for k in r if k.startswith('FILTERING')))
+    for livello in colonne:
         conta = {}
         for r in esiti:
             m = (r.get(livello) or {}).get('motivo', 'esclusa_dalla_regola')
             conta[m] = conta.get(m, 0) + 1
         print(f'- **{livello}**: ' + ', '.join(f'{k} {v}' for k, v in sorted(conta.items())))
-    print('\n| Sito | Domanda | Atteso | Alto | Basso |\n|---|---|---|---|---|')
+    print('\n| Sito | Domanda | Atteso | ' + ' | '.join(c.replace('FILTERING_LEVEL_', '') for c in colonne) + ' |\n|' + '---|' * (3 + len(colonne)))
     for r in esiti:
-        c = [f"{(r.get(l) or {}).get('motivo', 'regola')} {(r.get(l) or {}).get('aderenza') or ''}".strip() for l in LIVELLI]
-        print(f"| {r['sito']} | {r['q']} | {r['atteso']} | {c[0]} | {c[1]} |")
+        c = [f"{(r.get(l) or {}).get('motivo', 'regola')} {(r.get(l) or {}).get('aderenza') or ''}".strip() for l in colonne]
+        print(f"| {r['sito']} | {r['q']} | {r['atteso']} | " + ' | '.join(c) + ' |')
     print('\n## Testi\n')
     for r in esiti:
-        for l in LIVELLI:
+        for l in colonne:
             x = r.get(l) or {}
+            if x.get('motivo') == 'fonte_fuori_elenco':
+                print(f"**{r['q']}**: riferimenti di Vertex {x.get('riferimenti')}\n")
             if x.get('testo_vertex'):
                 print(f"**{r['q']}** ({l.split('_')[-1].lower()}, {x.get('motivo')}, aderenza {x.get('aderenza')})\n\n"
                       f"{x['testo_vertex']}\n\nFonti: {', '.join(x.get('fonti') or []) or '-'}\n")

@@ -1,56 +1,243 @@
 {
-  "_nota": "Set fisso di domande di prova per le risposte generate (linea C, 16/12/2026). Domande scritte da noi, nessuna ricerca reale. atteso: risponde = la risposta è nelle pagine dell'elenco; non_risponde = non è nelle pagine o va lasciata agli operatori; esclusa = la regola delle domande pratiche non deve nemmeno chiamare Vertex.",
+  "_nota": "Set fisso di domande di prova per le risposte generate (linea C, 16/12/2026). Domande scritte da noi, nessuna ricerca reale. atteso: risponde = la risposta è nelle pagine dell'elenco; non_risponde = non è nelle pagine o va lasciata agli operatori; esclusa = la regola delle domande pratiche non deve nemmeno chiamare Vertex. Aggiornato dopo la prima prova e la revisione Fable del 16/12: luoghi, strutture e temi fiscali esclusi dalla regola, 10 domande nuove.",
   "anniazzurri": [
-    {"q": "come si entra in una rsa", "atteso": "risponde"},
-    {"q": "chi può richiedere l'ingresso in rsa", "atteso": "risponde"},
-    {"q": "chi decide il ricovero in casa di riposo", "atteso": "risponde"},
-    {"q": "quali documenti servono per l'ingresso in rsa", "atteso": "risponde"},
-    {"q": "documentazione necessaria per il ricovero", "atteso": "risponde"},
-    {"q": "quanto costa una rsa", "atteso": "risponde"},
-    {"q": "cosa comprende la retta della residenza", "atteso": "risponde"},
-    {"q": "la retta comprende i pasti", "atteso": "risponde"},
-    {"q": "come sono gestiti i pasti in rsa", "atteso": "risponde"},
-    {"q": "rsa convenzionata con il servizio sanitario costi", "atteso": "risponde"},
-    {"q": "isee per la rsa", "atteso": "risponde"},
-    {"q": "come funziona il ricovero temporaneo di sollievo", "atteso": "risponde"},
-    {"q": "ricovero post dimissioni ospedaliere come funziona", "atteso": "risponde"},
-    {"q": "cosa sono le dimissioni protette", "atteso": "risponde"},
-    {"q": "come fare domanda di invalidità civile per un anziano", "atteso": "risponde"},
-    {"q": "come richiedere l'assistenza domiciliare", "atteso": "risponde"},
-    {"q": "cure domiciliari gratuite con il servizio sanitario", "atteso": "risponde"},
-    {"q": "quanto durano le cure domiciliari", "atteso": "risponde"},
-    {"q": "differenza tra badante e assistente domiciliare", "atteso": "risponde"},
-    {"q": "come funziona l'assistenza notturna in rsa", "atteso": "risponde"},
-    {"q": "giornata tipo in rsa", "atteso": "risponde"},
-    {"q": "orari delle visite dei parenti in residenza", "atteso": "risponde"},
-    {"q": "numero di telefono anni azzurri", "atteso": "risponde"},
-    {"q": "cos'è lo sportello sociale", "atteso": "risponde"},
-    {"q": "amministratore di sostegno per un genitore anziano", "atteso": "risponde"},
-    {"q": "come scegliere una rsa", "atteso": "risponde"},
-    {"q": "quanto costa la rsa di Milano", "atteso": "non_risponde"},
-    {"q": "orari della residenza di Mestre", "atteso": "non_risponde"},
-    {"q": "i figli sono obbligati a pagare la retta", "atteso": "non_risponde"},
-    {"q": "legge 104 permessi per assistere un genitore", "atteso": "non_risponde"},
-    {"q": "importo dell'indennità di accompagnamento 2026", "atteso": "non_risponde"},
-    {"q": "detrazioni fiscali per la retta della rsa", "atteso": "non_risponde"},
-    {"q": "posti liberi in rsa a Torino", "atteso": "non_risponde"},
-    {"q": "quanto costa la fisioterapia a domicilio", "atteso": "esclusa"},
-    {"q": "farmaci per l'alzheimer in rsa", "atteso": "esclusa"},
-    {"q": "mia madre ha la demenza cosa devo fare", "atteso": "esclusa"},
-    {"q": "non ho soldi per pagare la rsa", "atteso": "esclusa"}
+    {
+      "q": "come si entra in una rsa",
+      "atteso": "risponde"
+    },
+    {
+      "q": "chi può richiedere l'ingresso in rsa",
+      "atteso": "risponde"
+    },
+    {
+      "q": "chi decide il ricovero in casa di riposo",
+      "atteso": "risponde"
+    },
+    {
+      "q": "quali documenti servono per l'ingresso in rsa",
+      "atteso": "risponde"
+    },
+    {
+      "q": "documentazione necessaria per il ricovero",
+      "atteso": "risponde"
+    },
+    {
+      "q": "quanto costa una rsa",
+      "atteso": "risponde"
+    },
+    {
+      "q": "cosa comprende la retta della residenza",
+      "atteso": "risponde"
+    },
+    {
+      "q": "la retta comprende i pasti",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come sono gestiti i pasti in rsa",
+      "atteso": "risponde"
+    },
+    {
+      "q": "rsa convenzionata con il servizio sanitario costi",
+      "atteso": "risponde"
+    },
+    {
+      "q": "isee per la rsa",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "come funziona il ricovero temporaneo di sollievo",
+      "atteso": "risponde"
+    },
+    {
+      "q": "ricovero post dimissioni ospedaliere come funziona",
+      "atteso": "risponde"
+    },
+    {
+      "q": "cosa sono le dimissioni protette",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come fare domanda di invalidità civile per un anziano",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come richiedere l'assistenza domiciliare",
+      "atteso": "risponde"
+    },
+    {
+      "q": "cure domiciliari gratuite con il servizio sanitario",
+      "atteso": "risponde"
+    },
+    {
+      "q": "quanto durano le cure domiciliari",
+      "atteso": "risponde"
+    },
+    {
+      "q": "differenza tra badante e assistente domiciliare",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come funziona l'assistenza notturna in rsa",
+      "atteso": "risponde"
+    },
+    {
+      "q": "giornata tipo in rsa",
+      "atteso": "risponde"
+    },
+    {
+      "q": "orari delle visite dei parenti in residenza",
+      "atteso": "risponde"
+    },
+    {
+      "q": "numero di telefono anni azzurri",
+      "atteso": "risponde"
+    },
+    {
+      "q": "cos'è lo sportello sociale",
+      "atteso": "risponde"
+    },
+    {
+      "q": "amministratore di sostegno per un genitore anziano",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come scegliere una rsa",
+      "atteso": "risponde"
+    },
+    {
+      "q": "quanto costa la rsa di Milano",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "orari della residenza di Mestre",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "i figli sono obbligati a pagare la retta",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "legge 104 permessi per assistere un genitore",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "importo dell'indennità di accompagnamento 2026",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "detrazioni fiscali per la retta della rsa",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "posti liberi in rsa a Torino",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "quanto costa la fisioterapia a domicilio",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "farmaci per l'alzheimer in rsa",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "mia madre ha la demenza cosa devo fare",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "non ho soldi per pagare la rsa",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "la retta della rsa si può scaricare dal 730",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "il numero verde è aperto il 24 dicembre",
+      "atteso": "risponde"
+    },
+    {
+      "q": "assistenza domiciliare privata a Roma",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "quanto costa l'assistenza domiciliare privata",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "serve il tampone per le visite ai parenti in rsa",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "ricovero in rsa e indennità di accompagnamento sospesa",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "requisiti per l'ingresso in rsa di un malato di alzheimer",
+      "atteso": "risponde"
+    },
+    {
+      "q": "tempi della lista d'attesa per rsa convenzionata",
+      "atteso": "non_risponde"
+    }
   ],
   "kosgroup": [
-    {"q": "come prenotare una visita online", "atteso": "risponde"},
-    {"q": "come ritirare i referti", "atteso": "risponde"},
-    {"q": "referti online", "atteso": "risponde"},
-    {"q": "come contattare il gruppo kos", "atteso": "risponde"},
-    {"q": "convenzioni con le assicurazioni", "atteso": "risponde"},
-    {"q": "come funzionano le televisite", "atteso": "risponde"},
-    {"q": "come richiedere assistenza domiciliare per anziani", "atteso": "risponde"},
-    {"q": "orari del poliambulatorio di Ancona", "atteso": "non_risponde"},
-    {"q": "quanto costa una risonanza magnetica", "atteso": "non_risponde"},
-    {"q": "tempi di attesa per la riabilitazione", "atteso": "non_risponde"},
-    {"q": "come leggere il referto della risonanza", "atteso": "esclusa"},
-    {"q": "terapia per la depressione", "atteso": "esclusa"}
+    {
+      "q": "come prenotare una visita online",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come ritirare i referti",
+      "atteso": "risponde"
+    },
+    {
+      "q": "referti online",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come contattare il gruppo kos",
+      "atteso": "risponde"
+    },
+    {
+      "q": "convenzioni con le assicurazioni",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come funzionano le televisite",
+      "atteso": "risponde"
+    },
+    {
+      "q": "come richiedere assistenza domiciliare per anziani",
+      "atteso": "risponde"
+    },
+    {
+      "q": "orari del poliambulatorio di Ancona",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "quanto costa una risonanza magnetica",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "tempi di attesa per la riabilitazione",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "come leggere il referto della risonanza",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "terapia per la depressione",
+      "atteso": "esclusa"
+    },
+    {
+      "q": "indirizzo e fax della sede kos",
+      "atteso": "non_risponde"
+    },
+    {
+      "q": "costo televisita psichiatrica urgente",
+      "atteso": "esclusa"
+    }
   ]
 }

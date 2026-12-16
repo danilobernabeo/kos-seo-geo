@@ -3,11 +3,11 @@ from risposte import domanda_pratica, leggi_risposta, PAGINE, corpo_risposta
 
 
 class Pratiche(unittest.TestCase):
-    SI = ['quanto costa la retta di una rsa?', 'lista d attesa rsa milano', 'accesso in rsa requisiti', 'telefono villa dei pini',
+    SI = ['quanto costa la retta di una rsa?', 'lista d attesa rsa', 'accesso in rsa requisiti',
           'come entrare in rsa', 'quanto costa una rsa', 'cosa comprende la retta', 'documenti per ingresso in rsa',
           'come fare domanda di ricovero temporaneo', 'orari visite parenti', 'contatti anni azzurri',
           'come prenotare una visita', 'ritiro referti online', 'costi rsa per malati di alzheimer',
-          'rsa convenzionata con asl', 'come richiedere assistenza domiciliare', 'invalidità civile anziani domanda',
+          'rsa convenzionata con asl', 'come richiedere assistenza domiciliare',
           'numero di telefono prenotazioni', 'televisita come funziona prenotazione']
     NO = ['costole rotte cosa fare', 'accesso venoso centrale', 'moduli respiratori', 'fisioterapia costo seduta',
           'psicoterapia quanto costa', "ho l'ansia come prenotare", 'mi sento depresso contatti', 'quanto costa la terpia',
@@ -15,7 +15,10 @@ class Pratiche(unittest.TestCase):
           'rsa', 'riabilitazione pesaro', 'sintomi alzheimer', 'farmaci per la depressione', 'terapia del dolore costi',
           'quanto vive un malato di alzheimer', 'ho la febbre da tre giorni', 'cosa significa il referto',
           'come si cura la depressione', 'mi fa male la schiena', 'diagnosi di parkinson', 'villa dei pini',
-          'centro diurno bergamo', 'valori delle analisi del sangue']
+          'centro diurno bergamo', 'valori delle analisi del sangue',
+          # prova del 16/12: luoghi e strutture, invalidità civile (pagina in attesa), temi fiscali
+          'lista d attesa rsa milano', 'telefono villa dei pini', 'orari della residenza di mestre', 'quanto costa la rsa di Milano',
+          'invalidità civile anziani domanda', 'detrazioni fiscali per la retta', 'la retta si può scaricare dal 730']
 
     def test_si(self):
         for q in self.SI:
@@ -33,7 +36,8 @@ class Lettura(unittest.TestCase):
         j = {'answer': {'state': 'SUCCEEDED', 'answerText': testo,
                         'citations': [{'startIndex': '0', 'endIndex': str(len('Per entrare serve la domanda.'.encode())),
                                        'sources': [{'referenceId': '0'}]}],
-                        'references': [{'unstructuredDocumentInfo': {'uri': u, 'title': 'Come accedere | Anni Azzurri'}}]}}
+                        'references': [{'unstructuredDocumentInfo': {'uri': u, 'title': 'Come accedere | Anni Azzurri'}}],
+                        'groundingScore': 0.9}}
         r, motivo = leggi_risposta(j, 'anniazzurri', lambda t: t.split(' |')[0])
         self.assertEqual(motivo, 'generata')
         self.assertEqual(r['fonti'], [{'titolo': 'Come accedere', 'url': u}])
@@ -45,8 +49,7 @@ class Lettura(unittest.TestCase):
         a = {'state': 'SUCCEEDED', 'answerText': testo, 'citations': citazioni,
              'references': [{'unstructuredDocumentInfo': {'uri': uri, 'title': 'T'}},
                             {'unstructuredDocumentInfo': {'uri': PAGINE['anniazzurri'][1], 'title': 'Mai citata'}}]}
-        if punteggio is not None:
-            a['groundingScore'] = punteggio
+        a['groundingScore'] = 0.9 if punteggio is None else punteggio
         return {'answer': a}
 
     def test_scartate(self):
@@ -80,3 +83,29 @@ class Lettura(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Controlli1612(unittest.TestCase):
+    """Controlli aggiunti dopo la prova del 16/12 (revisione Fable)."""
+    def _j(self, testo, punteggio=0.9):
+        a = {'state': 'SUCCEEDED', 'answerText': testo,
+             'citations': [{'startIndex': '0', 'endIndex': str(len(testo.encode())), 'sources': [{'referenceId': '0'}]}],
+             'references': [{'unstructuredDocumentInfo': {'uri': PAGINE['anniazzurri'][0], 'title': 'T'}}]}
+        if punteggio is not None:
+            a['groundingScore'] = punteggio
+        return {'answer': a}
+
+    def test_senza_aderenza(self):
+        self.assertEqual(leggi_risposta(self._j('Frase.', None), 'anniazzurri'), (None, 'senza_aderenza'))
+
+    def test_fiscale_e_piede(self):
+        self.assertEqual(leggi_risposta(self._j('Solo i privati possono detrarre la quota.'), 'anniazzurri')[1], 'tema_fiscale')
+        self.assertEqual(leggi_risposta(self._j('La sede legale è a Milano, tel. 02 6713281.'), 'anniazzurri')[1], 'piede_pagina')
+        self.assertEqual(leggi_risposta(self._j('Il numero verde è 800 131 851.'), 'anniazzurri')[1], 'generata')
+
+    def test_pagine_in_attesa_fuori_elenco(self):
+        from risposte import IN_ATTESA
+        for sito, pagine in IN_ATTESA.items():
+            for p in pagine:
+                self.assertNotIn(p, PAGINE[sito])
+

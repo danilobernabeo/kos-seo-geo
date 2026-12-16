@@ -86,27 +86,37 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
   - escluse anche se pratiche: sintomi, diagnosi, farmaci, terapie, prognosi, interventi, interpretazione di valori o referti, situazioni personali («ho la…», «mi fa male»). Le esclusioni prevalgono: «quanto costa la terapia…» non ha risposta.
 
   I nomi delle malattie da soli non escludono: «costi RSA per malati di Alzheimer» è una domanda pratica.
+
+  Escluse anche (prova del 16/12):
+  - le ricerche con un luogo o una struttura («quanto costa la RSA di Milano», «orari della residenza di Mestre»): i risultati mostrano già le schede, e una risposta tratta da pagine generali non deve sembrare valida per quel luogo. Contano regioni, province, capoluoghi e comuni introdotti da «a», «in», «vicino a»…, più la parte distintiva del nome delle strutture;
+  - i temi fiscali (detrazioni, deduzioni, 730, IRPEF, tasse), finché l'ufficio legale di KOS non valida le pagine.
 - **Come.** La pagina chiede la risposta a `/risposta` dopo aver mostrato i risultati, quindi i risultati non aspettano l'AI. `/risposta` ripete tutti i controlli: origine, pulizia dei dati personali, crisi, domanda pratica e tetto giornaliero.
 - **Da dove.** Metodo `answer` di Vertex, filtrato (`siteSearch`) sull'elenco chiuso delle pagine:
-  - anniazzurri.it, 30 pagine: come accedere, documentazione, pratiche burocratiche, ingresso e vita in residenza (giornata tipo, pasti, assistenza notturna), costi e rette, convenzioni, tipi di ricovero, dimissioni protette, invalidità civile, gestione del denaro di un genitore anziano, cure domiciliari (anche durata e differenza con la badante), Sportello Sociale, contatti;
-  - kosgroup.com, 6 pagine: prenota online, ritiro referti, contattaci, convenzioni, televisite, come richiedere l'assistenza domiciliare.
+  - anniazzurri.it, 28 pagine: come accedere, documentazione, pratiche burocratiche, ingresso in residenza (giornata tipo, pasti, assistenza notturna), costi e rette, convenzioni, tipi di ricovero, dimissioni protette, gestione del denaro di un genitore anziano, cure domiciliari (anche durata e differenza con la badante), Sportello Sociale, contatti;
+  - kosgroup.com, 5 pagine: prenota online, ritiro referti, contattaci, convenzioni, come richiedere l'assistenza domiciliare.
 
   Scelta del 15/12: verifica delle 1.146 pagine delle sitemap con il criterio «più informazioni pratiche possibile, dentro il perimetro», poi revisione strategica indipendente (Fable). Dopo la revisione:
   - **tolte** quattro pagine con importi e norme sbagliati o datati, che l'AI ripeterebbe: aiuti economici, perdita dell'accompagnamento, legge 104 del 2023, calcolatore «Posso permettermelo?» (che nel testo dà «TOTALE € 0»);
   - **sospesa** `quanto-costa-una-casa-di-riposo`, con la cifra media del 2023, finché non viene aggiornata;
-  - **in attesa di validazione legale di KOS** (`IN_ATTESA`): retta e obbligo dei figli, residenza anagrafica in RSA, legge 104 del 2026.
+  - **in attesa di validazione legale di KOS** (`IN_ATTESA`): retta e obbligo dei figli, residenza anagrafica in RSA, legge 104 del 2026;
+  - **tolte dopo la prova del 16/12** (`IN_ATTESA`): invalidità civile (la pagina descrive la procedura sperimentale, superata dalla riforma in vigore ovunque dal 1/1/2027), la vita in residenza (regole delle visite del periodo Covid), le televisite di kosgroup.com (servizio di psichiatria a distanza, vicino alle domande di crisi, con il nome di una dipendente nella pagina: da decidere con il DPO e KOS).
 
-  Escluse apposta anche le notizie superate (green pass 2023), le pagine di valutazione del caso, quelle emotive e i testi clinici. `invalidita-civile-per-anziani-come-fare-domanda` va rivista a gennaio (riforma dal 1/1/2027).
+  Escluse apposta anche le notizie superate (green pass 2023), le pagine di valutazione del caso, quelle emotive e i testi clinici.
 - **Leggi, importi, diritti.** Le istruzioni al modello chiedono di riportare le condizioni scritte nella pagina, di non dire se una prestazione spetta al caso della persona, di rimandare a INPS, patronato, CAF o Comune e di non riportare importi di prestazioni pubbliche. Le domande in prima persona su soldi e diritti («non ho soldi», «mi spetta», «ho diritto», «devo pagare») sono escluse dalla regola.
 - **Interruttore.** L'impostazione `RISPOSTE` del servizio accende le risposte per sito (`kosgroup,anniazzurri`); con `RISPOSTE=no` si spengono senza rilasciare il codice.
 - **Solo testo fondato** (revisione indipendente del 15/12): la risposta si mostra solo se Vertex la cita sulle pagine dell'elenco. Si scarta, e nel registro del servizio si annota il motivo, se:
   - non ha citazioni;
   - una fonte è fuori elenco;
   - un tratto di testo non citato supera i 25 caratteri;
-  - l'aderenza complessiva alle fonti è sotto 0,6.
+  - l'aderenza complessiva alle fonti è sotto 0,6 o manca;
+  - il testo parla di temi fiscali (detrazioni, deduzioni, 730, IRPEF), qualunque sia la domanda;
+  - il testo riporta dati del piè di pagina (sede legale, fax, capitale sociale, partita IVA), che Vertex legge insieme alla pagina.
 
   Si elencano solo le pagine citate.
-- **Istruzioni al modello.** In italiano, al massimo quattro frasi, solo dalle pagine fornite, niente consigli medici né valutazioni del caso, niente cifre, telefoni o indirizzi non scritti nelle pagine.
+- **Istruzioni al modello.** In italiano, al massimo quattro frasi, solo dalle pagine fornite, niente consigli medici né valutazioni del caso, niente cifre, telefoni o indirizzi non scritti nelle pagine. Dal 16/12 anche:
+  - forma impersonale («è possibile»), senza saluti, senza «Gentile utente», senza «noi» e senza dare del tu o del lei;
+  - niente nomi di persone né dati del piè di pagina;
+  - se la pagina limita un servizio, un numero o un orario a una zona, a un periodo o a una data, o indica giorni di chiusura, la condizione va riportata insieme al dato (per esempio l'assistenza domiciliare privata solo a Milano e provincia).
 - **Filtri di Google attivi:**
   - domande manipolatorie, non di ricerca di una risposta, tentativi di aggirare le istruzioni, contenuti poco pertinenti;
   - controllo di aderenza alle fonti al livello alto;
@@ -120,9 +130,14 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche, da un elen
   - la dicitura «Risposta generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura».
 
   Il testo del modello entra come testo, mai come HTML. Una richiesta sola per ricerca: tornando indietro si riusa. Un avviso per i lettori di schermo segnala la risposta.
-- **Registro del servizio.** Solo l'esito («generata», «saltata» con i motivi di Google, «senza_citazioni», «testo_non_citato», «fonte_fuori_elenco», «poco_fondata», «non_prevista»), l'aderenza, il numero e i percorsi delle pagine citate (pagine del sito, non testo dell'utente) e i tempi, mai il testo.
+- **Registro del servizio.** Solo l'esito («generata», «saltata» con i motivi di Google, «senza_citazioni», «testo_non_citato», «fonte_fuori_elenco», «poco_fondata», «senza_aderenza», «tema_fiscale», «piede_pagina», «non_prevista»), l'aderenza, il numero e i percorsi delle pagine citate (pagine del sito, non testo dell'utente) e i tempi, mai il testo.
 - **Costi.** Si pagano solo le risposte delle domande pratiche, dentro il tetto giornaliero della ricerca.
-- **Quota di Google.** Al massimo 10 risposte al minuto per progetto (voce «LLM query requests … per minute»); oltre, Google rifiuta (`vertex 429`, `errore_risposta` nel registro del servizio) e il riquadro non compare. Chiesto l'aumento a 60 il 15/12.
+- **Quota di Google.** Al massimo 10 risposte al minuto per progetto (voce «LLM query requests … per minute»); oltre, Google rifiuta (`vertex 429`, `errore_risposta` nel registro del servizio) e il riquadro non compare. Chiesto l'aumento a 60 il 15/12, approvato il 16/12.
+- **Prova del 16/12** (`scripts/ricerca/prova-risposte.py`, 49 domande fisse scritte da noi, `scripts/ricerca/domande-prova-risposte.json`):
+  - livello di aderenza di Google alto e basso danno quasi sempre lo stesso testo; resta l'alto, più prudente (con il basso la domanda sul telefono riportava anche i numeri regionali);
+  - 30 risposte mostrate su 37 domande arrivate a Vertex, circa 3 secondi;
+  - confronto con le pagine (revisione Fable): risposte fedeli, ma i problemi stanno nelle pagine (contenuti datati), nel piè di pagina e nelle condizioni omesse (zona, date, chiusure), da cui le regole aggiunte sopra;
+  - seconda prova con 10 domande in più e ogni domanda ripetuta 3 volte, per vedere se l'esito è stabile.
 
 ## 9. Dati del servizio
 
