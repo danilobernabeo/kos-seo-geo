@@ -1,0 +1,9 @@
+{
+ "sito": "aa",
+ "descrizione": "Segnalazione del 16/12: cercando «Cure Domiciliari Anni Azzurri» esce un pieghevole obsoleto (2021, presa in carico entro tre ore, teleassistenza). Non è richiamato da nessuna pagina del sito (scansione delle 468 pagine della sitemap del 16/12 e Screaming Frog del 15/11); si toglie e il suo indirizzo va con un 301 alla pagina /cure-e-assistenza-domiciliare (regola web pdf-cure-domiciliari-301-20261216.conf).",
+ "pdf": [],
+ "sospesi": [],
+ "rimuovi": [
+  {"p": "/assets/doc/cure-domiciliari-anniazzurri.pdf", "motivo": "pieghevole del 2021 obsoleto, segnalazione del 16/12; 301 verso /cure-e-assistenza-domiciliare"}
+ ]
+}
