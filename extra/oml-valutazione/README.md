@@ -12,3 +12,7 @@ una scansione Screaming Frog (richiesta di Danilo, 16/12/2026). Nessun elemento 
 - Controlli a mano su un campione di 50 sorgenti (JSON-LD, autore visibile, date, tag di misurazione).
 - Limiti: senza Search Console e Google Analytics del sito; PageSpeed e accessibilità non misurati.
 - Revisione indipendente (agente Fable 5) prima della consegna: esito e correzioni nel registro delle decisioni.
+- `sintesi-oml-20261216.md` (docx `docs/docx/sintesi-oml-20261216.docx`): sintesi di due pagine per il referente
+  (investimento, integrazione nel gruppo, qualità del lavoro, parere), con l'analisi tecnica come allegato.
+  Revisione Fable 5 del 16/12: dichiarati i dati non verificati, attenuate le certezze su calo e ritorno,
+  contatti con le avvertenze del report, giudizio limitato a fatti osservabili (responsabilità da accertare).
