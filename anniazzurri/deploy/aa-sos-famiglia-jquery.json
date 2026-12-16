@@ -1,0 +1,17 @@
+{
+  "nome": "Pagine SOS Famiglia: tolto jquery-latest dal chunk head-sos-famiglia (16/12). Prima va installato il nuovo calcolatore di /posso-permettermelo, che non usa jQuery.",
+  "elements": [
+    {
+      "type": "chunk",
+      "name": "head-sos-famiglia",
+      "file": "anniazzurri/elements/chunks/head-sos-famiglia.html",
+      "baseline": "anniazzurri/baseline/chunks/head-sos-famiglia.html"
+    }
+  ],
+  "cache": {
+    "risorse": [],
+    "pagine_con": [
+      "jquery-latest.min.js"
+    ]
+  }
+}
