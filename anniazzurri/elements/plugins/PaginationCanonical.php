@@ -50,7 +50,8 @@ if ($modx->event->name === 'OnLoadWebDocument') {
     if (!array_key_exists($p, $_GET)) return;
     $v = is_string($_GET[$p]) ? $_GET[$p] : '';
     if ($v === '1') {
-        $q = $_GET; unset($q[$p]);
+        // senza il parametro interno di MODX con il percorso richiesto (request_param_alias, «q»)
+        $q = $_GET; unset($q[$p], $q[$modx->getOption('request_param_alias', null, 'q')]);
         $url = $modx->makeUrl($id, '', $q, 'abs');
         $modx->sendRedirect($url, ['responseCode' => 'HTTP/1.1 301 Moved Permanently']);
         return;

@@ -66,3 +66,4 @@ produzione sono nascoste (1, fuori anche dalla sitemap di produzione): esclusion
 e 15 160-220 ms (prima richiesta 216 ms, poi dalla cache di pdoTools). Corretto dopo il collaudo: la prima riga senza
 `loading="lazy"` era sbagliata (`idx` di pdoTools conta anche l'offset: 2..13 in pagina 1, 14..25 in pagina 2):
 ora `(idx-2) mod 12 < 3`.
+Corretto dopo il controllo con curl (16/12): il 301 di `?page=1` portava anche il parametro interno di MODX (`Location: /news/?q=news%2F&utm_source=x`); ora si toglie `request_param_alias`.
