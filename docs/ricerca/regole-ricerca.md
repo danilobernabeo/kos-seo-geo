@@ -69,10 +69,11 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
   - se la mappa mostra più strutture di quelle chieste (id non più validi: il widget li ignora e mostra tutto) si toglie da sola e resta il link;
   - «Vedi tutte le strutture» porta alla mappa generale; i link verso altre pagine si aprono nella finestra principale (niente `<base target=_top>`, che porterebbe fuori anche i link interni del widget); pulsante «Salta la mappa» per chi usa la tastiera;
   - la stessa ricerca (indietro, pagina 1) non ricarica la mappa.
+  - solo la mappa (Danilo, 16/12): la pagina sceglie da sola la vista «Mappa» del widget e nasconde scelta della vista, elenco e ricerca, perché le schede sono già nel riquadro; restano il numero di strutture e «Vedi tutte le strutture».
   Revisione Fable del 16/12 applicata. Prima della produzione: verifica sullo stage con consenso negato e dato (richieste a Google Maps, `rt_analytics_sdk.php`, `insights/events`, cookie), domanda a RetailTune sul consenso e sull'indirizzo che le statistiche inviano (contiene `storeids`, cioè la zona cercata), dichiarazione Cookiebot e passaggio dal DPO; alias definitivo al posto di `prova-…`.
 
 **Limiti noti:**
-- nell'iframe (al massimo 860 px) il widget usa la disposizione stretta, con elenco e mappa alternati; altezza fissa (440 px, 400 su telefono) finché il widget non rispetta l'altezza del contenitore (chiesto a RetailTune il 9/12);
+- nell'iframe (al massimo 860 px) il widget usa la disposizione stretta, con elenco e mappa alternati (si mostra solo la mappa); altezza fissa (440 px, 400 su telefono) finché il widget non rispetta l'altezza del contenitore (chiesto a RetailTune il 9/12);
 - le aree vengono da RetailTune (il Centro Medico Riabilitativo risulta solo «Ambulatori»);
 - «aperto ora» non c'è: per ora solo gli orari di oggi.
 

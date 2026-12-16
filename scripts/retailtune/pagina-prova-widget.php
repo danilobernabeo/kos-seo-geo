@@ -10,7 +10,8 @@
  *                                   noindex nel codice): è la mappa che la pagina dei risultati della ricerca mostra in
  *                                   un iframe sotto le schede, filtrata dall'indirizzo (?storeids=…). «Vedi tutte le
  *                                   strutture» porta alla mappa generale; i link verso altre pagine si aprono nella
- *                                   finestra principale.
+ *                                   finestra principale. Solo la vista «Mappa» (16/12): elenco, scelta della vista
+ *                                   e ricerca del widget nascosti.
  * Il contenuto è il codice del widget scritto a mano (prova provvisoria: l'elemento definitivo, in cache e comune
  * alle pagine, si fa dopo). La chiave del widget (pubblica, legata ai domini) sta nell'impostazione
  * retailtune.widget_apikey e il contenuto la legge con [[++retailtune.widget_apikey]].
@@ -140,7 +141,11 @@ $generale = '/' . ($gen->get('uri') ?: $gen->getAliasPath('prova-store-locator')
 $compatta = "<!DOCTYPE html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n"
     . "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
     . "<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Mappa delle strutture</title>\n"
-    . "<style>html,body{margin:0;font-family:system-ui,sans-serif}</style>\n</head>\n<body>\n"
+    // solo la mappa (Danilo, 16/12): le schede sono già nel riquadro dei risultati. Si sceglie la vista «Mappa» del
+    // widget e si nascondono scelta della vista, elenco e ricerca; restano il numero di strutture e «Vedi tutte».
+    . "<style>html,body{margin:0;font-family:system-ui,sans-serif}\n"
+    . "#rt-store-locator .rt-view-switch,#rt-store-locator .rt-list-container,#rt-store-locator .rt-controls{display:none!important}</style>\n"
+    . "</head>\n<body>\n"
     . "<div id=\"rt-store-locator\"></div>\n"
     // revisione Fable del 16/12: niente <base target=_top> (porterebbe fuori anche i link interni del widget); i soli
     // link verso un'altra pagina si aprono nella finestra principale. Il consenso è quello della pagina che contiene la
@@ -149,7 +154,11 @@ $compatta = "<!DOCTYPE html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\
     . " document.addEventListener('click', function (e) {\n"
     . "  var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target) return;\n"
     . "  if (!/^https?:$/.test(a.protocol) || (a.origin === location.origin && a.pathname === location.pathname)) return;\n"
-    . "  a.target = '_top';\n }, true);\n</script>\n"
+    . "  a.target = '_top';\n }, true);\n"
+    . " new MutationObserver(function (m, o) {\n"
+    . "  var r = document.querySelector('#rt-store-locator .rt-view-switch__radio[value=\"map\"]');\n"
+    . "  if (r) { o.disconnect(); if (!r.checked) r.click(); }\n"
+    . " }).observe(document.documentElement, { childList: true, subtree: true });\n</script>\n"
     . "<script>\n const retailtune = {\n  apiKey: \"[[++retailtune.widget_apikey]]\", lang: \"it\", anchorId: \"rt-store-locator\",\n"
     . "  assetHostname: \"https://mappe.$sito\",\n  mode: \"compact\",\n  allStoresUrl: \"$generale\"\n };\n</script>\n"
     . "<script src=\"https://mappe.$sito/dist/storelocator.bundle.js\" defer></script>\n</body>\n</html>\n";
