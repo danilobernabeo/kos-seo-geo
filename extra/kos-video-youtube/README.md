@@ -236,3 +236,6 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
   minuto) ora si ritenta fino a 4 volte con attese crescenti; Gemini aveva aggiunto la Residenza Anni Azzurri Villa
   Pineta a un video dell'ospedale Villa Pineta: una residenza proposta da Gemini resta solo se il testo la nomina e
   non esiste una struttura kosgroup.com con lo stesso nome.
+- **Nomi che sono l'inizio di un altro (Danilo, 16/12):** se titolo o descrizione contengono le parole in più del
+  nome lungo, vale la struttura dal nome lungo («Villa Rosa … diagnostica» → Villa Rosa Diagnostica, non Villa Rosa;
+  i video sulla stimolazione magnetica transcranica restano a Villa Rosa).

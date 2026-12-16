@@ -806,7 +806,7 @@ class Sincronizza
                 $this->righe[] = "  ! strutture citate: {$e->getMessage()} (solo il riconoscimento dal testo; il paragrafo esistente resta)";
             }
         }
-        return $this->st->validi($cod);
+        return $this->st->validi($this->st->preferisciNomeLungo($cod, "$titolo\n$descrizione"));
     }
 
     /** --strutture: paragrafo delle strutture citate sulle bozze (le pagine pubblicate non si toccano, 16/12) */

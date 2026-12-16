@@ -133,6 +133,29 @@ class Strutture
         }));
     }
 
+    /**
+     * nomi che sono l'inizio di un altro (Villa Rosa / Villa Rosa Diagnostica): se titolo o descrizione contengono le
+     * parole in più del nome lungo («diagnostica»), vale la struttura dal nome lungo e quella dal nome corto si toglie
+     * (Danilo, 16/12: i video sulla diagnostica di Villa Rosa sono di Villa Rosa Diagnostica)
+     */
+    public function preferisciNomeLungo(array $codici, string $titoloDescrizione): array
+    {
+        $c = $this->catalogo(); $t = ' ' . self::norm($titoloDescrizione) . ' ';
+        $out = $codici;
+        foreach ($codici as $k) {
+            if (($k[0] ?? '') !== 'K' || !isset($c[$k])) continue;
+            $n = self::norm($c[$k]['nome']);
+            foreach ($c as $k2 => $s2) {
+                if ($k2[0] !== 'K' || $k2 === $k) continue;
+                $n2 = self::norm($s2['nome']);
+                if (!str_starts_with($n2, "$n ")) continue;
+                $resto = substr($n2, strlen($n) + 1);
+                if (str_contains($t, " $resto ")) { $out = array_map(fn($x) => $x === $k ? $k2 : $x, $out); break; }
+            }
+        }
+        return array_values(array_unique($out));
+    }
+
     /** codici validi del catalogo, nell'ordine dato, senza doppioni */
     public function validi(array $codici): array
     {
