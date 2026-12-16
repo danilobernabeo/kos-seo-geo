@@ -5,6 +5,7 @@ Contributo al brainstorming del gruppo di lavoro, 16 dicembre 2026. È una prima
 ## 1. In sintesi
 
 - **Radio Anni Azzurri ha già un vantaggio raro.** Non abbiamo trovato in Italia un'altra radio interna di un gruppo di RSA. Ci sono la voce degli ospiti, le rubriche con le famiglie, le tappe nelle residenze e un podcast. Non va inventata: le serve una casa digitale all'altezza.
+- **Il pubblico c'è, ma ascolta quasi tutto da mobile.** Da gennaio a settembre ci sono stati circa 10.500 collegamenti al mese, stabili sul 2025, e nove su dieci da dispositivi mobili, quindi probabilmente dall'app. L'app però non risulta più disponibile da fine novembre: la prima cosa da verificare è cosa è successo agli ascolti dopo.
 - **Dalle grandi radio conviene prendere il «come», non il «quanto».** Le funzioni utili sono poche: player chiaro con il brano in onda, «in onda adesso / dopo», riascolto e partecipazione con un tocco. Alcune app molto ricche hanno valutazioni basse, il che fa pensare che conti più l'affidabilità del numero di funzioni.
 - **I modelli più vicini sono le radio pensate per gli anziani, non quelle commerciali.** m4d Radio nel Regno Unito e Silver Memories in Australia hanno:
   - un palinsesto sul ritmo della giornata;
@@ -24,6 +25,24 @@ Contributo al brainstorming del gruppo di lavoro, 16 dicembre 2026. È una prima
 - Le tappe «on the road» nelle residenze, raccontate nelle news.
 - Un podcast su Spreaker, con circa 50 episodi.
 - Musica degli anni '50-'70, una scelta coerente con il pubblico.
+
+**I numeri di oggi**
+
+| Dato | 2026 | Fonte |
+|---|---|---|
+| Collegamenti alla radio | 94.703 da gennaio a settembre, circa 10.500 al mese (+1,1% sullo stesso periodo del 2025) | fornitore, report di settembre |
+| Da dove ci si collega | 89,5% da dispositivi mobili, 8,5% dalle residenze, 1,9% da postazioni fisse (nel 2025: 90,6%, 8,2%, 1,2%) | fornitore |
+| Dediche e messaggi | 62 da gennaio a settembre, 5-15 al mese | fornitore |
+| Interazioni con l'app | 3.757; a settembre 457, di cui 446 sui compleanni | fornitore |
+| Nuovi download dell'app | 3 | fornitore |
+| Pagina web della radio | 2.700 visualizzazioni da 1.050 utenti, circa 230 al mese; 2,6 visualizzazioni per utente; 36 secondi in primo piano | Google Analytics, 1/1-15/12 |
+
+- **L'ascolto avviene quasi tutto fuori dalla pagina web.** I collegamenti mensili sono circa 45 volte le visualizzazioni della pagina, e nove su dieci arrivano da dispositivi mobili, quindi con ogni probabilità dall'app.
+- **L'app non risulta più disponibile da fine novembre.** Se i collegamenti da mobile passavano dall'app, gli ascolti di dicembre potrebbero calare molto. Prima di qualsiasi altra scelta va verificato con il fornitore.
+- **Nel 2025 l'autunno era il periodo più forte**, con 12.900-13.200 collegamenti al mese da settembre a novembre. Il confronto sull'ultimo trimestre del 2026 dirà quanto ha pesato la chiusura dell'app.
+- **I compleanni sono quasi tutta l'interazione con l'app.** Le dediche sono poche, ma è la rubrica che le famiglie cercano.
+- **Le residenze pesano poco nei collegamenti.** Sono circa 900 al mese in 57 residenze, ma un collegamento può durare un giorno intero: serve la durata degli ascolti.
+- **Il report conta i collegamenti, non le persone né la durata.** Mancano ascoltatori unici, durata media, picchi orari e ascolti del podcast.
 
 **Cosa si può migliorare nella pagina**
 - Il player è piccolo e ospitato da un servizio esterno, e non dice cosa è in onda.
@@ -154,7 +173,7 @@ Senza una misura iniziale il progetto non si può valutare.
 - testi che descrivono cosa fa la radio per ospiti e famiglie.
 
 **Cosa rimanderei**
-- **Una nuova app nativa:** per anziani e familiari bastano la pagina web (salvabile sulla schermata del telefono) e l'ascolto a voce. La rivaluterei solo se i dati mostrassero un pubblico abituale numeroso.
+- **Una nuova app nativa, fino ai dati di ascolto dopo la chiusura.** Oggi nove collegamenti su dieci arrivano da mobile. Se dopo la chiusura dell'app quegli ascolti sono passati alla pagina web, la pagina rinnovata, salvabile sulla schermata del telefono, può bastare. Se invece sono crollati, conviene ripristinare un'app semplice (player, compleanni, dediche) prima del resto del progetto.
 - **Il riavvolgimento della diretta e il video continuo.**
 - **La pubblicità.**
 - **La musica sempre accesa in sottofondo nelle residenze.**
@@ -168,8 +187,8 @@ Senza una misura iniziale il progetto non si può valutare.
 5. In quante residenze la radio viene diffusa oggi, e con quali apparecchi?
 6. Chi detiene le licenze musicali per web e residenze? Che contratto e che scadenza ci sono con newradio.it, e di chi sono archivio e podcast?
 7. Come si raccolgono oggi i consensi per voci, dediche e auguri? Cosa succede ai contenuti quando un ospite viene a mancare o un familiare chiede la rimozione?
-8. Quanti ascoltano oggi, in residenza e sul web? Ci sono dati del fornitore?
-9. L'app è stata chiusa per scelta? Ci sono ragioni per rilanciarla?
+8. Il fornitore può dare i dati di ottobre-dicembre e, oltre ai collegamenti, ascoltatori unici, durata media, fasce orarie, app o browser, ascolti del podcast?
+9. L'app è stata chiusa per scelta? Che cosa è successo agli ascolti da mobile dopo la chiusura?
 10. Le tappe «on the road» continuano, e con che frequenza?
 11. La radio deve collegarsi alle schede delle residenze e ai canali social del marchio?
 12. Come si misurerà il successo tra dodici mesi, e con quali tempi e budget?

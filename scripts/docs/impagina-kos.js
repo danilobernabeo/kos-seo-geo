@@ -98,7 +98,9 @@ while(i<lines.length){
   if(/^\d+\. /.test(l)){ let j=i-1; while(j>=0&&(/^\s{2,}\S/.test(lines[j])||!lines[j].trim())) j--; if(!/^\d+\. /.test(lines[j]||'')) numInst++;
     kids.push(new Paragraph({numbering:{reference:'num',level:0,instance:numInst},spacing:{after:70,line:290},alignment:AlignmentType.JUSTIFIED,children:runs(l.replace(/^\d+\. /,''))})); i++; continue; }
   if(l.startsWith('- ')){ kids.push(new Paragraph({numbering:{reference:'bul',level:0},spacing:{after:70,line:290},alignment:AlignmentType.JUSTIFIED,children:runs(l.slice(2))})); i++; continue; }
-  kids.push(new Paragraph({...body,spacing:{...body.spacing,before:_w?180:0},children:runs(l)})); i++;
+  // il paragrafo che introduce una tabella resta sulla stessa pagina della tabella
+  let k=i+1; while(k<lines.length&&!lines[k].trim()) k++;
+  kids.push(new Paragraph({...body,keepNext:(lines[k]||'').startsWith('|'),spacing:{...body.spacing,before:_w?180:0},children:runs(l)})); i++;
 }
 const doc=new Document({
   creator:'Danilo Bernabeo',title,
