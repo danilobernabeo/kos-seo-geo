@@ -245,3 +245,4 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
   `0 18 * * * php /www/core/cron/sync-youtube.php`: esegue lo snippet `syncYoutubeVideos` (cache del carosello
   «Parola ai nostri esperti», 5 playlist di specialità), non crea pagine e resta com'è. La nostra riga va alle 6:20,
   dopo i sync di TuoTempo delle 6:00-6:15.
+- **Prova del giro pianificato sullo stage (16/12, 07:59):** `kos.youtube_attiva` = 1, `php /www/core/cron/kos-video-youtube.php` → «0 bozze create», playlist del sito 126 video, sul sito 126, nuovi 0, scartati 0, da controllare 0; trascrizioni: nessuna mancante. Impostazione riportata a 0.
