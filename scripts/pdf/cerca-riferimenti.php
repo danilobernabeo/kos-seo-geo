@@ -17,7 +17,7 @@ $pdo = $modx->pdo;
 $pre = $modx->getOption('table_prefix', null, 'modx_');
 
 $dove = [
-    'risorse'      => ["SELECT id, CONCAT(uri, ' [', IF(deleted,'cestino',IF(published,'pubblicata','non pubblicata')), ']') AS nome FROM {$pre}site_content WHERE content LIKE :t OR introtext LIKE :t OR description LIKE :t", 'risorsa'],
+    'risorse'      => ["SELECT id, CONCAT(uri, ' [', IF(deleted,'cestino',IF(published,'pubblicata','non pubblicata')), ']') AS nome FROM {$pre}site_content WHERE content LIKE :t OR introtext LIKE :t2 OR description LIKE :t3", 'risorsa'],
     'TV'           => ["SELECT v.contentid AS id, CONCAT(c.uri, ' (TV ', t.name, ')') AS nome FROM {$pre}site_tmplvar_contentvalues v JOIN {$pre}site_tmplvars t ON t.id = v.tmplvarid LEFT JOIN {$pre}site_content c ON c.id = v.contentid WHERE v.value LIKE :t", 'risorsa'],
     'chunk'        => ["SELECT id, name AS nome FROM {$pre}site_htmlsnippets WHERE snippet LIKE :t", 'chunk'],
     'template'     => ["SELECT id, templatename AS nome FROM {$pre}site_templates WHERE content LIKE :t", 'template'],
@@ -35,7 +35,9 @@ foreach ($testi as $t) {
     foreach ($dove as $tipo => [$sql, $cosa]) {
         foreach ($varianti as $v) {
             $st = $pdo->prepare($sql);
-            $st->execute([':t' => '%' . $v . '%']);
+            $par = [':t' => '%' . $v . '%'];
+            if (str_contains($sql, ':t2')) $par += [':t2' => '%' . $v . '%', ':t3' => '%' . $v . '%'];
+            $st->execute($par);
             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) { $n++; echo "  - $tipo: $cosa {$r['id']} {$r['nome']}\n"; }
         }
     }
