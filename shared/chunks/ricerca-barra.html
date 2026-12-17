@@ -22,7 +22,7 @@
   function testo(it, en) { return (document.documentElement.lang || '').slice(0, 2) === 'en' && en ? en : it; }
   function barra(n) {
     var f = document.createElement('form');
-    f.className = 'kb'; f.setAttribute('role', 'search'); f.action = risultati; f.method = 'get';
+    f.className = 'kb'; f.setAttribute('role', 'search'); f.setAttribute('data-clarity-mask', 'True'); f.action = risultati; f.method = 'get';
     var id = 'kb-q' + n, segnaposto = testo('[[+segnaposto]]', '[[+segnaposto_en]]');
     f.innerHTML = '<label class="kb__etichetta" for="' + id + '">' + testo('Cerca nel sito', 'Search the site') + '</label>' +
       '<input type="search" id="' + id + '" name="q" maxlength="200" autocomplete="off" enterkeyhint="search">' +
