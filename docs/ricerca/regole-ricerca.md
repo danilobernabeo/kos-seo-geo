@@ -142,7 +142,7 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche (ricovero, 
   - l'elenco delle pagine citate;
   - la dicitura «Sintesi generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura».
 
-  Mentre la sintesi si prepara (2-3 secondi) il riquadro compare subito in forma compatta, su una riga: «In breve», l'etichetta e tre pallini che pulsano (fermi con «riduci movimento»); se la sintesi non arriva il riquadro sparisce (16/12).
+  Mentre la sintesi si prepara (2-3 secondi) compaiono solo tre pallini che pulsano, centrati, senza riquadro né titolo (fermi con «riduci movimento»; per i lettori di schermo «Sintesi in preparazione»). Il riquadro «In breve» con l'etichetta compare solo quando la sintesi arriva; se non arriva spariscono i pallini (17/12, prima: riquadro compatto con «In breve» già in attesa, 16/12).
 
   Il testo del modello entra come testo, mai come HTML. Una richiesta sola per ricerca: tornando indietro si riusa. Un avviso per i lettori di schermo segnala la risposta.
 - **Registro del servizio.** Solo l'esito («generata», «saltata» con i motivi di Google, «senza_citazioni», «testo_non_citato», «fonte_fuori_elenco», «poco_fondata», «senza_aderenza», «tema_fiscale», «piede_pagina», «non_prevista»), l'aderenza, il numero e i percorsi delle pagine citate (pagine del sito, non testo dell'utente) e i tempi, mai il testo.

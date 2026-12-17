@@ -37,8 +37,7 @@
 .kr__risposta ol li{padding:2px 0}
 .kr__risposta small{display:block;margin-top:8px;color:#555;font-size:13px}
 /* attesa della sintesi (16/12): riquadro compatto con tre pallini che pulsano */
-.kr__risposta--attesa{display:flex;align-items:center;gap:12px;padding:10px 18px}
-.kr__risposta--attesa h2{margin:0}
+.kr__risposta--attesa{display:flex;justify-content:center;padding:6px 0;border:0;background:none}
 .kr__puntini{display:inline-flex;gap:6px;margin:0 auto}
 .kr__puntini i{width:8px;height:8px;border-radius:50%;background:#8a7bb0;animation:kr-pulsa 1.2s infinite ease-in-out}
 .kr__puntini i:nth-child(2){animation-delay:.2s}.kr__puntini i:nth-child(3){animation-delay:.4s}
@@ -131,9 +130,10 @@
   function risposta(j, n) {
     rispostaBox.hidden = true; rispostaBox.innerHTML = ''; rispostaBox.className = 'kr__risposta'; rispostaBox.removeAttribute('aria-busy'); annuncio.textContent = '';
     if (!j.risposta || !j.q) return;
-    // attesa: riquadro compatto subito, sostituito dalla sintesi o tolto se non arriva
+    // attesa (17/12): solo i tre pallini, senza riquadro né titolo; il riquadro «In breve» compare solo con la sintesi,
+    // così se la sintesi non arriva sparisce un indicatore di attesa e non un riquadro già annunciato
     rispostaBox.className = 'kr__risposta kr__risposta--attesa'; rispostaBox.setAttribute('aria-busy', 'true');
-    rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo">In breve <span class="kr__ai">Sintesi generata dall\'AI</span></h2>' +
+    rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo" class="kr__etichetta">Sintesi in preparazione</h2>' +
       '<span class="kr__puntini" aria-hidden="true"><i></i><i></i><i></i></span>';
     rispostaBox.hidden = false;
     function senzaSintesi() { if (n !== giro) return; rispostaBox.hidden = true; rispostaBox.innerHTML = ''; rispostaBox.className = 'kr__risposta'; rispostaBox.removeAttribute('aria-busy'); }
