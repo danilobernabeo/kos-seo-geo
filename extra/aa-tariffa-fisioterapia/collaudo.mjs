@@ -28,8 +28,9 @@ v(!!box === vis, `box #tariffa-fisioterapia ${vis ? 'presente' : 'assente'}`);
 const rigaAttesa = vis && (arg.riga !== 'no');
 v(!!riga === rigaAttesa, `riga nel modulo ${rigaAttesa ? 'presente' : 'assente'}`);
 v(!!faq === vis, `FAQ «Quanto costa la fisioterapia a domicilio?» ${vis ? 'presente' : 'assente'}`);
-const hero = (h.match(/<p class="hero-note tariffa-hero"[\s\S]*?<\/p>/) || [''])[0];
-v(!!hero === vis, `riga dell'apertura ${vis ? 'presente' : 'assente'}`);
+const hero = (h.match(/<div class="tariffa-hero-box">[\s\S]*?<\/div>\s*<\/div>/) || [''])[0];
+v(!!hero === vis, `riquadro della tariffa nell'apertura ${vis ? 'presente' : 'assente'}`);
+if (vis) v(h.indexOf('class="tariffa-hero-box"') < h.indexOf('class="hero-cta"'), 'riquadro prima dei pulsanti dell\'apertura');
 v(/<h2 id="comuni"/.test(h), 'ancora #comuni sul titolo della copertura');
 v(!/\[\[|\]\]/.test(h), 'nessun tag MODX in pagina');
 v((h.match(/application\/ld\+json/g) || []).length === 0, 'nessun JSON-LD (come prima)');
@@ -41,10 +42,26 @@ if (vis) {
   v(box.includes('href="/cure-domiciliari-private-milano#comuni"'), 'link interno assoluto alla copertura');
   if (rigaAttesa) v(testo(riga) === 'Fisioterapia a domicilio: € 50 a seduta per le sedute eseguite fino al 31 gennaio 2027.', 'testo della riga del modulo');
   v(testo(faq).includes('€ 50 a seduta') && testo(faq).includes('45 minuti') && testo(faq).includes('31 gennaio 2027'), 'FAQ con tariffa, durata e periodo');
-  v(hero.includes('href="/cure-domiciliari-private-milano#tariffa-fisioterapia"') && !/€|50/.test(testo(hero)), 'riga dell\'apertura: link al box, senza prezzo');
+  v(hero.includes('href="/cure-domiciliari-private-milano#tariffa-fisioterapia"') && testo(hero).includes('€ 50 a seduta') && testo(hero).includes('31 gennaio 2027'), 'riquadro dell\'apertura: prezzo, periodo e link al box');
   const tutto = testo(box + riga + faq + hero).toLowerCase();
   const vietate = ['promo', 'scont', 'promozion', 'offerta', 'occasione', 'imperdibil', 'approfitta', 'solo per', 'gratis', '%', '50€', '50,00'];
   v(!vietate.some(w => tutto.includes(w)), 'nessuna parola esclusa dal cliente', vietate.filter(w => tutto.includes(w)).join(', '));
+}
+// pagina pubblica del servizio privato (17/12)
+const res2 = await fetch(`${base}/assistenza-e-cure-domiciliari-in-regime-privato?nocache=${Date.now()}`, { headers: { ...(auth && { Authorization: auth }), 'User-Agent': 'kos-seo-geo collaudo-tariffa' } });
+const h2 = await res2.text();
+console.log(`== ${base}/assistenza-e-cure-domiciliari-in-regime-privato`);
+v(res2.status === 200, 'pagina 200', String(res2.status));
+const pub = (h2.match(/<div class="tariffa-pub" id="tariffa-fisioterapia">[\s\S]*?<\/a>\s*<\/div>/) || [''])[0];
+v(!!pub === vis, `riquadro della tariffa ${vis ? 'presente' : 'assente'}`);
+v(!/\[\[|\]\]/.test(h2), 'nessun tag MODX in pagina');
+if (vis) {
+  const t = testo(pub);
+  v(t.includes('€ 50 a seduta') && t.includes('dal 1° dicembre 2026 al 31 gennaio 2027') && t.includes('45 minuti'), 'prezzo, periodo e durata');
+  v(h2.indexOf('class="tariffa-pub"') < h2.indexOf('Anni Azzurri a Casa.'), 'prima del titolo «Anni Azzurri a Casa.»');
+  v(/id="contatti"/.test(h2) && pub.includes('#contatti'), 'pulsante verso il modulo della pagina');
+  const vietate = ['promo', 'scont', 'promozion', 'offerta', 'occasione', 'imperdibil', 'approfitta', 'gratis', '%'];
+  v(!vietate.some(w => t.toLowerCase().includes(w)), 'nessuna parola esclusa dal cliente', vietate.filter(w => t.toLowerCase().includes(w)).join(', '));
 }
 console.log(`== ${conta.OK} OK, ${conta.KO} KO`);
 process.exit(conta.KO ? 2 : 0);

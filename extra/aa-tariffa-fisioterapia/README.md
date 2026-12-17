@@ -2,7 +2,9 @@
 
 Tariffa della fisioterapia a domicilio sulla landing https://anniazzurri.it/cure-domiciliari-private-milano, visibile
 dal 1/12/2026 al 31/1/2027 (compresi, ora italiana): box `#tariffa-fisioterapia` (URL finale degli annunci:
-`…/cure-domiciliari-private-milano#tariffa-fisioterapia`), riga nel modulo «Richiedi un preventivo», domanda nelle FAQ, riga con link al box sotto la nota dell'apertura (senza prezzo, scelta di Danilo del 30/11).
+`…/cure-domiciliari-private-milano#tariffa-fisioterapia`), riga nel modulo «Richiedi un preventivo», domanda nelle FAQ, riquadro con il prezzo nell'apertura (dal 17/12; dal 30/11 era una riga piccola con link al box, senza prezzo).
+Dal 17/12 la stessa tariffa è anche sulla pagina pubblica https://anniazzurri.it/assistenza-e-cure-domiciliari-in-regime-privato
+(richiesta del referente di progetto: il prezzo si capiva solo a metà della landing).
 Testi: versione rettificata della chat sul copywriting (30/11), su richiesta del cliente e proposta dell'agenzia.
 Lavoro fuori dal progetto SEO/GEO.
 
@@ -21,8 +23,13 @@ Stili del box dentro il chunk (con le variabili della pagina `--blu`, `--grigio-
 | Elemento | Tipo | Note |
 |---|---|---|
 | `tariffaPeriodo` | snippet (nuovo) | mostra un chunk tra `&dal` e `&al` (AAAA-MM-GG, compresi) con il fuso Europe/Rome esplicito: PHP sul cloud è a UTC−6 |
-| `aa-tariffa-fisio-box`, `aa-tariffa-fisio-riga`, `aa-tariffa-fisio-faq`, `aa-tariffa-fisio-hero` | chunk (nuovi) | box, riga del modulo, domanda FAQ, riga dell'apertura |
-| risorsa `/cure-domiciliari-private-milano` | contenuto | quattro chiamate `[[!tariffaPeriodo? …]]` (non in cache) dopo la griglia dei servizi, dopo il testo del modulo, prima delle FAQ, dopo la nota dell'apertura; `id="comuni"` sul titolo della copertura |
+| `aa-tariffa-fisio-box`, `aa-tariffa-fisio-riga`, `aa-tariffa-fisio-faq`, `aa-tariffa-fisio-hero` | chunk (nuovi) | box, riga del modulo, domanda FAQ, riquadro del prezzo nell'apertura (17/12) |
+| `aa-tariffa-fisio-pubblica` | chunk (nuovo, 17/12) | riquadro della tariffa sulla pagina pubblica, con il pulsante verso il modulo `#contatti` della pagina; colori Bootstrap del sito |
+| risorsa `/cure-domiciliari-private-milano` | contenuto | quattro chiamate `[[!tariffaPeriodo? …]]` (non in cache) dopo la griglia dei servizi, dopo il testo del modulo, prima delle FAQ, prima dei pulsanti dell'apertura (fino al 16/12 dopo la nota); `id="comuni"` sul titolo della copertura |
+| risorsa `/assistenza-e-cure-domiciliari-in-regime-privato` | contenuto (17/12) | una chiamata prima del titolo «Anni Azzurri a Casa. …» |
+
+Nei testi nessuna parola «sconto», «promozione», «offerta» (comunicazione sanitaria solo informativa, L. 145/2018 c. 525):
+il collaudo lo controlla su entrambe le pagine.
 
 ## Installazione e collaudo
 
@@ -32,8 +39,9 @@ Stili del box dentro il chunk (con le variabili della pagina `--blu`, `--grigio-
     php extra/aa-tariffa-fisioterapia/installa.php /www --ripristina <backup>/ripristino.json [--scrivi]
     node extra/aa-tariffa-fisioterapia/collaudo.mjs --base=https://stage.anniazzurri.it --atteso=visibile|nascosto
 
-Ripetibile: una seconda esecuzione aggiorna le date delle chiamate e i chunk. Per togliere tutto si usa il ripristino
-della prima installazione (le successive tornano allo stato precedente).
+Ripetibile: una seconda esecuzione aggiorna le date delle chiamate e i chunk. Dopo ogni `--scrivi` si svuota solo la cache
+degli elementi e delle due pagine (niente scaldacache). Per togliere tutto: prima il ripristino del 17/12 (toglie la
+chiamata dalla pagina pubblica e il chunk `aa-tariffa-fisio-pubblica`), poi quello della prima installazione.
 
 ## Da segnalare (non risolto qui)
 

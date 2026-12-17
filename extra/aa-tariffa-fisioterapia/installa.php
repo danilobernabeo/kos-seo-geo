@@ -16,7 +16,11 @@
  *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-box`]] dopo la griglia «Cosa offre Anni Azzurri a Casa»;
  *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-riga`]] dopo il testo introduttivo del modulo;
  *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-faq`]] come prima domanda delle FAQ;
- *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-hero`]] riga con link al box sotto la nota dell'apertura (senza prezzo).
+ *   - [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-hero`]] nell'apertura, fra il testo introduttivo e i pulsanti: riquadro
+ *     con il prezzo in grande (17/12, richiesta del referente; fino al 16/12 era una riga piccola sotto la nota).
+ * Pagina pubblica /assistenza-e-cure-domiciliari-in-regime-privato (17/12): [[!tariffaPeriodo? … &chunk=`aa-tariffa-fisio-pubblica`]]
+ * prima del primo titolo «Anni Azzurri a Casa. …».
+ * Cache: solo le due pagine e gli elementi (regola del 14/12), niente svuotamento del sito.
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -34,19 +38,26 @@ require MODX_CORE_PATH . 'vendor/autoload.php';
 use MODX\Revolution\{modX, modResource, modChunk, modSnippet};
 $modx = modX::getInstance();
 $modx->initialize('mgr');
+// cache (regola del 14/12): elementi e sole pagine toccate
+$svuota = function (array $ids) use ($modx): int {
+    $modx->cacheManager->refresh(['scripts' => []]); $n = 0;
+    foreach ($ids as $id) foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/$id.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/$id.cache.php") ?: [])) as $f) if (@unlink($f)) $n++;
+    return $n;
+};
 
 if (isset($opt['ripristina'])) {
     $R = json_decode((string) @file_get_contents((string) $opt['ripristina']), true);
     if (!is_array($R)) { fwrite(STDERR, "Manifest non leggibile\n"); exit(1); }
     echo ($scrivi ? '== RIPRISTINO' : '== PROVA DI RIPRISTINO (aggiungere --scrivi)') . "\n";
-    if (isset($R['risorsa'])) { echo "  ~ risorsa {$R['risorsa']['id']}: contenuto di prima\n"; if ($scrivi && ($r = $modx->getObject(modResource::class, $R['risorsa']['id']))) { $r->set('content', $R['risorsa']['content']); $r->save(); } }
+    $risorse = $R['risorse'] ?? (isset($R['risorsa']) ? [$R['risorsa']] : []);
+    foreach ($risorse as $x) { echo "  ~ risorsa {$x['id']}: contenuto di prima\n"; if ($scrivi && ($r = $modx->getObject(modResource::class, $x['id']))) { $r->set('content', $x['content']); $r->save(); } }
     foreach ($R['elementi'] ?? [] as $x) {
         $cl = $x['tipo'] === 'snippet' ? modSnippet::class : modChunk::class;
         $o = $modx->getObject($cl, ['name' => $x['nome']]);
         if ($x['prima'] === null) { echo "  - {$x['tipo']} {$x['nome']}\n"; if ($scrivi && $o) $o->remove(); }
         else { echo "  ~ {$x['tipo']} {$x['nome']}: versione di prima\n"; if ($scrivi && $o) { $o->setContent($x['prima']); $o->save(); } }
     }
-    if ($scrivi) { $modx->cacheManager->refresh(); echo "== Fatto, cache svuotata.\n"; }
+    if ($scrivi) { echo '== Fatto. Cache: elementi e ' . $svuota(array_column($risorse, 'id')) . " file delle pagine.\n"; }
     exit(0);
 }
 
@@ -65,7 +76,7 @@ $c = $c0;
 
 // elementi
 $el = [['snippet', 'tariffaPeriodo', trim(preg_replace('/^\s*<\?php\s*/', '', (string) file_get_contents("$DIR/elementi/tariffaPeriodo.php")))]];
-foreach (['aa-tariffa-fisio-box', 'aa-tariffa-fisio-riga', 'aa-tariffa-fisio-faq', 'aa-tariffa-fisio-hero'] as $n) $el[] = ['chunk', $n, rtrim((string) file_get_contents("$DIR/elementi/$n.html"))];
+foreach (['aa-tariffa-fisio-box', 'aa-tariffa-fisio-riga', 'aa-tariffa-fisio-faq', 'aa-tariffa-fisio-hero', 'aa-tariffa-fisio-pubblica'] as $n) $el[] = ['chunk', $n, rtrim((string) file_get_contents("$DIR/elementi/$n.html"))];
 foreach ($el as [$tipo, $nome, $testo]) {
     $o = $modx->getObject($tipo === 'snippet' ? modSnippet::class : modChunk::class, ['name' => $nome]);
     echo '  ' . (!$o ? '+' : ($o->getContent() === $testo ? '=' : '~')) . " $tipo $nome\n";
@@ -81,8 +92,11 @@ $punti = [
     'aa-tariffa-fisio-box' => ['#(\r?\n  </div>\r?\n</section>\r?\n\r?\n\[\[- =+ TELEMEDICINA)#', 'prima', '    '],
     'aa-tariffa-fisio-riga' => ['#<p class="contatti-lead">.*?</p>#s', 'dopo', '        '],
     'aa-tariffa-fisio-faq' => ['#<div class="acc" data-acc="faq">#', 'dopo', '      '],
-    'aa-tariffa-fisio-hero' => ['#<p class="hero-note">.*?</p>#s', 'dopo', '    '],
+    'aa-tariffa-fisio-hero' => ['#<div class="hero-cta">#', 'prima', '    '],
 ];
+// 17/12: la chiamata del riquadro nell'apertura si sposta da sotto la nota a prima dei pulsanti
+$reHeroVecchia = '#(<p class="hero-note">.*?</p>)\R[ \t]*\[\[!tariffaPeriodo\?[^\]]*&chunk=`aa-tariffa-fisio-hero`\]\]#s';
+if (preg_match($reHeroVecchia, $c)) { $c = preg_replace($reHeroVecchia, '$1', $c, 1); echo "  - chiamata aa-tariffa-fisio-hero sotto la nota dell'apertura (si sposta prima dei pulsanti)\n"; }
 foreach ($punti as $ch => [$re, $dove, $rientro]) {
     $reEsiste = '#\[\[!tariffaPeriodo\?[^\]]*&chunk=`' . preg_quote($ch, '#') . '`\]\]#';
     $n = preg_match_all($reEsiste, $c);
@@ -90,7 +104,7 @@ foreach ($punti as $ch => [$re, $dove, $rientro]) {
     if ($n > 1) { $ferma("chiamata $ch presente $n volte"); continue; }
     $k = preg_match_all($re, $c);
     if ($k !== 1) { $ferma("punto di aggancio di $ch trovato $k volte, atteso 1"); continue; }
-    $c = preg_replace_callback($re, fn($m) => $dove === 'prima' ? $NL . $rientro . $chiamata($ch) . $m[0] : $m[0] . $NL . $rientro . $chiamata($ch), $c, 1);
+    $c = preg_replace_callback($re, fn($m) => $dove === 'prima' ? ($ch === 'aa-tariffa-fisio-hero' ? $chiamata($ch) . $NL . $rientro . $m[0] : $NL . $rientro . $chiamata($ch) . $m[0]) : $m[0] . $NL . $rientro . $chiamata($ch), $c, 1);
     echo "  + chiamata $ch (" . ($dove === "prima" ? "prima del" : "dopo il") . " punto di aggancio)\n";
 }
 if (str_contains($c, '<h2 id="comuni"')) echo "  = id=\"comuni\" presente\n";
@@ -100,6 +114,26 @@ elseif (substr_count($c, '<h2>Scopri se il servizio è attivo nel tuo comune</h2
 } else $ferma('titolo «Scopri se il servizio è attivo nel tuo comune» non trovato una volta sola');
 foreach (['tariffaPeriodo' => 4] as $t => $atteso) if (substr_count($c, "[[!$t?") !== $atteso) $ferma("chiamate $t: " . substr_count($c, "[[!$t?") . ", attese $atteso");
 echo '  contenuto: ' . ($c === $c0 ? 'invariato' : strlen($c0) . ' → ' . strlen($c) . ' byte') . "\n";
+
+// pagina pubblica del servizio privato
+$rp = $modx->getObject(modResource::class, ['uri:IN' => ['assistenza-e-cure-domiciliari-in-regime-privato', 'assistenza-e-cure-domiciliari-in-regime-privato/'], 'deleted' => 0]);
+$p0 = $rp ? (string) $rp->get('content') : ''; $pc = $p0;
+if (!$rp) $ferma('pagina /assistenza-e-cure-domiciliari-in-regime-privato non trovata');
+else {
+    echo "  risorsa {$rp->get('id')} /{$rp->get('uri')}, in cache {$rp->get('cacheable')}\n";
+    $ch = 'aa-tariffa-fisio-pubblica';
+    $reEsiste = '#\[\[!tariffaPeriodo\?[^\]]*&chunk=`' . $ch . '`\]\]#';
+    $n = preg_match_all($reEsiste, $pc);
+    if ($n === 1) { $pc = preg_replace_callback($reEsiste, fn() => $chiamata($ch), $pc); echo "  = chiamata $ch presente (date aggiornate)\n"; }
+    elseif ($n > 1) $ferma("chiamata $ch presente $n volte");
+    else {
+        $re = '#<h2\b[^>]*>\s*Anni Azzurri a Casa\.#u';
+        $k = preg_match_all($re, $pc);
+        if ($k !== 1) $ferma("titolo «Anni Azzurri a Casa. …» della pagina pubblica trovato $k volte, atteso 1");
+        else { $pc = preg_replace_callback($re, fn($m) => $chiamata($ch) . "\n" . $m[0], $pc, 1); echo "  + chiamata $ch prima del titolo «Anni Azzurri a Casa. …»\n"; }
+    }
+    echo '  contenuto della pagina pubblica: ' . ($pc === $p0 ? 'invariato' : strlen($p0) . ' → ' . strlen($pc) . ' byte') . "\n";
+}
 
 if ($errori) { echo "== $errori problemi: niente scritto.\n"; exit(2); }
 if (!$scrivi) { echo "== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
@@ -118,13 +152,14 @@ foreach ($el as [$tipo, $nome, $testo]) {
     $o->save();
     echo "  ~ $tipo $nome\n";
 }
-if ($c !== $c0) {
-    $R['risorsa'] = ['id' => (int) $r->get('id'), 'content' => $c0];
-    file_put_contents("$bk/risorsa-{$r->get('id')}.html", $c0);
-    $r->set('content', $c);
-    $r->save();
-    echo "  ~ risorsa {$r->get('id')}\n";
+$R['risorse'] = [];
+foreach ([[$r, $c0, $c], [$rp, $p0, $pc]] as [$ris, $prima, $dopo]) {
+    if ($dopo === $prima) continue;
+    $R['risorse'][] = ['id' => (int) $ris->get('id'), 'content' => $prima];
+    file_put_contents("$bk/risorsa-{$ris->get('id')}.html", $prima);
+    $ris->set('content', $dopo);
+    $ris->save();
+    echo "  ~ risorsa {$ris->get('id')}\n";
 }
 file_put_contents("$bk/ripristino.json", json_encode($R, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-$modx->cacheManager->refresh();
-echo "== Cache svuotata. Ripristino: php extra/aa-tariffa-fisioterapia/installa.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
+echo '== Cache: elementi e ' . $svuota([(int) $r->get('id'), (int) $rp->get('id')]) . " file delle due pagine (niente scaldacache). Ripristino: php extra/aa-tariffa-fisioterapia/installa.php $webroot --ripristina $bk/ripristino.json --scrivi\n";
