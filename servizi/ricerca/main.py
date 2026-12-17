@@ -28,7 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from luoghi import RESIDENZE, aree_cercate, pagine_di_zona, strutture_del_comune, strutture_vicine, zona_della_ricerca
+from luoghi import RESIDENZE, aree_cercate, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta
 from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
@@ -322,7 +322,10 @@ def cerca():
                         # nei capoluoghi («rsa a torino») la pagina della provincia resta prima: copre la città e
                         # l'area, e a Milano le strutture della città sarebbero molte
                         voce = lambda u, t: per_url.get(u) or {'titolo': t, 'url': u, 'estratto': ''}
-                        capoluogo = zona_q['comune'] and zona_q['comune'] == zona_q['provincia']
+                        # (le pagine di zona parlano di RSA: per hospice, centri diurni e appartamenti la struttura
+                        # del comune resta prima anche nei capoluoghi, «hospice milano»)
+                        capoluogo = zona_q['comune'] and zona_q['comune'] == zona_q['provincia'] and \
+                            unita_cercata(testo) in ('', 'residenza')
                         prima = list(mie[:1]) if capoluogo else []
                         cima = [voce(u, t) for u, t in prima] + [voce(u, t) for u, t in nel_comune.items()] + \
                             [voce(u, t) for u, t in mie[len(prima):]]
