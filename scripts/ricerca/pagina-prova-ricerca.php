@@ -15,7 +15,7 @@
  * ferma con --produzione. In produzione la pagina prende anche noindex (kosgroup.com: TV noindex; anniazzurri.it:
  * casella «Ricercabile» spenta). Cache: solo la pagina e la mappa del contesto.
  * --compatta=/percorso (17/12): pagina con la mappa compatta RetailTune nei risultati, solo sugli stage; senza, niente mappa
- * compatta (schede e link alla mappa restano). Rifiutata con --produzione.
+ * compatta (schede e link alla mappa restano). In produzione dal 17/12, solo sulla pagina di prova nascosta.
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -102,9 +102,8 @@ $chunk = (string) file_get_contents(dirname(__DIR__, 2) . '/shared/chunks/ricerc
 $chunk = preg_replace('/\[\[-.*?\]\]\s*/s', '', $chunk);
 $mappa = $sito === 'kosgroup.com' ? '/it/strutture/prova-store-locator' : '/prova-store-locator';
 // mappa compatta nei risultati (16/12): solo con --compatta=<indirizzo della pagina prova-mappa-compatta>; in produzione
-// resta spenta finché non ci sono dichiarazione Cookiebot e parere del DPO (regole-ricerca.md §6)
+// ammessa dal 17/12 sulla pagina di prova nascosta (ok informale del DPO, RetailTune responsabile del trattamento)
 $compatta = (string) ($opt['compatta'] ?? '');
-if ($compatta !== '' && $prod) { fwrite(STDERR, "FERMO: --compatta non ammessa in produzione (Cookiebot e DPO, regole-ricerca.md §6)\n"); exit(1); }
 if ($compatta !== '' && !preg_match('#^/[a-z0-9/-]+$#', $compatta)) { fwrite(STDERR, "FERMO: --compatta=/percorso/della/pagina\n"); exit(1); }
 $contenuto = str_replace(['[[++ricerca.servizio]]', '[[+sito]]', '[[+colore]]', '[[+schede]]', '[[+mappa]]', '[[+compatta]]', '[[+avviso]]'],
     [$servizio, $CONF[$sito]['codice'], $CONF[$sito]['colore'], $variante === 'schede' ? '1' : '0', $mappa, $compatta,
