@@ -289,7 +289,9 @@ def cerca():
         registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=0, vuota=True)
         return jsonify(esito)
     # parole chiave inglesi tradotte per la ricerca; il testo mostrato resta quello della persona (17/12 notte)
-    testo = traduci(testo)
+    tradotto = traduci(testo)
+    tradotta = tradotto != testo
+    testo = tradotto
     if not entro_il_limite():
         registra(severity='WARNING', evento='limite_giornaliero', sito=sito)
         return jsonify(errore='servizio momentaneamente non disponibile'), 429
@@ -378,7 +380,7 @@ def cerca():
                 nomi = [] if in_cima else nomi_nominati(sito, q_nomi)
                 # la correzione di Vertex può rovinare un nome giusto («pgr milano» → «pgt milano»): vale il testo
                 # della persona, e il «Forse cercavi» sparisce (revisione del 17/12 sera)
-                if not nomi and not in_cima and q_nomi != testo:
+                if not nomi and not in_cima and q_nomi != testo and unita_cercata(q_nomi) in ('', 'residenza'):
                     nomi = nomi_nominati(sito, testo)
                     if nomi:
                         q_nomi = testo
@@ -464,7 +466,11 @@ def cerca():
                 # Dal 17/12 notte (quarta revisione: «bonus ristrutturazione casa 2027», «investor relations…») anche le
                 # ricerche di 3-5 parole che non sono domande: deboli se nessun risultato copre almeno metà delle parole.
                 n_p = len(parole(q_d))
-                media = 3 <= n_p <= 5 and not domanda_pratica(q_d) and not rinvio_pratico(q_d) and not crisi and \
+                # non per i racconti in prima persona («mia madre non mangia più e non mi riconosce»): le pagine giuste
+                # usano altre parole («genitore», «inappetenza»)
+                racconto = re.search(r'\b(?:mia|mio|miei|mie|mi|non|ho|sono|abbiamo)\b', normalizza(q_d))
+                media = 3 <= n_p <= 5 and not racconto and not domanda_pratica(q_d) and not rinvio_pratico(q_d) and \
+                    not crisi and \
                     max((copertura(q_d, x['titolo'], x['url'], x.get('estratto', '')) for x in esito['risultati']),
                         default=0) < 0.5
                 if not in_cima and not zona_q and esito['risultati'] and not esito.get('pertinenti') and (media or (
@@ -481,6 +487,9 @@ def cerca():
         return jsonify(errore='ricerca non disponibile'), 502
     esito.pop('pertinenti', None)
     # pagine delle strutture: nei risultati il nome della struttura, non il <title> scritto per Google (17/12)
+    # la «correzione» di una ricerca tradotta dall'inglese è la traduzione: non è un «Forse cercavi» per la persona
+    if tradotta:
+        esito['correzione'] = ''
     for x in esito.get('risultati') or []:
         x['titolo'] = html.unescape(x.get('titolo') or '')
         n = nome_struttura(sito, x.get('url'))
