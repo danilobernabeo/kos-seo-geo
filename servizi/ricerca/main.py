@@ -28,7 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from luoghi import RESIDENZE, aree_cercate, pagine_di_zona, strutture_vicine, zona_della_ricerca
+from luoghi import RESIDENZE, aree_cercate, pagine_di_zona, strutture_del_comune, strutture_vicine, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta
 from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
@@ -317,8 +317,11 @@ def cerca():
                     if tutte:
                         ris = esito['risultati']
                         per_url = {x['url'].rstrip('/'): x for x in ris}
-                        cima = [per_url.get(u) or {'titolo': t, 'url': u, 'estratto': ''} for u, t in mie]
-                        url_mie = {u for u, _ in mie}
+                        # prima le strutture che stanno proprio nel comune cercato («casa di riposo carmagnola»)
+                        nel_comune = strutture_del_comune(sito, zona_q['comune'])
+                        cima = [per_url.get(u) or {'titolo': t, 'url': u, 'estratto': ''} for u, t in nel_comune.items()] + \
+                            [per_url.get(u) or {'titolo': t, 'url': u, 'estratto': ''} for u, t in mie]
+                        url_mie = {u for u, _ in mie} | set(nel_comune)
                         resto = [x for x in ris if x['url'].rstrip('/') not in url_mie]
                         altre = [x for x in resto if x['url'].rstrip('/') in tutte]
                         esito['risultati'] = (cima + [x for x in resto if x['url'].rstrip('/') not in tutte] +

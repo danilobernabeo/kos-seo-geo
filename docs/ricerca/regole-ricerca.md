@@ -22,7 +22,7 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 6. **Scorciatoie** (`SCORCIATOIE`): ricerche note portano in cima una pagina scelta; quelle con «=» valgono solo se la ricerca è esattamente quella frase.
 7. **Luogo nominato** (17/12):
    - a Vertex si manda la ricerca con il nome della provincia aggiunto quando la ricerca nomina un comune che non è capoluogo («rsa pinerolo» → «rsa pinerolo torino»; «residenza anziani vimercate» → «… monza brianza»), perché le pagine del sito parlano delle province e non dei comuni. Testo mostrato, correzione «Forse cercavi», controlli sulle parole e risposta generata usano la ricerca della persona; con un luogo non vale la regola dei risultati deboli (2.5);
-   - anniazzurri.it, prima pagina di «Tutti», ricerche di residenze o del solo luogo, senza scorciatoia: in cima la pagina della provincia e quella della regione (`dati/pagine-zona.json`, 14 province e 8 regioni dalla sitemap del 17/12, da aggiornare quando il sito ne aggiunge o toglie una); le pagine delle altre zone scendono in fondo.
+   - anniazzurri.it, prima pagina di «Tutti», ricerche di residenze o del solo luogo, senza scorciatoia: in cima le strutture che stanno proprio nel comune cercato («casa di riposo carmagnola»), poi la pagina della provincia e quella della regione (`dati/pagine-zona.json`, 14 province e 8 regioni dalla sitemap del 17/12, da aggiornare quando il sito ne aggiunge o toglie una); le pagine delle altre zone scendono in fondo.
 
 ## 3. Pulsanti per sezione (solo kosgroup.com)
 

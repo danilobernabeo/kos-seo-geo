@@ -129,6 +129,11 @@ class Zona1712(unittest.TestCase):
         self.assertEqual(senza_aggiunta('rsa pinerolo torino', 'torino', 'rsa pinerolo'), '')
         self.assertEqual(senza_aggiunta('rsa pinerolo torino', 'torino', 'rsa pinerlo'), 'rsa pinerolo')
 
+    def test_strutture_del_comune(self):
+        from luoghi import strutture_del_comune
+        self.assertEqual(len(strutture_del_comune('anniazzurri', 'Carmagnola')), 1)
+        self.assertEqual(strutture_del_comune('anniazzurri', 'Pinerolo'), {})
+
     def test_vicina_fuori_con_scarto(self):
         r = strutture_vicine('anniazzurri', 'rsa pinerolo')
         # Scarnafigi (CN) e Carmagnola (TO) sono entrambe a circa 28 km: niente riga «in un'altra provincia»

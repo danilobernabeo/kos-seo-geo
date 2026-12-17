@@ -298,6 +298,13 @@ def zona_della_ricerca(sito, q):
     return zona
 
 
+def strutture_del_comune(sito, comune):
+    """{url: nome} delle strutture del sito che stanno nel comune nominato (17/12: vanno prima delle pagine di zona)."""
+    c = normalizza(comune or '')
+    return {s['url'].rstrip('/'): s['nome'] for s in _STRUTTURE if c and (sito == 'kosgroup' or s['sito'] == sito)
+            and normalizza(s.get('citta') or '') == c}
+
+
 def pagine_di_zona(sito, zona):
     """(pagine della zona [(url, titolo)] in ordine provincia, regione; url di tutte le pagine di zona del sito)."""
     d = _PAGINE_ZONA.get(sito) or {}
