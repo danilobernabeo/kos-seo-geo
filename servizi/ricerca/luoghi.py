@@ -298,11 +298,23 @@ def zona_della_ricerca(sito, q):
     return zona
 
 
-def strutture_del_comune(sito, comune):
-    """{url: nome} delle strutture del sito che stanno nel comune nominato (17/12: vanno prima delle pagine di zona)."""
+def strutture_del_comune(sito, comune, q='', massimo=3):
+    """{url: nome} delle strutture del sito che stanno nel comune nominato (17/12: vanno prima delle pagine di zona),
+    con l'area e l'unità cercate («rsa milano»: le residenze, non l'hospice), al massimo «massimo»."""
     c = normalizza(comune or '')
-    return {s['url'].rstrip('/'): s['nome'] for s in _STRUTTURE if c and (sito == 'kosgroup' or s['sito'] == sito)
-            and normalizza(s.get('citta') or '') == c}
+    cercate, unita = aree_cercate(q), unita_cercata(q)
+    trovate = {}
+    for s in _STRUTTURE:
+        if not c or (sito != 'kosgroup' and s['sito'] != sito) or normalizza(s.get('citta') or '') != c:
+            continue
+        if cercate and not (_aree(s) & cercate):
+            continue
+        if unita and RESIDENZE in _aree(s) and _unita(s) != unita:
+            continue
+        trovate[s['url'].rstrip('/')] = s['nome']
+        if len(trovate) >= massimo:
+            break
+    return trovate
 
 
 def pagine_di_zona(sito, zona):

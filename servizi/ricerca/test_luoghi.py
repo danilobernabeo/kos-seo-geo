@@ -133,6 +133,10 @@ class Zona1712(unittest.TestCase):
         from luoghi import strutture_del_comune
         self.assertEqual(len(strutture_del_comune('anniazzurri', 'Carmagnola')), 1)
         self.assertEqual(strutture_del_comune('anniazzurri', 'Pinerolo'), {})
+        milano = strutture_del_comune('anniazzurri', 'Milano', 'rsa milano')
+        self.assertEqual(len(milano), 3)
+        self.assertFalse(any('Hospice' in n for n in milano.values()))
+        self.assertTrue(all('Hospice' in n for n in strutture_del_comune('anniazzurri', 'Milano', 'hospice milano').values()))
 
     def test_vicina_fuori_con_scarto(self):
         r = strutture_vicine('anniazzurri', 'rsa pinerolo')
