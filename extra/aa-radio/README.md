@@ -13,7 +13,7 @@ Scopo: consulenza per il gruppo di lavoro KOS sul rifacimento della pagina e del
   funzionamento di una web radio, licenze, domande per l'incontro con il fornitore, architettura minima.
 - `fattibilita-radio-anni-azzurri-20261217.md` (fase 1, 17/12): come funziona una web radio (diagramma
   `diagramma-catena.png`, generato da `diagramma-catena.py`), mappa delle funzioni con costo, complessità e rischio,
-  licenze per uso, domande per l'incontro con newradio.it, architettura minima e varianti.
+  licenze per uso, domande per l'incontro con newradio.it, prima versione consigliata «Riascolta le rubriche» (Spreaker Broadcaster, un programma per rubrica, player nostro) e varianti. Aggiornato la sera del 17/12 (hosting dei file, piano e pubblicità Spreaker, eventi in diretta), seconda revisione Fable.
   Docx in formato KOS: `docs/docx/fattibilita-radio-anni-azzurri-20261217.docx`.
 - `domande-fornitore-radio-20261217.md`: versione breve stampabile delle domande (al tavolo / per iscritto).
   Docx: `docs/docx/domande-fornitore-radio-20261217.docx`.

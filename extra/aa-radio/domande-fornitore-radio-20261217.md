@@ -14,7 +14,7 @@ Tra parentesi il formato di risposta che ci serve. ★ = irrinunciabile. Appunti
 6. ★ **Rubriche.** In diretta o registrate prima? Chi le produce? Esistono i file originali?
 7. **Registrazione e taglio.** La diretta è registrata? Per quanti giorni? Si può tagliare per rubrica e togliere i brani?
 8. **Podcast.** Oltre a «Casa Anni Azzurri», su Spreaker ci sono le rubriche? Chi carica le puntate? Contengono musica?
-9. **Servizi.** Web app RadioLink, skill Alexa, presenza su TuneIn e aggregatori?
+9. **Servizi.** Web app RadioLink, skill Alexa, presenza su TuneIn e aggregatori? Durante un evento la regia potrebbe inviare il segnale anche a Spreaker?
 10. **Continuità e uscita.** SLA, monitoraggio, flusso di riserva? Possiamo usare un nostro indirizzo per il flusso?
 11. **Referente.** Chi è il referente tecnico? Entro quando arrivano le risposte scritte?
 

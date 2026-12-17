@@ -4,15 +4,15 @@ Danilo Bernabeo · 17 dicembre 2026
 
 ## 1. In sintesi
 
-Questo documento prepara l'incontro con newradio.it, il fornitore della trasmissione. Parte dalla consulenza del 16 dicembre e non la ripete. Spiega come funziona una web radio, che cosa si può costruire per rendere i contenuti riascoltabili, che cosa cambia per le licenze e che cosa chiedere al fornitore. Chiude con un'architettura minima da validare dopo l'incontro.
+Questo documento prepara l'incontro con newradio.it, il fornitore della trasmissione. Parte dalla consulenza del 16 dicembre e non la ripete. Spiega come funziona una web radio, che cosa si può costruire per rendere i contenuti riascoltabili, che cosa cambia per le licenze e che cosa chiedere al fornitore. Chiude con la prima versione consigliata, da validare dopo l'incontro.
 
-- **Il riascolto è fattibile, ma dipende da tre risposte del fornitore:** se esistono i file delle rubriche o una registrazione della diretta; se il flusso è raggiungibile in HTTPS da un player sul nostro dominio; se il titolo «in onda» e il palinsesto sono leggibili da un programma.
-- **Spreaker è la base tecnica giusta, ma non contiene ancora le rubriche.** L'account è di KOS e le sue API permettono di elencare le puntate senza chiavi. Gli episodi pubblicati sul sito oggi sono però soprattutto interviste legate alle residenze (serie «Casa Anni Azzurri»). Va verificato se ci sono anche le rubriche della radio: se no, le schede delle rubriche si riempiono con i file originali o con la registrazione della diretta.
+- **Il riascolto è fattibile e dipende da una risposta:** se esistono i file delle rubriche (o una registrazione della diretta). L'HTTPS del flusso, il titolo «in onda» e il palinsesto automatico servono alla diretta, non al riascolto.
+- **Le puntate restano su Spreaker, la classificazione e il player sul sito.** Ipotesi di lavoro: piano Broadcaster, senza pubblicità. Il piano permette un programma per ogni rubrica, e le API di Spreaker elencano le puntate senza chiavi. Gli episodi pubblicati sul sito oggi sono però soprattutto interviste legate alle residenze (serie «Casa Anni Azzurri»): le rubriche vanno caricate.
 - **Le licenze decidono che cosa si può riascoltare.** La licenza SCF per le web radio copre il flusso continuo ed esclude l'ascolto on demand, che richiede contratti aggiuntivi. Le rubriche parlate hanno pochi problemi di diritti; la musica riascoltabile ne ha molti. Le domande sono nel §4.
 - **Sull'app conviene decidere con i dati.** Prima di un nuovo sviluppo serve sapere quanti ascoltavano dall'app e quanti dal browser del telefono, e che cosa è successo dopo la chiusura. Nel frattempo una web app installabile (PWA) può coprire gran parte del bisogno.
-- **Per la prima versione non serve toccare la regia.** Basta una pagina rinnovata con player, «in onda», palinsesto e schede delle rubriche con le puntate. Le varianti dipendono da che cosa offre il fornitore (§7).
+- **La prima versione consigliata è «Riascolta le rubriche»** (§7): la pagina della radio con la diretta e una scheda per ogni rubrica parlata, con le puntate da Spreaker in un nostro player. Non tocca la regia. La condizione decisiva è che esistano i file delle rubriche (domanda 6 al fornitore).
 
-**Ipotesi di lavoro.** Non sappiamo ancora se le rubriche sono registrate prima o fatte in diretta, né chi gestisce la regia. Assumiamo che la regia sia del fornitore e che almeno una parte delle rubriche sia pre-registrata. L'account Spreaker è di KOS. KOS non ha indicato budget né tempi: costi e complessità sono indicati come basso, medio o alto, non come preventivo.
+**Ipotesi di lavoro.** Non sappiamo ancora se le rubriche sono registrate prima o fatte in diretta, né chi gestisce la regia. Assumiamo che la regia sia del fornitore e che almeno una parte delle rubriche sia pre-registrata. L'account Spreaker è di KOS; ipotizziamo il piano Broadcaster senza pubblicità. KOS non ha indicato budget né tempi: costi e complessità sono indicati come basso, medio o alto, non come preventivo.
 
 ## 2. Come funziona una web radio
 
@@ -46,9 +46,24 @@ Due condizioni servono perché un player funzioni dentro una pagina di anniazzur
 
 - l'elenco delle puntate di un programma è pubblico e non richiede chiavi;
 - le statistiche richiedono l'autorizzazione del titolare dell'account;
-- lo storico delle statistiche è di 12 mesi, 24 con il piano più alto (Publisher).
+- lo storico delle statistiche è di 12 mesi con Broadcaster (24 con Publisher);
+- ogni puntata può avere delle etichette, e c'è un elenco per etichetta, che però cerca su tutto Spreaker, non solo nelle puntate di KOS.
 
 Il sito usa già il widget di Spreaker su circa 50 pagine di residenze, con la serie «Casa Anni Azzurri», ma non ha un archivio delle puntate per rubrica.
+
+**Il piano Broadcaster.** Costa 20 dollari al mese, più IVA, e permette programmi illimitati: uno per rubrica. Secondo il centro assistenza di Spreaker la pubblicità passa da un programma (Ad Exchange) che il podcaster attiva nella sezione Monetizzazione. La pagina non dice se è spento in partenza: va controllato nell'account.
+
+### Dove stanno i file delle puntate
+
+Il file audio di una puntata deve stare su un server. Le strade sono tre:
+
+1. **Spreaker (o un altro servizio di podcast).** Pensa a file, banda, feed RSS e distribuzione su Spotify e Apple. Il nostro player legge l'audio direttamente dai server di Spreaker, senza peso su MODX Cloud. In cambio il riascolto dipende da Spreaker: se il servizio si ferma o l'account cambia, le puntate non si sentono, anche se le pagine restano.
+2. **Il nostro sito.** File in MODX e feed RSS generato da noi: controllo completo e rimozione immediata, ma spazio, banda, statistiche e invio a Spotify e Apple a carico nostro.
+3. **Il fornitore.** Possibile se archivia già la diretta, ma aumenta la dipendenza da un solo fornitore.
+
+**Scelta: strada mista.** I file stanno su Spreaker; rubriche, classificazione, pagine e player stanno sul sito. Se un giorno si cambia hosting, cambiano solo gli indirizzi dei file, non le pagine.
+
+**Possibile sviluppo: eventi in diretta su Spreaker.** Spreaker accetta dirette a tempo (con Broadcaster fino a 3 ore per sessione) che diventano poi puntate riascoltabili: utile per una tappa «on the road». Requisiti tecnici (invio dalla regia o da un software esterno) e licenze da verificare con Spreaker e con il fornitore. Non conviene per la diretta continua: servirebbe il piano Publisher (250 dollari al mese), senza registrazione.
 
 ## 3. Che cosa si può costruire
 
@@ -58,7 +73,7 @@ Costo e complessità sono stime qualitative, da confermare dopo l'incontro. «Si
 |---|---|---|---|---|
 | Palinsesto pubblicato in automatico | fornitore (esportazione), sito (pagina) | basso | media | basso |
 | «In onda adesso / dopo» | fornitore (metadati, CORS), sito (player) | basso | bassa | medio |
-| Archivio delle puntate per rubrica | terzi (Spreaker), sito (schede) | basso | media | basso |
+| Archivio delle puntate per rubrica, con il nostro player | terzi (Spreaker), sito (schede, player) | basso | media | basso |
 | Episodi generati dalla registrazione della diretta | fornitore (logger, taglio), terzi (caricamento) | medio | alta | alto |
 | Podcast tematici automatici (per tema, ospite, residenza) | sito (classificazione, pagine), terzi (feed) | medio | media | alto |
 | Trascrizioni e sintesi | terzi (trascrizione), sito (pagine) | medio | media | alto |
@@ -69,9 +84,9 @@ Costo e complessità sono stime qualitative, da confermare dopo l'incontro. «Si
 ### Note sulle funzioni
 
 - **Palinsesto e «in onda».** Sono la base della pagina. Con l'esportazione dalla regia il sito si aggiorna da solo; senza, la redazione modifica una tabella nel gestore del sito. «Adesso» viene dai metadati; senza metadati si mostra la rubrica prevista. Il «dopo» è affidabile solo se il palinsesto rispetta gli orari.
-- **Archivio per rubrica.** È la funzione con il miglior rapporto tra valore e costo, se le puntate delle rubriche esistono. L'elenco viene dalle API pubbliche di Spreaker e si tiene in cache sul sito. Ogni puntata va assegnata a una rubrica: con un programma Spreaker per rubrica, oppure con le etichette (che le API mostrano sulla singola puntata: da verificare se bastano). Va deciso con chi gestisce l'account. Le schede delle rubriche stanno sul sito, non solo su Spreaker: è ciò che rende i contenuti trovabili da Google e dai motori AI.
+- **Archivio per rubrica.** È la funzione con il miglior rapporto tra valore e costo, se le puntate delle rubriche esistono. L'elenco viene dalle API pubbliche di Spreaker e si tiene in cache sul sito. Ogni rubrica è un programma Spreaker, possibile con il piano Broadcaster: chi carica una puntata sceglie la rubrica, e il sito la mostra nel posto giusto, senza etichette né tabelle. Il player è nostro: un `<audio>` HTML5 che legge l'indirizzo audio della puntata, con pulsanti grandi, passaggio alla puntata successiva e controlli nella schermata di blocco del telefono. Cambiando pagina l'ascolto si interrompe: un player che segue l'utente tra le pagine non è nella prima versione. Da provare sullo stage: indirizzo audio di ogni puntata (l'elenco potrebbe non contenerlo e richiedere una lettura per puntata), ascolto dal nostro dominio, conteggio negli ascolti di Spreaker. Le schede delle rubriche stanno sul sito, non solo su Spreaker: è ciò che rende i contenuti trovabili da Google e dai motori AI.
 - **Episodi dalla diretta.** Il taglio automatico funziona bene solo se la diretta rispetta il palinsesto al minuto. Una rubrica che inizia con due minuti di ritardo produce un episodio tagliato male. Va prevista una revisione prima della pubblicazione, anche per le licenze se c'è musica. Se la Strada A è possibile, è da preferire.
-- **Podcast tematici.** Per tema sono sicuri; per residenza o per ospite toccano la privacy, perché associano una persona a una RSA. Vanno decisi con il DPO e i consensi del §6 della consulenza.
+- **Podcast tematici.** Per tema si possono fare con le etichette lette dalle nostre puntate Spreaker o con una classificazione nel sito, e non pongono problemi. Per residenza o per ospite invece toccano la privacy, perché associano una persona a una RSA. Vanno decisi con il DPO e i consensi del §6 della consulenza.
 - **Trascrizioni.** Bloccate finché il DPO non risponde. In ogni caso solo per le rubriche editoriali, mai per le dediche.
 - **Partecipazione.** Un modulo con consensi e regole può affiancare o sostituire WhatsApp. I vocali sono dati personali: vanno decisi tempi di conservazione e cancellazione.
 - **PWA al posto dell'app nativa.** Una PWA è il sito stesso, installabile sul telefono senza passare dagli store. Non ha costi di pubblicazione e non rischia l'esclusione dallo store. Ha tre limiti:
@@ -139,9 +154,9 @@ Di norma si tratta con SIAE (e LEA) per gli autori e con SCF per i produttori. C
 
 ## 5. Domande per l'incontro con il fornitore
 
-Sono ordinate per priorità. Per ogni domanda è indicata la **risposta utile**, cioè il formato con cui la risposta si può usare subito. Le domande 1-7 sono quelle irrinunciabili. Numeri di licenza, clausole ed esportazioni difficilmente sono disponibili al tavolo: conviene chiederli per iscritto con una data. La versione breve da stampare è in `domande-fornitore-radio-20261217.md`.
+Sono ordinate per priorità. Per ogni domanda è indicata la **risposta utile**, cioè il formato con cui la risposta si può usare subito. Le domande 1-7 sono quelle irrinunciabili; per la prima versione del riascolto la decisiva è la 6. Numeri di licenza, clausole ed esportazioni difficilmente sono disponibili al tavolo: conviene chiederli per iscritto con una data. La versione breve da stampare è in `domande-fornitore-radio-20261217.md`.
 
-### Priorità 1: servono per la prima versione
+### Priorità 1: diretta e rubriche
 
 1. **App e ascolti.** Perché l'app usciva e rientrava dall'App Store? Quanti collegamenti arrivavano dall'app e quanti dal browser, mese per mese, anche dopo la chiusura? Risposta utile: collegamenti mensili per piattaforma (app iOS, app Android, browser, residenze) da gennaio 2025 a dicembre 2026.
 2. **Flusso.** Qual è l'indirizzo diretto del flusso? Formato (MP3 o AAC), qualità, protocollo (Icecast, Shoutcast, HLS)? È disponibile in HTTPS? Quanti ascoltatori contemporanei permette il piano? Quanti secondi di ritardo ha rispetto alla regia? Risposta utile: l'indirizzo e una prova di collegamento.
@@ -161,7 +176,7 @@ Sono ordinate per priorità. Per ogni domanda è indicata la **risposta utile**,
 ### Priorità 3: statistiche, servizi, costi, continuità
 
 12. **Statistiche.** Oltre ai collegamenti, potete dare ascoltatori unici, durata media, fasce orarie, piattaforma e provenienza? Sono esportabili e con quale storico? Risposta utile: l'esportazione CSV di un mese.
-13. **Servizi aggiuntivi.** Che cosa sono la web app RadioLink e la skill per Alexa? Radio Anni Azzurri è su TuneIn e sugli altri aggregatori? Risposta utile: scheda del servizio, costo, esempio attivo.
+13. **Servizi aggiuntivi.** Che cosa sono la web app RadioLink e la skill per Alexa? Radio Anni Azzurri è su TuneIn e sugli altri aggregatori? Durante un evento la regia potrebbe inviare il segnale anche a Spreaker? Risposta utile: scheda del servizio, costo, esempio attivo.
 14. **Costi.** Quanto costano: HTTPS e CORS, indirizzo «in onda», esportazione del palinsesto, registrazione e consegna dei file, taglio automatico, statistiche estese, una nuova app? Risposta utile: offerta voce per voce.
 15. **Continuità.** Ci sono un livello di servizio garantito, un monitoraggio e un flusso di riserva? Come veniamo avvisati di un disservizio? Risposta utile: l'impegno scritto (SLA) e la pagina di stato.
 16. **Piano di uscita.** Potremmo usare un nostro indirizzo per il flusso (per esempio un sottodominio di anniazzurri.it) così da non cambiare i link se si cambia fornitore? Che cosa serve per un passaggio ordinato? Risposta utile: i passi e i tempi.
@@ -169,7 +184,8 @@ Sono ordinate per priorità. Per ogni domanda è indicata la **risposta utile**,
 
 ### Domande per KOS, prima o dopo l'incontro
 
-- Chi ha le credenziali dell'account Spreaker, con quale piano, e chi carica le puntate?
+- Chi ha le credenziali dell'account Spreaker e chi carica le puntate?
+- Con il piano Broadcaster: chi crea un programma per ogni rubrica? L'Ad Exchange (sezione Monetizzazione) è spento, e nessun podcast ha spazi pubblicitari attivi?
 - Quante persone lavorano alla redazione, e quante ore alla settimana?
 - Chi approva i contenuti riascoltabili e le dediche?
 - Licenze, contratto e privacy: le domande del §4.
@@ -181,33 +197,41 @@ Sono ordinate per priorità. Per ogni domanda è indicata la **risposta utile**,
 - **Dal sito (GA4, con il consenso ai cookie):** play del player, durata dell'ascolto dalla pagina, puntate riascoltate, invii del modulo delle dediche.
 - **Dalla redazione:** dediche ricevute e residenze che usano la radio.
 
-## 7. Architettura minima per la prima versione
+## 7. Prima versione consigliata: «Riascolta le rubriche»
 
-Da validare dopo l'incontro. Nessun rilascio è previsto in questa fase.
+Da validare dopo l'incontro. Nessun rilascio è previsto in questa fase. È la soluzione più semplice che porta un valore evidente: per la prima volta le rubriche si possono riascoltare e sono trovabili sul sito.
 
-**La pagina della radio**, `/radio-anni-azzurri`, rinnovata:
+**Che cosa costruiamo.**
 
-- player in pagina, senza avvio automatico, con il flusso HTTPS del fornitore;
-- «in onda adesso» letto dall'indirizzo del fornitore ogni 15-30 secondi;
-- palinsesto per giorni e orari, con «dopo» calcolato dal palinsesto;
-- le rubriche, con una scheda ciascuna;
-- «Partecipa» con istruzioni e contatti leggibili.
+1. **La pagina della radio**, `/radio-anni-azzurri`, rinnovata in due parti:
+   - **Diretta**: il nostro player in pagina, senza avvio automatico, se il flusso è in HTTPS; altrimenti il link al player del fornitore. Palinsesto in una tabella scritta dalla redazione;
+   - **Riascolta**: una scheda per rubrica, con descrizione, giorno della messa in onda e ultime 3-5 puntate.
+2. **Una pagina per rubrica**, figlia della pagina della radio, con l'archivio completo delle puntate. Sono contenuti nuovi, trovabili da Google e dai motori AI.
+3. **Un solo player per le puntate**, lo stesso modello in tutte le pagine (§3, archivio per rubrica). L'audio arriva da Spreaker. Cambiando pagina l'ascolto si interrompe.
+4. **Le puntate dalle API pubbliche di Spreaker**, un programma per rubrica. Il sito le legge e le tiene in cache per un'ora, così le pagine restano veloci e non dipendono da Spreaker a ogni visita; se Spreaker non risponde resta l'ultimo elenco valido. Lettura in cache, senza chiamate non in cache nelle pagine. Non servono chiavi; eventuali chiavi future (per le statistiche) stanno nelle impostazioni di sistema di MODX, mai nel codice.
 
-**Le schede delle rubriche** sono pagine figlie della pagina della radio, una per rubrica: descrizione, giorno e orario, ultime puntate. Le puntate arrivano dalle API pubbliche di Spreaker. Il sito le legge e le tiene in cache per un'ora, così la pagina resta veloce e non dipende da Spreaker a ogni visita. Eventuali chiavi (per le statistiche) stanno nelle impostazioni di sistema di MODX, mai nel codice.
+Ogni programma ha anche il suo feed RSS: se KOS lo vuole, con un invio iniziale per programma la rubrica si segue anche su Spotify o Apple Podcasts.
 
-**Il palinsesto** arriva in un file della regia importato ogni notte da uno script. Se il fornitore non lo esporta, la redazione lo scrive in una tabella del gestore del sito.
+**Si parte dalle rubriche parlate senza voci o nomi di ospiti**, per esempio «Cucina con noi» e «L'angolo poetico» se confermato: niente musica on demand, quindi niente nodo delle licenze, salvo sigle e sottofondi da controllare. Le altre, compresi «L'età della memoria», le dediche e «Tanti auguri», dopo il parere del DPO: un riascolto sempre disponibile e indicizzato è un trattamento diverso dalla diretta. Al DPO va detto anche che il player collega il visitatore ai server di Spreaker, come già il widget delle residenze.
 
-**PWA**: un file che descrive l'app (nome, icona, colori) e un piccolo script per l'installazione, limitati alla pagina della radio. Su MODX Cloud va verificato come servirli, perché la configurazione del server si cambia solo dal pannello.
+**Che cosa resta fuori dalla prima versione**, e si aggiunge dopo senza rifare nulla: «in onda adesso» e palinsesto automatico, registrazione e taglio della diretta, podcast tematici, trascrizioni, app. La web app installabile (PWA) è la prima candidata per la fase 2: costa poco. Il suo file va servito su MODX Cloud, dove la configurazione del server si cambia solo dal pannello, e il collegamento va nell'head.
+
+**Le condizioni.**
+
+- **Esistono i file delle rubriche.** Se sono registrate prima, la redazione le carica su Spreaker. Se sono solo in diretta, serve la registrazione del fornitore (variante sotto) e la prima versione costa di più.
+- **Qualcuno carica le puntate con regolarità.** È il vero costo continuativo, a carico di KOS o del fornitore: va deciso chi.
+
+**Il lavoro.** Per noi: l'elenco in cache, il player in JavaScript, i modelli delle pagine e uno script di installazione ripetibile. Per KOS: creare i programmi su Spreaker e caricare le puntate.
 
 **Dato strutturato** della radio e delle puntate: dalla libreria comune del sito, nell'unico grafo della pagina, mai scritto a mano.
 
 ### Varianti secondo il fornitore
 
-| Che cosa offre il fornitore | Che cosa cambia nella prima versione |
+| Che cosa offre il fornitore | Che cosa cambia |
 |---|---|
-| Flusso HTTPS, metadati con CORS, palinsesto esportabile | Tutto automatico: «in onda», «dopo» e palinsesto senza lavoro della redazione |
+| Flusso HTTPS, metadati con CORS, palinsesto esportabile | Si aggiungono con poco lavoro «in onda», «dopo» e palinsesto automatico |
 | Flusso HTTPS, metadati senza CORS | Il sito legge i metadati dal server e li ripubblica con una cache breve. Un po' di lavoro in più, stesso risultato |
-| Solo flusso, nessun metadato né esportazione | «In onda» mostra la rubrica prevista dal palinsesto, non il brano. Palinsesto scritto a mano dalla redazione |
+| Solo flusso, nessun metadato né esportazione | Resta la prima versione: palinsesto scritto a mano; «in onda» al massimo come rubrica prevista |
 | Flusso solo in HTTP | Il player non può stare sulla pagina: resta il link al player del fornitore finché non attivano HTTPS |
 | Registrazione e taglio automatico disponibili | Si aggiunge un passaggio: il file tagliato va alla redazione, che lo controlla e lo carica su Spreaker |
 | File originali delle rubriche disponibili | Strada A: caricamento diretto su Spreaker, senza registrazione né taglio |
@@ -215,7 +239,7 @@ Da validare dopo l'incontro. Nessun rilascio è previsto in questa fase.
 ### Che cosa tocca sul sito, e il coordinamento
 
 - La pagina `/radio-anni-azzurri` e il chunk `spotify-e-app-radio` sono oggi elementi del progetto SEO/GEO (pulsanti dell'app nascosti il 24/11). Vanno presi in carico con il coordinamento.
-- I chunk dei widget Spreaker (`podcast-spreaker-casa-anni-azzurri`, `podcast-spreaker-news`) sono elementi del progetto: le schede delle rubriche ne usano di nuovi, senza modificarli.
+- I chunk dei widget Spreaker (`podcast-spreaker-casa-anni-azzurri`, `podcast-spreaker-news`) sono elementi del progetto: la prima versione usa un player nuovo, senza modificarli.
 - Il dato strutturato della radio e delle puntate si aggiunge alla libreria comune: lo decide e lo fa il progetto.
 - Il collegamento al file della PWA va nell'head, che è un elemento del progetto.
 - Gli sviluppi si provano sullo stage con script ripetibili (prova, `--scrivi`, backup, ripristino) e rispettano il calendario degli sprint.
@@ -224,15 +248,16 @@ Da validare dopo l'incontro. Nessun rilascio è previsto in questa fase.
 
 1. Incontro con il fornitore con le domande del §5 (versione breve stampabile).
 2. Domande a KOS e al DPO (§4), tramite Danilo.
-3. Dopo le risposte: scelta della variante, stima a corpo delle attività e piano dei rilasci, coordinato con il progetto SEO/GEO.
+3. Se la risposta alla domanda 6 conferma i file delle rubriche: KOS attiva il piano Broadcaster, con l'Ad Exchange spento, e crea un programma Spreaker per rubrica.
+4. Dopo le risposte: conferma della prima versione o scelta della variante, stima a corpo delle attività e piano dei rilasci, coordinato con il progetto SEO/GEO.
 
 ## Fonti
 
-Consultate il 17/12/2026.
+Consultate il 17/12/2026 (Spreaker: piani, pubblicità e dirette aggiunti la sera).
 
 - Pagina della radio: [anniazzurri.it/radio-anni-azzurri](https://anniazzurri.it/radio-anni-azzurri) (link al player `play5.newradio.it/player/index/1206/popup`).
 - Fornitore: [newradio.it](https://newradio.it), servizi e listino «da»; [scheda di MB Studio](https://www.newradio.it/en/?p=1758) (registrazione nella versione PRO, aggiornamento del sito con la playlist).
-- Spreaker: [API delle puntate](https://developers.spreaker.com/api/episodes/), [API delle statistiche](https://developers.spreaker.com/api/statistics), [statistiche per piano](https://help.spreaker.com/articles/3753302).
+- Spreaker: [API delle puntate](https://developers.spreaker.com/api/episodes/), [API delle etichette](https://developers.spreaker.com/api/tags/), [API delle statistiche](https://developers.spreaker.com/api/statistics), [statistiche per piano](https://help.spreaker.com/articles/3753302), [piani](https://www.spreaker.com/plans), [Ad Exchange](https://help.spreaker.com/it/articles/3753298-monetizzazione-di-spreaker-l-ad-exchange), [durata delle dirette](https://it_it.spreaker.com/help/premium-billing), [dirette da software esterno](https://it_it.spreaker.com/help/broadcasting/sambroadcaster) (pagina non raggiungibile nella seconda verifica).
 - Icecast: [statistiche JSON](https://icecast.org/docs/icecast-trunk/server_stats).
 - SCF: [licenze Web Radio e Podcast](https://www.scfitalia.it/utilizzatori/radio-tv-e-web/web.kl), [tariffario 2024](https://www.scfitalia.it/kdocs/2118539/tariffario_scf_broad_e_web_2024.pdf).
 - Consulenza del 16/12: `extra/aa-radio/consulenza-radio-anni-azzurri-20261216.md`.
