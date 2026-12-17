@@ -28,7 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from luoghi import RESIDENZE, aree_cercate, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
+from luoghi import RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta
 from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
@@ -379,6 +379,11 @@ def cerca():
         registra(severity='ERROR', evento='errore_motore', sito=sito, tipo=type(e).__name__, dettaglio=str(e)[:40])
         return jsonify(errore='ricerca non disponibile'), 502
     esito.pop('pertinenti', None)
+    # pagine delle strutture: nei risultati il nome della struttura, non il <title> scritto per Google (17/12)
+    for x in esito.get('risultati') or []:
+        n = nome_struttura(sito, x.get('url'))
+        if n:
+            x['titolo'] = n
     registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione, soglia=esito.get('soglia', ''),
              deboli=bool(esito.get('deboli')), luogo=(esito.get('luogo') or {}).get('tipo', ''), pesi=pesi, crisi=crisi,
              risposta=bool(esito.get('risposta')), ms=round((time.time() - t0) * 1000))

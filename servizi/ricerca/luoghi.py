@@ -374,6 +374,16 @@ def nomina(nomi, titolo, url):
 _URL_STRUTTURE = {s['url'].rstrip('/') for s in _STRUTTURE}
 
 
+_NOME_DA_URL = {s['url'].rstrip('/'): s['nome'] for s in _STRUTTURE if s['sito'] == 'anniazzurri'}
+
+
+def nome_struttura(sito, url):
+    """Nome della struttura per la sua pagina (17/12, solo anniazzurri.it): nei risultati al posto del <title> scritto
+    per Google («Volpiano RSA Casa di Riposo a Volpiano (TO)» → «Residenza Anni Azzurri Volpiano»). None se l'indirizzo
+    non è la pagina di una struttura."""
+    return _NOME_DA_URL.get((url or '').rstrip('/')) if sito == 'anniazzurri' else None
+
+
 def ordine_struttura(url):
     """Ordine dei risultati della struttura nominata (17/12): la sua scheda, poi i suoi documenti (carta dei servizi,
     pieghevole), poi il resto (news)."""

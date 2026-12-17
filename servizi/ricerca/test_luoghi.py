@@ -158,6 +158,13 @@ class Zona1712(unittest.TestCase):
         self.assertIsNone(struttura_nominata('anniazzurri', 'quanto costa una rsa'))
         self.assertIsNone(struttura_nominata('kosgroup', 'santo stefano'))   # troppe strutture con quel nome
 
+    def test_nome_struttura(self):
+        from luoghi import nome_struttura
+        self.assertEqual(nome_struttura('anniazzurri', 'https://anniazzurri.it/residenza-anni-azzurri-volpiano'),
+                         'Residenza Anni Azzurri Volpiano')
+        self.assertIsNone(nome_struttura('anniazzurri', 'https://anniazzurri.it/quanto-costa-una-rsa'))
+        self.assertIsNone(nome_struttura('kosgroup', 'https://anniazzurri.it/residenza-anni-azzurri-volpiano'))
+
     def test_vicina_fuori_con_scarto(self):
         r = strutture_vicine('anniazzurri', 'rsa pinerolo')
         # Scarnafigi (CN) e Carmagnola (TO) sono entrambe a circa 28 km: niente riga «in un'altra provincia»
