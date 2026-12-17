@@ -24,7 +24,7 @@ Stili del box dentro il chunk (con le variabili della pagina `--blu`, `--grigio-
 |---|---|---|
 | `tariffaPeriodo` | snippet (nuovo) | mostra un chunk tra `&dal` e `&al` (AAAA-MM-GG, compresi) con il fuso Europe/Rome esplicito: PHP sul cloud è a UTC−6 |
 | `aa-tariffa-fisio-box`, `aa-tariffa-fisio-riga`, `aa-tariffa-fisio-faq`, `aa-tariffa-fisio-hero` | chunk (nuovi) | box, riga del modulo, domanda FAQ, riquadro del prezzo nell'apertura (17/12) |
-| `aa-tariffa-fisio-pubblica` | chunk (nuovo, 17/12) | riquadro della tariffa sulla pagina pubblica, con il pulsante verso il modulo `#contatti` della pagina; colori Bootstrap del sito |
+| `aa-tariffa-fisio-pubblica` | chunk (nuovo, 17/12) | riquadro della tariffa sulla pagina pubblica, con il pulsante «Attiva la fisioterapia a domicilio» verso il modulo `#contatti` della pagina e la riga «Ti richiamiamo per organizzare la prima seduta.» (testo di Danilo, 17/12); colori Bootstrap del sito |
 | risorsa `/cure-domiciliari-private-milano` | contenuto | quattro chiamate `[[!tariffaPeriodo? …]]` (non in cache) dopo la griglia dei servizi, dopo il testo del modulo, prima delle FAQ, prima dei pulsanti dell'apertura (fino al 16/12 dopo la nota); `id="comuni"` sul titolo della copertura |
 | risorsa `/assistenza-e-cure-domiciliari-in-regime-privato` | contenuto (17/12) | una chiamata prima del titolo «Anni Azzurri a Casa. …» |
 

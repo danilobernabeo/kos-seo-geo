@@ -52,14 +52,14 @@ const res2 = await fetch(`${base}/assistenza-e-cure-domiciliari-in-regime-privat
 const h2 = await res2.text();
 console.log(`== ${base}/assistenza-e-cure-domiciliari-in-regime-privato`);
 v(res2.status === 200, 'pagina 200', String(res2.status));
-const pub = (h2.match(/<div class="tariffa-pub" id="tariffa-fisioterapia">[\s\S]*?<\/a>\s*<\/div>/) || [''])[0];
+const pub = (h2.match(/<div class="tariffa-pub" id="tariffa-fisioterapia">[\s\S]*?class="tp-nota"[\s\S]*?<\/div>/) || [''])[0];
 v(!!pub === vis, `riquadro della tariffa ${vis ? 'presente' : 'assente'}`);
 v(!/\[\[|\]\]/.test(h2), 'nessun tag MODX in pagina');
 if (vis) {
   const t = testo(pub);
   v(t.includes('€ 50 a seduta') && t.includes('dal 1° dicembre 2026 al 31 gennaio 2027') && t.includes('45 minuti'), 'prezzo, periodo e durata');
   v(h2.indexOf('class="tariffa-pub"') < h2.indexOf('Anni Azzurri a Casa.'), 'prima del titolo «Anni Azzurri a Casa.»');
-  v(/id="contatti"/.test(h2) && pub.includes('#contatti'), 'pulsante verso il modulo della pagina');
+  v(/id="contatti"/.test(h2) && pub.includes('#contatti') && t.includes('Attiva la fisioterapia a domicilio') && t.includes('Ti richiamiamo per organizzare la prima seduta.'), 'pulsante «Attiva la fisioterapia a domicilio» verso il modulo, con la riga sotto');
   const vietate = ['promo', 'scont', 'promozion', 'offerta', 'occasione', 'imperdibil', 'approfitta', 'gratis', '%'];
   v(!vietate.some(w => t.toLowerCase().includes(w)), 'nessuna parola esclusa dal cliente', vietate.filter(w => t.toLowerCase().includes(w)).join(', '));
 }
