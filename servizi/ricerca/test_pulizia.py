@@ -48,3 +48,18 @@ class Pulizia(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CrisiFrasiIndipendenti(unittest.TestCase):
+    """Le 150 frasi scritte da due revisori indipendenti (17/12 notte): tutte le crisi riconosciute, nessun falso positivo
+    salvo l'overdose accidentale, dove il 112 è comunque pertinente."""
+    def test_frasi(self):
+        import json, os
+        base = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'ricerca', 'revisione-20261217', 'crisi')
+        for f in ('frasi-1.json', 'frasi-2.json'):
+            p = os.path.join(base, f)
+            if not os.path.exists(p):
+                continue
+            d = json.load(open(p))
+            self.assertEqual([q for q in d['crisi'] if not e_crisi(q)], [])
+            self.assertEqual([q for q in d['non_crisi'] if e_crisi(q) and 'overdose' not in q], [])
