@@ -206,7 +206,10 @@
     var u = UNITA[l.unita] || (/^poliambulatori/.test(area) ? [area, 'I nostri', 'i più vicini'] : [area, 'Le nostre', 'le più vicine']);
     var cosa = u[0];
     var elenco = l.strutture.filter(function (s) { return ammessi.test(s.url); });
-    var titolo = l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' :
+    // comune diverso dal capoluogo: si dice da dove partono le distanze («…in provincia di Torino (5), le più vicine a
+    // Pinerolo», 17/12)
+    var daComune = l.tipo === 'comune' && l.provincia && l.nome.split(' (')[0] !== l.provincia ? ', ' + u[2] + ' a ' + l.nome.split(' (')[0] : '';
+    var titolo = l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' + daComune :
       l.lontano ? 'Non abbiamo ' + cosa + (l.tipo === 'comune' ? ' vicino a ' + l.nome : ' ' + dove) :
       'Non abbiamo ' + cosa + ' ' + dove + ': ecco ' + u[2];
     var conKm = l.tipo === 'comune' || !l.zona;

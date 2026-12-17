@@ -1,0 +1,31 @@
+{
+  "_nota": "Pagine di zona di anniazzurri.it (sitemap del 17/12): per provincia (sigla) e per regione. Vanno in cima ai risultati quando la ricerca nomina un luogo della zona; le pagine delle altre zone scendono in fondo (17/12). Aggiornare quando il sito aggiunge o toglie una pagina di zona.",
+  "anniazzurri": {
+    "province": {
+      "MI": ["https://anniazzurri.it/rsa-a-milano-e-provincia", "RSA a Milano e provincia"],
+      "TO": ["https://anniazzurri.it/rsa-in-provincia-di-torino", "RSA e Case di Riposo a Torino e provincia"],
+      "GE": ["https://anniazzurri.it/rsa-in-provincia-di-genova", "RSA e Case di Riposo a Genova e provincia"],
+      "VE": ["https://anniazzurri.it/rsa-in-provincia-di-venezia", "RSA e Case di Riposo a Venezia e provincia"],
+      "BO": ["https://anniazzurri.it/rsa-in-provincia-di-bologna", "RSA e Case di Riposo a Bologna e provincia"],
+      "FI": ["https://anniazzurri.it/rsa-in-provincia-di-firenze", "RSA e Case di Riposo a Firenze e provincia"],
+      "AN": ["https://anniazzurri.it/rsa-in-provincia-di-ancona", "RSA e Case di Riposo ad Ancona e provincia"],
+      "MB": ["https://anniazzurri.it/rsa-in-provincia-di-monza-e-brianza", "RSA e Case di Riposo a Monza e Brianza"],
+      "CN": ["https://anniazzurri.it/rsa-in-provincia-di-cuneo", "RSA e Case di Riposo a Cuneo e provincia"],
+      "MO": ["https://anniazzurri.it/rsa-in-provincia-di-modena", "RSA e Case di Riposo a Modena e provincia"],
+      "NO": ["https://anniazzurri.it/rsa-in-provincia-di-novara", "RSA e Case di Riposo a Novara e provincia"],
+      "BG": ["https://anniazzurri.it/rsa-in-provincia-di-bergamo", "RSA e Case di Riposo a Bergamo e provincia"],
+      "MC": ["https://anniazzurri.it/rsa-in-provincia-di-macerata", "RSA e Case di Riposo a Macerata e provincia"],
+      "BS": ["https://anniazzurri.it/rsa-in-provincia-di-brescia", "RSA e Case di Riposo a Brescia e provincia"]
+    },
+    "regioni": {
+      "Lombardia": ["https://anniazzurri.it/rsa-in-lombardia", "RSA e Case di Riposo in Lombardia"],
+      "Piemonte": ["https://anniazzurri.it/rsa-in-piemonte", "RSA e Case di Riposo in Piemonte"],
+      "Liguria": ["https://anniazzurri.it/rsa-in-liguria", "RSA e Case di Riposo in Liguria"],
+      "Marche": ["https://anniazzurri.it/rsa-nelle-marche", "RSA e Case di Riposo nelle Marche"],
+      "Emilia-Romagna": ["https://anniazzurri.it/rsa-in-emilia-romagna", "RSA e Case di Riposo in Emilia-Romagna"],
+      "Veneto": ["https://anniazzurri.it/rsa-in-veneto", "RSA e Case di Riposo in Veneto"],
+      "Toscana": ["https://anniazzurri.it/rsa-in-toscana", "RSA e Case di Riposo in Toscana"],
+      "Lazio": ["https://anniazzurri.it/rsa-nel-lazio", "RSA e Case di Riposo nel Lazio"]
+    }
+  }
+}

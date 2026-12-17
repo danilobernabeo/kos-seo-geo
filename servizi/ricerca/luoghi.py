@@ -31,6 +31,7 @@ RAGGIO_KM = 30
 MASSIMO = 60  # schede restituite, tutte quelle della mappa: le prime 3 si vedono, le altre con «Mostra le altre» (16/12; prima 6)
 PIU_VICINE = 3
 LONTANO_KM = 100
+VICINA_FUORI_KM = 2  # differenza minima per segnalare la struttura vicina in un'altra provincia (17/12)
 
 RESIDENZE = 'Residenze_per_anziani'
 NON_RESIDENZIALI = {'Ambulatori_e_medicina_specialistica', 'Riabilitazione', 'Psichiatria'}
@@ -244,6 +245,75 @@ def _centro(comuni):
     return sum(c['lat'] for c in comuni) / len(comuni), sum(c['lon'] for c in comuni) / len(comuni)
 
 
+def _scegli_comune(voci, q, elenco):
+    """Tra gli omonimi: quello con la sigla di provincia nella ricerca, poi il capoluogo, poi il più vicino a una
+    struttura del sito (o il primo, senza strutture)."""
+    sigle = set(normalizza(q).split())
+    return next((x for x in voci if x['sp'].lower() in sigle), None) or next((x for x in voci if x['cap']), None) or \
+        (min(voci, key=lambda x: min(_km(x['lat'], x['lon'], s['lat'], s['lon']) for s in elenco)) if elenco else voci[0])
+
+
+_VUOTE_ZONA = {'e', 'di', 'del', 'della', 'dell', 'dei', 'degli', 'delle'}
+
+
+def _carica_pagine_zona():
+    try:
+        d = json.loads((DATI / 'pagine-zona.json').read_text(encoding='utf-8'))
+        return {k: v for k, v in d.items() if not k.startswith('_')}
+    except (OSError, ValueError):
+        return {}
+
+
+_PAGINE_ZONA = _carica_pagine_zona()
+
+
+def zona_della_ricerca(sito, q):
+    """Luogo nominato, per orientare i risultati (17/12): {'tipo', 'comune', 'provincia', 'sigla', 'regione',
+    'aggiunta'} oppure None. «aggiunta»: parole da aggiungere alla ricerca inviata a Vertex perché le pagine sul sito
+    parlano della provincia, non dei singoli comuni («rsa pinerolo» → «rsa pinerolo torino»); vuota se la ricerca
+    contiene già il nome della provincia (capoluoghi, «provincia di …»)."""
+    trovato = trova_luogo(q)
+    if not trovato:
+        return None
+    tipo, nome, voci = trovato
+    if tipo == 'comune':
+        elenco = [s for s in _STRUTTURE if sito == 'kosgroup' or s['sito'] == sito]
+        c = _scegli_comune(voci, q, elenco)
+        zona = {'tipo': tipo, 'comune': c['n'].split('/')[0], 'provincia': c['p'].split('/')[0], 'sigla': c['sp'],
+                'regione': c['r'].split('/')[0]}
+    elif tipo == 'provincia':
+        zona = {'tipo': tipo, 'comune': '', 'provincia': voci[0]['p'].split('/')[0], 'sigla': voci[0]['sp'],
+                'regione': voci[0]['r'].split('/')[0]}
+    else:
+        zona = {'tipo': tipo, 'comune': '', 'provincia': '', 'sigla': '', 'regione': voci[0]['r'].split('/')[0]}
+    parole = normalizza(q).split()
+    # parole della provincia senza articoli e preposizioni («Monza e della Brianza» → «monza brianza»); niente per i
+    # capoluoghi, dove il nome del comune è già quello della provincia
+    agg = [w for w in normalizza(zona['provincia']).split() if w not in _VUOTE_ZONA] \
+        if tipo == 'comune' and not c['cap'] else []
+    zona['aggiunta'] = ' '.join(w for w in agg if w not in parole)
+    # la ricerca è solo il luogo («pinerolo», «a torino»): le pagine di zona vanno in cima anche senza parole d'area
+    nome_l = set(normalizza(nome.split('/')[0]).split())
+    zona['solo_luogo'] = not [w for w in parole if w not in nome_l and w not in INDICATORI]
+    return zona
+
+
+def pagine_di_zona(sito, zona):
+    """(pagine della zona [(url, titolo)] in ordine provincia, regione; url di tutte le pagine di zona del sito)."""
+    d = _PAGINE_ZONA.get(sito) or {}
+    tutte = {v[0] for v in (d.get('province') or {}).values()} | {v[0] for v in (d.get('regioni') or {}).values()}
+    if not zona:
+        return [], tutte
+    mie = []
+    p = (d.get('province') or {}).get(zona.get('sigla') or '')
+    if p and zona['tipo'] in ('comune', 'provincia'):
+        mie.append(tuple(p))
+    r = (d.get('regioni') or {}).get(zona.get('regione') or '')
+    if r:
+        mie.append(tuple(r))
+    return mie, tutte
+
+
 def strutture_vicine(sito, q):
     """{'nome', 'tipo', 'zona', 'strutture': [{nome, url, citta, km, via, cap, telefono, oggi, …}]} oppure None."""
     trovato = trova_luogo(q)
@@ -272,9 +342,7 @@ def strutture_vicine(sito, q):
     if tipo == 'comune':
         # omonimi («Calliano», «Castelfranco», «Civitanova»): quello con la sigla di provincia nella ricerca, poi il
         # capoluogo, poi quello più vicino a una struttura del sito
-        sigle = set(normalizza(q).split())
-        c = next((x for x in voci if x['sp'].lower() in sigle), None) or next((x for x in voci if x['cap']), None) or \
-            min(voci, key=lambda x: min(_km(x['lat'], x['lon'], s['lat'], s['lon']) for s in elenco))
+        c = _scegli_comune(voci, q, elenco)
         lat, lon = c['lat'], c['lon']
         # nome di comune che è anche nel nome di una struttura lontana («villalba»: Villalba (CL), Poliambulatorio
         # Villalba a Macerata): la ricerca parla della struttura, non del comune (15/12)
@@ -300,7 +368,8 @@ def strutture_vicine(sito, q):
     vicina_fuori = None
     if tipo == 'comune':
         zona = [s for s in con_km if s['sp'] == sigla]
-        if zona and con_km and con_km[0]['sp'] != sigla and con_km[0]['km'] < zona[0]['km']:
+        # solo se è più vicina di almeno VICINA_FUORI_KM: a pari distanza arrotondata sembrerebbe un errore (17/12)
+        if zona and con_km and con_km[0]['sp'] != sigla and con_km[0]['km'] < zona[0]['km'] - VICINA_FUORI_KM:
             vicina_fuori = _scheda(con_km[0])
     else:
         zona = [s for s in con_km if dentro(s)]

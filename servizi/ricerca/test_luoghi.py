@@ -99,5 +99,43 @@ class MappaCompatta(unittest.TestCase):
         self.assertTrue(r['strutture'] and all('Dentale' in s['nome'] for s in r['strutture']))
 
 
+
+class Zona1712(unittest.TestCase):
+    """Risultati orientati dal luogo (17/12)."""
+
+    def test_aggiunta_provincia(self):
+        from luoghi import zona_della_ricerca
+        self.assertEqual(zona_della_ricerca('anniazzurri', 'rsa pinerolo')['aggiunta'], 'torino')
+        self.assertEqual(zona_della_ricerca('anniazzurri', 'rsa a torino')['aggiunta'], '')          # capoluogo
+        self.assertEqual(zona_della_ricerca('anniazzurri', 'residenza anziani monza')['aggiunta'], '')
+        self.assertEqual(zona_della_ricerca('anniazzurri', 'residenza anziani vimercate')['aggiunta'], 'monza brianza')
+        self.assertIsNone(zona_della_ricerca('anniazzurri', 'quanto costa una rsa'))
+
+    def test_pagine_di_zona(self):
+        from luoghi import pagine_di_zona, zona_della_ricerca
+        mie, tutte = pagine_di_zona('anniazzurri', zona_della_ricerca('anniazzurri', 'rsa pinerolo'))
+        self.assertEqual([u for u, _ in mie], ['https://anniazzurri.it/rsa-in-provincia-di-torino',
+                                               'https://anniazzurri.it/rsa-in-piemonte'])
+        self.assertIn('https://anniazzurri.it/rsa-in-provincia-di-genova', tutte)
+        mie, _ = pagine_di_zona('anniazzurri', zona_della_ricerca('anniazzurri', 'rsa in piemonte'))
+        self.assertEqual([u for u, _ in mie], ['https://anniazzurri.it/rsa-in-piemonte'])
+        self.assertEqual(pagine_di_zona('kosgroup', zona_della_ricerca('kosgroup', 'riabilitazione fano')), ([], set()))
+
+    def test_correzione_senza_aggiunta(self):
+        try:
+            from main import senza_aggiunta
+        except ImportError:  # dipendenze del servizio (flask, google-auth) non installate
+            self.skipTest('main non importabile qui')
+        self.assertEqual(senza_aggiunta('rsa pinerolo torino', 'torino', 'rsa pinerolo'), '')
+        self.assertEqual(senza_aggiunta('rsa pinerolo torino', 'torino', 'rsa pinerlo'), 'rsa pinerolo')
+
+    def test_vicina_fuori_con_scarto(self):
+        r = strutture_vicine('anniazzurri', 'rsa pinerolo')
+        # Scarnafigi (CN) e Carmagnola (TO) sono entrambe a circa 28 km: niente riga «in un'altra provincia»
+        self.assertIsNone(r['vicina_fuori'])
+        r = strutture_vicine('anniazzurri', 'rsa a novara')
+        self.assertTrue(r['vicina_fuori'])
+
+
 if __name__ == '__main__':
     unittest.main()

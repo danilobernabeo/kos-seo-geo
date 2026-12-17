@@ -28,7 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from luoghi import strutture_vicine
+from luoghi import RESIDENZE, aree_cercate, pagine_di_zona, strutture_vicine, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta
 from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
@@ -143,6 +143,15 @@ def intestazioni_cors(risposta):
 app.after_request(intestazioni_cors)
 
 
+def senza_aggiunta(correzione, aggiunta, testo):
+    """Correzione di Vertex senza le parole aggiunte per la zona (17/12): vuota se resta la ricerca della persona."""
+    parole, togli = correzione.split(), aggiunta.split()
+    if len(parole) >= len(togli) and [w.lower() for w in parole[-len(togli):]] == togli:
+        parole = parole[:-len(togli)]
+    c = ' '.join(parole)
+    return '' if c.lower() == testo.lower() else c
+
+
 def cerca_vertex(sito, testo, pagina, percorsi=(), quanti=RISULTATI_PER_PAGINA, soglia='', pesi=False):
     servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
                 f'{APP[sito]}/servingConfigs/default_search:search')
@@ -229,6 +238,11 @@ def cerca():
         registra(severity='WARNING', evento='limite_giornaliero', sito=sito)
         return jsonify(errore='servizio momentaneamente non disponibile'), 429
     t0 = time.time()
+    # Luogo nominato (17/12): le pagine del sito parlano delle province, non dei singoli comuni; a Vertex si manda la
+    # ricerca con il nome della provincia aggiunto («rsa pinerolo» → «rsa pinerolo torino»). Il testo mostrato, i
+    # controlli sulle parole e la risposta generata usano sempre la ricerca della persona.
+    zona_q = None if crisi else zona_della_ricerca(sito, testo)
+    q_v = testo + ' ' + zona_q['aggiunta'] if zona_q and zona_q['aggiunta'] else testo
     try:
         # Soglia di pertinenza (prove del 10/12): il menu dei siti è indicizzato e fa trovare quasi ogni pagina per
         # parole come «riabilitazione»; la soglia toglie la coda, ma HIGH fa sparire i nomi propri («gambini»).
@@ -245,8 +259,8 @@ def cerca():
         # non è già una pagina con le parole nel titolo fuori da news/approfondimenti/video, sale al primo posto la
         # prima pagina «servizi-e-cure» con le parole nel titolo (parkinson, pavimento pelvico, visita fisiatrica).
         if con_sezioni:
-            f_tutti = _esecutore.submit(cerca_vertex, sito, testo, 1, (), RISULTATI_PER_PAGINA, '', pesi)
-            f_alti = _esecutore.submit(cerca_vertex, sito, testo, 1, (), RISULTATI_PER_SEZIONI, 'HIGH')
+            f_tutti = _esecutore.submit(cerca_vertex, sito, q_v, 1, (), RISULTATI_PER_PAGINA, '', pesi)
+            f_alti = _esecutore.submit(cerca_vertex, sito, q_v, 1, (), RISULTATI_PER_SEZIONI, 'HIGH')
             esito.update(f_tutti.result())
             try:
                 alti = f_alti.result()['risultati']
@@ -272,14 +286,16 @@ def cerca():
                     esito['servizio_in_cima'] = True
         elif sezione:
             for soglia in ('HIGH', 'MEDIUM', ''):
-                r = cerca_vertex(sito, testo, pagina, percorsi, RISULTATI_PER_PAGINA, soglia)
+                r = cerca_vertex(sito, q_v, pagina, percorsi, RISULTATI_PER_PAGINA, soglia)
                 if r['risultati']:
                     break
             r['risultati'] = con_parole_prima(r.get('correzione') or testo, r['risultati'])
             esito.update(r)
             esito['soglia'] = soglia if r['risultati'] else ''
         else:
-            esito.update(cerca_vertex(sito, testo, pagina, (), RISULTATI_PER_PAGINA, '', pesi))
+            esito.update(cerca_vertex(sito, q_v, pagina, (), RISULTATI_PER_PAGINA, '', pesi))
+        if q_v != testo and esito.get('correzione'):
+            esito['correzione'] = senza_aggiunta(esito['correzione'], zona_q['aggiunta'], testo)
         if not sezione and not cerca_documenti(testo):
             esito['risultati'] = pdf_dopo(esito['risultati'])
         if not sezione:
@@ -293,6 +309,21 @@ def cerca():
                     esito['scorciatoia'] = True
                     if sola_frase:
                         esito['sezioni'] = []
+                # Pagine di zona (17/12, anniazzurri.it): con un luogo nominato e una ricerca di residenze (o del solo
+                # luogo), la pagina della provincia e quella della regione salgono in cima; le pagine delle altre zone
+                # scendono in fondo («rsa pinerolo»: Torino e Piemonte, non Genova ed Emilia-Romagna).
+                if zona_q and not in_cima and (RESIDENZE in aree_cercate(testo) or zona_q['solo_luogo']):
+                    mie, tutte = pagine_di_zona(sito, zona_q)
+                    if tutte:
+                        ris = esito['risultati']
+                        per_url = {x['url'].rstrip('/'): x for x in ris}
+                        cima = [per_url.get(u) or {'titolo': t, 'url': u, 'estratto': ''} for u, t in mie]
+                        url_mie = {u for u, _ in mie}
+                        resto = [x for x in ris if x['url'].rstrip('/') not in url_mie]
+                        altre = [x for x in resto if x['url'].rstrip('/') in tutte]
+                        esito['risultati'] = (cima + [x for x in resto if x['url'].rstrip('/') not in tutte] +
+                                              altre)[:RISULTATI_PER_PAGINA]
+                        esito['zona_in_cima'] = bool(cima)
                 # Luogo nominato (offerta del 10/12): strutture della zona o le più vicine, sopra i risultati. Non per
                 # le ricerche di crisi né per le scorciatoie di sola frase. Nel log solo il tipo di luogo.
                 if not crisi and not (in_cima and sola_frase):
@@ -309,13 +340,13 @@ def cerca():
                 # nell'estratto: la pagina avvisa che sono solo i risultati più vicini («unisalute», «medicina del
                 # lavoro»). Non vale per le domande lunghe, dove le parole non stanno mai tutte nel titolo.
                 q_d = esito.get('correzione') or testo
-                if not in_cima and corta(q_d) and esito['risultati'] and not esito.get('pertinenti') and \
+                if not in_cima and not zona_q and corta(q_d) and esito['risultati'] and not esito.get('pertinenti') and \
                         not any(in_titolo(q_d, x['titolo'], x['url'], x.get('estratto', '')) for x in esito['risultati']):
                     esito['deboli'] = True
                     # con i pesi una ricerca senza pagine pertinenti porterebbe in cima un servizio qualunque
                     # («unisalute» → «Assistenza stati vegetativi»): si ripete senza pesi
                     if pesi and PESI.get(sito):
-                        r0 = cerca_vertex(sito, testo, 1)
+                        r0 = cerca_vertex(sito, q_v, 1)
                         esito['risultati'] = r0['risultati'] if cerca_documenti(testo) else pdf_dopo(r0['risultati'])
     except Exception as e:  # noqa: BLE001 - nessun dettaglio verso il browser, nessun testo nei log
         registra(severity='ERROR', evento='errore_motore', sito=sito, tipo=type(e).__name__, dettaglio=str(e)[:40])
