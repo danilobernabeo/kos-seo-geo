@@ -11,14 +11,12 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 - **Strutture vicine.**
   - Se la ricerca nomina un comune, una provincia o una regione, in testa compaiono le strutture di quella provincia, dalla più vicina, con telefono, orari e indicazioni stradali.
   - Se una struttura di un'altra provincia è più vicina, una riga la segnala.
+  - Se la ricerca nomina una struttura, in testa compare la sua scheda (tutte, se il nome è condiviso). Se nella zona manca il tipo cercato, il titolo lo dice e propone la struttura più vicina entro 100 km.
   - Sotto le schede compare una mappa con le stesse strutture, se avete accettato i cookie di marketing; altrimenti un pulsante permette di attivarla. «Apri la mappa a tutto schermo» porta alla nuova mappa completa delle strutture, anch'essa in prova.
 - **Risposta «In breve».** Per le domande pratiche (ingresso e ricovero, costi, documenti, contatti, orari, prenotazioni, referti) in testa compare una breve sintesi generata dall'AI, con i link alle pagine da cui è tratta.
   - **Fonti:** usa solo un elenco chiuso di pagine del sito.
-  - **Quando non compare, per scelta:**
-    - domande su sintomi, diagnosi, farmaci o terapie;
-    - domande che nominano una città o una struttura;
-    - temi fiscali, psichiatria e urgenze;
-    - casi in cui le pagine non bastano.
+  - **Quando non compare, per scelta:** domande su sintomi, diagnosi, farmaci o terapie; domande che nominano una città o una struttura; temi fiscali, psichiatria e urgenze; casi in cui le pagine non bastano.
+  - **Al posto della sintesi:** per le domande pratiche senza sintesi (per esempio orari delle visite o cosa portare per il ricovero) compare la riga «A chi chiedere», con il contatto giusto per il sito.
 
 ## Ricerche da provare
 
@@ -32,6 +30,8 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 | rsa a novara | in più, la struttura vicina in un'altra provincia |
 | centro diurno alzheimer milano | il centro diurno della provincia |
 | resideza anziani bergamo | parola scritta male: risultati comunque pertinenti |
+| rsa villa clarice | scheda della struttura in testa, poi i suoi documenti |
+| orari visite parenti | nessuna sintesi: riga «A chi chiedere» con il numero verde |
 
 | kosgroup.com | Cosa guardare |
 |---|---|
@@ -42,6 +42,8 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 | punto prelievi pesaro | in alto solo i punti prelievo |
 | villa margerita vicenza | parola scritta male: la struttura tra i primi risultati |
 | pavimento pelvico | pagina del servizio in cima |
+| ospedale provincia di fermo | «Non abbiamo ospedali in provincia di Fermo» e il più vicino |
+| cosa portare per il ricovero | nessuna sintesi: riga «A chi chiedere» con Contatti e Prenota online |
 | ho mal di schiena cosa devo prendere | nessuna sintesi: è una domanda clinica |
 
 Poi provate le ricerche che fareste voi, o che farebbe un familiare o un paziente.
