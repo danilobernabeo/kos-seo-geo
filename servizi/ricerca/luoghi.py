@@ -173,6 +173,17 @@ def _indice():
     # nomi d'uso diversi dalla denominazione ISTAT
     for alias, ufficiale in ALIAS.items():
         nomi[alias] = [('comune', c) for c in _COMUNI if c['n'] == ufficiale]
+    # località delle strutture che non sono comuni ISTAT (frazioni e quartieri: «Favaro Veneto», «Torrette di Ancona»,
+    # «Montecosaro Scalo»), con le coordinate della struttura: il nome più specifico vince sulla regione (quarta
+    # revisione, 17/12 notte, «rsa favaro veneto» letto come regione Veneto)
+    per_sigla = {c['sp']: c for c in _COMUNI}
+    for st in _STRUTTURE:
+        k = normalizza(st.get('citta') or '')
+        rif = per_sigla.get(st.get('sp'))
+        if k and rif and len(k.split()) >= 2 and not any(t == 'comune' for t, _ in nomi.get(k, [])) and \
+                k not in NON_LUOGHI and st.get('lat'):
+            nomi.setdefault(k, []).insert(0, ('comune', dict(rif, c='', n=st['citta'], alt='', cap=False,
+                                                            lat=st['lat'], lon=st['lon'])))
     for k in list(nomi):
         if len(k) < 3:
             del nomi[k]

@@ -243,3 +243,12 @@ class QuartaRevisione(unittest.TestCase):
     def test_serve_prenotare(self):
         from testo import scorciatoia
         self.assertEqual(scorciatoia('kosgroup', 'prelievo sangue urbino serve prenotare?'), ([], False))
+
+
+class LocalitaStrutture(unittest.TestCase):
+    def test_frazione_della_struttura(self):
+        from luoghi import trova_luogo, strutture_vicine
+        self.assertEqual(trova_luogo('rsa favaro veneto')[1], 'Favaro Veneto')
+        self.assertEqual(trova_luogo('rsa veneto')[0], 'regione')
+        r = strutture_vicine('anniazzurri', 'rsa favaro veneto')
+        self.assertEqual(r['strutture'][0]['nome'], 'Residenza Anni Azzurri Mestre')
