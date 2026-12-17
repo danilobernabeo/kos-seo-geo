@@ -478,7 +478,8 @@ def strutture_vicine(sito, q):
     else:
         zona = [s for s in con_km if dentro(s)]
     lontano = not zona and bool(con_km) and con_km[0]['km'] > LONTANO_KM
-    scelte = zona[:MASSIMO] if zona else ([] if lontano else con_km[:PIU_VICINE])
+    # «ecco le più vicine» solo entro LONTANO_KM (revisione del 17/12 sera: Arco di Trento a 381 km per Fermo)
+    scelte = zona[:MASSIMO] if zona else ([] if lontano else [x for x in con_km[:PIU_VICINE] if x['km'] <= LONTANO_KM])
     # filtri dello store locator RetailTune nell'indirizzo della mappa (?province=MI, ?region=Lombardia)
     # (RetailTune usa il nome italiano delle regioni bilingui: «Trentino-Alto Adige», non «…/Südtirol»)
     # quante strutture mostra la mappa con il suo filtro (provincia o regione): per un comune la zona del riquadro

@@ -249,7 +249,7 @@
       'Le nostre strutture «' + l.nome + '» (' + elenco.length + ')') :
       l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' + daComune :
       l.lontano ? 'Non abbiamo ' + cosa + (l.tipo === 'comune' ? ' vicino a ' + l.nome : ' ' + dove) :
-      'Non abbiamo ' + cosa + ' ' + dove + ': ecco ' + u[2];
+      'Non abbiamo ' + cosa + ' ' + dove + ': ecco ' + (elenco.length === 1 ? (u[2] === 'i più vicini' ? 'il più vicino' : 'la più vicina') : u[2]);
     var conKm = l.tipo !== 'struttura' && (l.tipo === 'comune' || !l.zona);
     // mappa compatta: le stesse strutture, per id RetailTune, in un iframe della stessa origine
     var ids = (l.mappa_rt || []).filter(function (x) { return /^\d+$/.test(String(x)); });

@@ -175,3 +175,11 @@ class Zona1712(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Revisione1712Sera(unittest.TestCase):
+    def test_piu_vicine_entro_lontano_km(self):
+        r = strutture_vicine('kosgroup', 'ospedale provincia di fermo')
+        self.assertTrue(r and r['strutture'])
+        self.assertTrue(all(x['km'] <= 100 for x in r['strutture']))
+

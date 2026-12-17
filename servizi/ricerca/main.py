@@ -372,7 +372,8 @@ def cerca():
                         (not esito.get('correzione') or domanda_pratica(esito['correzione'])):
                     esito['risposta'] = True
                 # riga di rinvio al contatto giusto se la sintesi manca (17/12)
-                if not crisi and rinvio_pratico(testo):
+                # ma non accanto a un riquadro, che dà già telefoni e orari (revisione del 17/12 sera: a14, k12, a12)
+                if not crisi and not esito.get('luogo') and rinvio_pratico(testo):
                     esito['rinvio'] = True
                 # Risultati deboli (terza valutazione, 10/12): ricerca di una o due parole, nessuna scorciatoia e
                 # nessuno dei risultati (né dei 25 HIGH, per kosgroup) con le parole nel titolo, nell'indirizzo o
