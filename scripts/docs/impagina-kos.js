@@ -44,6 +44,9 @@ function table(rows){
   if(rows[0][0].startsWith('Bot')) cw=WBOT;
   if(rows[0][0].startsWith('Entità')) cw=[1800,2050,2238,3550];
   if(rows[0][0]==='Sito'&&n===3) cw=[1700,2700,5238];
+  if(rows[0][0]==='Funzione'&&n===5) cw=[2900,3238,1100,1300,1100];
+  if(rows[0][0]==='Uso'&&n===4) cw=[2000,1838,2600,3200];
+  if(rows[0][0].startsWith('Che cosa offre')&&n===2) cw=[3800,5838];
   if(rows[0][0]==='Struttura'&&n===4) cw=[2500,1300,1300,4538];
   if(rows[0][0]==='Struttura'&&n===4&&/^Prenotabili/.test(rows[0][3]||'')) cw=[3838,1900,1900,2000];
   if(rows[0][0]==='Struttura'&&n===3) cw=[4638,2500,2500];

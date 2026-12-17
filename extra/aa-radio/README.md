@@ -11,3 +11,17 @@ Scopo: consulenza per il gruppo di lavoro KOS sul rifacimento della pagina e del
   e classificati i contenuti prodotti (rubriche, puntate, podcast, eventi) in una pagina/web app accanto alla
   diretta; obiettivi relazione con le famiglie, notorietà, contatti. Fase 1 delegata alla chat: fattibilità,
   funzionamento di una web radio, licenze, domande per l'incontro con il fornitore, architettura minima.
+- `fattibilita-radio-anni-azzurri-20261217.md` (fase 1, 17/12): come funziona una web radio (diagramma
+  `diagramma-catena.png`, generato da `diagramma-catena.py`), mappa delle funzioni con costo, complessità e rischio,
+  licenze per uso, domande per l'incontro con newradio.it, architettura minima e varianti.
+  Docx in formato KOS: `docs/docx/fattibilita-radio-anni-azzurri-20261217.docx`.
+- `domande-fornitore-radio-20261217.md`: versione breve stampabile delle domande (al tavolo / per iscritto).
+  Docx: `docs/docx/domande-fornitore-radio-20261217.docx`.
+- Rigenerazione dei docx: il Markdown principale va passato a `scripts/docs/impagina-kos.js` con la riga dell'immagine
+  sostituita da `&#91;embedded content&#93;` e gli argomenti `extra/aa-radio/diagramma-catena.png 640x398`
+  (`SOTTOTITOLO="Radio Anni Azzurri · Fase 1: fattibilità e incontro con il fornitore"`,
+  `INTESTAZIONE="Documento riservato - destinato a Gruppo KOS."`). In `impagina-kos.js` aggiunte le larghezze delle
+  tabelle con intestazione «Funzione», «Uso» e «Che cosa offre il fornitore».
+- Elementi del sito: nessuno toccato. Per gli sviluppi successivi servono il coordinamento sulla pagina
+  `/radio-anni-azzurri` (164) e sul chunk `spotify-e-app-radio` (elementi del progetto dal 24/11), sul dato strutturato
+  (libreria comune) e sull'head (PWA).
