@@ -59,6 +59,10 @@ Impostazioni della pagina (template, cache, ricerca, editor) copiate dall'ultima
   e nota, senza «da controllare» né numero di paragrafi; i backup di ripristino contengono solo i testi precedenti della
   pagina. Fino al 13/12 l'elenco per la redazione riportava anche i «da controllare» delle testimonianze: i file dello
   stage e le copie locali sono stati cancellati o ripuliti il 14/12.
+- **Produzione (17/12, Danilo):** ok di KOS alla pubblicazione, che copre anche l'invio a Gemini; stessa chiave
+  `kos.vertex_account` dello stage; trascrizioni anche sulle 21 pagine già pubblicate. Testimonianze: solo descrizione
+  generica anche con le liberatorie (privacy e irreversibilità, non valore SEO; registro delle decisioni del 17/12).
+  Il vincolo qui sotto è superato.
 - **Vincoli del progetto (11/12, aggiornato il 16/12)**: la nota al DPO è stata mandata (`docs/ricerca/nota-dpo-integrazione-20261211.md`)
   e dice «finché il DPO non si esprime, sul sito di produzione non viene pubblicata nessuna trascrizione; le prove
   avvengono solo sull'ambiente di prova»: in produzione `kos.vertex_account` resta **vuota** fino alla risposta scritta
