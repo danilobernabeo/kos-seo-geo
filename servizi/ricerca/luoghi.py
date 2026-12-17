@@ -355,7 +355,9 @@ def struttura_nominata(sito, q, massimo=4):
     parole_q = set(normalizza(q).split())
     if parole_q & {'rsa', 'casa'}:
         parole_q.add('residenza')
-    trovate.sort(key=lambda s: -len(parole_q & (set(normalizza(s['nome']).split()) - set(' '.join(nomi).split()))))
+    # a parità, le strutture del sito in cui si cerca (su kosgroup.com Villa San Giuseppe prima della residenza Anni Azzurri)
+    trovate.sort(key=lambda s: (-len(parole_q & (set(normalizza(s['nome']).split()) - set(' '.join(nomi).split()))),
+                                s['sito'] != sito))
     # nome condiviso da molte strutture, anche come parte di un nome più lungo («santo stefano»: 20 centri): niente
     # riquadro, restano i risultati
     contengono = sum(1 for s in _STRUTTURE if (sito == 'kosgroup' or s['sito'] == sito) and any(
