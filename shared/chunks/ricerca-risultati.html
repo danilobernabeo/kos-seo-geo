@@ -22,6 +22,10 @@
 .kr input[type=search]{flex:1;min-width:0;padding:12px 16px;border:1px solid #b8c3cc;border-radius:24px;font:inherit}
 .kr button{padding:12px 22px;border:0;border-radius:24px;background:[[+colore]];color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .kr button:focus-visible,.kr input:focus-visible,.kr a:focus-visible{outline:3px solid #2091b0;outline-offset:2px}
+.kr .kr__altre,.kr .kr__salta,.kr .kr__mappa-consenso button{background:#fff;color:[[+colore]];border:1px solid #b8c3cc;font-weight:500;padding:6px 16px}
+.kr__crisi a{color:#b00020;font-weight:700}
+.kr__pdf{display:inline-block;font-size:12px;font-weight:600;color:#4e5869;border:1px solid #b8c3cc;border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:1px}
+@media (max-width:600px){.kr__azioni a,.kr__sezioni button,.kr .kr__altre,.kr .kr__mappa-consenso button{min-height:44px;display:inline-flex;align-items:center}.kr__riga{font-size:16px}}
 .kr__crisi{border:2px solid #b00020;border-radius:8px;padding:16px 20px;margin:0 0 20px;background:#fff5f5}
 .kr__crisi strong{display:block;font-size:18px;margin-bottom:4px}
 .kr__sezioni{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
@@ -75,7 +79,7 @@
 <input type="search" id="kr-q" name="q" maxlength="200" autocomplete="off" placeholder="Cerca una struttura, un servizio, una città…">
 <button type="submit">Cerca</button>
 </form>
-<div id="kr-crisi" class="kr__crisi" role="alert" hidden><strong>Se tu o una persona vicina a te siete in pericolo, chiama subito il 112.</strong>Se senti il bisogno di parlare con qualcuno: Telefono Amico Italia, 02 2327 2327 (tutti i giorni, dalle 9 alle 24).</div>
+<div id="kr-crisi" class="kr__crisi" role="alert" hidden><strong>Se tu o una persona vicina a te siete in pericolo, chiama subito il <a href="tel:112">112</a>.</strong>Se senti il bisogno di parlare con qualcuno: Telefono Amico Italia, <a href="tel:+390223272327">02 2327 2327</a> (tutti i giorni, dalle 9 alle 24).</div>
 <div id="kr-sezioni" class="kr__sezioni" role="group" aria-label="Filtra per sezione" hidden></div>
 <section id="kr-risposta" class="kr__risposta" aria-labelledby="kr-risposta-titolo" hidden></section>
 <p id="kr-annuncio" class="kr__etichetta" role="status"></p>
@@ -92,6 +96,8 @@
   var prec = document.getElementById('kr-prec'), succ = document.getElementById('kr-succ');
   var barra = document.getElementById('kr-sezioni'), visibili = null, ultima = '', giro = 0;
   var ammessi = /^https:\/\/(kosgroup\.com|anniazzurri\.it)\//;
+  // nei risultati anche l'area dipendenti (link esterno del menu di kosgroup.com, scorciatoia del 17/12)
+  var ammessiRisultati = /^https:\/\/(kosgroup\.com|anniazzurri\.it|kos\.staffroster\.com)\//;
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // l'estratto di Vertex è HTML: entità («all&#39;interno», «&middot;») e <b>…</b> attorno alle parole trovate.
   // Si decodificano le entità, si toglie ogni altro tag e si rimettono solo i <b>.
@@ -179,9 +185,12 @@
     if (s.telefono) info.push('<a href="tel:' + esc(tel(s.tel || s.telefono)) + '">' + esc(s.telefono) + '</a>');
     if (s.oggi) info.push('Oggi: ' + esc(s.oggi));
     if (info.length) h += '<div class="kr__riga">' + info.join(' · ') + '</div>';
-    h += '<div class="kr__azioni"><a href="' + esc(strada) + '" target="_blank" rel="noopener">Indicazioni</a>' +
-      (s.telefono ? '<a href="tel:' + esc(tel(s.tel || s.telefono)) + '">Chiama</a>' : '') +
-      '<a href="' + esc(s.url) + '">Scheda</a></div></li>';
+    // nomi accessibili con il nome della struttura: nell'elenco dei link del lettore di schermo «Chiama» e «Scheda»
+    // ripetuti non dicono quale (revisione UX del 17/12)
+    var nn = esc(s.nome);
+    h += '<div class="kr__azioni"><a href="' + esc(strada) + '" target="_blank" rel="noopener" aria-label="Indicazioni stradali per ' + nn + ' (si apre in una nuova scheda)">Indicazioni</a>' +
+      (s.telefono ? '<a href="tel:' + esc(tel(s.tel || s.telefono)) + '" aria-label="Chiama ' + nn + '">Chiama</a>' : '') +
+      '<a href="' + esc(s.url) + '" aria-label="Scheda di ' + nn + '">Scheda</a></div></li>';
     return h;
   }
   function luogo(j) {
@@ -295,7 +304,7 @@
     crisi.hidden = !j.crisi;
     nota.hidden = !j.tolto;
     lista.innerHTML = '';
-    var r = (j.risultati || []).filter(function (x) { return ammessi.test(x.url); });
+    var r = (j.risultati || []).filter(function (x) { return ammessiRisultati.test(x.url); });
     if (!j.q) { stato.textContent = j.tolto ? 'Dopo aver tolto i dati personali la ricerca è vuota: prova con altre parole.' : ''; }
     else if (!r.length && j.sezione) {
       stato.textContent = 'Nessun risultato per «' + j.q + '» in questa sezione. ';
@@ -310,9 +319,14 @@
       stato.textContent = (j.correzione ? 'Risultati per «' + j.correzione + '». ' : '') +
         (j.deboli ? 'Nessuna pagina parla proprio di «' + (j.correzione || j.q) + '»: ecco i risultati più vicini. ' : '') +
         (pagina > 1 ? 'Pagina ' + pagina + '.' : '');
+      // annuncio per i lettori di schermo (WCAG 4.1.3, revisione UX del 17/12): la ricerca è finita e cosa c'è
+      annuncio.textContent = r.length + (r.length === 1 ? ' risultato' : ' risultati') + ' per «' + (j.correzione || j.q) + '»' +
+        (j.luogo && j.luogo.strutture && j.luogo.strutture.length ? ', con le strutture in evidenza in testa' : '') + '.';
       r.forEach(function (x) {
         var li = document.createElement('li');
-        li.innerHTML = '<a href="' + esc(x.url) + '">' + esc(x.titolo) + '</a><div class="kr__url">' + esc(x.url.replace(/^https:\/\//, '')) + '</div>' +
+        var pdf = /\.pdf$/i.test(x.url), visto = x.url.replace(/^https:\/\//, '');
+        try { visto = decodeURI(visto); } catch (e) { /* indirizzo non decodificabile: resta com'è */ }
+        li.innerHTML = '<a href="' + esc(x.url) + '">' + (pdf ? '<span class="kr__pdf">PDF</span>' : '') + esc(x.titolo) + '</a><div class="kr__url">' + esc(visto) + '</div>' +
           (x.estratto ? '<p class="kr__estratto">' + estratto(x.estratto) + '</p>' : '');
         lista.appendChild(li);
       });

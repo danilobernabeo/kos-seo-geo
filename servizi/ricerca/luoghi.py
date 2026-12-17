@@ -343,13 +343,19 @@ def struttura_nominata(sito, q, massimo=4):
     nomi = nomi_nominati(sito, q)
     if not nomi:
         return None
+    # tutte le strutture il cui nome contiene il nome cercato («san giuseppe»: Villa San Giuseppe, la residenza e il
+    # centro diurno), prima quelle del tipo nominato nella ricerca («poliambulatorio san martino»)
     trovate = []
     for s in _STRUTTURE:
         if sito != 'kosgroup' and s['sito'] != sito:
             continue
-        frasi = (normalizza(s['nome']), normalizza(s['url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' ')))
-        if any(_GENERICO_NOME.sub('', f).strip() in nomi for f in frasi):
+        frasi = ' '.join((normalizza(s['nome']), normalizza(s['url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' '))))
+        if any(f' {n} ' in f' {frasi} ' for n in nomi):
             trovate.append(s)
+    parole_q = set(normalizza(q).split())
+    if parole_q & {'rsa', 'casa'}:
+        parole_q.add('residenza')
+    trovate.sort(key=lambda s: -len(parole_q & (set(normalizza(s['nome']).split()) - set(' '.join(nomi).split()))))
     # nome condiviso da molte strutture, anche come parte di un nome più lungo («santo stefano»: 20 centri): niente
     # riquadro, restano i risultati
     contengono = sum(1 for s in _STRUTTURE if (sito == 'kosgroup' or s['sito'] == sito) and any(

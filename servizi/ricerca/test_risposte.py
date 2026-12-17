@@ -5,11 +5,11 @@ from risposte import domanda_pratica, leggi_risposta, PAGINE, corpo_risposta
 class Pratiche(unittest.TestCase):
     SI = ['quanto costa la retta di una rsa?', 'lista d attesa rsa', 'accesso in rsa requisiti',
           'come entrare in rsa', 'quanto costa una rsa', 'cosa comprende la retta', 'documenti per ingresso in rsa',
-          'come fare domanda di ricovero temporaneo', 'orari visite parenti', 'contatti anni azzurri',
+          'come fare domanda di ricovero temporaneo', 'contatti anni azzurri',
           'come prenotare una visita', 'ritiro referti online', 'costi rsa per malati di alzheimer',
           'rsa convenzionata con asl', 'come richiedere assistenza domiciliare',
           'numero di telefono prenotazioni', 'televisita come funziona prenotazione']
-    NO = ['costole rotte cosa fare', 'accesso venoso centrale', 'moduli respiratori', 'fisioterapia costo seduta',
+    NO = ['orari visite parenti', 'costole rotte cosa fare', 'accesso venoso centrale', 'moduli respiratori', 'fisioterapia costo seduta',
           'psicoterapia quanto costa', "ho l'ansia come prenotare", 'mi sento depresso contatti', 'quanto costa la terpia',
           'referto tac encefalo atrofia corticale', 'ricovero per anoressia quanto dura', 'DOLORI al petto, numero di telefono',
           'rsa', 'riabilitazione pesaro', 'sintomi alzheimer', 'farmaci per la depressione', 'terapia del dolore costi',

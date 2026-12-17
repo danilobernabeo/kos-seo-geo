@@ -109,10 +109,16 @@ SCORCIATOIE = {
          [(K + 'news-e-media/comunicati-stampa', 'Comunicati stampa')]),
         (['=privacy', 'informativa privacy'], [(K + 'privacy', 'Privacy')]),
         (['convenzioni', 'assicurazioni', 'fondi sanitari'], [(K + 'convenzioni', 'Convenzioni')]),
+        # area riservata ai dipendenti (link esterno del menu, 17/12: «area dipendenti busta paga» dava pagine a caso)
+        (['area dipendenti', 'busta paga', 'buste paga', 'cedolino', 'cedolini', '=dipendenti', 'staffroster',
+          'area riservata dipendenti', 'portale dipendenti'],
+         [('https://kos.staffroster.com/page/Login', 'Area dipendenti')]),
     ],
     'anniazzurri': [
         (['contatti', 'contattaci', 'contatto'], [('https://anniazzurri.it/contatti', 'Contatti')]),
-        (['lavora con noi', '=lavoro', 'offerte di lavoro', '=candidatura', '=curriculum', '=cv'],
+        (['lavora con noi', '=lavoro', 'offerte di lavoro', '=candidatura', '=curriculum', '=cv', 'lavoro oss',
+          'lavoro infermiere', 'lavoro infermieri', 'cercate oss', 'cercate infermieri', 'cercate personale', 'assunzioni',
+          'assumete', 'lavorare con voi', 'inviare curriculum', 'invio curriculum'],
          [('https://anniazzurri.it/lavora-con-noi', 'Lavora con noi')]),
         (['domande frequenti', 'faq'], [('https://anniazzurri.it/domande-frequenti', 'Domande frequenti')]),
     ],
@@ -194,6 +200,12 @@ def estratto_pulito(estratto, titolo, descrizione, q):
     if not estratto:
         return evidenzia(descrizione, q) if descrizione else ''
     estratto = senza_grassetti_vuoti(estratto)
+    # briciole della pagina in testa all'estratto («Home|Servizi e cure|Riabilitazione|Riabilitazione neurologica. …»,
+    # kosgroup.com, 17/12): si tolgono fino alla prima frase
+    if _solo_testo(estratto).lstrip().startswith('Home|'):
+        senza = re.sub(r'^\s*Home\|(?:[^|]*\|)*[^.|]*\.\s*', '', estratto, count=1)
+        if _solo_testo(senza).strip():
+            estratto = senza
     if len(SEPARATORI.findall(estratto)) < 2:
         return estratto
     puntini = bool(re.search(r'(?:\.\.\.|…)\s*$', _solo_testo(estratto)))

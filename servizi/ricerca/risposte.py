@@ -96,6 +96,9 @@ _ESCLUSE = re.compile('|'.join((
     r'terapi', r'terpia', r'tera?pia', r' cur[ae] (?:per|del|dell|della|delle|dei) ', r' come (?:si )?cura', r'curare', r'guari', r'rimedi',
     r'prognos', r'aspettativa di vita', r'quanto vive', r'quanto dura(?!(?:no)? (?:le |la |il )?(?:cure domiciliari|assistenza domiciliare|ricovero (?:temporaneo|di sollievo)))',
     r'cosa aspettars(?!i (?:in|da una) (?:rsa|residenz))', r'cosa succede', r'si muore',
+    # orari e regole delle visite dei familiari: dipendono dalla residenza, nessuna pagina generale li regola (17/12)
+    r'visit[ae] (?:a |ai |dei |delle |degli )?(?:parenti|familiari|ospiti|anzian)', r'orari[o]? (?:di |delle |per le )?visit',
+    r'quando (?:si )?(?:puo|possono|posso) (?:andare a )?(?:visitare|trovare)',
     r'dolor', r'febbre', r'mal di ', r'intervent', r'operazion', r'valori', r'cosa significa', r' e grave', r' e normale',
     r' e contagios', r'devo preoccup', r' mi fa(?:nno)? male',
     # esami e referti da interpretare

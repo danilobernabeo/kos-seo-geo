@@ -26,6 +26,8 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
    - a Vertex si manda la ricerca con il nome della provincia aggiunto quando la ricerca nomina un comune che non è capoluogo («rsa pinerolo» → «rsa pinerolo torino»; «residenza anziani vimercate» → «… monza brianza»), perché le pagine del sito parlano delle province e non dei comuni. Testo mostrato, correzione «Forse cercavi», controlli sulle parole e risposta generata usano la ricerca della persona; con un luogo non vale la regola dei risultati deboli (2.5);
    - anniazzurri.it, prima pagina di «Tutti», ricerche di residenze o del solo luogo, senza scorciatoia: in cima le strutture che stanno proprio nel comune cercato («casa di riposo carmagnola»), con l'area e l'unità cercate («rsa milano»: le residenze, non l'hospice) e al massimo 3, poi la pagina della provincia e quella della regione; nei capoluoghi («rsa a torino») la pagina della provincia viene prima delle strutture della città; per hospice, centri diurni e appartamenti le pagine di zona (che parlano di RSA) non salgono in cima: solo le strutture del comune («hospice milano», «centro diurno milano») (`dati/pagine-zona.json`, 14 province e 8 regioni dalla sitemap del 17/12, da aggiornare quando il sito ne aggiunge o toglie una); le pagine delle altre zone scendono in fondo. Non vale quando la ricerca nomina anche una struttura (regola 2.7: «rsa santena» → scheda e documenti di Santena prima delle pagine di zona).
 
+- Revisione del 17/12 (due revisori Fable 5 indipendenti, 80 ricerche e pagina; rapporti in `docs/ricerca/revisione-20261217/`): nuove scorciatoie per il lavoro su anniazzurri.it («lavoro oss», «cercate infermieri», «assunzioni»… → Lavora con noi) e per l'area dipendenti su kosgroup.com («area dipendenti», «busta paga», «cedolino» → `kos.staffroster.com`, unico indirizzo esterno ammesso nei risultati); niente riquadro delle strutture per le ricerche di lavoro; riquadro della struttura nominata anche sulla ricerca corretta («villa margerita»), con tutte le strutture che contengono il nome (al massimo 4: «san giuseppe» → Villa San Giuseppe, la residenza e il centro diurno), prima quelle del tipo nominato («poliambulatorio san martino»).
+
 ## 3. Pulsanti per sezione (solo kosgroup.com)
 
 - Sezioni dall'albero delle risorse, filtro fatto da Vertex (`siteSearch`), quindi completo.
@@ -47,6 +49,8 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 5. La description si scrive sempre con i caratteri HTML neutralizzati; l'estratto di Vertex arriva già come HTML.
 6. Nell'estratto di Vertex si toglie il grassetto alle parole vuote (articoli, preposizioni, «come», «dove»…) e a quelle di meno di 3 lettere: Vertex evidenzia anche «una», «la», «un», che non aiutano a capire perché la pagina è uscita (16/12). Quando Vertex evidenzia una frase intera, le parole vuote all'inizio e alla fine escono dal grassetto («**quanto costa** una», «la **casa di riposo**»), quelle in mezzo restano. Il grassetto resta sulle parole significative e sui sinonimi («casa di riposo» per «rsa»).
 7. Esempio: «riabilitazione pavimento pelvico» → «Centro di **Riabilitazione** Santo Stefano di Ascoli Piceno · incontinenza urinaria …».
+
+- Briciole in testa agli estratti («Home|Servizi e cure|…», kosgroup.com) tolte fino alla prima frase; titoli con entità HTML decodificati (17/12).
 
 ## 6. Riquadro dei luoghi (10/12, aggiornato il 14-15/12)
 
@@ -160,6 +164,9 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche (ricovero, 
   - 30 risposte mostrate su 37 domande arrivate a Vertex, circa 3 secondi;
   - confronto con le pagine (revisione Fable): risposte fedeli, ma i problemi stanno nelle pagine (contenuti datati), nel piè di pagina e nelle condizioni omesse (zona, date, chiusure), da cui le regole aggiunte sopra;
   - seconda prova (59 domande, ognuna ripetuta 3 volte, dopo le correzioni): esiti identici nelle tre ripetizioni e aderenza stabile al millesimo; 27 risposte mostrate; scartate quella con i dati del piè di pagina (contatti di kosgroup.com) e una con un'aggiunta fiscale non richiesta; il numero verde ora esce con le chiusure delle feste, l'assistenza domiciliare privata con la sua zona; nessuna risposta con «Gentile utente» o con il «noi». Il filtro `siteSearch` di Vertex prende anche le sottopagine (per esempio le singole convenzioni sotto `/it/convenzioni`): il controllo sulle fonti le scarta. Dopo la prova: istruzione «rispondi solo a quello che la domanda chiede» (l'invito a INPS e CAF solo per domande su leggi e diritti) ed esclusione di psichiatria e urgenze.
+
+- Orari e regole delle visite dei familiari esclusi dalla sintesi (17/12): dipendono dalla residenza e nessuna pagina generale li regola; la sintesi su «orari visite parenti» generalizzava da un articolo.
+- Pagina (17/12, revisione UX): annuncio per i lettori di schermo del numero di risultati; numeri del riquadro di crisi cliccabili (`tel:`); nomi accessibili di «Indicazioni», «Chiama», «Scheda» con il nome della struttura; etichetta «PDF» e indirizzo leggibile nei risultati; pulsanti secondari non più pieni; target da 44 px e testo delle schede a 16 px su mobile.
 
 ## 9. Dati del servizio
 

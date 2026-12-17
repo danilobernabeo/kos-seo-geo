@@ -13,7 +13,9 @@ Variabili d'ambiente:
   ORIGINI          origini ammesse, separate da virgola (siti e stage)
   LIMITE_GIORNO    ricerche al giorno per istanza (con le istanze massime di Cloud Run dà il tetto complessivo)
 """
+import html
 import json
+import re
 import os
 import sys
 import threading
@@ -30,7 +32,7 @@ from crisi import e_crisi
 from pulizia import pulisci
 from luoghi import RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta
-from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
+from testo import normalizza, cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
 LOCALITA = os.environ.get('LOCALITA', 'eu')
@@ -141,6 +143,9 @@ def intestazioni_cors(risposta):
 
 
 app.after_request(intestazioni_cors)
+
+
+LAVORO = re.compile(r' (?:lavor[oa]re? (?:con|in|come|per) |offerte di lavoro|lavoro (?:oss|infermier|come|a |in )|cercate (?:oss|infermier|personale|medici|fisioterapist)|assunzion|assumete|candidatur|curriculum|posizioni aperte)')
 
 
 def senza_aggiunta(correzione, aggiunta, testo):
@@ -312,7 +317,9 @@ def cerca():
                 # Struttura nominata (17/12, «rsa villa clarice»): i risultati che la nominano nel titolo o
                 # nell'indirizzo salgono prima degli altri: la scheda, i suoi documenti (carta dei servizi, pieghevole),
                 # poi news e altre pagine.
-                nomi = [] if in_cima else nomi_nominati(sito, testo)
+                # nome della struttura anche nella ricerca corretta da Vertex («villa margerita» → «villa margherita»)
+                q_nomi = esito.get('correzione') or testo
+                nomi = [] if in_cima else nomi_nominati(sito, q_nomi)
                 if nomi:
                     ris = esito['risultati']
                     suoi = sorted((x for x in ris if nomina(nomi, x['titolo'], x['url'])),
@@ -351,9 +358,11 @@ def cerca():
                         esito['zona_in_cima'] = bool(cima)
                 # Luogo nominato (offerta del 10/12): strutture della zona o le più vicine, sopra i risultati. Non per
                 # le ricerche di crisi né per le scorciatoie di sola frase. Nel log solo il tipo di luogo.
-                if not crisi and not (in_cima and sola_frase):
+                # niente riquadro per chi cerca lavoro («cercate infermieri a torino?»: le schede delle residenze non
+                # rispondono, la pagina delle candidature sì; 17/12)
+                if not crisi and not (in_cima and sola_frase) and not LAVORO.search(' ' + normalizza(testo) + ' '):
                     # struttura cercata per nome (17/12): la sua scheda e la mappa su di lei, al posto della zona
-                    luogo = (struttura_nominata(sito, testo) if nomi else None) or \
+                    luogo = (struttura_nominata(sito, q_nomi) if nomi else None) or \
                         strutture_vicine(sito, esito.get('correzione') or testo)
                     if luogo:
                         esito['luogo'] = luogo
@@ -381,6 +390,7 @@ def cerca():
     esito.pop('pertinenti', None)
     # pagine delle strutture: nei risultati il nome della struttura, non il <title> scritto per Google (17/12)
     for x in esito.get('risultati') or []:
+        x['titolo'] = html.unescape(x.get('titolo') or '')
         n = nome_struttura(sito, x.get('url'))
         if n:
             x['titolo'] = n
