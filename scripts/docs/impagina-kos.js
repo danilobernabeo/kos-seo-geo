@@ -75,7 +75,8 @@ kids.push(new Paragraph({spacing:{after:80},children:[new TextRun({text:'GRUPPO 
 kids.push(new Paragraph({spacing:{after:60},children:[new TextRun({text:title,font:F,bold:true,color:TEAL,size:40})]}));
 kids.push(new Paragraph({spacing:{after:60},children:[new TextRun({text:process.env.SOTTOTITOLO||'Linee A e B · Ottimizzazione SEO/GEO di kosgroup.com e anniazzurri.it',font:F,color:INK,size:24})]}));
 kids.push(new Paragraph({border:{bottom:{style:BorderStyle.SINGLE,color:LINE,size:6,space:8}},spacing:{after:240},children:[new TextRun({text:(process.argv[4]||'Danilo Bernabeo · 30 ottobre 2026'),font:F,color:GREY,size:19})]}));
-i=3;
+// la riga 3 si salta solo se è il sottotitolo in corsivo dell'export di Claude Docs; altrimenti è il paragrafo d'apertura (17/12)
+i=/^[_*]/.test((lines[2]||'').trim())?3:1;
 while(i<lines.length){
   const l=lines[i];
   if(!l.trim()){i++;continue;}

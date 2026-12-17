@@ -14,6 +14,8 @@
  * Sui cloud di produzione (c0095 kosgroup.com, c0072 anniazzurri.it) si ferma senza --produzione; sugli stage si
  * ferma con --produzione. In produzione la pagina prende anche noindex (kosgroup.com: TV noindex; anniazzurri.it:
  * casella «Ricercabile» spenta). Cache: solo la pagina e la mappa del contesto.
+ * --compatta=/percorso (17/12): pagina con la mappa compatta RetailTune nei risultati, solo sugli stage; senza, niente mappa
+ * compatta (schede e link alla mappa restano). Rifiutata con --produzione.
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit(1);
@@ -38,7 +40,7 @@ $CONF = [
         'colore' => '#115974'],
 ];
 if ($web === '' || !is_file("$web/config.core.php") || !isset($CONF[$sito])) {
-    fwrite(STDERR, "Uso: php pagina-prova-ricerca.php /www --sito=kosgroup.com|anniazzurri.it --servizio=<url> [--scrivi] | --togli --scrivi\n");
+    fwrite(STDERR, "Uso: php pagina-prova-ricerca.php /www --sito=kosgroup.com|anniazzurri.it --servizio=<url> [--variante=schede] [--compatta=/percorso] [--produzione] [--scrivi] | --togli --scrivi\n");
     exit(1);
 }
 require "$web/config.core.php";
@@ -99,8 +101,13 @@ if (!preg_match('#^https://[a-z0-9-]+\.europe-west8\.run\.app$#', $servizio)) { 
 $chunk = (string) file_get_contents(dirname(__DIR__, 2) . '/shared/chunks/ricerca-risultati.html');
 $chunk = preg_replace('/\[\[-.*?\]\]\s*/s', '', $chunk);
 $mappa = $sito === 'kosgroup.com' ? '/it/strutture/prova-store-locator' : '/prova-store-locator';
-$contenuto = str_replace(['[[++ricerca.servizio]]', '[[+sito]]', '[[+colore]]', '[[+schede]]', '[[+mappa]]', '[[+avviso]]'],
-    [$servizio, $CONF[$sito]['codice'], $CONF[$sito]['colore'], $variante === 'schede' ? '1' : '0', $mappa,
+// mappa compatta nei risultati (16/12): solo con --compatta=<indirizzo della pagina prova-mappa-compatta>; in produzione
+// resta spenta finché non ci sono dichiarazione Cookiebot e parere del DPO (regole-ricerca.md §6)
+$compatta = (string) ($opt['compatta'] ?? '');
+if ($compatta !== '' && $prod) { fwrite(STDERR, "FERMO: --compatta non ammessa in produzione (Cookiebot e DPO, regole-ricerca.md §6)\n"); exit(1); }
+if ($compatta !== '' && !preg_match('#^/[a-z0-9/-]+$#', $compatta)) { fwrite(STDERR, "FERMO: --compatta=/percorso/della/pagina\n"); exit(1); }
+$contenuto = str_replace(['[[++ricerca.servizio]]', '[[+sito]]', '[[+colore]]', '[[+schede]]', '[[+mappa]]', '[[+compatta]]', '[[+avviso]]'],
+    [$servizio, $CONF[$sito]['codice'], $CONF[$sito]['colore'], $variante === 'schede' ? '1' : '0', $mappa, $compatta,
      '<p class="kr__avviso">Pagina di prova della nuova ricerca nel sito.</p>'], $chunk);
 if (strpos($contenuto, '[[') !== false) { fwrite(STDERR, "FERMO: il contenuto contiene [[ (MODX lo eseguirebbe)\n"); exit(1); }
 $titolo = $variante === 'schede' ? 'Prova ricerca nel sito (schede)' : 'Prova ricerca nel sito';

@@ -1,0 +1,64 @@
+# Nuova ricerca nel sito: guida alla prova
+
+Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al cambio, la nuova ricerca si prova in produzione su due pagine nascoste, fuori dai menu e da Google. Il link va usato solo dal gruppo di prova.
+
+- **kosgroup.com:** https://kosgroup.com/it/prova-ricerca-schede
+- **anniazzurri.it:** https://anniazzurri.it/prova-ricerca-schede
+
+## Cosa fa
+
+- **Risultati da tutto il sito**, pagine e PDF, con le pagine dei servizi prima delle news. Capisce anche le parole scritte male. Su kosgroup.com i pulsanti per sezione filtrano i risultati.
+- **Strutture vicine.**
+  - Se la ricerca nomina un comune, una provincia o una regione, in testa compaiono le strutture di quella provincia, dalla più vicina, con telefono, orari e indicazioni stradali.
+  - Se una struttura di un'altra provincia è più vicina, una riga la segnala.
+  - «Apri la mappa a tutto schermo» porta alla nuova mappa delle strutture, anch'essa in prova. Lì la mappa di Google si carica solo dopo aver accettato i cookie di marketing.
+- **Risposta «In breve».** Per le domande pratiche (ingresso e ricovero, costi, documenti, contatti, orari, prenotazioni, referti) in testa compare una breve sintesi generata dall'AI, con i link alle pagine da cui è tratta.
+  - **Fonti:** usa solo un elenco chiuso di pagine del sito.
+  - **Quando non compare, per scelta:**
+    - domande su sintomi, diagnosi, farmaci o terapie;
+    - domande che nominano una città o una struttura;
+    - temi fiscali, psichiatria e urgenze;
+    - casi in cui le pagine non bastano.
+
+## Ricerche da provare
+
+| anniazzurri.it | Cosa guardare |
+|---|---|
+| che documenti servono per entrare in rsa | sintesi «In breve» con i link alle pagine |
+| quanto costa una rsa | sintesi sui costi e sulle convenzioni |
+| come funziona il ricovero di sollievo | sintesi e pagina del servizio tra i primi risultati |
+| il numero verde è aperto il 24 dicembre | orari festivi, con tutte le chiusure |
+| rsa a torino | strutture della provincia, con telefono e orari |
+| rsa a novara | in più, la struttura vicina in un'altra provincia |
+| centro diurno alzheimer milano | il centro diurno della provincia |
+| resideza anziani bergamo | parola scritta male: risultati comunque pertinenti |
+
+| kosgroup.com | Cosa guardare |
+|---|---|
+| come ritirare i referti online | sintesi con le istruzioni e il link |
+| prenotare una visita cardiologica | sintesi e pagine per prenotare |
+| riabilitazione ancona | strutture della provincia e pulsanti per sezione |
+| dentista macerata | in alto solo le cliniche dentali |
+| punto prelievi pesaro | in alto solo i punti prelievo |
+| villa margerita vicenza | parola scritta male: la struttura tra i primi risultati |
+| pavimento pelvico | pagina del servizio in cima |
+| ho mal di schiena cosa devo prendere | nessuna sintesi: è una domanda clinica |
+
+Poi provate le ricerche che fareste voi, o che farebbe un familiare o un paziente.
+
+## Cosa controllare e come segnalare
+
+Quando compare una sintesi, aprite la pagina citata e controllate che cifre, orari e condizioni corrispondano e siano aggiornati: è il controllo più utile.
+
+Per ogni problema, ma anche per le ricerche che funzionano bene, scrivete a Danilo Bernabeo indicando:
+
+- la ricerca esatta;
+- il sito;
+- giorno e ora;
+- cosa vi aspettavate;
+- uno screenshot.
+
+**Attenzione:**
+
+- **Dati personali:** non scrivete dati che identificano una persona, come nomi di ospiti o pazienti, codici fiscali, telefoni o codici dei referti. Le domande generiche su malattie e servizi vanno bene.
+- **Cosa succede al testo:** il testo delle ricerche non viene salvato, né da noi né nelle statistiche di Google. Passa dal servizio di Google, con sede in UE, che fa la ricerca e prepara la sintesi. Restano solo conteggi tecnici, senza testo.
