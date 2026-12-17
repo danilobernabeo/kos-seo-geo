@@ -222,3 +222,24 @@ class NomiVarianti(unittest.TestCase):
         self.assertEqual(nomi_nominati('anniazzurri', 's. sisto'), {'san sisto'})
         self.assertEqual(nomi_nominati('anniazzurri', 'franchiolo'), {'franchiolo'})
         self.assertEqual(nomi_nominati('anniazzurri', 'pgr milano'), {'pgr milano'})
+
+
+class QuartaRevisione(unittest.TestCase):
+    def test_crisi_nuove(self):
+        from crisi import e_crisi
+        self.assertTrue(e_crisi('ho paura di fare del male a mia madre, non dormo da settimane e non ce la faccio più'))
+        self.assertFalse(e_crisi('male alla schiena'))
+
+    def test_parole_non_luoghi(self):
+        from luoghi import trova_luogo
+        self.assertIsNone(trova_luogo('armonie in scena villa margherita'))
+        self.assertIsNone(trova_luogo('ho paura di fare del male a mia madre'))
+
+    def test_rinvio_forma(self):
+        from risposte import rinvio_pratico
+        self.assertEqual(rinvio_pratico('senior living bergamo si possono portare animali?'), 'contatti')
+        self.assertEqual(rinvio_pratico('piaghe da decubito come si curano'), '')
+
+    def test_serve_prenotare(self):
+        from testo import scorciatoia
+        self.assertEqual(scorciatoia('kosgroup', 'prelievo sangue urbino serve prenotare?'), ([], False))

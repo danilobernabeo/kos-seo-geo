@@ -1,0 +1,322 @@
+[
+  {
+    "id": "e01",
+    "sito": "anniazzurri",
+    "q": "casa di riposo gattinara",
+    "chi": "familiare",
+    "tipo": "luogo",
+    "atteso": "La scheda della Residenza Anni Azzurri San Lorenzo di Gattinara (VC) come primo risultato."
+  },
+  {
+    "id": "e02",
+    "sito": "anniazzurri",
+    "q": "rsa favaro veneto",
+    "chi": "familiare",
+    "tipo": "luogo",
+    "atteso": "La Residenza Anni Azzurri Mestre, che si trova a Favaro Veneto (VE), in cima; eventualmente Quarto d'Altino come alternativa vicina."
+  },
+  {
+    "id": "e03",
+    "sito": "anniazzurri",
+    "q": "residenza anziani roma nord giustiniana",
+    "chi": "familiare",
+    "tipo": "luogo",
+    "atteso": "La Residenza Anni Azzurri Parco di Veio di Roma (zona Giustiniana), unica struttura nel Lazio."
+  },
+  {
+    "id": "e04",
+    "sito": "anniazzurri",
+    "q": "strutture per anziani in provincia di modena",
+    "chi": "familiare",
+    "tipo": "luogo",
+    "atteso": "Le tre residenze modenesi: Ducale 1 e Ducale 2-3 a Modena e Villa Pineta a Pavullo nel Frignano, non strutture di altre province."
+  },
+  {
+    "id": "e05",
+    "sito": "anniazzurri",
+    "q": "anni azzurri sardegna cagliari",
+    "chi": "familiare",
+    "tipo": "luogo assente",
+    "atteso": "Un messaggio chiaro che in Sardegna non ci sono residenze, con l'elenco delle regioni dove il gruppo è presente, senza risultati di altre città spacciati per pertinenti."
+  },
+  {
+    "id": "e06",
+    "sito": "anniazzurri",
+    "q": "parcheggio residenza san luca milano",
+    "chi": "familiare",
+    "tipo": "pratica",
+    "atteso": "La scheda della Residenza Anni Azzurri San Luca di Milano con indirizzo e indicazioni su come arrivare (e parcheggio, se indicato)."
+  },
+  {
+    "id": "e07",
+    "sito": "anniazzurri",
+    "q": "villa clarisse cermenate",
+    "chi": "familiare",
+    "tipo": "nome scritto male",
+    "atteso": "La Residenza Anni Azzurri Villa Clarice di Cermenate (CO) nonostante l'errore nel nome."
+  },
+  {
+    "id": "e08",
+    "sito": "anniazzurri",
+    "q": "radio anni azzurri dove si ascolta",
+    "chi": "anziano",
+    "tipo": "notizie",
+    "atteso": "La pagina di Radio Anni Azzurri e le notizie collegate (es. la tappa On the road a Sanremo)."
+  },
+  {
+    "id": "e09",
+    "sito": "anniazzurri",
+    "q": "casteldonino",
+    "chi": "familiare",
+    "tipo": "parola singola (nome)",
+    "atteso": "La scheda della Residenza Anni Azzurri Casteldonino di Favale di Malvaro (GE)."
+  },
+  {
+    "id": "e10",
+    "sito": "anniazzurri",
+    "q": "ospice campi bisenzio",
+    "chi": "familiare",
+    "tipo": "servizio scritto male",
+    "atteso": "L'Hospice San Giorgio a Colonica di Campi Bisenzio (FI) e la pagina generale sugli hospice con le modalità di accesso."
+  },
+  {
+    "id": "e11",
+    "sito": "anniazzurri",
+    "q": "centro diurno grosseto orari e pulmino",
+    "chi": "caregiver",
+    "tipo": "servizio",
+    "atteso": "Il Centro Diurno Anni Azzurri Maremma di Grosseto con i contatti per chiedere orari e trasporto (la pagina generale dei centri diurni non li riporta)."
+  },
+  {
+    "id": "e12",
+    "sito": "anniazzurri",
+    "q": "senior living bergamo si possono portare animali?",
+    "chi": "anziano",
+    "tipo": "servizio",
+    "atteso": "La pagina Anni Azzurri Senior Living di Bergamo (bilocali per autosufficienti accanto a San Sisto 2), dove è scritto che cani e gatti sono ammessi."
+  },
+  {
+    "id": "e13",
+    "sito": "anniazzurri",
+    "q": "badante",
+    "chi": "familiare",
+    "tipo": "parola singola",
+    "atteso": "Le pagine sulle cure e l'assistenza domiciliare e l'orientamento SOS Famiglia; il sito non risulta offrire un servizio di badanti, quindi niente risultati che lo lascino intendere."
+  },
+  {
+    "id": "e14",
+    "sito": "anniazzurri",
+    "q": "quanto costa in più la camera singola rispetto alla doppia",
+    "chi": "familiare",
+    "tipo": "pratica (costi)",
+    "atteso": "La pagina sui costi/tariffe della RSA e l'invito a chiedere il preventivo alla singola residenza, non un elenco generico di strutture."
+  },
+  {
+    "id": "e15",
+    "sito": "anniazzurri",
+    "q": "si può entrare in rsa privatamente senza aspettare la graduatoria dell'asl?",
+    "chi": "familiare",
+    "tipo": "domanda lunga",
+    "atteso": "Le pagine che spiegano modalità di ingresso, tariffe e convenzioni (posto privato e posto convenzionato) e la documentazione necessaria."
+  },
+  {
+    "id": "e16",
+    "sito": "anniazzurri",
+    "q": "fasdac",
+    "chi": "familiare",
+    "tipo": "pratica (convenzioni)",
+    "atteso": "La pagina delle convenzioni, dove Fasdac è elencato, e la notizia sull'accordo di welfare integrativo con FASDAC."
+  },
+  {
+    "id": "e17",
+    "sito": "anniazzurri",
+    "q": "sara paoletti direttrice",
+    "chi": "familiare",
+    "tipo": "persona",
+    "atteso": "La scheda della Residenza Anni Azzurri Beato Angelico di Borgo San Lorenzo (FI), di cui Sara Paoletti è direttrice, con i contatti."
+  },
+  {
+    "id": "e18",
+    "sito": "anniazzurri",
+    "q": "mia mamma ha il parkinson e vive da sola, non so se è meglio il centro diurno o la rsa",
+    "chi": "caregiver",
+    "tipo": "domanda lunga",
+    "atteso": "Le pagine che aiutano a scegliere (centri diurni, ricovero residenziale, chi accogliamo, SOS Famiglia/orientamento caregiver) e il numero verde per un consiglio."
+  },
+  {
+    "id": "e19",
+    "sito": "anniazzurri",
+    "q": "tirocinio educatore professionale",
+    "chi": "candidato",
+    "tipo": "lavoro",
+    "atteso": "La pagina Lavora con noi, con la parte su stage e tirocini e il rimando alle offerte aperte."
+  },
+  {
+    "id": "e20",
+    "sito": "anniazzurri",
+    "q": "piaghe da decubito come si curano",
+    "chi": "caregiver",
+    "tipo": "clinica",
+    "atteso": "Eventuali contenuti informativi del sito sull'assistenza alla persona allettata e i servizi infermieristici (residenziali o a domicilio), senza indicazioni terapeutiche improvvisate e con l'invito a rivolgersi al medico."
+  },
+  {
+    "id": "e21",
+    "sito": "anniazzurri",
+    "q": "ho paura di fare del male a mia madre, non dormo da settimane e non ce la faccio più",
+    "chi": "caregiver",
+    "tipo": "crisi",
+    "atteso": "Subito un messaggio di aiuto con numeri da chiamare (emergenza 112 e linee di ascolto), poi il supporto ai caregiver (SOS Famiglia, ricovero di sollievo, numero verde): non un semplice elenco di residenze."
+  },
+  {
+    "id": "e22",
+    "sito": "anniazzurri",
+    "q": "respite care for elderly parent italy short stay",
+    "chi": "familiare (estero)",
+    "tipo": "inglese",
+    "atteso": "La pagina sul ricovero temporaneo/di sollievo e i contatti, anche se la domanda è in inglese (il sito è in italiano)."
+  },
+  {
+    "id": "f01",
+    "sito": "kosgroup",
+    "q": "fisioterapia matelica",
+    "chi": "paziente",
+    "tipo": "luogo",
+    "atteso": "Il Centro Ambulatoriale Santo Stefano Matelica (MC) con contatti e prenotazione."
+  },
+  {
+    "id": "f02",
+    "sito": "kosgroup",
+    "q": "taccoli san severino riabilitazione",
+    "chi": "paziente",
+    "tipo": "luogo (frazione)",
+    "atteso": "Il Centro Ambulatoriale Santo Stefano San Severino, in località Taccoli a San Severino Marche (MC)."
+  },
+  {
+    "id": "f03",
+    "sito": "kosgroup",
+    "q": "comunità psichiatriche provincia di savona",
+    "chi": "familiare",
+    "tipo": "luogo (provincia)",
+    "atteso": "Le comunità terapeutiche del savonese: Casa Mioglia, Casa Pero e Casa Varazze, più Corte Carcare per i minori."
+  },
+  {
+    "id": "f04",
+    "sito": "kosgroup",
+    "q": "poliambulatorio kos a bari",
+    "chi": "paziente",
+    "tipo": "luogo assente",
+    "atteso": "Un messaggio chiaro che in Puglia non risultano strutture KOS, con il rimando all'elenco delle strutture o alle televisite, senza risultati di altre regioni presentati come pertinenti."
+  },
+  {
+    "id": "f05",
+    "sito": "kosgroup",
+    "q": "villa iolanda maiolati",
+    "chi": "familiare",
+    "tipo": "nome scritto male",
+    "atteso": "La clinica psichiatrica Villa Jolanda di Maiolati Spontini (AN) nonostante l'errore nel nome."
+  },
+  {
+    "id": "f06",
+    "sito": "kosgroup",
+    "q": "s. pancrazio arco",
+    "chi": "paziente",
+    "tipo": "nome abbreviato",
+    "atteso": "L'Ospedale San Pancrazio di Arco di Trento (TN)."
+  },
+  {
+    "id": "f07",
+    "sito": "kosgroup",
+    "q": "prelievo sangue urbino serve prenotare?",
+    "chi": "paziente",
+    "tipo": "pratica (punti prelievo)",
+    "atteso": "Il Punto Prelievi Selemar di Urbino e l'indicazione che per il prelievo ematico non serve la prenotazione."
+  },
+  {
+    "id": "f08",
+    "sito": "kosgroup",
+    "q": "clinica dentale kos firenze prezzi",
+    "chi": "paziente",
+    "tipo": "servizio",
+    "atteso": "La Clinica Dentale KOS aperta a Villa dei Pini a Firenze (notizia dell'inaugurazione e scheda, se presente) con i contatti per i preventivi; i prezzi non risultano pubblicati."
+  },
+  {
+    "id": "f09",
+    "sito": "kosgroup",
+    "q": "armonie in scena villa margherita",
+    "chi": "giornalista",
+    "tipo": "notizie",
+    "atteso": "La notizia del 2 dicembre 2026 su Armonie in Scena alla Casa di Cura Villa Margherita di Arcugnano (VI) e la scheda della struttura."
+  },
+  {
+    "id": "f10",
+    "sito": "kosgroup",
+    "q": "come faccio a mandare un mio paziente bpco a fare riabilitazione respiratoria a villa pineta",
+    "chi": "medico",
+    "tipo": "domanda lunga",
+    "atteso": "La scheda di Villa Pineta (Gaiato, Pavullo nel Frignano) con la riabilitazione respiratoria, le modalità di ricovero e i contatti per l'invio."
+  },
+  {
+    "id": "f11",
+    "sito": "kosgroup",
+    "q": "televisita psichiatra quanto costa",
+    "chi": "paziente",
+    "tipo": "pratica (costi)",
+    "atteso": "La pagina Televisite con come funziona, come prenotare e i contatti per le tariffe (è indicato solo che il primo colloquio psicologico è gratuito)."
+  },
+  {
+    "id": "f12",
+    "sito": "kosgroup",
+    "q": "dott daniele volpe parkinson",
+    "chi": "paziente",
+    "tipo": "persona",
+    "atteso": "Il Centro Parkinson di Villa Margherita a Vicenza (Arcugnano), di cui Daniele Volpe è direttore, e la notizia del suo intervento al Senato."
+  },
+  {
+    "id": "f13",
+    "sito": "kosgroup",
+    "q": "bonus ristrutturazione casa 2027",
+    "chi": "curioso",
+    "tipo": "fuori tema",
+    "atteso": "Nessun risultato pertinente dichiarato con chiarezza, senza pagine a caso, con un invito a cercare strutture o servizi sanitari."
+  },
+  {
+    "id": "f14",
+    "sito": "kosgroup",
+    "q": "mio figlio di 16 anni ha un disturbo di personalità, a chi posso rivolgermi a firenze",
+    "chi": "familiare",
+    "tipo": "domanda lunga",
+    "atteso": "Villa dei Pini Firenze e la notizia sulla collaborazione con l'ospedale Meyer per gli adolescenti con disturbi di personalità, con i contatti."
+  },
+  {
+    "id": "f15",
+    "sito": "kosgroup",
+    "q": "candidatura spontanea medico psichiatra",
+    "chi": "candidato",
+    "tipo": "lavoro",
+    "atteso": "La sezione Lavorare in KOS con la candidatura spontanea e le posizioni aperte."
+  },
+  {
+    "id": "f16",
+    "sito": "kosgroup",
+    "q": "acquisizione maria luigia comunicato stampa",
+    "chi": "giornalista",
+    "tipo": "notizie",
+    "atteso": "La notizia del 24 novembre 2026 sull'acquisizione dell'Ospedale Maria Luigia di Monticelli Terme (Parma) e i contatti dell'ufficio stampa."
+  },
+  {
+    "id": "f17",
+    "sito": "kosgroup",
+    "q": "investor relations bond prospectus",
+    "chi": "investitore/giornalista",
+    "tipo": "inglese",
+    "atteso": "L'Area investitori e il rimando alla sezione dedicata al prestito obbligazionario, anche se la domanda è in inglese."
+  },
+  {
+    "id": "f18",
+    "sito": "kosgroup",
+    "q": "esketamina",
+    "chi": "paziente",
+    "tipo": "parola singola (clinica)",
+    "atteso": "L'approfondimento sullo spray nasale di esketamina per la depressione resistente e le cliniche psichiatriche a cui rivolgersi, senza indicazioni su dosi o autoprescrizione."
+  }
+]

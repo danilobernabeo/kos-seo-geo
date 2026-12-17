@@ -5,7 +5,12 @@ import unicodedata
 
 CRISI = re.compile(
     r'\b(suicid\w*|togliermi\s+la\s+vita|farla\s+finita|uccidermi|ammazzarmi|voglio\s+morire|non\s+voglio\s+(?:pi[uù]\s+)?vivere|'
-    r'autolesion\w*|tagliarmi|farmi\s+del\s+male|overdose)\b', re.I)
+    r'autolesion\w*|tagliarmi|farmi\s+del\s+male|overdose|'
+    # 17/12 notte (quarta revisione, «ho paura di fare del male a mia madre… non ce la faccio più»): paura di fare del
+    # male a sé o a un altro, sfinimento; nel dubbio il riquadro di aiuto costa poco
+    r'(?:fare|fargli|farle|farci|farti)\s+del\s+male|uccider(?:lo|la|li|mi|e)|ammazzar(?:lo|la|li|e)|'
+    r'non\s+ce\s+la\s+faccio\s+pi[uù]|sparire\s+per\s+sempre|non\s+ha\s+(?:pi[uù]\s+)?senso\s+(?:vivere|la\s+vita)|'
+    r'nessuna\s+via\s+d\s*uscita)\b', re.I)
 
 
 def e_crisi(testo):

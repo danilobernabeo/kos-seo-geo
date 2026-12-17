@@ -129,6 +129,9 @@ def scorciatoia(sito, q):
     """(pagine da mettere in cima, sola_frase) oppure ([], False). Le frasi con «=» valgono solo come ricerca intera
     («lavoro» sì, «medicina del lavoro» no)."""
     n = ' ' + normalizza(q) + ' '
+    # chi chiede se serve prenotare non vuole il modulo di prenotazione (quarta revisione, 17/12 notte)
+    if re.search(r' (?:serve|servono|bisogna|occorre|devo|e necessari[ao]|obbligatori[ao]) (?:\w+ )?prenot', n):
+        return [], False
     resto_vuoto = lambda frase: not [w for w in n.replace(' ' + frase + ' ', ' ').split() if w not in VUOTE]
     for frasi, pagine in SCORCIATOIE.get(sito, []):
         for f in sorted(frasi, key=len, reverse=True):

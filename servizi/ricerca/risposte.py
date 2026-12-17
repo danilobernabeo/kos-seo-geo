@@ -156,6 +156,11 @@ def _nomi_strutture():
 _PRATICHE_ALTRE = re.compile(r' (?:cosa (?:devo |bisogna )?portare|disdir|disdett|annullare (?:la |una |l )?(?:visita|prenotazion|appuntament)|'
                              r'spostare (?:la |una |l )?(?:visita|prenotazion|appuntament)|lista d attesa|liste d attesa|tempi d attesa|'
                              r'quanto tempo ci vuole|quanto si aspetta|posto (?:libero|disponibile)|posti (?:liberi|disponibili))')
+# forma di domanda pratica (quarta revisione, 17/12 notte: «si può entrare in rsa privatamente…», «si possono portare
+# animali?», «serve prenotare?», «non so se è meglio il centro diurno o la rsa»)
+_FORMA_DOMANDA = re.compile(r' (?:si puo|si possono|posso|possiamo|come faccio|come fare|serve|servono|bisogna|occorre|'
+                            r'devo|e possibile|e meglio|non so se|meglio (?:il|la|lo|un|una)|a chi (?:posso|devo|mi)|'
+                            r'chi (?:devo|posso) (?:chiamare|contattare)) ')
 _CLINICHE = re.compile(r'sintom|diagnos|farmac|medicin|terapi|dolor|mal di |cura |curare|guari|rimedi|dosaggi|effetti collateral')
 
 
@@ -170,7 +175,7 @@ _RINVII = (('visite', re.compile(r'visit[ae] (?:a |ai |dei |delle |degli )?(?:pa
 def rinvio_pratico(testo):
     """Tipo di rinvio per una domanda pratica ('visite', 'fiscale', 'disdetta', 'ricovero' o 'contatti'), '' se non serve."""
     t = ' ' + _norm(testo) + ' '
-    if not (_PRATICHE.search(t) or _PRATICHE_ALTRE.search(t)) or _CLINICHE.search(t):
+    if not (_PRATICHE.search(t) or _PRATICHE_ALTRE.search(t) or _FORMA_DOMANDA.search(t)) or _CLINICHE.search(t):
         return ''
     return next((k for k, r in _RINVII if r.search(t)), 'contatti')
 
