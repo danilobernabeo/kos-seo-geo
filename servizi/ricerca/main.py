@@ -348,6 +348,13 @@ def cerca():
                 # nome della struttura anche nella ricerca corretta da Vertex («villa margerita» → «villa margherita»)
                 q_nomi = esito.get('correzione') or testo
                 nomi = [] if in_cima else nomi_nominati(sito, q_nomi)
+                # la correzione di Vertex può rovinare un nome giusto («pgr milano» → «pgt milano»): vale il testo
+                # della persona, e il «Forse cercavi» sparisce (revisione del 17/12 sera)
+                if not nomi and not in_cima and q_nomi != testo:
+                    nomi = nomi_nominati(sito, testo)
+                    if nomi:
+                        q_nomi = testo
+                        esito['correzione'] = ''
                 if nomi:
                     ris = esito['risultati']
                     suoi = sorted((x for x in ris if nomina(nomi, x['titolo'], x['url'])),
@@ -360,7 +367,10 @@ def cerca():
                 # scendono in fondo («rsa pinerolo»: Torino e Piemonte, non Genova ed Emilia-Romagna).
                 # (non quando la ricerca nomina una struttura: «rsa santena» vuole la scheda e i documenti di Santena
                 # prima delle pagine di Torino e del Piemonte)
-                if zona_q and not in_cima and not nomi and (RESIDENZE in aree_cercate(testo) or zona_q['solo_luogo']):
+                # ricerche di notizie ed eventi («sanremo in residenza 2026»): niente pagine di zona né riquadro
+                notizie = bool(CHIEDE_NEWS.search(normalizza(testo)))
+                if zona_q and not in_cima and not nomi and not notizie and \
+                        (RESIDENZE in aree_cercate(testo) or zona_q['solo_luogo']):
                     mie, tutte = pagine_di_zona(sito, zona_q)
                     # le pagine di zona parlano di RSA: per hospice, centri diurni e appartamenti non salgono in cima
                     # («centro diurno milano»: prima il centro diurno e «I nostri centri diurni»)
@@ -388,7 +398,8 @@ def cerca():
                 # le ricerche di crisi né per le scorciatoie di sola frase. Nel log solo il tipo di luogo.
                 # niente riquadro per chi cerca lavoro («cercate infermieri a torino?»: le schede delle residenze non
                 # rispondono, la pagina delle candidature sì; 17/12)
-                if not crisi and not (in_cima and sola_frase) and not LAVORO.search(' ' + normalizza(testo) + ' '):
+                if not crisi and not notizie and not (in_cima and sola_frase) and \
+                        not LAVORO.search(' ' + normalizza(testo) + ' '):
                     # struttura cercata per nome (17/12): la sua scheda e la mappa su di lei, al posto della zona
                     luogo = (struttura_nominata(sito, q_nomi) if nomi else None) or \
                         strutture_vicine(sito, esito.get('correzione') or testo)

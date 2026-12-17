@@ -329,15 +329,19 @@ _GENERICO_NOME = re.compile(r'^(?:residenza anni azzurri|anni azzurri|residenza|
 def nomi_nominati(sito, q):
     """Parti distintive dei nomi delle strutture del sito presenti nella ricerca («rsa villa clarice» → {'villa clarice'}),
     almeno 5 lettere; le più lunghe assorbono quelle contenute («villa reale monza» non dà anche «villa reale») (17/12)."""
-    t = ' ' + normalizza(q) + ' '
+    t0 = ' ' + normalizza(q) + ' '
+    # «s. sisto», «s stefano»: l'iniziale vale San, Santo o Santa (revisione del 17/12 sera)
+    testi = [t0] + ([t0.replace(' s ', f' {x} ') for x in ('san', 'santo', 'santa')] if ' s ' in t0 else [])
     nomi = set()
     for s in _STRUTTURE:
         if sito != 'kosgroup' and s['sito'] != sito:
             continue
         for f in (normalizza(s['nome']), normalizza(s['url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' '))):
             n = _GENERICO_NOME.sub('', f).strip()
-            if len(n) >= 5 and n not in {'anni azzurri', 'gruppo kos', 'kos'} and f' {n} ' in t:
-                nomi.add(n)
+            # senza le iniziali puntate del nome («B. Franchiolo» → «franchiolo»)
+            for m in {n, re.sub(r'(?:^| )\w(?= )', '', n).strip()}:
+                if len(m) >= 5 and m not in {'anni azzurri', 'gruppo kos', 'kos'} and any(f' {m} ' in t for t in testi):
+                    nomi.add(m)
     return {n for n in nomi if not any(n != m and f' {n} ' in f' {m} ' for m in nomi)}
 
 

@@ -210,3 +210,11 @@ class Revisione1712Notte(unittest.TestCase):
         r2 = [{'titolo': 'Bobby Solo in visita', 'url': K + 'news-e-media/news/2026/bobby'},
               {'titolo': 'Odontoiatria', 'url': K + 'servizi-e-cure/odontoiatria'}]
         self.assertEqual(main.notizie_dopo('kosgroup', 'bobby solo', r2)[0]['titolo'], 'Bobby Solo in visita')
+
+
+class NomiVarianti(unittest.TestCase):
+    def test_iniziali_e_san(self):
+        from luoghi import nomi_nominati
+        self.assertEqual(nomi_nominati('anniazzurri', 's. sisto'), {'san sisto'})
+        self.assertEqual(nomi_nominati('anniazzurri', 'franchiolo'), {'franchiolo'})
+        self.assertEqual(nomi_nominati('anniazzurri', 'pgr milano'), {'pgr milano'})
