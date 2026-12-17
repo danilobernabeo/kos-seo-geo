@@ -159,9 +159,20 @@ _PRATICHE_ALTRE = re.compile(r' (?:cosa (?:devo |bisogna )?portare|disdir|disdet
 _CLINICHE = re.compile(r'sintom|diagnos|farmac|medicin|terapi|dolor|mal di |cura |curare|guari|rimedi|dosaggi|effetti collateral')
 
 
+# tipo di rinvio (revisione del 17/12 sera): un testo per intento, non lo stesso numero verde per tutto
+_RINVII = (('visite', re.compile(r'visit[ae] (?:a |ai |dei |delle |degli )?(?:parenti|familiari|ospiti|anzian)|orari[o]? (?:di |delle |per le )?visit|'
+                                 r'(?:posso|possono|puo|si puo) (?:andare a )?(?:visitare|trovare)')),
+           ('fiscale', re.compile(r'730|detra|dedu|fiscal|agenzia delle entrate|certificazione (?:delle )?spese')),
+           ('disdetta', re.compile(r'disdir|disdett|annullare|spostare')),
+           ('ricovero', re.compile(r'cosa (?:devo |bisogna )?portare')))
+
+
 def rinvio_pratico(testo):
+    """Tipo di rinvio per una domanda pratica ('visite', 'fiscale', 'disdetta', 'ricovero' o 'contatti'), '' se non serve."""
     t = ' ' + _norm(testo) + ' '
-    return bool(_PRATICHE.search(t) or _PRATICHE_ALTRE.search(t)) and not _CLINICHE.search(t)
+    if not (_PRATICHE.search(t) or _PRATICHE_ALTRE.search(t)) or _CLINICHE.search(t):
+        return ''
+    return next((k for k, r in _RINVII if r.search(t)), 'contatti')
 
 
 def domanda_pratica(testo):

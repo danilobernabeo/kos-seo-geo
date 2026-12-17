@@ -30,7 +30,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from luoghi import RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
+from luoghi import PIU_VICINE, RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta, rinvio_pratico
 from testo import normalizza, cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
@@ -82,6 +82,30 @@ def pdf_dopo(risultati):
     """I PDF dopo le pagine, a parità di ordine (valutazione del 10/12: «prenotare una visita» dava in cima il PDF di
     una sola struttura)."""
     return sorted(risultati, key=lambda r: r['url'].lower().endswith('.pdf'))
+
+
+# Ricerche di notizie: per queste news ed eventi restano dove li mette Vertex
+CHIEDE_NEWS = re.compile(r'\b(?:news|notizi|novita|event[oi]|convegn|congress|comunicat|stampa|premi[oa]?|inaugur|'
+                         r'intervist|webinar|20\d\d)')
+# pagine indice e home: come risultato non rispondono a nulla (revisione del 17/12: «News» in quattro ricerche)
+INDICI = {'https://anniazzurri.it', 'https://anniazzurri.it/news', 'https://kosgroup.com', 'https://kosgroup.com/it',
+          K + 'news-e-media', K + 'news-e-media/news', K + 'news-e-media/approfondimenti', K + 'news-e-media/video'}
+
+
+def notizie_dopo(sito, q, risultati):
+    """Revisione del 17/12 sera (problema 9): su kosgroup.com news, comunicati, eventi e video scendono sotto le altre
+    pagine, salvo che la ricerca chieda notizie o che solo una news abbia le parole cercate («bobby solo»). Gli
+    approfondimenti restano dove sono (per «ictus» la risposta giusta è spesso l'approfondimento). Su entrambi i siti
+    tolte home e pagine indice."""
+    if CHIEDE_NEWS.search(normalizza(q)):
+        return risultati
+    risultati = [r for r in risultati if r['url'].rstrip('/') not in INDICI] or risultati
+    if sito != 'kosgroup':
+        return risultati
+    notizia = lambda r: sezione_di(r['url'], sito) in ('news', 'video')
+    passa = lambda r: in_titolo(q, r['titolo'], r['url'], r.get('estratto', ''))
+    altre_pertinenti = any(passa(r) for r in risultati if not notizia(r))
+    return sorted(risultati, key=lambda r: notizia(r) and (altre_pertinenti or not passa(r)))
 
 
 def con_parole_prima(q, risultati):
@@ -303,6 +327,8 @@ def cerca():
             esito['correzione'] = senza_aggiunta(esito['correzione'], zona_q['aggiunta'], testo)
         if not sezione and not cerca_documenti(testo):
             esito['risultati'] = pdf_dopo(esito['risultati'])
+        if not sezione and pagina == 1:
+            esito['risultati'] = notizie_dopo(sito, esito.get('correzione') or testo, esito['risultati'])
         if not sezione:
             if pagina == 1:
                 in_cima, sola_frase = scorciatoia(sito, testo)
@@ -312,6 +338,8 @@ def cerca():
                         [x for x in esito['risultati'] if x['url'].rstrip('/') not in url_cima]
                     esito['risultati'] = esito['risultati'][:RISULTATI_PER_PAGINA]
                     esito['scorciatoia'] = True
+                    # la scorciatoia ha già capito la ricerca: niente «Forse cercavi» («cercate infermieri», 17/12)
+                    esito['correzione'] = ''
                     if sola_frase:
                         esito['sezioni'] = []
                 # Struttura nominata (17/12, «rsa villa clarice»): i risultati che la nominano nel titolo o
@@ -366,6 +394,16 @@ def cerca():
                         strutture_vicine(sito, esito.get('correzione') or testo)
                     if luogo:
                         esito['luogo'] = luogo
+                        # nessuna struttura del tipo cercato in zona (revisione del 17/12 sera, «ospedale provincia
+                        # di fermo»): in testa ai risultati le schede delle stesse strutture proposte nel riquadro
+                        if luogo.get('tipo') != 'struttura' and not luogo.get('zona') and luogo.get('strutture'):
+                            prime = luogo['strutture'][:PIU_VICINE]
+                            url_p = {x['url'].rstrip('/') for x in prime}
+                            per_url = {x['url'].rstrip('/'): x for x in esito['risultati']}
+                            esito['risultati'] = ([per_url.get(x['url'].rstrip('/')) or
+                                                   {'titolo': x['nome'], 'url': x['url'], 'estratto': ''} for x in prime] +
+                                                  [x for x in esito['risultati'] if x['url'].rstrip('/') not in url_p]
+                                                  )[:RISULTATI_PER_PAGINA]
                 # Risposta generata (15/12, perimetro dell'offerta e del DPO: risposte.py): la pagina la chiede a
                 # /risposta solo se qui è segnata come possibile, così i risultati non aspettano l'AI.
                 if sito in RISPOSTE and not crisi and domanda_pratica(testo) and \
@@ -373,8 +411,9 @@ def cerca():
                     esito['risposta'] = True
                 # riga di rinvio al contatto giusto se la sintesi manca (17/12)
                 # ma non accanto a un riquadro, che dà già telefoni e orari (revisione del 17/12 sera: a14, k12, a12)
-                if not crisi and not esito.get('luogo') and rinvio_pratico(testo):
-                    esito['rinvio'] = True
+                rinvio = '' if crisi or esito.get('luogo') else rinvio_pratico(testo)
+                if rinvio:
+                    esito['rinvio'] = rinvio
                 # Risultati deboli (terza valutazione, 10/12): ricerca di una o due parole, nessuna scorciatoia e
                 # nessuno dei risultati (né dei 25 HIGH, per kosgroup) con le parole nel titolo, nell'indirizzo o
                 # nell'estratto: la pagina avvisa che sono solo i risultati più vicini («unisalute», «medicina del

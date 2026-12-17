@@ -183,3 +183,30 @@ class Revisione1712Sera(unittest.TestCase):
         self.assertTrue(r and r['strutture'])
         self.assertTrue(all(x['km'] <= 100 for x in r['strutture']))
 
+
+
+class Revisione1712Notte(unittest.TestCase):
+    def test_varianti_luoghi(self):
+        from luoghi import trova_luogo
+        self.assertEqual(trova_luogo('rsa san remo')[1], 'Sanremo')
+        self.assertEqual(trova_luogo('nursing home near milan prices')[1], 'Milano')
+
+    def test_citta_leggibile(self):
+        from luoghi import citta_leggibile
+        self.assertEqual(citta_leggibile('San Benedetto Del Tronto'), 'San Benedetto del Tronto')
+        self.assertEqual(citta_leggibile("Quarto D'Altino"), "Quarto d'Altino")
+
+    def test_notizie_dopo(self):
+        import main
+        K = main.K
+        r = [{'titolo': 'Nuovi punti prelievi KOS a Bollate', 'url': K + 'news-e-media/news/2026/nuovi-punti-bollate'},
+             {'titolo': 'Poliambulatorio San Martino', 'url': K + 'centri/poliambulatorio-san-martino', 'estratto': 'Bollate'},
+             {'titolo': 'News', 'url': K + 'news-e-media/news'}]
+        o = main.notizie_dopo('kosgroup', 'strutture bollate', r)
+        self.assertEqual([x['titolo'] for x in o], ['Poliambulatorio San Martino', 'Nuovi punti prelievi KOS a Bollate'])
+        # ricerca di notizie: ordine invariato
+        self.assertEqual(main.notizie_dopo('kosgroup', 'news bollate', r), r)
+        # solo la news ha le parole: resta in cima
+        r2 = [{'titolo': 'Bobby Solo in visita', 'url': K + 'news-e-media/news/2026/bobby'},
+              {'titolo': 'Odontoiatria', 'url': K + 'servizi-e-cure/odontoiatria'}]
+        self.assertEqual(main.notizie_dopo('kosgroup', 'bobby solo', r2)[0]['titolo'], 'Bobby Solo in visita')

@@ -139,16 +139,35 @@
   // /risposta. Testo come testo (niente HTML dal modello), grassetti **…** resi, numeri delle fonti come link.
   // Rinvio (17/12, revisione indipendente): per le domande pratiche senza sintesi, al posto dei pallini una riga con il
   // contatto giusto per il sito
+  // testi per intento (revisione del 17/12 sera): gli orari delle visite li sa la residenza, non il numero verde
+  var C_AA = '<a href="/contatti">Contatti</a>', C_KOS = '<a href="/it/contattaci">Contatti</a>';
   var RINVIO = {
-    anniazzurri: 'Per questa domanda il modo più rapido è parlarne con noi: numero verde <a href="tel:800131851">800 131 851</a> ' +
-      '(dal lunedì al venerdì, 9-17) oppure la pagina <a href="/contatti">Contatti</a>.',
-    kosgroup: 'Per questa domanda contatta direttamente la struttura che ti interessa: telefoni e orari sono nella pagina ' +
-      '<a href="/it/contattaci">Contatti</a>. Per prenotare una visita puoi usare <a href="/it/prenota-online">Prenota online</a>.'
+    anniazzurri: {
+      contatti: 'Per questa domanda il modo più rapido è parlarne con noi: numero verde <a href="tel:800131851">800 131 851</a> ' +
+        '(giorni e orari nella pagina ' + C_AA + ').',
+      visite: 'Orari e regole delle visite li decide ogni residenza: li trovi nella scheda della residenza e nella sua carta dei ' +
+        'servizi, oppure chiedi direttamente alla residenza.',
+      ricovero: 'Cosa portare all\'ingresso lo indica la residenza, di solito nella sua carta dei servizi: in caso di dubbi ' +
+        'chiedi direttamente alla residenza o al numero verde <a href="tel:800131851">800 131 851</a>.',
+      fiscale: 'Per le detrazioni rivolgiti al tuo CAF o al commercialista; per la documentazione delle spese chiedi alla residenza.'
+    },
+    kosgroup: {
+      contatti: 'Per questa domanda contatta direttamente la struttura che ti interessa: telefoni e orari sono nella pagina ' +
+        C_KOS + '. Per prenotare una visita puoi usare <a href="/it/prenota-online">Prenota online</a>.',
+      disdetta: 'Per disdire o spostare un appuntamento contatta la struttura in cui hai prenotato: telefoni e orari sono nella ' +
+        'pagina ' + C_KOS + '.',
+      visite: 'Orari e regole delle visite li decide ogni struttura: chiedi alla struttura che ti interessa (telefoni nella pagina ' +
+        C_KOS + ').',
+      ricovero: 'Cosa portare per il ricovero lo indica la struttura in cui sarai ricoverato: chiedi direttamente a lei ' +
+        '(telefoni nella pagina ' + C_KOS + ').',
+      fiscale: 'Per le detrazioni rivolgiti al tuo CAF o al commercialista; per la documentazione delle spese chiedi alla struttura.'
+    }
   };
   function rinvio(j) {
-    if (!j.rinvio || !RINVIO[sito]) return false;
+    var t = RINVIO[sito] && (RINVIO[sito][j.rinvio] || RINVIO[sito].contatti);
+    if (!j.rinvio || !t) return false;
     rispostaBox.className = 'kr__risposta kr__rinvio'; rispostaBox.removeAttribute('aria-busy');
-    rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo" class="kr__etichetta">A chi chiedere</h2><p>' + RINVIO[sito] + '</p>';
+    rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo" class="kr__etichetta">A chi chiedere</h2><p>' + t + '</p>';
     rispostaBox.hidden = false;
     return true;
   }

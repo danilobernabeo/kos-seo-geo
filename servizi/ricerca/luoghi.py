@@ -100,7 +100,10 @@ INDICATORI = {'a', 'ad', 'in', 'di', 'da', 'vicino', 'presso', 'zona', 'provinci
 
 
 ALIAS = {'reggio emilia': "Reggio nell'Emilia", 'reggio calabria': 'Reggio di Calabria',
-         'bolzano bozen': 'Bolzano', 'forli': 'Forlì', 'pesaro urbino': 'Pesaro'}
+         'bolzano bozen': 'Bolzano', 'forli': 'Forlì', 'pesaro urbino': 'Pesaro',
+         # grafie staccate e nomi inglesi delle città principali (revisione del 17/12: «rsa san remo», «near milan»)
+         'san remo': 'Sanremo', 'milan': 'Milano', 'rome': 'Roma', 'turin': 'Torino', 'genoa': 'Genova',
+         'venice': 'Venezia', 'florence': 'Firenze', 'naples': 'Napoli', 'padua': 'Padova', 'mantua': 'Mantova'}
 
 
 # tipo di struttura ambulatoriale dalla ricerca (16/12): «punto prelievi pesaro» mostra solo i punti prelievo, non tutta
@@ -524,9 +527,18 @@ def telefono_leggibile(numero):
     return f'{n[:lungo]} {n[lungo:]}'
 
 
+_MINUSCOLE_CITTA = re.compile(r"(?<=\S )(Del|Della|Dello|Dei|Degli|Delle|Di|Da|In|Sul|Sulla|Al|Alla|E|D'|Dell')(?=[ A-Z])")
+
+
+def citta_leggibile(c):
+    """Preposizioni minuscole nei nomi delle città che arrivano maiuscole dai dati («San Benedetto Del Tronto»,
+    «Quarto D'Altino», revisione del 17/12)."""
+    return _MINUSCOLE_CITTA.sub(lambda m: m.group(1).lower(), c or '')
+
+
 def _scheda(s):
     """Nome, indirizzo, telefono e orari di oggi per la scheda del riquadro (14/12). Campi vuoti se mancano nei dati."""
-    return {'nome': s['nome'], 'url': s['url'], 'citta': s['citta'], 'km': round(s['km']), 'codice': s.get('codice', ''),
+    return {'nome': s['nome'], 'url': s['url'], 'citta': citta_leggibile(s['citta']), 'km': round(s['km']), 'codice': s.get('codice', ''),
             'via': s.get('via', ''), 'cap': s.get('cap', ''), 'sp': s.get('sp', ''), 'telefono': telefono_leggibile(s.get('telefono', '')),
             'tel': s.get('telefono', ''), 'oggi': oggi(s.get('orari', ''), s.get('orari_speciali', '')), 'place_id': s.get('place_id', ''),
             'lat': s['lat'], 'lon': s['lon'], 'rt': s.get('rt')}
