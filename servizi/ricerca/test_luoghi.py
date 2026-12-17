@@ -145,6 +145,9 @@ class Zona1712(unittest.TestCase):
         self.assertTrue(nomina({'villa clarice'}, 'Carta dei servizi – Residenza Anni Azzurri Villa Clarice', ''))
         self.assertTrue(nomina({'villa clarice'}, '', 'https://anniazzurri.it/s/residenza-anni-azzurri-villa-clarice/Pieghevole%20informativo.pdf'))
         self.assertFalse(nomina({'villa clarice'}, 'Residenza Anni Azzurri Villa Reale - Monza', ''))
+        from luoghi import ordine_struttura
+        self.assertEqual([ordine_struttura(u) for u in ('https://anniazzurri.it/residenza-anni-azzurri-villa-clarice',
+                          'https://anniazzurri.it/s/x/Carta%20dei%20servizi.pdf', 'https://anniazzurri.it/valzer-e-samba-alla-rsa-villa-clarice')], [0, 1, 2])
 
     def test_vicina_fuori_con_scarto(self):
         r = strutture_vicine('anniazzurri', 'rsa pinerolo')

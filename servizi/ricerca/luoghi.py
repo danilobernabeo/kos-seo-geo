@@ -343,6 +343,16 @@ def nomina(nomi, titolo, url):
     return any(f' {n} ' in testo for n in nomi)
 
 
+_URL_STRUTTURE = {s['url'].rstrip('/') for s in _STRUTTURE}
+
+
+def ordine_struttura(url):
+    """Ordine dei risultati della struttura nominata (17/12): la sua scheda, poi i suoi documenti (carta dei servizi,
+    pieghevole), poi il resto (news)."""
+    u = (url or '').rstrip('/')
+    return 0 if u in _URL_STRUTTURE else 1 if u.lower().endswith('.pdf') else 2
+
+
 def pagine_di_zona(sito, zona):
     """(pagine della zona [(url, titolo)] in ordine provincia, regione; url di tutte le pagine di zona del sito)."""
     d = _PAGINE_ZONA.get(sito) or {}
