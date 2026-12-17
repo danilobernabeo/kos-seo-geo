@@ -28,7 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from luoghi import RESIDENZE, aree_cercate, nomi_nominati, nomina, ordine_struttura, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
+from luoghi import RESIDENZE, aree_cercate, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta
 from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
@@ -352,7 +352,9 @@ def cerca():
                 # Luogo nominato (offerta del 10/12): strutture della zona o le più vicine, sopra i risultati. Non per
                 # le ricerche di crisi né per le scorciatoie di sola frase. Nel log solo il tipo di luogo.
                 if not crisi and not (in_cima and sola_frase):
-                    luogo = strutture_vicine(sito, esito.get('correzione') or testo)
+                    # struttura cercata per nome (17/12): la sua scheda e la mappa su di lei, al posto della zona
+                    luogo = (struttura_nominata(sito, testo) if nomi else None) or \
+                        strutture_vicine(sito, esito.get('correzione') or testo)
                     if luogo:
                         esito['luogo'] = luogo
                 # Risposta generata (15/12, perimetro dell'offerta e del DPO: risposte.py): la pagina la chiede a

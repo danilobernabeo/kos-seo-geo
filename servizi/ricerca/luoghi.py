@@ -336,6 +336,34 @@ def nomi_nominati(sito, q):
     return {n for n in nomi if not any(n != m and f' {n} ' in f' {m} ' for m in nomi)}
 
 
+def struttura_nominata(sito, q, massimo=4):
+    """Riquadro per una struttura cercata per nome (17/12, «rsa villa clarice»): la sua scheda (o le schede, se il nome
+    è di più strutture: «san giuseppe») e la mappa compatta su di lei. None se il nome non c'è o è troppo generico
+    (più di «massimo» strutture: «santo stefano» su kosgroup.com)."""
+    nomi = nomi_nominati(sito, q)
+    if not nomi:
+        return None
+    trovate = []
+    for s in _STRUTTURE:
+        if sito != 'kosgroup' and s['sito'] != sito:
+            continue
+        frasi = (normalizza(s['nome']), normalizza(s['url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' ')))
+        if any(_GENERICO_NOME.sub('', f).strip() in nomi for f in frasi):
+            trovate.append(s)
+    # nome condiviso da molte strutture, anche come parte di un nome più lungo («santo stefano»: 20 centri): niente
+    # riquadro, restano i risultati
+    contengono = sum(1 for s in _STRUTTURE if (sito == 'kosgroup' or s['sito'] == sito) and any(
+        f' {n} ' in f" {normalizza(s['nome'])} {normalizza(s['url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' '))} "
+        for n in nomi))
+    if not trovate or len(trovate) > massimo or contengono > massimo:
+        return None
+    nome = ' '.join(w.capitalize() for w in sorted(nomi, key=len)[-1].split())
+    return {'nome': nome, 'tipo': 'struttura', 'zona': True, 'totale_zona': len(trovate), 'sigla': '', 'regione': '',
+            'provincia': '', 'totale_mappa': len(trovate), 'raggio_km': RAGGIO_KM, 'lontano': False, 'vicina_fuori': None,
+            'aree': [], 'unita': '', 'strutture': [_scheda({**s, 'km': 0}) for s in trovate],
+            'mappa_rt': [s['rt'] for s in trovate if s.get('rt')]}
+
+
 def nomina(nomi, titolo, url):
     """True se il titolo o l'indirizzo del risultato contengono uno dei nomi."""
     from urllib.parse import unquote

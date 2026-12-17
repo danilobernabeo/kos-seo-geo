@@ -83,6 +83,8 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 - le aree vengono da RetailTune (il Centro Medico Riabilitativo risulta solo «Ambulatori»);
 - «aperto ora» non c'è: per ora solo gli orari di oggi.
 
+- Struttura cercata per nome (17/12, `struttura_nominata`): al posto della zona, il riquadro mostra la scheda della struttura (telefono, orari, indicazioni, scheda) e la mappa compatta con solo lei; titolo «Residenza Anni Azzurri Villa Clarice · Cermenate (CO)», senza distanze. Se il nome è di più strutture (al massimo 4) le loro schede, «Le nostre strutture «…» (2)»; se è condiviso da più di 4 strutture, anche come parte di un nome più lungo («santo stefano» su kosgroup.com), nessun riquadro.
+
 ## 7. Barra e pagina dei risultati (15/12, sullo stage)
 
 - Barra (chunk `ricerca-barra`, richiamato da `head-ricerca`): al posto della barra Yext Answers, negli stessi contenitori (`.search-form` sulle pagine 1, 3, 4, 983 di kosgroup.com, `.search_form` nelle pagine con `head-home` e `head-home2` di anniazzurri.it), con lo stesso aspetto (riquadro bianco, bordo grigio, lente a destra) e il carattere del sito. Testo segnaposto: «Cerca una specialità o una struttura» (kosgroup.com; in inglese sulla home inglese, con i risultati sui contenuti italiani), «Descrivi la tua necessità» (anniazzurri.it). Etichetta per i lettori di schermo e pulsante con nome.

@@ -149,6 +149,15 @@ class Zona1712(unittest.TestCase):
         self.assertEqual([ordine_struttura(u) for u in ('https://anniazzurri.it/residenza-anni-azzurri-villa-clarice',
                           'https://anniazzurri.it/s/x/Carta%20dei%20servizi.pdf', 'https://anniazzurri.it/valzer-e-samba-alla-rsa-villa-clarice')], [0, 1, 2])
 
+    def test_riquadro_struttura_nominata(self):
+        from luoghi import struttura_nominata
+        r = struttura_nominata('anniazzurri', 'rsa Villa Clarice')
+        self.assertEqual(r['tipo'], 'struttura')
+        self.assertEqual([x['nome'] for x in r['strutture']], ['Residenza Anni Azzurri Villa Clarice'])
+        self.assertTrue(r['mappa_rt'])
+        self.assertIsNone(struttura_nominata('anniazzurri', 'quanto costa una rsa'))
+        self.assertIsNone(struttura_nominata('kosgroup', 'santo stefano'))   # troppe strutture con quel nome
+
     def test_vicina_fuori_con_scarto(self):
         r = strutture_vicine('anniazzurri', 'rsa pinerolo')
         # Scarnafigi (CN) e Carmagnola (TO) sono entrambe a circa 28 km: niente riga «in un'altra provincia»

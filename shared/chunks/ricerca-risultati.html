@@ -209,10 +209,14 @@
     // comune diverso dal capoluogo: si dice da dove partono le distanze («…in provincia di Torino (5), le più vicine a
     // Pinerolo», 17/12)
     var daComune = l.tipo === 'comune' && l.provincia && l.nome.split(' (')[0] !== l.provincia ? ', ' + u[2] + ' a ' + l.nome.split(' (')[0] : '';
-    var titolo = l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' + daComune :
+    // struttura cercata per nome (17/12): il suo nome e la città, o «Le nostre strutture «San Giuseppe» (2)»
+    var s0 = elenco[0];
+    var titolo = l.tipo === 'struttura' ? (elenco.length === 1 ? s0.nome + ' · ' + s0.citta + (s0.sp ? ' (' + s0.sp + ')' : '') :
+      'Le nostre strutture «' + l.nome + '» (' + elenco.length + ')') :
+      l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' + daComune :
       l.lontano ? 'Non abbiamo ' + cosa + (l.tipo === 'comune' ? ' vicino a ' + l.nome : ' ' + dove) :
       'Non abbiamo ' + cosa + ' ' + dove + ': ecco ' + u[2];
-    var conKm = l.tipo === 'comune' || !l.zona;
+    var conKm = l.tipo !== 'struttura' && (l.tipo === 'comune' || !l.zona);
     // mappa compatta: le stesse strutture, per id RetailTune, in un iframe della stessa origine
     var ids = (l.mappa_rt || []).filter(function (x) { return /^\d+$/.test(String(x)); });
     var src = schede && compatta && ids.length ? compatta + '?storeids=' + ids.join(',') : '';
