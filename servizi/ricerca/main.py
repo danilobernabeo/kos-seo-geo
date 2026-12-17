@@ -31,7 +31,7 @@ from flask import Flask, jsonify, request
 from crisi import e_crisi
 from pulizia import pulisci
 from luoghi import RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
-from risposte import corpo_risposta, domanda_pratica, leggi_risposta
+from risposte import corpo_risposta, domanda_pratica, leggi_risposta, rinvio_pratico
 from testo import normalizza, cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
@@ -371,6 +371,9 @@ def cerca():
                 if sito in RISPOSTE and not crisi and domanda_pratica(testo) and \
                         (not esito.get('correzione') or domanda_pratica(esito['correzione'])):
                     esito['risposta'] = True
+                # riga di rinvio al contatto giusto se la sintesi manca (17/12)
+                if not crisi and rinvio_pratico(testo):
+                    esito['rinvio'] = True
                 # Risultati deboli (terza valutazione, 10/12): ricerca di una o due parole, nessuna scorciatoia e
                 # nessuno dei risultati (né dei 25 HIGH, per kosgroup) con le parole nel titolo, nell'indirizzo o
                 # nell'estratto: la pagina avvisa che sono solo i risultati più vicini («unisalute», «medicina del

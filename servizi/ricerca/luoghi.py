@@ -108,7 +108,9 @@ ALIAS = {'reggio emilia': "Reggio nell'Emilia", 'reggio calabria': 'Reggio di Ca
 _TIPI_AMB = {}
 _TIPI_AMB_RE = [('punti_prelievo', re.compile(r'\b(?:prelie|analisi del sangue|esami del sangue)')),
                 ('cliniche_dentali', re.compile(r'\b(?:dentist|dental|odontoiatr|ortodon|implantolog)')),
-                ('poliambulatori', re.compile(r'\bpoliambulator'))]
+                ('poliambulatori', re.compile(r'\bpoliambulator')),
+                # ospedali (17/12, «ospedale provincia di fermo»): il gruppo RetailTune più le strutture «Ospedale …»
+                ('ospedali', re.compile(r'\bospedal'))]
 
 
 def tipo_ambulatoriale(q):
@@ -435,8 +437,9 @@ def strutture_vicine(sito, q):
         if not elenco:
             return None
     tipo_amb = tipo_ambulatoriale(q) if sito == 'kosgroup' else ''
-    if tipo_amb and _TIPI_AMB.get(tipo_amb):
-        elenco = [s for s in elenco if s.get('rt') in _TIPI_AMB[tipo_amb]]
+    if tipo_amb and (_TIPI_AMB.get(tipo_amb) or tipo_amb == 'ospedali'):
+        elenco = [s for s in elenco if s.get('rt') in _TIPI_AMB.get(tipo_amb, set()) or
+                  (tipo_amb == 'ospedali' and normalizza(s['nome']).startswith('ospedale'))]
         unita = tipo_amb
         if not elenco:
             return None

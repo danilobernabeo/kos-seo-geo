@@ -151,6 +151,19 @@ def _nomi_strutture():
     return _NOMI_STRUTTURE
 
 
+# Rinvio (17/12, revisione indipendente): per le domande pratiche senza sintesi (scartata, esclusa o fuori perimetro)
+# la pagina mostra una riga con il contatto giusto, così l'attesa non finisce nel nulla. Non per le domande cliniche.
+_PRATICHE_ALTRE = re.compile(r' (?:cosa (?:devo |bisogna )?portare|disdir|disdett|annullare (?:la |una |l )?(?:visita|prenotazion|appuntament)|'
+                             r'spostare (?:la |una |l )?(?:visita|prenotazion|appuntament)|lista d attesa|liste d attesa|tempi d attesa|'
+                             r'quanto tempo ci vuole|quanto si aspetta|posto (?:libero|disponibile)|posti (?:liberi|disponibili))')
+_CLINICHE = re.compile(r'sintom|diagnos|farmac|medicin|terapi|dolor|mal di |cura |curare|guari|rimedi|dosaggi|effetti collateral')
+
+
+def rinvio_pratico(testo):
+    t = ' ' + _norm(testo) + ' '
+    return bool(_PRATICHE.search(t) or _PRATICHE_ALTRE.search(t)) and not _CLINICHE.search(t)
+
+
 def domanda_pratica(testo):
     """True se la ricerca è una domanda pratica fuori dalle esclusioni e senza un luogo o una struttura (la crisi si
     controlla prima, a parte)."""

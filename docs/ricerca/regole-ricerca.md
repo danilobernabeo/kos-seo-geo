@@ -168,6 +168,8 @@ Perimetro dell'offerta e della scheda del DPO: solo domande pratiche (ricovero, 
 - Orari e regole delle visite dei familiari esclusi dalla sintesi (17/12): dipendono dalla residenza e nessuna pagina generale li regola; la sintesi su «orari visite parenti» generalizzava da un articolo.
 - Pagina (17/12, revisione UX): annuncio per i lettori di schermo del numero di risultati; numeri del riquadro di crisi cliccabili (`tel:`); nomi accessibili di «Indicazioni», «Chiama», «Scheda» con il nome della struttura; etichetta «PDF» e indirizzo leggibile nei risultati; pulsanti secondari non più pieni; target da 44 px e testo delle schede a 16 px su mobile.
 
+- Decisioni di Danilo dopo la revisione (17/12): mappa compatta sotto le schede (e sotto la riga della struttura vicina fuori provincia), alta 280 px su mobile, «Salta la mappa» porta al titolo «Risultati»; riga di rinvio al contatto giusto (anniazzurri.it: numero verde e Contatti; kosgroup.com: Contatti e Prenota online) per le domande pratiche senza sintesi (`rinvio` del servizio, non per le domande cliniche): compare al posto dei pallini quando la sintesi viene scartata, o subito se la sintesi non è prevista; attesa con i soli pallini, senza testo (Danilo: un testo che poi sparisce ripropone il problema) e scorrimento compensato se la persona ha già fatto scorrere oltre il riquadro; tipo «ospedale» riconosciuto su kosgroup.com (gruppo RetailTune più strutture «Ospedale …»: «ospedale provincia di fermo» → «Non abbiamo ospedali in provincia di Fermo: ecco i più vicini»); focus sul titolo «Risultati» dopo filtri e paginazione.
+
 ## 9. Dati del servizio
 
 - `dati/comuni.json`: 7.894 comuni ISTAT con un punto interno a ogni territorio (`scripts/ricerca/comuni-istat.py`).
