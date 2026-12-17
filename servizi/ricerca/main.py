@@ -319,8 +319,13 @@ def cerca():
                         per_url = {x['url'].rstrip('/'): x for x in ris}
                         # prima le strutture che stanno proprio nel comune cercato («casa di riposo carmagnola»)
                         nel_comune = strutture_del_comune(sito, zona_q['comune'])
-                        cima = [per_url.get(u) or {'titolo': t, 'url': u, 'estratto': ''} for u, t in nel_comune.items()] + \
-                            [per_url.get(u) or {'titolo': t, 'url': u, 'estratto': ''} for u, t in mie]
+                        # nei capoluoghi («rsa a torino») la pagina della provincia resta prima: copre la città e
+                        # l'area, e a Milano le strutture della città sarebbero molte
+                        voce = lambda u, t: per_url.get(u) or {'titolo': t, 'url': u, 'estratto': ''}
+                        capoluogo = zona_q['comune'] and zona_q['comune'] == zona_q['provincia']
+                        prima = list(mie[:1]) if capoluogo else []
+                        cima = [voce(u, t) for u, t in prima] + [voce(u, t) for u, t in nel_comune.items()] + \
+                            [voce(u, t) for u, t in mie[len(prima):]]
                         url_mie = {u for u, _ in mie} | set(nel_comune)
                         resto = [x for x in ris if x['url'].rstrip('/') not in url_mie]
                         altre = [x for x in resto if x['url'].rstrip('/') in tutte]
