@@ -357,7 +357,17 @@ def nomi_nominati(sito, q):
             for m in {n, re.sub(r'(?:^| )\w(?= )', '', n).strip()}:
                 if len(m) >= 5 and m not in {'anni azzurri', 'gruppo kos', 'kos'} and any(f' {m} ' in t for t in testi):
                     nomi.add(m)
-    return {n for n in nomi if not any(n != m and f' {n} ' in f' {m} ' for m in nomi)}
+    nomi = {n for n in nomi if not any(n != m and f' {n} ' in f' {m} ' for m in nomi)}
+    # unità diversa da quella nominata («hospice campi bisenzio»: la residenza di Campi Bisenzio non è l'hospice di
+    # San Giorgio a Colonica, che sta a Campi Bisenzio): il nome conta solo se c'è una struttura di quell'unità
+    # (quarta revisione, 17/12 notte); altrimenti decide il luogo
+    u = unita_cercata(q)
+    if u and u != 'residenza':
+        def unita_del_nome(n):
+            return {_unita(s) for s in _STRUTTURE if (sito == 'kosgroup' or s['sito'] == sito) and f' {n} ' in
+                    f" {normalizza(s['nome'])} {normalizza(s['url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' '))} "}
+        nomi = {n for n in nomi if u in unita_del_nome(n)}
+    return nomi
 
 
 def struttura_nominata(sito, q, massimo=4):

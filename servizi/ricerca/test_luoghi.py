@@ -252,3 +252,22 @@ class LocalitaStrutture(unittest.TestCase):
         self.assertEqual(trova_luogo('rsa veneto')[0], 'regione')
         r = strutture_vicine('anniazzurri', 'rsa favaro veneto')
         self.assertEqual(r['strutture'][0]['nome'], 'Residenza Anni Azzurri Mestre')
+
+
+class QuartaRevisioneSeguito(unittest.TestCase):
+    def test_hospice_non_la_residenza(self):
+        from luoghi import nomi_nominati, strutture_vicine
+        self.assertEqual(nomi_nominati('anniazzurri', 'hospice campi bisenzio'), set())
+        self.assertEqual(nomi_nominati('anniazzurri', 'centro diurno san rocco'), {'san rocco'})
+        self.assertEqual(strutture_vicine('anniazzurri', 'hospice campi bisenzio')['strutture'][0]['nome'],
+                         'Hospice San Giorgio a Colonica')
+
+    def test_inglese(self):
+        from testo import traduci
+        self.assertEqual(traduci('stroke rehabilitation center italy'), 'ictus riabilitazione')
+        self.assertEqual(traduci('rsa milano'), 'rsa milano')
+
+    def test_ripetizioni(self):
+        import main
+        r = [{'titolo': t, 'url': u} for t, u in (('a', 'x/1.pdf'), ('b', 'x/2.pdf'), ('c', 'x/3.pdf'), ('d', 'x/4'))]
+        self.assertEqual([x['url'] for x in main.meno_ripetizioni('fasdac', r)], ['x/1.pdf', 'x/2.pdf', 'x/4', 'x/3.pdf'])

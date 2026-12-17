@@ -32,7 +32,7 @@ from crisi import e_crisi
 from pulizia import pulisci
 from luoghi import PIU_VICINE, RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta, rinvio_pratico
-from testo import normalizza, cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
+from testo import copertura, parole, traduci, normalizza, cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
 LOCALITA = os.environ.get('LOCALITA', 'eu')
@@ -108,6 +108,29 @@ def notizie_dopo(sito, q, risultati):
     # le news con le parole cercate restano dove sono (terza revisione del 17/12: «DNA: quando serve il ricovero»,
     # «Nuova risonanza magnetica»); scendono solo quelle che non le hanno, se altre pagine le hanno
     return sorted(risultati, key=lambda r: notizia(r) and not passa(r) and altre_pertinenti)
+
+
+_REGIONALI = re.compile(r'^RSA e Case di Riposo (?:in|nel|nelle|a|in provincia di) ', re.I)
+
+
+def meno_ripetizioni(q, risultati, massimo=2):
+    """Quarta revisione (17/12 notte, «riempitivi»): tra i primi risultati al massimo due pagine dello stesso modello
+    (PDF, pagine regionali delle RSA); le altre scendono in coda, nell'ordine di Vertex. Non
+    per le ricerche di documenti."""
+    if cerca_documenti(q):
+        return risultati
+    def modello(r):
+        if r['url'].lower().split('?')[0].endswith('.pdf'):
+            return 'pdf'
+        m = _REGIONALI.match(r.get('titolo') or '')
+        return m.group(0).lower() if m else ''
+    visti, prima, dopo = {}, [], []
+    for r in risultati:
+        k = modello(r)
+        if k:
+            visti[k] = visti.get(k, 0) + 1
+        (dopo if k and visti[k] > massimo else prima).append(r)
+    return prima + dopo
 
 
 def con_parole_prima(q, risultati):
@@ -265,6 +288,8 @@ def cerca():
     if not testo:
         registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=0, vuota=True)
         return jsonify(esito)
+    # parole chiave inglesi tradotte per la ricerca; il testo mostrato resta quello della persona (17/12 notte)
+    testo = traduci(testo)
     if not entro_il_limite():
         registra(severity='WARNING', evento='limite_giornaliero', sito=sito)
         return jsonify(errore='servizio momentaneamente non disponibile'), 429
@@ -331,6 +356,7 @@ def cerca():
             esito['risultati'] = pdf_dopo(esito['risultati'])
         if not sezione and pagina == 1:
             esito['risultati'] = notizie_dopo(sito, esito.get('correzione') or testo, esito['risultati'])
+            esito['risultati'] = meno_ripetizioni(testo, esito['risultati'])
         if not sezione:
             if pagina == 1:
                 in_cima, sola_frase = scorciatoia(sito, testo)
@@ -435,8 +461,15 @@ def cerca():
                 # nell'estratto: la pagina avvisa che sono solo i risultati più vicini («unisalute», «medicina del
                 # lavoro»). Non vale per le domande lunghe, dove le parole non stanno mai tutte nel titolo.
                 q_d = esito.get('correzione') or testo
-                if not in_cima and not zona_q and corta(q_d) and esito['risultati'] and not esito.get('pertinenti') and \
-                        not any(in_titolo(q_d, x['titolo'], x['url'], x.get('estratto', '')) for x in esito['risultati']):
+                # Dal 17/12 notte (quarta revisione: «bonus ristrutturazione casa 2027», «investor relations…») anche le
+                # ricerche di 3-5 parole che non sono domande: deboli se nessun risultato copre almeno metà delle parole.
+                n_p = len(parole(q_d))
+                media = 3 <= n_p <= 5 and not domanda_pratica(q_d) and not rinvio_pratico(q_d) and not crisi and \
+                    max((copertura(q_d, x['titolo'], x['url'], x.get('estratto', '')) for x in esito['risultati']),
+                        default=0) < 0.5
+                if not in_cima and not zona_q and esito['risultati'] and not esito.get('pertinenti') and (media or (
+                        corta(q_d) and
+                        not any(in_titolo(q_d, x['titolo'], x['url'], x.get('estratto', '')) for x in esito['risultati']))):
                     esito['deboli'] = True
                     # con i pesi una ricerca senza pagine pertinenti porterebbe in cima un servizio qualunque
                     # («unisalute» → «Assistenza stati vegetativi»): si ripete senza pesi

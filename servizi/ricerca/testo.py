@@ -44,6 +44,16 @@ def _contiene(campo, parola):
     return re.search(r'\s' + re.escape(w) + ('' if radice else r'\s'), campo) is not None
 
 
+def copertura(q, titolo, url, estratto=''):
+    """Quota delle parole significative della ricerca presenti in titolo, indirizzo o estratto (0-1)."""
+    p = parole(q)
+    if not p:
+        return 0
+    percorso = FISSE.sub('', re.sub(r'^https?://[^/]+', '', url or ''))
+    tutto = _campo(titolo + ' ' + percorso + ' ' + re.sub(r'<[^>]*>', ' ', estratto or ''))
+    return sum(1 for w in p if _contiene(tutto, w)) / len(p)
+
+
 def in_titolo(q, titolo, url, estratto=''):
     """Vero se la pagina risponde alle parole della ricerca guardando dove il menu non c'è: tutte le parole nel titolo
     o nell'indirizzo (senza le parti fisse della sezione); per le ricerche di più parole basta che almeno una stia nel
@@ -97,7 +107,8 @@ SCORCIATOIE = {
     'kosgroup': [
         (['contatti', 'contattaci', '=contatto', '=contattare'], [(K + 'contattaci', 'Contattaci')]),
         (['lavora con noi', 'lavorare con voi', 'lavorare in kos', '=lavoro', 'offerte di lavoro', 'posizioni aperte',
-          '=candidatura', '=candidature', '=curriculum', '=cv', 'inviare curriculum', 'invio curriculum'],
+          '=candidatura', '=candidature', '=curriculum', '=cv', 'inviare curriculum', 'invio curriculum',
+          'candidatura spontanea', 'candidature spontanee'],
          [(K + 'lavorare-in-kos/posizioni-aperte', 'Posizioni aperte'), (K + 'lavorare-in-kos', 'Lavorare in KOS')]),
         (['prenota', 'prenotare', 'prenotazione', 'prenotazioni', 'prenota online', 'prenotare una visita'],
          [(K + 'prenota-online', 'Prenota online')]),
@@ -229,3 +240,38 @@ def estratto_pulito(estratto, titolo, descrizione, q):
         return estratto
     return ' · '.join(tenuti) + (' …' if puntini else '')
 
+
+
+# Ricerche in inglese (quarta revisione, 17/12 notte: «respite care for elderly parent italy short stay», «investor
+# relations bond prospectus», «stroke rehabilitation center italy»): i siti sono in italiano, quindi le parole chiave
+# si traducono prima di cercare. Si traduce solo se la ricerca è chiaramente inglese (almeno due parole dell'elenco o
+# una parola inglese di servizio come «for», «near», «the»).
+_INGLESE = [  # dalle frasi più lunghe
+    ('investor relations', 'area investitori'), ('nursing homes', 'rsa'), ('nursing home', 'rsa'),
+    ('care homes', 'case di riposo'), ('care home', 'casa di riposo'), ('retirement home', 'casa di riposo'),
+    ('respite care', 'ricovero di sollievo'), ('short stay', 'ricovero temporaneo'), ('day care', 'centro diurno'),
+    ('home care', 'assistenza domiciliare'), ('blood test', 'prelievo'), ('eating disorders', 'disturbi alimentari'),
+    ('elderly', 'anziani'), ('rehabilitation', 'riabilitazione'), ('rehab', 'riabilitazione'), ('stroke', 'ictus'),
+    ('hospital', 'ospedale'), ('clinic', 'clinica'), ('psychiatric', 'psichiatria'), ('psychiatry', 'psichiatria'),
+    ('dementia', 'demenza'), ('prices', 'costi'), ('price', 'costi'), ('costs', 'costi'), ('cost', 'costi'),
+    ('fees', 'costi'), ('investors', 'investitori'), ('bond', 'prestito obbligazionario'), ('bonds', 'prestito obbligazionario'),
+    ('prospectus', ''), ('careers', 'lavora con noi'), ('jobs', 'lavora con noi'), ('job', 'lavora con noi'),
+    ('physiotherapy', 'fisioterapia'), ('dentist', 'dentista'), ('dental', 'dentale'), ('parent', ''), ('italy', ''),
+    ('center', ''), ('centre', ''), ('near', ''), ('for', ''), ('the', ''), ('of', ''), ('in', ''), ('and', ''),
+    ('with', ''), ('best', ''),
+]
+_SEGNALI_INGLESI = {'for', 'near', 'the', 'of', 'and', 'with'}
+
+
+def traduci(q):
+    """La ricerca con le parole chiave in italiano, se è in inglese; altrimenti com'è."""
+    n = ' ' + normalizza(q) + ' '
+    parole = set(n.split())
+    chiavi = [(e, i) for e, i in _INGLESE if f' {e} ' in n]
+    utili = [e for e, i in chiavi if i]
+    # basta anche una sola espressione inglese di più parole («nursing home milan», «home care»)
+    if not (len(utili) >= 2 or (utili and parole & _SEGNALI_INGLESI) or any(' ' in e for e in utili)):
+        return q
+    for e, i in chiavi:
+        n = n.replace(f' {e} ', f' {i} ' if i else ' ')
+    return ' '.join(n.split()) or q
