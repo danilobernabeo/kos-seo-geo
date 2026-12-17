@@ -7,7 +7,7 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 
 ## Cosa fa
 
-- **Risultati da tutto il sito**, pagine e PDF, con le pagine dei servizi prima delle news. Capisce anche le parole scritte male. Su kosgroup.com i pulsanti per sezione filtrano i risultati.
+- **Risultati da tutto il sito**, pagine e PDF, con le pagine dei servizi prima delle news. Capisce anche le parole scritte male e le ricerche in inglese; se nessuna pagina è davvero pertinente, un avviso lo dice. Su kosgroup.com i pulsanti per sezione filtrano i risultati.
 - **Strutture vicine.**
   - Se la ricerca nomina un comune, una provincia o una regione, in testa compaiono le strutture di quella provincia, dalla più vicina, con telefono, orari e indicazioni stradali.
   - Se una struttura di un'altra provincia è più vicina, una riga la segnala.
@@ -16,7 +16,8 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 - **Risposta «In breve».** Per le domande pratiche (ingresso e ricovero, costi, documenti, contatti, orari, prenotazioni, referti) in testa compare una breve sintesi generata dall'AI, con i link alle pagine da cui è tratta.
   - **Fonti:** usa solo un elenco chiuso di pagine del sito.
   - **Quando non compare, per scelta:** domande su sintomi, diagnosi, farmaci o terapie; domande che nominano una città o una struttura; temi fiscali, psichiatria e urgenze; casi in cui le pagine non bastano.
-  - **Al posto della sintesi:** per le domande pratiche senza sintesi (per esempio orari delle visite o cosa portare per il ricovero) compare la riga «A chi chiedere», con il contatto giusto per il sito.
+  - **Al posto della sintesi:** per le domande pratiche senza sintesi (per esempio orari delle visite o cosa portare per il ricovero) compare la riga «A chi chiedere», con il contatto giusto per la domanda.
+- **Situazioni di crisi.** Se la ricerca esprime un disagio grave o un pericolo, in testa compare un riquadro con il 112 e le linee di ascolto, e nessuna sintesi.
 
 ## Ricerche da provare
 
@@ -31,7 +32,7 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 | centro diurno alzheimer milano | il centro diurno della provincia |
 | resideza anziani bergamo | parola scritta male: risultati comunque pertinenti |
 | rsa villa clarice | scheda della struttura in testa, poi i suoi documenti |
-| orari visite parenti | nessuna sintesi: riga «A chi chiedere» con il numero verde |
+| orari visite parenti | nessuna sintesi: riga «A chi chiedere» che rimanda alla residenza |
 
 | kosgroup.com | Cosa guardare |
 |---|---|
@@ -43,7 +44,7 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 | villa margerita vicenza | parola scritta male: la struttura tra i primi risultati |
 | pavimento pelvico | pagina del servizio in cima |
 | ospedale provincia di fermo | «Non abbiamo ospedali in provincia di Fermo» e il più vicino |
-| cosa portare per il ricovero | nessuna sintesi: riga «A chi chiedere» con Contatti e Prenota online |
+| cosa portare per il ricovero | nessuna sintesi: riga «A chi chiedere» che rimanda alla struttura |
 | ho mal di schiena cosa devo prendere | nessuna sintesi: è una domanda clinica |
 
 Poi provate le ricerche che fareste voi, o che farebbe un familiare o un paziente.
@@ -52,13 +53,7 @@ Poi provate le ricerche che fareste voi, o che farebbe un familiare o un pazient
 
 Quando compare una sintesi, aprite la pagina citata e controllate che cifre, orari e condizioni corrispondano e siano aggiornati: è il controllo più utile.
 
-Per ogni problema, ma anche per le ricerche che funzionano bene, scrivete a Danilo Bernabeo indicando:
-
-- la ricerca esatta;
-- il sito;
-- giorno e ora;
-- cosa vi aspettavate;
-- uno screenshot.
+Per ogni problema, ma anche per le ricerche che funzionano bene, scrivete a Danilo Bernabeo indicando la ricerca esatta, il sito, giorno e ora, cosa vi aspettavate e uno screenshot.
 
 **Attenzione:**
 
