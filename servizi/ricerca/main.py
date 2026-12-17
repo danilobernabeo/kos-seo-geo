@@ -323,7 +323,9 @@ def cerca():
                 # Pagine di zona (17/12, anniazzurri.it): con un luogo nominato e una ricerca di residenze (o del solo
                 # luogo), la pagina della provincia e quella della regione salgono in cima; le pagine delle altre zone
                 # scendono in fondo («rsa pinerolo»: Torino e Piemonte, non Genova ed Emilia-Romagna).
-                if zona_q and not in_cima and (RESIDENZE in aree_cercate(testo) or zona_q['solo_luogo']):
+                # (non quando la ricerca nomina una struttura: «rsa santena» vuole la scheda e i documenti di Santena
+                # prima delle pagine di Torino e del Piemonte)
+                if zona_q and not in_cima and not nomi and (RESIDENZE in aree_cercate(testo) or zona_q['solo_luogo']):
                     mie, tutte = pagine_di_zona(sito, zona_q)
                     # le pagine di zona parlano di RSA: per hospice, centri diurni e appartamenti non salgono in cima
                     # («centro diurno milano»: prima il centro diurno e «I nostri centri diurni»)
