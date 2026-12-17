@@ -105,7 +105,9 @@ def notizie_dopo(sito, q, risultati):
     notizia = lambda r: sezione_di(r['url'], sito) in ('news', 'video')
     passa = lambda r: in_titolo(q, r['titolo'], r['url'], r.get('estratto', ''))
     altre_pertinenti = any(passa(r) for r in risultati if not notizia(r))
-    return sorted(risultati, key=lambda r: notizia(r) and (altre_pertinenti or not passa(r)))
+    # le news con le parole cercate restano dove sono (terza revisione del 17/12: «DNA: quando serve il ricovero»,
+    # «Nuova risonanza magnetica»); scendono solo quelle che non le hanno, se altre pagine le hanno
+    return sorted(risultati, key=lambda r: notizia(r) and not passa(r) and altre_pertinenti)
 
 
 def con_parole_prima(q, risultati):
@@ -407,7 +409,10 @@ def cerca():
                         esito['luogo'] = luogo
                         # nessuna struttura del tipo cercato in zona (revisione del 17/12 sera, «ospedale provincia
                         # di fermo»): in testa ai risultati le schede delle stesse strutture proposte nel riquadro
-                        if luogo.get('tipo') != 'struttura' and not luogo.get('zona') and luogo.get('strutture'):
+                        # solo kosgroup.com: su anniazzurri.it le pagine di zona e regione rispondono meglio
+                        # (terza revisione del 17/12, «rsa a sondrio»)
+                        if sito == 'kosgroup' and luogo.get('tipo') != 'struttura' and not luogo.get('zona') and \
+                                luogo.get('strutture'):
                             prime = luogo['strutture'][:PIU_VICINE]
                             url_p = {x['url'].rstrip('/') for x in prime}
                             per_url = {x['url'].rstrip('/'): x for x in esito['risultati']}

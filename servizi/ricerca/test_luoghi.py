@@ -202,8 +202,12 @@ class Revisione1712Notte(unittest.TestCase):
         r = [{'titolo': 'Nuovi punti prelievi KOS a Bollate', 'url': K + 'news-e-media/news/2026/nuovi-punti-bollate'},
              {'titolo': 'Poliambulatorio San Martino', 'url': K + 'centri/poliambulatorio-san-martino', 'estratto': 'Bollate'},
              {'titolo': 'News', 'url': K + 'news-e-media/news'}]
-        o = main.notizie_dopo('kosgroup', 'strutture bollate', r)
+        o = main.notizie_dopo('kosgroup', 'poliambulatorio bollate', r)
         self.assertEqual([x['titolo'] for x in o], ['Poliambulatorio San Martino', 'Nuovi punti prelievi KOS a Bollate'])
+        # news con le parole cercate: resta al suo posto
+        r3 = [{'titolo': 'DNA: quando serve il ricovero', 'url': K + 'news-e-media/news/2025/dna-ricovero'},
+              {'titolo': 'Disturbi alimentari e ricovero', 'url': K + 'servizi-e-cure/psichiatria/dna'}]
+        self.assertEqual(main.notizie_dopo('kosgroup', 'ricovero', r3), r3)
         # ricerca di notizie: ordine invariato
         self.assertEqual(main.notizie_dopo('kosgroup', 'news bollate', r), r)
         # solo la news ha le parole: resta in cima
