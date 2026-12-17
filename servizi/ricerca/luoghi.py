@@ -317,6 +317,32 @@ def strutture_del_comune(sito, comune, q='', massimo=3):
     return trovate
 
 
+_GENERICO_NOME = re.compile(r'^(?:residenza anni azzurri|anni azzurri|residenza|rsa|centro diurno integrato|centro diurno|'
+                            r'poliambulatorio|casa di cura|centro|istituto|ospedale|clinica|punto prelievi)\s+')
+
+
+def nomi_nominati(sito, q):
+    """Parti distintive dei nomi delle strutture del sito presenti nella ricerca («rsa villa clarice» → {'villa clarice'}),
+    almeno 5 lettere; le più lunghe assorbono quelle contenute («villa reale monza» non dà anche «villa reale») (17/12)."""
+    t = ' ' + normalizza(q) + ' '
+    nomi = set()
+    for s in _STRUTTURE:
+        if sito != 'kosgroup' and s['sito'] != sito:
+            continue
+        for f in (normalizza(s['nome']), normalizza(s['url'].rstrip('/').rsplit('/', 1)[-1].replace('-', ' '))):
+            n = _GENERICO_NOME.sub('', f).strip()
+            if len(n) >= 5 and n not in {'anni azzurri', 'gruppo kos', 'kos'} and f' {n} ' in t:
+                nomi.add(n)
+    return {n for n in nomi if not any(n != m and f' {n} ' in f' {m} ' for m in nomi)}
+
+
+def nomina(nomi, titolo, url):
+    """True se il titolo o l'indirizzo del risultato contengono uno dei nomi."""
+    from urllib.parse import unquote
+    testo = ' ' + normalizza((titolo or '') + ' ' + unquote(url or '').replace('-', ' ').replace('/', ' ')) + ' '
+    return any(f' {n} ' in testo for n in nomi)
+
+
 def pagine_di_zona(sito, zona):
     """(pagine della zona [(url, titolo)] in ordine provincia, regione; url di tutte le pagine di zona del sito)."""
     d = _PAGINE_ZONA.get(sito) or {}

@@ -138,6 +138,14 @@ class Zona1712(unittest.TestCase):
         self.assertFalse(any('Hospice' in n for n in milano.values()))
         self.assertTrue(all('Hospice' in n for n in strutture_del_comune('anniazzurri', 'Milano', 'hospice milano').values()))
 
+    def test_struttura_nominata(self):
+        from luoghi import nomi_nominati, nomina
+        self.assertEqual(nomi_nominati('anniazzurri', 'rsa Villa Clarice'), {'villa clarice'})
+        self.assertEqual(nomi_nominati('anniazzurri', 'rsa a torino'), set())
+        self.assertTrue(nomina({'villa clarice'}, 'Carta dei servizi – Residenza Anni Azzurri Villa Clarice', ''))
+        self.assertTrue(nomina({'villa clarice'}, '', 'https://anniazzurri.it/s/residenza-anni-azzurri-villa-clarice/Pieghevole%20informativo.pdf'))
+        self.assertFalse(nomina({'villa clarice'}, 'Residenza Anni Azzurri Villa Reale - Monza', ''))
+
     def test_vicina_fuori_con_scarto(self):
         r = strutture_vicine('anniazzurri', 'rsa pinerolo')
         # Scarnafigi (CN) e Carmagnola (TO) sono entrambe a circa 28 km: niente riga «in un'altra provincia»

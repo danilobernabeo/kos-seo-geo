@@ -28,7 +28,7 @@ from flask import Flask, jsonify, request
 
 from crisi import e_crisi
 from pulizia import pulisci
-from luoghi import RESIDENZE, aree_cercate, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
+from luoghi import RESIDENZE, aree_cercate, nomi_nominati, nomina, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta
 from testo import cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
@@ -309,6 +309,15 @@ def cerca():
                     esito['scorciatoia'] = True
                     if sola_frase:
                         esito['sezioni'] = []
+                # Struttura nominata (17/12, «rsa villa clarice»): i risultati che la nominano nel titolo o
+                # nell'indirizzo, pagine e PDF (carta dei servizi, pieghevole), salgono prima degli altri.
+                nomi = [] if in_cima else nomi_nominati(sito, testo)
+                if nomi:
+                    ris = esito['risultati']
+                    suoi = [x for x in ris if nomina(nomi, x['titolo'], x['url'])]
+                    if suoi:
+                        esito['risultati'] = suoi + [x for x in ris if x not in suoi]
+                        esito['struttura_in_cima'] = True
                 # Pagine di zona (17/12, anniazzurri.it): con un luogo nominato e una ricerca di residenze (o del solo
                 # luogo), la pagina della provincia e quella della regione salgono in cima; le pagine delle altre zone
                 # scendono in fondo («rsa pinerolo»: Torino e Piemonte, non Genova ed Emilia-Romagna).
