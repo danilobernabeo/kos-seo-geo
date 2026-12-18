@@ -28,7 +28,7 @@ Valutazione del report «SEO e sviluppo dell'autorità online del sito ospedalem
 
 - nessuna analisi tecnica del sito;
 - nessun legame misurato tra contatti e ricoveri, come il report stesso ammette;
-- il controllo delle risposte AI è fatto in un solo giorno, il 7 dicembre, mentre l'80% del traffico arriva da telefono.
+- il controllo delle risposte AI è una fotografia: le 50 ricerche sono state fatte una sola volta, il 7 dicembre e da computer, mentre l'80% del traffico arriva da telefono. Le risposte AI cambiano da un giorno all'altro e tra computer e telefono, quindi il risultato è indicativo, non una media.
 
 **La mia verifica.** Ho analizzato con uno strumento automatico tutte le 430 pagine del sito e ho controllato a mano il codice di 50 pagine. Non ho avuto accesso a Search Console né a Google Analytics del sito.
 
