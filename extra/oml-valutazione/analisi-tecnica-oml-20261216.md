@@ -4,7 +4,7 @@ Scansione di ospedalemarialuigia.it del 16 dicembre 2026, letta insieme al repor
 
 ## Perché e come
 
-Il report di dicembre racconta bene il traffico, la concorrenza e il peso dell'AI Overview. Non dice però in che stato tecnico è il sito, cioè cosa leggono Google e gli assistenti AI quando scaricano le pagine. Per questo ho fatto una scansione completa con Screaming Frog.
+Il report di dicembre racconta bene il traffico, la concorrenza e il peso dell'AI Overview. Non dice però in che stato tecnico è il sito, cioè cosa leggono Google e gli assistenti AI quando scaricano le pagine. Per questo ho fatto una scansione completa con uno strumento software dedicato.
 
 - **Data e durata:** 16/12/2026, dalle 16:47 alle 18:56.
 - **Cosa ha letto:** 7.204 indirizzi. Di questi, 4.250 sono del sito: 442 pagine HTML (430 rispondono 200), 3.731 immagini e 49 PDF.
@@ -48,7 +48,7 @@ Limiti:
 - **Dato strutturato:**
   - un unico grafo JSON-LD per pagina, con `Hospital`, `WebSite`, `MedicalWebPage`, `Article`, `Person` per gli autori (con ORCID dove c'è) e `BreadcrumbList`;
   - `FAQPage` su 88 pagine e `MedicalCondition` su 113;
-  - la convalida di Screaming Frog non segnala errori, solo avvisi.
+  - la convalida dello strumento di scansione non segnala errori, solo avvisi.
 - **Consenso e misurazione:**
   - Cookiebot è attivo, con la modalità di consenso di Google impostata prima del tag di Analytics (caricato direttamente, senza Tag Manager);
   - nel campione non ci sono pixel pubblicitari (Meta, Clarity, Hotjar), coerente con un sito di salute mentale.
@@ -97,7 +97,7 @@ Il report dichiara apertamente la ripubblicazione automatica come scelta di mant
 
 **Cosa ho visto.**
 
-- **Quanti sono:** 70 articoli su 198 hanno come autore l'ospedale, sia nel JSON-LD (`author` → `#organization`) sia nella pagina («Autore: Ospedale Maria Luigia»). Circa 60 sono clinici; gli altri sono news, congressi e tirocini. Screaming Frog lo segnala come avviso su 69 pagine.
+- **Quanti sono:** 70 articoli su 198 hanno come autore l'ospedale, sia nel JSON-LD (`author` → `#organization`) sia nella pagina («Autore: Ospedale Maria Luigia»). Circa 60 sono clinici; gli altri sono news, congressi e tirocini. Lo strumento di scansione lo segnala come avviso su 69 pagine.
 - **Quali:** tra questi ci sono pagine centrali per l'ospedale:
   - disturbo borderline e disturbo narcisistico di personalità, depressione maggiore, «Cosa sono i disturbi di personalità», tra le pagine più viste a novembre secondo il report;
   - disintossicazione da cocaina e da benzodiazepine, due delle tre pagine che secondo il report hanno perso più click;
@@ -173,7 +173,7 @@ Non è dimostrato che la firma abbia a che fare con il calo di quelle pagine.
 
 ### 2.7 Un secondo documento HTML nella colonna laterale (priorità bassa, 15 minuti)
 
-Il widget «Cerchi un professionista ambulatoriale?» della colonna laterale contiene una pagina HTML completa (`<html>`, `<head>`, `<style>`, `<body>`). Per questo Screaming Frog segnala «più tag `<head>`» e «più tag `<body>`» su 372 pagine.
+Il widget «Cerchi un professionista ambulatoriale?» della colonna laterale contiene una pagina HTML completa (`<html>`, `<head>`, `<style>`, `<body>`). Per questo lo strumento di scansione segnala «più tag `<head>`» e «più tag `<body>`» su 372 pagine.
 
 Il blocco sta a fondo pagina, dopo title, canonical, dato strutturato e testo, e i browser lo ignorano. È igiene del codice, non un problema di posizionamento.
 
@@ -248,7 +248,7 @@ Per completare la verifica servono l'accesso in lettura a Search Console e Googl
 
 ## Fonti
 
-- Scansione Screaming Frog di ospedalemarialuigia.it, 16/12/2026, export completo (sul PC di Danilo, `screaming-frog\ospedalemarialuigia\20261216\`).
+- Scansione completa di ospedalemarialuigia.it del 16/12/2026, con Screaming Frog SEO Spider, strumento software dedicato all'analisi tecnica dei siti.
 - Report «SEO e sviluppo dell'autorità online del sito ospedalemarialuigia.it», dicembre 2026.
 - Google Search Central, [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), aggiornata il 05/10/2026, consultata il 16/12/2026.
 - Google Search Central, [Influence your byline dates in Google Search](https://developers.google.com/search/docs/appearance/publication-dates), consultata il 16/12/2026.
