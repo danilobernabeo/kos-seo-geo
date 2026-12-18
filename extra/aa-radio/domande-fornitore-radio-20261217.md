@@ -2,14 +2,14 @@
 
 Danilo Bernabeo · 17 dicembre 2026
 
-Tra parentesi il formato di risposta che ci serve. ★ = irrinunciabile. Appunti sul retro.
+★ = irrinunciabile. Appunti sul retro.
 
 ## Al tavolo
 
 1. ★ **App e ascolti.** Perché l'app usciva e rientrava dall'App Store? Quanti ascoltavano dall'app e quanti dal browser, anche dopo la chiusura?
-2. ★ **Flusso.** È già in HTTPS (`nr3.newradio.it:18306/stream`, verificato il 18/12): l'indirizzo è stabile? Quanti ascoltatori contemporanei? Quanto ritardo sulla regia?
-3. ★ **«In onda adesso».** I dati ci sono (`onairtxt/4206`, `status-json.xsl`) ma non sono leggibili da anniazzurri.it: potete abilitare il CORS? Che cosa indica «Night lounge»? MB Studio può inviare brano, rubrica, copertina, prossimo programma?
-4. ★ **Regia.** Il server dichiara MB Studio: chi lo gestisce, dove gira, quale versione (la PRO registra)?
+2. ★ **Flusso.** Già in HTTPS (verificato il 18/12): indirizzo stabile? Ascoltatori contemporanei? Ritardo?
+3. ★ **«In onda».** Potete abilitare il CORS per anniazzurri.it? MB Studio può inviare brano, copertina, prossimo programma?
+4. ★ **Regia (MB Studio).** Chi la gestisce, dove gira, quale versione?
 5. ★ **Palinsesto.** Esportabile in automatico? Formato, frequenza, chi lo aggiorna?
 6. ★ **Rubriche.** In diretta o registrate prima? Chi le produce? Esistono i file originali?
 7. **Registrazione e taglio.** La diretta è registrata? Per quanti giorni? Si può tagliare per rubrica e togliere i brani?
