@@ -74,12 +74,11 @@ Per una strategia basata sull'autorevolezza clinica è il punto più delicato. P
 
 **Cosa farei, in quest'ordine:**
 
-1. **Date, firme e revisione clinica in ordine.**
-   - Cosa:
-     - date vere;
-     - revisione clinica dichiarata solo quando avviene;
-     - firma dei professionisti sugli articoli clinici, a lotti;
-     - verifica del motivo per cui le schede dei medici sono escluse dai motori.
+1. **Rendere affidabili date, firme e revisione clinica degli articoli.**
+   - **Date.** Smettere di cambiare la data quando un articolo viene ripubblicato, e mostrare al lettore due date distinte: «Pubblicato il» (la prima pubblicazione) e «Aggiornato il» (l'ultima modifica vera del contenuto).
+   - **Revisione clinica.** Dichiarare la revisione della Direzione Sanitaria solo quando un clinico ha davvero riletto l'articolo, con la data di quella rilettura.
+   - **Firme.** Sostituire la firma «Ospedale Maria Luigia» con quella del medico o dello psicologo autore sui circa 60 articoli clinici, a lotti, partendo dai più letti.
+   - **Schede dei medici.** Capire perché oggi le pagine dei professionisti sono escluse da Google: sono quelle che danno credibilità alle firme.
    - Costo: 2-3 giorni di sviluppo, più il tempo dei clinici per le firme. Il recupero delle date originali degli articoli ripubblicati è da stimare.
 2. **Misurare i contatti.**
    - Verificare il conteggio dei moduli.
