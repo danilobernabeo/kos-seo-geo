@@ -2,6 +2,8 @@
 
 Danilo Bernabeo · 11 dicembre 2026
 
+> Sostituita dall'integrazione del 18/12 (`nota-dpo-integrazione-20261218.md`), che riunisce le note dell'11/12 e del 15/12.
+
 Integra la scheda tecnica della nuova ricerca interna (25/11, aggiornata il 1/12) con due novità nate dopo il parere. Nessuna delle due tratta dati personali degli utenti dei siti.
 
 ## 1. Ricerca interna: luoghi e collegamento alla mappa
