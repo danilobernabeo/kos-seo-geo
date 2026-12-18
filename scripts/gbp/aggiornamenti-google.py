@@ -27,6 +27,7 @@ CONTI = 'https://mybusinessaccountmanagement.googleapis.com/v1/accounts'
 INFO = 'https://mybusinessbusinessinformation.googleapis.com/v1'
 CAMPI = 'name,title,storeCode,websiteUri,openInfo,storefrontAddress,regularHours,specialHours,phoneNumbers,latlng,' \
         'categories,profile,metadata'
+IGNORA = {'metadata', 'relationshipData'}
 GIORNI = {'MONDAY': 'lun', 'TUESDAY': 'mar', 'WEDNESDAY': 'mer', 'THURSDAY': 'gio', 'FRIDAY': 'ven',
           'SATURDAY': 'sab', 'SUNDAY': 'dom'}
 
@@ -108,7 +109,9 @@ def main():
     for loc in segnalati:
         g = chiama(f"{INFO}/{loc['name']}:getGoogleUpdated", {'readMask': CAMPI})
         versione_google = g.get('location') or {}
-        diff, attesa = campi(g.get('diffMask')), set(campi(g.get('pendingMask')))
+        # metadata e relationshipData cambiano per ragioni interne di Google: non sono dati del profilo
+        diff = [c for c in campi(g.get('diffMask')) if c.split('.')[0] not in IGNORA]
+        attesa = {c for c in campi(g.get('pendingMask')) if c.split('.')[0] not in IGNORA}
         for c in diff:
             righe.append({'profilo': loc.get('title', ''), 'codice': loc.get('storeCode', ''),
                           'gruppo': visti.get(loc['name'], ''), 'campo': c,
