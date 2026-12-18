@@ -6,7 +6,7 @@ Danilo Bernabeo · 17 dicembre 2026
 
 Questo documento prepara l'incontro con newradio.it, il fornitore della trasmissione. Parte dalla consulenza del 16 dicembre e non la ripete. Spiega come funziona una web radio, che cosa si può costruire per rendere i contenuti riascoltabili, che cosa cambia per le licenze e che cosa chiedere al fornitore. Chiude con la prima versione consigliata, da validare dopo l'incontro.
 
-- **Il riascolto è fattibile e dipende da una risposta:** se esistono i file delle rubriche (o una registrazione della diretta). L'HTTPS del flusso, il titolo «in onda» e il palinsesto automatico servono alla diretta, non al riascolto.
+- **Il riascolto è fattibile e dipende da una risposta:** se esistono i file delle rubriche (o una registrazione della diretta). **La diretta è già pronta per il nostro player:** il 18/12 abbiamo verificato che il flusso è in HTTPS e si ascolta da una pagina di anniazzurri.it. I dati «in onda» esistono, ma vanno letti dal nostro server o abilitati dal fornitore (§2).
 - **Le puntate restano su Spreaker, la classificazione e il player sul sito.** Ipotesi di lavoro: piano Broadcaster, senza pubblicità. Il piano permette un programma per ogni rubrica, e le API di Spreaker elencano le puntate senza chiavi. Gli episodi pubblicati sul sito oggi sono però soprattutto interviste legate alle residenze (serie «Casa Anni Azzurri»): le rubriche vanno caricate.
 - **Le licenze decidono che cosa si può riascoltare.** La licenza SCF per le web radio copre il flusso continuo ed esclude l'ascolto on demand, che richiede contratti aggiuntivi. Le rubriche parlate hanno pochi problemi di diritti; la musica riascoltabile ne ha molti. Le domande sono nel §4.
 - **Sull'app conviene decidere con i dati.** Prima di un nuovo sviluppo serve sapere quanti ascoltavano dall'app e quanti dal browser del telefono, e che cosa è successo dopo la chiusura. Nel frattempo una web app installabile (PWA) può coprire gran parte del bisogno.
@@ -20,7 +20,7 @@ Questo documento prepara l'incontro con newradio.it, il fornitore della trasmiss
 
 ### La catena della diretta
 
-1. **Regia.** È lo studio, anche virtuale: microfoni, mixer e un **software di automazione** che manda in onda brani, jingle e rubriche secondo il **palinsesto**, cioè la scaletta di giorni e orari. Di notte e nei weekend il software va da solo. newradio.it distribuisce MB Studio, un software di automazione molto diffuso in Italia: non sappiamo se è quello usato per Radio Anni Azzurri.
+1. **Regia.** È lo studio, anche virtuale: microfoni, mixer e un **software di automazione** che manda in onda brani, jingle e rubriche secondo il **palinsesto**, cioè la scaletta di giorni e orari. Di notte e nei weekend il software va da solo. newradio.it distribuisce MB Studio, un software di automazione molto diffuso in Italia. Radio Anni Azzurri lo usa: lo dichiara il server del flusso.
 2. **Encoder.** Trasforma l'audio in un flusso digitale compresso (MP3 o AAC) e lo invia al server. Spesso è dentro il software di regia.
 3. **Server di streaming.** Riceve un flusso solo e lo moltiplica per tutti gli ascoltatori. I più comuni sono Icecast e Shoutcast: un indirizzo web unico che il player apre e ascolta. HLS è un'alternativa più moderna: il flusso viene diviso in piccoli file di pochi secondi, più robusti sulle reti mobili. Il server conta anche i collegamenti: da qui vengono i report del fornitore.
 4. **Player.** È ciò che usa l'ascoltatore: la pagina web, un'app, uno smart speaker o un aggregatore come TuneIn. Oggi la pagina del sito apre un player in una finestra separata su `play5.newradio.it`.
@@ -29,6 +29,16 @@ Due condizioni servono perché un player funzioni dentro una pagina di anniazzur
 
 - **Il flusso deve essere in HTTPS.** Una pagina sicura non può riprodurre un flusso HTTP: il browser lo blocca.
 - **I dati devono essere leggibili dal nostro dominio.** Per il solo ascolto non serve altro. Per mostrare il titolo in onda, o per usare HLS su tutti i browser, il server del fornitore deve dare il permesso di lettura da un altro sito (si chiama CORS). In alternativa il nostro sito legge i dati e li ripubblica.
+
+### Che cosa abbiamo verificato (18/12)
+
+Abbiamo aperto il player attuale e letto le sue impostazioni.
+
+- **Flusso:** server Icecast 2.4.2, MP3 a 128 kbps, in HTTPS su `https://nr3.newradio.it:18306/stream` (e in HTTP su un'altra porta). Un `<audio>` in una pagina di anniazzurri.it lo riproduce: il nostro player può stare sul sito da subito.
+- **Regia:** MB Studio, dichiarato dal server.
+- **Dati «in onda»:** il player del fornitore legge ogni 30 secondi `play5.newradio.it/stream/onairtxt/4206`, che risponde con il titolo del programma (il 18/12 «ANNI AZZURRI CHRISTMAS»). Le statistiche JSON di Icecast (`/status-json.xsl`) danno lo stesso titolo, un secondo campo («Night lounge», forse la fascia) e gli ascoltatori collegati in quel momento (25 durante la prova).
+- **Limite:** nessuno dei due indirizzi permette la lettura da anniazzurri.it (manca il permesso CORS). Le soluzioni sono due: il fornitore lo abilita, oppure il nostro server legge i dati con una cache breve e li mostra in pagina.
+- **Non ancora visto:** titolo del brano e copertina. Dipendono da come è configurato MB Studio.
 
 ### Da dove vengono i dati «in onda adesso»
 
@@ -72,7 +82,7 @@ Costo e complessità sono stime qualitative, da confermare dopo l'incontro. «Si
 | Funzione | Chi la fa | Costo | Complessità | Rischio |
 |---|---|---|---|---|
 | Palinsesto pubblicato in automatico | fornitore (esportazione), sito (pagina) | basso | media | basso |
-| «In onda adesso / dopo» | fornitore (metadati, CORS), sito (player) | basso | bassa | medio |
+| «In onda adesso / dopo» | fornitore (CORS) o sito (lettura dal server), sito (player) | basso | bassa | basso |
 | Archivio delle puntate per rubrica, con il nostro player | terzi (Spreaker), sito (schede, player) | basso | media | basso |
 | Episodi generati dalla registrazione della diretta | fornitore (logger, taglio), terzi (caricamento) | medio | alta | alto |
 | Podcast tematici automatici (per tema, ospite, residenza) | sito (classificazione, pagine), terzi (feed) | medio | media | alto |
@@ -159,9 +169,9 @@ Sono ordinate per priorità. Per ogni domanda è indicata la **risposta utile**,
 ### Priorità 1: diretta e rubriche
 
 1. **App e ascolti.** Perché l'app usciva e rientrava dall'App Store? Quanti collegamenti arrivavano dall'app e quanti dal browser, mese per mese, anche dopo la chiusura? Risposta utile: collegamenti mensili per piattaforma (app iOS, app Android, browser, residenze) da gennaio 2025 a dicembre 2026.
-2. **Flusso.** Qual è l'indirizzo diretto del flusso? Formato (MP3 o AAC), qualità, protocollo (Icecast, Shoutcast, HLS)? È disponibile in HTTPS? Quanti ascoltatori contemporanei permette il piano? Quanti secondi di ritardo ha rispetto alla regia? Risposta utile: l'indirizzo e una prova di collegamento.
-3. **«In onda adesso».** Da dove si legge il titolo in onda: metadati del flusso, `/status-json.xsl`, un'API della regia? Il player di `play5.newradio.it` usa già un indirizzo con questi dati? Che cosa contiene (brano, artista, rubrica, copertina, prossimo brano), ogni quanto si aggiorna, è sincronizzato con l'audio? Si può leggere da anniazzurri.it (CORS)? Risposta utile: l'indirizzo e un esempio della risposta.
-4. **Regia.** Chi gestisce la regia: newradio.it, KOS o altri? Con quale software (MB Studio o altro) e dove gira? Risposta utile: nome e versione del software, chi lo usa ogni giorno.
+2. **Flusso.** Il flusso è già in HTTPS (`https://nr3.newradio.it:18306/stream`, Icecast, MP3 128 kbps): questo indirizzo è stabile o può cambiare? Quanti ascoltatori contemporanei permette il piano? Quanti secondi di ritardo ha rispetto alla regia? Risposta utile: conferma dell'indirizzo e del limite di ascoltatori.
+3. **«In onda adesso».** I dati ci sono (`play5.newradio.it/stream/onairtxt/4206` e `/status-json.xsl`) ma non si possono leggere da anniazzurri.it: potete abilitare il permesso di lettura (CORS) per il nostro dominio? Che cosa indica il campo «Night lounge»? MB Studio può inviare anche brano, rubrica, copertina e prossimo programma? Risposta utile: conferma del CORS e un esempio dei dati completi.
+4. **Regia.** Il server dichiara MB Studio. Chi lo gestisce: newradio.it, KOS o altri? Dove gira, e con quale versione (la PRO conserva l'audio trasmesso)? Risposta utile: versione del software e chi lo usa ogni giorno.
 5. **Palinsesto.** Il palinsesto esiste in forma strutturata nella regia? Si può esportare in automatico (API, XML, CSV, JSON, iCal)? Con quale frequenza e chi lo aggiorna? Risposta utile: l'esportazione di una settimana.
 6. **Rubriche.** Come nascono le rubriche: in diretta o registrate prima? Chi le produce? Esistono i file originali, in che formato, dove sono conservati? Risposta utile: l'elenco delle rubriche con modalità, durata e cadenza, e un file di esempio.
 7. **Licenze.** Quali licenze detenete per Radio Anni Azzurri (SIAE, SCF, LEA, artisti interpreti), intestate a chi, per quali usi (sito, app, residenze, podcast, on demand) e con quale scadenza? Risposta utile, per iscritto: l'elenco con il numero di licenza e l'uso coperto.
@@ -177,7 +187,7 @@ Sono ordinate per priorità. Per ogni domanda è indicata la **risposta utile**,
 
 12. **Statistiche.** Oltre ai collegamenti, potete dare ascoltatori unici, durata media, fasce orarie, piattaforma e provenienza? Sono esportabili e con quale storico? Risposta utile: l'esportazione CSV di un mese.
 13. **Servizi aggiuntivi.** Che cosa sono la web app RadioLink e la skill per Alexa? Radio Anni Azzurri è su TuneIn e sugli altri aggregatori? Durante un evento la regia potrebbe inviare il segnale anche a Spreaker? Risposta utile: scheda del servizio, costo, esempio attivo.
-14. **Costi.** Quanto costano: HTTPS e CORS, indirizzo «in onda», esportazione del palinsesto, registrazione e consegna dei file, taglio automatico, statistiche estese, una nuova app? Risposta utile: offerta voce per voce.
+14. **Costi.** Quanto costano: CORS sui dati «in onda», esportazione del palinsesto, registrazione e consegna dei file, taglio automatico, statistiche estese, una nuova app? Risposta utile: offerta voce per voce.
 15. **Continuità.** Ci sono un livello di servizio garantito, un monitoraggio e un flusso di riserva? Come veniamo avvisati di un disservizio? Risposta utile: l'impegno scritto (SLA) e la pagina di stato.
 16. **Piano di uscita.** Potremmo usare un nostro indirizzo per il flusso (per esempio un sottodominio di anniazzurri.it) così da non cambiare i link se si cambia fornitore? Che cosa serve per un passaggio ordinato? Risposta utile: i passi e i tempi.
 17. **Referente.** Chi è il referente tecnico, ed entro quando possiamo avere le risposte scritte? Risposta utile: nome, contatto, data.
@@ -204,7 +214,7 @@ Da validare dopo l'incontro. Nessun rilascio è previsto in questa fase. È la s
 **Che cosa costruiamo.**
 
 1. **La pagina della radio**, `/radio-anni-azzurri`, rinnovata in due parti:
-   - **Diretta**: il nostro player in pagina, senza avvio automatico, se il flusso è in HTTPS; altrimenti il link al player del fornitore. Palinsesto in una tabella scritta dalla redazione;
+   - **Diretta**: il nostro player in pagina, senza avvio automatico, sul flusso HTTPS verificato il 18/12. Accanto, il titolo del programma in onda, letto dal nostro server con una cache breve (o direttamente, se il fornitore abilita il CORS). Palinsesto in una tabella scritta dalla redazione;
    - **Riascolta**: una scheda per rubrica, con descrizione, giorno della messa in onda e ultime 3-5 puntate.
 2. **Una pagina per rubrica**, figlia della pagina della radio, con l'archivio completo delle puntate. Sono contenuti nuovi, trovabili da Google e dai motori AI.
 3. **Un solo player per le puntate**, lo stesso modello in tutte le pagine (§3, archivio per rubrica). L'audio arriva da Spreaker. Cambiando pagina l'ascolto si interrompe.
@@ -214,7 +224,7 @@ Ogni programma ha anche il suo feed RSS: se KOS lo vuole, con un invio iniziale 
 
 **Si parte dalle rubriche parlate senza voci o nomi di ospiti**, per esempio «Cucina con noi» e «L'angolo poetico» se confermato: niente musica on demand, quindi niente nodo delle licenze, salvo sigle e sottofondi da controllare. Le altre, compresi «L'età della memoria», le dediche e «Tanti auguri», dopo il parere del DPO: un riascolto sempre disponibile e indicizzato è un trattamento diverso dalla diretta. Al DPO va detto anche che il player collega il visitatore ai server di Spreaker, come già il widget delle residenze.
 
-**Che cosa resta fuori dalla prima versione**, e si aggiunge dopo senza rifare nulla: «in onda adesso» e palinsesto automatico, registrazione e taglio della diretta, podcast tematici, trascrizioni, app. La web app installabile (PWA) è la prima candidata per la fase 2: costa poco. Il suo file va servito su MODX Cloud, dove la configurazione del server si cambia solo dal pannello, e il collegamento va nell'head.
+**Che cosa resta fuori dalla prima versione**, e si aggiunge dopo senza rifare nulla: «dopo», palinsesto automatico, titolo del brano e copertina, registrazione e taglio della diretta, podcast tematici, trascrizioni, app. La web app installabile (PWA) è la prima candidata per la fase 2: costa poco. Il suo file va servito su MODX Cloud, dove la configurazione del server si cambia solo dal pannello, e il collegamento va nell'head.
 
 **Le condizioni.**
 
@@ -229,10 +239,9 @@ Ogni programma ha anche il suo feed RSS: se KOS lo vuole, con un invio iniziale 
 
 | Che cosa offre il fornitore | Che cosa cambia |
 |---|---|
-| Flusso HTTPS, metadati con CORS, palinsesto esportabile | Si aggiungono con poco lavoro «in onda», «dopo» e palinsesto automatico |
-| Flusso HTTPS, metadati senza CORS | Il sito legge i metadati dal server e li ripubblica con una cache breve. Un po' di lavoro in più, stesso risultato |
-| Solo flusso, nessun metadato né esportazione | Resta la prima versione: palinsesto scritto a mano; «in onda» al massimo come rubrica prevista |
-| Flusso solo in HTTP | Il player non può stare sulla pagina: resta il link al player del fornitore finché non attivano HTTPS |
+| CORS abilitato e palinsesto esportabile | Il player legge «in onda» direttamente; si aggiungono con poco lavoro «dopo» e palinsesto automatico |
+| CORS non abilitato | Il sito legge i dati dal server e li ripubblica con una cache breve: è la soluzione della prima versione |
+| MB Studio invia brano e copertina | «In onda» mostra anche il brano e l'immagine |
 | Registrazione e taglio automatico disponibili | Si aggiunge un passaggio: il file tagliato va alla redazione, che lo controlla e lo carica su Spreaker |
 | File originali delle rubriche disponibili | Strada A: caricamento diretto su Spreaker, senza registrazione né taglio |
 
@@ -256,6 +265,7 @@ Ogni programma ha anche il suo feed RSS: se KOS lo vuole, con un invio iniziale 
 Consultate il 17/12/2026 (Spreaker: piani, pubblicità e dirette aggiunti la sera).
 
 - Pagina della radio: [anniazzurri.it/radio-anni-azzurri](https://anniazzurri.it/radio-anni-azzurri) (link al player `play5.newradio.it/player/index/1206/popup`).
+- Verifica del 18/12 con il browser: impostazioni del player (`play5.newradio.it/player/license/1206`), flusso e statistiche Icecast, prova di ascolto e di lettura dei dati da una pagina di anniazzurri.it.
 - Fornitore: [newradio.it](https://newradio.it), servizi e listino «da»; [scheda di MB Studio](https://www.newradio.it/en/?p=1758) (registrazione nella versione PRO, aggiornamento del sito con la playlist).
 - Spreaker: [API delle puntate](https://developers.spreaker.com/api/episodes/), [API delle etichette](https://developers.spreaker.com/api/tags/), [API delle statistiche](https://developers.spreaker.com/api/statistics), [statistiche per piano](https://help.spreaker.com/articles/3753302), [piani](https://www.spreaker.com/plans), [Ad Exchange](https://help.spreaker.com/it/articles/3753298-monetizzazione-di-spreaker-l-ad-exchange), [durata delle dirette](https://it_it.spreaker.com/help/premium-billing), [dirette da software esterno](https://it_it.spreaker.com/help/broadcasting/sambroadcaster) (pagina non raggiungibile nella seconda verifica).
 - Icecast: [statistiche JSON](https://icecast.org/docs/icecast-trunk/server_stats).

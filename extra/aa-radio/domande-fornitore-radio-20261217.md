@@ -7,9 +7,9 @@ Tra parentesi il formato di risposta che ci serve. ★ = irrinunciabile. Appunti
 ## Al tavolo
 
 1. ★ **App e ascolti.** Perché l'app usciva e rientrava dall'App Store? Quanti ascoltavano dall'app e quanti dal browser, anche dopo la chiusura?
-2. ★ **Flusso.** Indirizzo diretto, formato, protocollo (Icecast, Shoutcast, HLS). È in HTTPS? Quanti ascoltatori contemporanei? Quanto ritardo sulla regia?
-3. ★ **«In onda adesso».** Da dove si legge (metadati, `/status-json.xsl`, API della regia, player `play5`)? Brano, rubrica, copertina, prossimo brano? Sincronizzato? Leggibile da anniazzurri.it (CORS)?
-4. ★ **Regia.** Chi la gestisce, con quale software, dove gira?
+2. ★ **Flusso.** È già in HTTPS (`nr3.newradio.it:18306/stream`, verificato il 18/12): l'indirizzo è stabile? Quanti ascoltatori contemporanei? Quanto ritardo sulla regia?
+3. ★ **«In onda adesso».** I dati ci sono (`onairtxt/4206`, `status-json.xsl`) ma non sono leggibili da anniazzurri.it: potete abilitare il CORS? Che cosa indica «Night lounge»? MB Studio può inviare brano, rubrica, copertina, prossimo programma?
+4. ★ **Regia.** Il server dichiara MB Studio: chi lo gestisce, dove gira, quale versione (la PRO registra)?
 5. ★ **Palinsesto.** Esportabile in automatico? Formato, frequenza, chi lo aggiorna?
 6. ★ **Rubriche.** In diretta o registrate prima? Chi le produce? Esistono i file originali?
 7. **Registrazione e taglio.** La diretta è registrata? Per quanti giorni? Si può tagliare per rubrica e togliere i brani?
@@ -25,4 +25,4 @@ Tra parentesi il formato di risposta che ci serve. ★ = irrinunciabile. Appunti
 - **Esempi tecnici.** Indirizzo del flusso e dei dati «in onda» con una risposta di esempio; esportazione di una settimana di palinsesto; un'ora di registrazione; il registro di un giorno con gli orari.
 - **Contratto.** Durata, scadenza, preavviso, canone; proprietà di registrazioni, rubriche, jingle e archivio; che cosa ci consegnate a fine contratto; nomina a responsabile del trattamento per i dati degli ascoltatori.
 - **Statistiche.** Ascoltatori unici, durata media, fasce orarie, piattaforma (CSV di un mese, storico disponibile).
-- **Costi.** Offerta voce per voce: HTTPS e CORS, dati «in onda», esportazione palinsesto, registrazione e file, taglio automatico, statistiche estese, nuova app.
+- **Costi.** Offerta voce per voce: CORS sui dati «in onda», esportazione palinsesto, registrazione e file, taglio automatico, statistiche estese, nuova app.

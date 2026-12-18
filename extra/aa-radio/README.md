@@ -25,3 +25,7 @@ Scopo: consulenza per il gruppo di lavoro KOS sul rifacimento della pagina e del
 - Elementi del sito: nessuno toccato. Per gli sviluppi successivi servono il coordinamento sulla pagina
   `/radio-anni-azzurri` (164) e sul chunk `spotify-e-app-radio` (elementi del progetto dal 24/11), sul dato strutturato
   (libreria comune) e sull'head (PWA).
+- Verifica del 18/12 (browser): flusso Icecast 2.4.2 MP3 128 kbps in HTTPS (`https://nr3.newradio.it:18306/stream`),
+  riproducibile da anniazzurri.it; regia MB Studio; dati «in onda» in `play5.newradio.it/stream/onairtxt/4206` e
+  `status-json.xsl`, senza CORS per anniazzurri.it (lettura dal nostro server con cache breve, o CORS dal fornitore).
+  Documento e domande aggiornati.
