@@ -4,30 +4,30 @@ _Danilo Bernabeo · 18 dicembre 2026_
 
 Questa nota integra la scheda tecnica della nuova ricerca interna nella versione del 2 dicembre 2026, concordata con il DPO. Riunisce in un solo documento le integrazioni dell'11/12 e del 15/12 e le sostituisce, aggiornate allo stato del 18/12.
 
-| Novità | Stato | Paragrafo |
+| Novità | Cosa cambia rispetto alla scheda | Paragrafo |
 |---|---|---|
-| Strutture della zona sopra i risultati | in uso nella prova | 1 |
-| Mappa delle strutture nei risultati | in uso nella prova; correzione di RetailTune del 17/12 | 2 |
-| Perimetro delle risposte generate | già comunicato il 15/12 | 3 |
-| Elenco delle espressioni di crisi ampliato | in uso nella prova, da prendere atto | 4 |
-| Registro delle ricerche | predisposto, **spento** fino alla conferma | 5 |
-| Trascrizione dei video YouTube | **bloccata** fino alla conferma | 6 |
+| Strutture della zona sopra i risultati | nessun dato personale in più | 1 |
+| Mappa delle strutture nei risultati | alla mappa passano gli identificativi delle strutture, non il testo | 2 |
+| Perimetro delle risposte generate | descrizione del perimetro precisata | 3 |
+| Elenco delle espressioni di crisi | elenco più ampio, stesso funzionamento | 4 |
+| Registro delle ricerche | il testo ripulito delle ricerche si conserva per 60 giorni | 5 |
+| Trascrizione dei video YouTube | nuovo uso di Gemini su video pubblici di KOS | 6 |
 
-Le novità dei paragrafi 1-4 non trattano dati personali in più rispetto alla scheda. Il registro del paragrafo 5 invece cambia una cosa approvata: il testo delle ricerche, oggi mai salvato, verrebbe conservato per 60 giorni, ripulito e senza alcun dato che identifichi chi cerca.
+Le novità dei paragrafi 1-4 non trattano dati personali in più rispetto alla scheda. Il registro del paragrafo 5 invece cambia una cosa della scheda: il testo delle ricerche, che la scheda prevede di non salvare, si conserva per 60 giorni, ripulito e senza alcun dato che identifichi chi cerca.
 
 ## 1. Strutture della zona sopra i risultati
 
 - Quando la ricerca contiene un comune, una provincia, una regione o il nome di una struttura, il servizio mostra sopra i risultati le strutture della zona, con telefono e orari. Se non ce ne sono, mostra le più vicine con la distanza, entro 100 km.
 - Il calcolo avviene nel servizio intermedio, su due elenchi pubblici: i comuni ISTAT e le sedi dei due siti.
-- Nei registri tecnici del servizio resta solo il tipo di luogo (comune, provincia o regione), non il nome. Il testo della ricerca, che può contenere il luogo, entra solo nel registro del paragrafo 5, se confermato.
+- Nei registri tecnici del servizio resta solo il tipo di luogo (comune, provincia o regione), non il nome. Il testo della ricerca, che può contenere il luogo, entra solo nel registro del paragrafo 5.
 
 ## 2. Mappa delle strutture nei risultati
 
 - Sotto le schede delle strutture compare una mappa compatta dello store locator di RetailTune con le stesse strutture. La pagina passa alla mappa solo gli identificativi delle strutture da mostrare, mai il testo della ricerca. Il collegamento «Apri la mappa a tutto schermo» porta alla mappa completa.
 - La mappa carica Google Maps solo dopo il consenso «Marketing» dato con il banner dei cookie. Senza consenso, un pulsante permette di attivarla; le schede con telefono e orari restano comunque visibili.
 - RetailTune è già nominata responsabile del trattamento.
-- **Correzione del 17/12.** Su nostra domanda RetailTune ha confermato che le statistiche del widget registravano l'indirizzo completo della pagina, compresi i parametri: quindi anche gli identificativi delle strutture ed eventualmente il testo cercato. Dal 17/12, su entrambi i siti e anche nella mappa compatta, il widget invia solo dominio e percorso della pagina. Restano registrate le interazioni con la mappa, come la struttura su cui si clicca, che servono per le statistiche.
-- Per la messa online restano da aggiornare la dichiarazione dei cookie (Cookiebot) e l'indirizzo definitivo della mappa.
+- **Statistiche di RetailTune.** Il widget invia alle statistiche di RetailTune solo dominio e percorso della pagina, senza parametri: né gli identificativi delle strutture né il testo cercato. Sono registrate le interazioni con la mappa, come la struttura su cui si clicca. Fino al 17/12 il widget inviava l'indirizzo completo, parametri compresi; RetailTune l'ha corretto su nostra richiesta, su entrambi i siti e anche nella mappa compatta.
+- La dichiarazione dei cookie dei siti (Cookiebot) elenca anche i cookie e i dati di sessione usati dalla mappa.
 
 ## 3. Perimetro delle risposte generate
 
@@ -66,7 +66,7 @@ Vogliamo regolare la ricerca sulle domande reali degli utenti, non solo sulle ri
 - quali ricerche non trovano niente o trovano solo risultati deboli, cioè contenuti che mancano sui siti e che la redazione può scrivere;
 - su quale risultato si clicca.
 
-Vorremmo accenderlo già durante la prova con un gruppo ristretto di colleghi KOS. Le statistiche di ricerca di Google restano spente: il registro è del progetto, sotto il nostro controllo.
+Il registro vale per i siti pubblici e per le pagine di prova usate dai colleghi KOS. Le statistiche di ricerca di Google restano spente: il registro è del progetto, sotto il nostro controllo.
 
 ### Cosa si registra
 
@@ -102,7 +102,7 @@ Quando l'utente clicca un risultato, la pagina invia al servizio la ricerca ripu
 - **Dettaglio: 60 giorni.** Le tabelle delle ricerche e dei clic sono divise per giorno, e ogni giornata si cancella da sola dopo 60 giorni, senza interventi manuali. In ogni momento il registro contiene solo gli ultimi 60 giorni.
 - **Perché 60:** coprono un ciclo di lavoro completo, cioè circa quattro settimane di osservazione, la regolazione e la verifica dopo la regolazione. Con 30 giorni il confronto tra prima e dopo si potrebbe fare solo sui conteggi aggregati: è possibile, se il DPO lo preferisce.
 - **Aggregati mensili: 25 mesi.** Una volta al mese, prima che il dettaglio scada, si conservano solo le ricerche del sito pubblico fatte almeno 3 volte nel mese, con il numero di volte e gli indicatori. Le ricerche rare, che sono quelle che potrebbero contenere riferimenti personali, non restano negli aggregati. Ogni mese di aggregati si cancella da solo dopo circa 25 mesi (760 giorni): bastano per confrontare lo stesso mese di due anni diversi.
-- **Soglia: 3 ricerche al mese.** È più bassa dei 5 indicati il 15/12 perché i volumi di ricerca interna, soprattutto su anniazzurri.it, sono contenuti: con 5 resterebbero pochissime righe. Una ricerca deve comunque ripetersi almeno tre volte nello stesso mese, quindi le ricerche individuali non restano. Dopo il primo mese verificheremo la soglia sui volumi reali; ogni modifica sarà comunicata prima.
+- **Soglia: 3 ricerche al mese.** È più bassa dei 5 indicati il 15/12 perché i volumi di ricerca interna, soprattutto su anniazzurri.it, sono contenuti: con 5 resterebbero pochissime righe. Una ricerca deve comunque ripetersi almeno tre volte nello stesso mese, quindi le ricerche individuali non restano. Ogni modifica della soglia è comunicata prima al DPO.
 
 ### Chi accede
 
@@ -117,19 +117,17 @@ Un lavoro collegato alla sezione Video di kosgroup.com usa lo stesso progetto Go
 - **Servizio:** Gemini su Vertex AI, regione europea esplicita `europe-west3` (Francoforte). È il primo uso di Gemini nel progetto: la ricerca usa un servizio diverso (Vertex AI Search, regione UE).
 - **Dati in ingresso:** solo l'indirizzo di video pubblici del canale YouTube di KOS; il video viene letto da Google. Nessun dato degli utenti dei siti.
 - **Dati in uscita:** il testo della trascrizione, salvato come bozza nel sito e riletto dalla redazione prima della pubblicazione.
-- **Persone nei video:** medici e personale di KOS, e in alcuni video pazienti che raccontano la propria esperienza. Per le testimonianze di pazienti la trascrizione è bloccata: si sblocca solo per i video con un consenso che copre anche la trascrizione e la pubblicazione del testo.
+- **Persone nei video:** medici e personale di KOS, e in alcuni video pazienti che raccontano la propria esperienza. Le testimonianze di pazienti si trascrivono solo se il consenso copre anche la trascrizione e la pubblicazione del testo.
 - **Accesso:** un account di servizio dedicato con il solo ruolo per usare i modelli; la chiave è un'impostazione riservata del sito, non nel codice.
 - **Addestramento:** secondo i termini di Google Cloud, i dati inviati a Vertex AI non vengono usati per addestrare i modelli.
 - **Costo:** meno di un centesimo per video, con un avviso di spesa sul progetto.
-- **Modello:** in produzione si usa un modello Gemini in disponibilità generale, non in anteprima, perché i modelli in anteprima hanno condizioni d'uso proprie.
-
-Finché il DPO non si esprime, sul sito di produzione non viene pubblicata nessuna trascrizione; le prove avvengono solo sull'ambiente di prova.
+- **Modello:** si usa un modello Gemini in disponibilità generale, non in anteprima, perché i modelli in anteprima hanno condizioni d'uso proprie.
 
 ## 7. Punti per il DPO
 
 1. **Mappa delle strutture (paragrafo 2):** conferma che la mappa nei risultati, con i soli identificativi delle strutture e la correzione di RetailTune del 17/12, non richiede modifiche alla valutazione.
-2. **Elenco di crisi (paragrafo 4):** presa d'atto dell'ampliamento. Dopo la conferma aggiorno la scheda.
-3. **Registro delle ricerche (paragrafo 5):** conferma della registrazione del testo delle ricerche e dei clic, anche durante la prova con i colleghi KOS.
+2. **Elenco di crisi (paragrafo 4):** presa d'atto dell'ampliamento.
+3. **Registro delle ricerche (paragrafo 5):** conferma della registrazione del testo delle ricerche e dei clic, comprese le pagine di prova usate dai colleghi KOS.
 4. **Conservazione del registro:**
    - dettaglio: 60 giorni (in alternativa 30);
    - aggregati mensili: soglia di 3 ricerche al mese e scadenza a 25 mesi.
