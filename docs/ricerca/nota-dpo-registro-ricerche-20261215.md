@@ -2,6 +2,8 @@
 
 Danilo Bernabeo · 15 dicembre 2026
 
+> Sostituita dall'integrazione del 18/12 (`nota-dpo-integrazione-20261218.md`), che aggiunge la scadenza degli aggregati, i clic e l'elenco di crisi.
+
 Integra la scheda tecnica della nuova ricerca interna (25/11, aggiornata il 1/12) e la nota dell'11/12. Propone un cambiamento rispetto a quanto approvato: oggi il testo delle ricerche non viene salvato da nessuna parte; con questa proposta verrebbe conservato per 60 giorni, ripulito e senza nessun dato che identifichi chi cerca. Finché il DPO non si esprime, la registrazione resta spenta.
 
 ## 1. Perché serve
