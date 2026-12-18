@@ -13,6 +13,8 @@ nel sito e ai filtri della mappa. Le due TV si installano con `kosgroup/deploy/k
 - Prova a mano: `php /www/core/cron/retailtune-import.php --prova`.
 - Crontab del cloud: `20 2 * * * php /www/core/cron/retailtune-import.php`.
 - Ripristino dei valori: il manifest stampato a ogni scrittura, con `scripts/deploy/imposta-tv.php ... --scrivi --forza`.
+- Cache (18/12): a ogni scrittura si svuotano solo i file in cache delle schede cambiate e delle pagine che contengono un
+  valore sostituito (per esempio gli elenchi delle strutture), non tutto il sito.
 - Ripristino dei file: `installa.php /www --ripristina=<backup> --scrivi`.
 - Impostazioni: `retailtune.sito`, `retailtune.stores_user`, `retailtune.stores_password` (solo da stdin o dal pannello,
   mai nel repository), `retailtune.import_attivo`, `retailtune.report_email`.

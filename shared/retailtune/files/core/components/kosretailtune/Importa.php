@@ -261,10 +261,40 @@ final class Importa
             @mkdir($dir, 0775, true);
             $file = "$dir/ripristino.json";
             file_put_contents($file, json_encode($rip, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-            // i campi tecnici non compaiono nelle pagine: cache svuotata solo se cambiano dati anagrafici (regola cache 14/12)
-            if ($scrivi && $cambi) $this->modx->cacheManager->refresh(['resource' => []]);
+            // i campi tecnici non compaiono nelle pagine: cache svuotata solo se cambiano dati anagrafici (regola cache 14/12),
+            // e solo per le pagine interessate (18/12): le schede cambiate e le pagine in cache che contengono un valore vecchio
+            // (indirizzo, comune, telefono… negli elenchi delle strutture), non tutto il sito
+            if ($scrivi && $cambi) $this->svuotaCache($rip['risorse']);
         }
         return $this->fine($cambi, $schede, null, $file);
+    }
+
+    /** Cache delle sole pagine toccate: file delle schede cambiate e file in cache che contengono un valore sostituito. */
+    private function svuotaCache(array $risorse): void
+    {
+        $tutti = array_unique(array_merge(glob(MODX_CORE_PATH . 'cache/*/*/resources/*.cache.php') ?: [],
+            glob(MODX_CORE_PATH . 'cache/*/resources/*.cache.php') ?: []));
+        $ids = [];
+        $vecchi = [];
+        foreach ($risorse as $r) {
+            $ids[(int) $r['id']] = true;
+            foreach ($r['tv'] as $val) {
+                $val = trim((string) $val);
+                if (mb_strlen($val) >= 6) $vecchi[] = $val;
+            }
+        }
+        $vecchi = array_values(array_unique($vecchi));
+        $tolti = 0;
+        foreach ($tutti as $f) {
+            $id = (int) basename($f, '.cache.php');
+            $via = isset($ids[$id]);
+            if (!$via && $vecchi) {
+                $testo = (string) @file_get_contents($f);
+                foreach ($vecchi as $v) if (strpos($testo, $v) !== false || strpos($testo, htmlspecialchars($v)) !== false) { $via = true; break; }
+            }
+            if ($via && @unlink($f)) $tolti++;
+        }
+        $this->righe[] = "  cache: $tolti pagine svuotate (schede cambiate e pagine con i valori vecchi)";
     }
 
     private function fine(int $cambi, int $schede, ?string $errore, ?string $file): array
