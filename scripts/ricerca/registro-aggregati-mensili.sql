@@ -1,5 +1,5 @@
 -- Registro delle ricerche: aggregati del mese precedente (query pianificata, il 2 di ogni mese, regione EU).
--- Solo produzione, solo le ricerche fatte almeno 5 volte nel mese: le ricerche rare non restano.
+-- Solo produzione, solo le ricerche fatte almeno 3 volte nel mese: le ricerche rare non restano.
 -- Il dettaglio (tabelle ricerche e clic) si cancella da solo dopo 60 giorni.
 DECLARE inizio DATE DEFAULT DATE_TRUNC(DATE_SUB(CURRENT_DATE('Europe/Rome'), INTERVAL 1 MONTH), MONTH);
 DECLARE fine DATE DEFAULT DATE_ADD(inizio, INTERVAL 1 MONTH);
@@ -22,4 +22,4 @@ SELECT inizio, r.sito, r.testo, COUNT(*), COUNTIF(r.risultati = 0), COUNTIF(r.de
        COUNTIF(r.rinvio != ''), ANY_VALUE(IFNULL(c.clic, 0)), ANY_VALUE(IFNULL(c.clic_primo, 0))
 FROM r LEFT JOIN c USING (sito, testo)
 GROUP BY r.sito, r.testo
-HAVING COUNT(*) >= 5;
+HAVING COUNT(*) >= 3;

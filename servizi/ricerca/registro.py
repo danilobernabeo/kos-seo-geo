@@ -6,7 +6,7 @@ Regole (nota `docs/ricerca/nota-dpo-registro-ricerche-20261215.md`):
 - niente IP, cookie, identificativi di sessione o di dispositivo: nessun dato collega due ricerche alla stessa persona;
 - le ricerche di crisi solo come «crisi», senza testo;
 - BigQuery UE, progetto kos-ricerca, dataset `registro`: partizioni giornaliere che scadono dopo 60 giorni;
-  aggregati mensili delle sole ricerche fatte almeno 5 volte (tabella `aggregati_mensili`, query pianificata),
+  aggregati mensili delle sole ricerche fatte almeno 3 volte (soglia 3 dal 18/12) (tabella `aggregati_mensili`, query pianificata),
   che scadono dopo circa 25 mesi (760 giorni, dal 18/12).
 
 Acceso solo con REGISTRO=si nell'ambiente del servizio. Le scritture vanno in un thread a parte: un errore del

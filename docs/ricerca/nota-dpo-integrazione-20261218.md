@@ -2,7 +2,7 @@
 
 _Danilo Bernabeo · 18 dicembre 2026_
 
-Questa nota integra la scheda tecnica della nuova ricerca interna (25/11, aggiornata il 1/12) e la nota dell'11/12. Sostituisce l'integrazione del 15/12 sul registro delle ricerche: il contenuto è lo stesso, con tre aggiunte. Gli aggregati mensili ora hanno una scadenza, sono precisati i clic e c'è un paragrafo nuovo sull'elenco delle espressioni di crisi.
+Questa nota integra la scheda tecnica della nuova ricerca interna (25/11, aggiornata il 1/12) e la nota dell'11/12. Sostituisce l'integrazione del 15/12 sul registro delle ricerche: il contenuto è lo stesso, con alcune modifiche. Gli aggregati mensili ora hanno una scadenza e una soglia di 3 ricerche invece di 5, sono precisati i clic e c'è un paragrafo nuovo sull'elenco delle espressioni di crisi.
 
 Rispetto a quanto approvato cambiano due cose:
 
@@ -54,8 +54,8 @@ Quando l'utente clicca un risultato, la pagina invia al servizio la ricerca ripu
 - **Dove:** il dataset BigQuery `registro` nel progetto Google Cloud `kos-ricerca`, con i dati conservati in Europa (regione UE).
 - **Dettaglio: 60 giorni.** Le tabelle delle ricerche e dei clic sono divise per giorno, e ogni giornata si cancella da sola dopo 60 giorni, senza interventi manuali. In ogni momento il registro contiene solo gli ultimi 60 giorni.
 - **Perché 60:** coprono un ciclo di lavoro completo, cioè circa quattro settimane di osservazione, la regolazione e la verifica dopo la regolazione. Con 30 giorni il confronto tra prima e dopo si potrebbe fare solo sui conteggi aggregati: è possibile, se il DPO lo preferisce.
-- **Aggregati mensili: 25 mesi.** Una volta al mese, prima che il dettaglio scada, si conservano solo le ricerche del sito pubblico fatte almeno 5 volte nel mese, con il numero di volte e gli indicatori. Le ricerche rare, che sono quelle che potrebbero contenere riferimenti personali, non restano negli aggregati. Ogni mese di aggregati si cancella da solo dopo circa 25 mesi (760 giorni): bastano per confrontare lo stesso mese di due anni diversi.
-- **Soglia:** dopo il primo mese verificheremo se 5 è adatta ai volumi reali. Un eventuale abbassamento, per esempio a 3, sarà comunicato prima.
+- **Aggregati mensili: 25 mesi.** Una volta al mese, prima che il dettaglio scada, si conservano solo le ricerche del sito pubblico fatte almeno 3 volte nel mese, con il numero di volte e gli indicatori. Le ricerche rare, che sono quelle che potrebbero contenere riferimenti personali, non restano negli aggregati. Ogni mese di aggregati si cancella da solo dopo circa 25 mesi (760 giorni): bastano per confrontare lo stesso mese di due anni diversi.
+- **Soglia: 3 ricerche al mese.** È più bassa dei 5 indicati il 15/12 perché i volumi di ricerca interna, soprattutto su anniazzurri.it, sono contenuti: con 5 resterebbero pochissime righe. Una ricerca deve comunque ripetersi almeno tre volte nello stesso mese, quindi le ricerche individuali non restano. Dopo il primo mese verificheremo la soglia sui volumi reali; ogni modifica sarà comunicata prima.
 
 ## 6. Chi accede
 
@@ -89,7 +89,7 @@ L'elenco è stato provato su 150 frasi scritte da due revisori indipendenti prim
 1. Conferma della registrazione del testo delle ricerche e dei clic, con le regole dei paragrafi 2-4, anche durante la prova con i colleghi KOS.
 2. Conferma dei periodi di conservazione:
    - dettaglio: 60 giorni (in alternativa 30);
-   - aggregati mensili: soglia di 5 ricerche e scadenza a 25 mesi.
+   - aggregati mensili: soglia di 3 ricerche al mese e scadenza a 25 mesi.
 3. Presa d'atto dell'ampliamento dell'elenco delle espressioni di crisi (paragrafo 7). Dopo la conferma aggiorno la scheda.
 4. Se serve aggiornare l'informativa privacy dei due siti per citare il registro delle ricerche. Se sì, preparo il testo da sottoporre.
 
