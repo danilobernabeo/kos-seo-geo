@@ -346,7 +346,21 @@
     posto.innerHTML = ''; posto.appendChild(f);
   }
   function pulisciVista() { stato.textContent = ''; lista.innerHTML = ''; crisi.hidden = nota.hidden = prec.hidden = succ.hidden = barra.hidden = riquadro.hidden = rispostaBox.hidden = true; }
+  // registro delle ricerche (18/12): posizione del risultato cliccato, con sendBeacon (text/plain, nessun cookie); il
+  // servizio la registra solo se il registro è acceso e mai per le ricerche di crisi
+  var ultima = null;
+  lista.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a || !ultima || !navigator.sendBeacon) return;
+    var li = a.closest('li'), pos = Array.prototype.indexOf.call(lista.children, li);
+    if (pos < 0) return;
+    try {
+      navigator.sendBeacon(servizio + '/clic', new Blob([JSON.stringify({ sito: sito, q: ultima.q,
+        posizione: (ultima.pagina - 1) * 10 + pos + 1, url: a.href })], { type: 'text/plain' }));
+    } catch (err) { /* il registro non deve mai bloccare il clic */ }
+  });
   function mostra(j, pagina) {
+    ultima = j.crisi ? null : { q: j.q, pagina: pagina };
     crisi.hidden = !j.crisi;
     nota.hidden = !j.tolto;
     lista.innerHTML = '';

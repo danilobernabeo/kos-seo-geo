@@ -29,6 +29,7 @@ import requests
 from flask import Flask, jsonify, request
 
 from crisi import e_crisi
+import registro
 from pulizia import pulisci
 from luoghi import PIU_VICINE, RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
 from risposte import corpo_risposta, domanda_pratica, leggi_risposta, rinvio_pratico
@@ -495,6 +496,9 @@ def cerca():
         n = nome_struttura(sito, x.get('url'))
         if n:
             x['titolo'] = n
+    if registro.ATTIVO and not dati.get('misura'):
+        registro.ricerca(_esecutore, credenziali(), sito=sito, testo=esito['q'], crisi=crisi, sezione=sezione,
+                         pagina=pagina, esito=esito, ambiente='stage' if 'stage.' in origine else 'produzione')
     registra(evento='ricerca', sito=sito, regole=dict(regole), risultati=esito['totale'], pagina=pagina, sezione=sezione, soglia=esito.get('soglia', ''),
              deboli=bool(esito.get('deboli')), luogo=(esito.get('luogo') or {}).get('tipo', ''), pesi=pesi, crisi=crisi,
              risposta=bool(esito.get('risposta')), ms=round((time.time() - t0) * 1000))
@@ -548,6 +552,31 @@ def risposta():
              pagine=[f['url'].split('://', 1)[-1].split('/', 1)[-1] for f in esito['fonti']] if esito else [],
              ms=round((time.time() - t0) * 1000))
     return jsonify(risposta=esito)
+
+
+@app.route('/clic', methods=['POST', 'OPTIONS'])
+def clic():
+    """Clic su un risultato (registro delle ricerche): la pagina lo invia con navigator.sendBeacon, in text/plain."""
+    if request.method == 'OPTIONS':
+        return ('', 204)
+    origine = (request.headers.get('Origin') or '').rstrip('/')
+    if ORIGINI and origine not in ORIGINI:
+        return ('', 403)
+    try:
+        dati = json.loads(request.get_data(as_text=True)[:2000] or '{}')
+        sito, posizione = dati.get('sito'), int(dati.get('posizione', 0))
+    except (ValueError, TypeError):
+        return ('', 400)
+    if sito not in APP or not 1 <= posizione <= 60 or not registro.ATTIVO:
+        return ('', 204)
+    originale = str(dati.get('q', ''))[:200]
+    testo, _ = pulisci(originale)
+    url = str(dati.get('url', ''))
+    if not re.match(r'^https://(?:[a-z0-9-]+\.)*(?:kosgroup\.com|anniazzurri\.it|staffroster\.com)/', url):
+        url = ''
+    registro.clic(_esecutore, credenziali(), sito=sito, testo=testo, crisi=e_crisi(originale), posizione=posizione,
+                  url=url, ambiente='stage' if 'stage.' in origine else 'produzione')
+    return ('', 204)
 
 
 @app.route('/salute')
