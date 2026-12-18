@@ -77,7 +77,7 @@ Il report dichiara apertamente la ripubblicazione automatica come scelta di mant
 
 **Perché conta.**
 
-- Nella guida sui contenuti utili, tra le domande che indicano contenuti pensati per i motori di ricerca, Google chiede: «Are you changing the date of pages to make them seem fresh when the content has not substantially changed?»
+- Nella guida sui contenuti utili, tra le domande che indicano contenuti pensati per i motori di ricerca, Google chiede: «State cambiando la data delle pagine per farle sembrare recenti, quando il contenuto non è cambiato in modo sostanziale?» (traduzione nostra).
 - Nelle indicazioni sulle date Google suggerisce di mostrare in modo visibile «Pubblicato» o «Ultimo aggiornamento» e di tenerle coerenti con il dato strutturato.
 - La strategia del report punta sull'autorevolezza. Per un sito sanitario le date e la revisione clinica sono i segnali di fiducia più facili da verificare, per i lettori e per i sistemi automatici: conviene che dicano il vero.
 
@@ -110,7 +110,7 @@ Il report dichiara apertamente la ripubblicazione automatica come scelta di mant
 
 Non è dimostrato che la firma abbia a che fare con il calo di quelle pagine.
 
-**Perché conta.** Google invita ad aggiungere «accurate authorship information, such as bylines to content where readers might expect it». Su un articolo che spiega come si cura un disturbo, il lettore si chiede chi l'ha scritto. La firma non è un fattore di posizionamento diretto, ma è il modo con cui l'autorevolezza descritta nel report diventa verificabile.
+**Perché conta.** Google invita ad aggiungere «informazioni accurate sugli autori, per esempio la firma, nei contenuti in cui i lettori se la aspettano» (traduzione nostra). Su un articolo che spiega come si cura un disturbo, il lettore si chiede chi l'ha scritto. La firma non è un fattore di posizionamento diretto, ma è il modo con cui l'autorevolezza descritta nel report diventa verificabile.
 
 **Proposta.**
 
