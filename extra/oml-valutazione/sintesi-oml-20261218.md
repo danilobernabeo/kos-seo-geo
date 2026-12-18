@@ -62,7 +62,7 @@ Il report propone tre direzioni di lavoro e un possibile sviluppo dell'offerta, 
 
 **Sui costi.** Il report non chiede cifre. Le risorse che le proposte richiedono sono implicite: altre persone per scrivere i contenuti, tempo dei clinici, un progetto per ambulatorio e telemedicina. Se arriverà una richiesta di budget, conviene chiedere per ogni direzione costo, tempi, chi fa il lavoro e un indicatore di successo misurato sui contatti, non solo sul traffico.
 
-## 4. Il punto che il report non vede, e cosa farei prima
+## 4. Il punto che il report non vede, e cosa conviene fare prima
 
 Il report dichiara apertamente che gli articoli vecchi vengono ripubblicati in automatico. La mia verifica mostra che con la ripubblicazione cambia anche la data:
 
@@ -72,14 +72,14 @@ Il report dichiara apertamente che gli articoli vecchi vengono ripubblicati in a
 
 Per una strategia basata sull'autorevolezza clinica è il punto più delicato. Prima che di posizionamento, è un tema di responsabilità da portare alla direzione sanitaria. La ripubblicazione è una scelta dichiarata; chi abbia deciso date, firme e revisione (autori, fornitore del sito o direzione) è da accertare.
 
-**Cosa farei, in quest'ordine:**
+**Cosa conviene fare, in quest'ordine:**
 
 1. **Rendere affidabili date, firme e revisione clinica degli articoli.**
    - **Date.** Smettere di cambiare la data quando un articolo viene ripubblicato, e mostrare al lettore due date distinte: «Pubblicato il» (la prima pubblicazione) e «Aggiornato il» (l'ultima modifica vera del contenuto).
    - **Revisione clinica.** Dichiarare la revisione della Direzione Sanitaria solo quando un clinico ha davvero riletto l'articolo, con la data di quella rilettura.
    - **Firme.** Sostituire la firma «Ospedale Maria Luigia» con quella del medico o dello psicologo autore sui circa 60 articoli clinici, a lotti, partendo dai più letti.
    - **Schede dei medici.** Capire perché oggi le pagine dei professionisti sono escluse da Google: sono quelle che danno credibilità alle firme.
-   - Costo: 2-3 giorni di sviluppo, più il tempo dei clinici per le firme. Il recupero delle date originali degli articoli ripubblicati è da stimare.
+   - È un intervento limitato: un po' di sviluppo sul sito e il tempo dei clinici per rileggere e firmare gli articoli.
 2. **Misurare i contatti.**
    - Verificare il conteggio dei moduli.
    - Far registrare a ufficio ricoveri e centralino da dove arriva ogni paziente, come suggerisce il report stesso, con modalità concordate con il responsabile della protezione dei dati.
@@ -91,4 +91,4 @@ Il sito non dichiara ai motori di appartenere al gruppo KOS, anche se lo scrive 
 
 ## Parere
 
-Il report è un lavoro serio, onesto sui limiti delle stime, e il sito è un patrimonio del gruppo, già usato da Google come fonte. Le proposte sono coerenti come visione, ma quasi tutte sono decisioni di business o di attività clinica, e nessuna ha costi o risultati attesi. Prima di investire nella crescita conviene spendere poco per due cose: mettere in ordine date, firme e revisione clinica, e misurare quanti contatti diventano ricoveri.
+Il report è un lavoro serio, onesto sui limiti delle stime, e il sito è un patrimonio del gruppo, già usato da Google come fonte. Le proposte sono coerenti come visione, ma quasi tutte sono decisioni di business o di attività clinica, e nessuna ha costi o risultati attesi. Prima di investire nella crescita conviene partire da due interventi limitati: mettere in ordine date, firme e revisione clinica, e misurare quanti contatti diventano ricoveri.
