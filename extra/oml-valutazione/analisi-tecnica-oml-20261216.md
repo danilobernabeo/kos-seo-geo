@@ -129,7 +129,7 @@ Non è dimostrato che la firma abbia a che fare con il calo di quelle pagine.
 
 **Proposta.**
 
-- Leggere il robots.txt, anche per i crawler degli assistenti AI, e capire perché `/medici/` è escluso.
+- Capire perché `/medici/` è escluso. Verifica del 18/12: il robots.txt, gestito con l'editor di Yoast, contiene per tutti i crawler (`User-agent: *`, quindi anche quelli degli assistenti AI) la sola regola `Disallow: /medici/`, aggiunta a mano: la regola di Yoast non la prevede. Il blocco impedisce la lettura delle schede, non necessariamente la loro presenza nell'indice se sono collegate da altre pagine.
 - Se non c'è un motivo, aprire le schede, che possono avere un nodo `IndividualPhysician` collegato all'ospedale, e collegarle dalle pagine autore.
 
 ### 2.4 Direttive e canonical (priorità media, poche ore)

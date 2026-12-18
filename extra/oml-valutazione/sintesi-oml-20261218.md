@@ -78,7 +78,7 @@ Per una strategia basata sull'autorevolezza clinica è il punto più delicato. P
    - **Date.** Smettere di cambiare la data quando un articolo viene ripubblicato, e mostrare al lettore due date distinte: «Pubblicato il» (la prima pubblicazione) e «Aggiornato il» (l'ultima modifica vera del contenuto).
    - **Revisione clinica.** Dichiarare la revisione della Direzione Sanitaria solo quando un clinico ha davvero riletto l'articolo, con la data di quella rilettura.
    - **Firme.** Sostituire la firma «Ospedale Maria Luigia» con quella del medico o dello psicologo autore sui circa 60 articoli clinici, a lotti, partendo dai più letti.
-   - **Schede dei medici.** Capire perché oggi le pagine dei professionisti sono escluse da Google: sono quelle che danno credibilità alle firme.
+   - **Schede dei medici.** Le pagine dei professionisti sono bloccate per tutti i motori da una regola scritta apposta nel file che dà le istruzioni ai motori (`robots.txt`). Va chiarito con chi gestisce il sito se è una scelta voluta, per esempio di riservatezza, o una svista: sono proprio le pagine che danno credibilità alle firme.
    - È un intervento limitato: un po' di sviluppo sul sito e il tempo dei clinici per rileggere e firmare gli articoli.
 2. **Misurare i contatti.**
    - Verificare il conteggio dei moduli.
