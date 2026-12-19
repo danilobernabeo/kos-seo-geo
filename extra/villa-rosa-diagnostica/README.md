@@ -119,6 +119,12 @@ Fase A (19/12, sullo stage prima della produzione), nell'ordine:
    `medico`, risorse 29 e 62 non pubblicate, 3 non ricercabile, 43 `sitemap.xml` (XML, `&showHidden`), link della 20,
    dati della sede nella 19 come impostazioni.
 4. `scripts/deploy/imposta-tv.php /www … deploy/tv-ruolo.json`: ruolo dei medici dal `longtitle`.
+5. `installa-elementi.php … deploy/fase-a-2.json`: link assoluti nel chunk `medici` e nei PDF del piè di pagina,
+   `noindex` sul `BaseTemplate` (pagina 3).
+
+Stage, 19/12: passi 1-5 applicati (backup `20261219-010623`, `-010636`, `-010740-vrd-risorse`). Controllo: 42 pagine 200,
+canonical, og e un solo `@graph` su tutte (home: WebPage, WebSite, MedicalClinic con l'@id della scheda kosgroup; medici:
+IndividualPhysician con `practicesAt`), nessun link relativo, `sitemap.xml` 200, nessun errore del sito nel registro.
 
 Ripristino: i `ripristino.json` stampati da ciascuno script, in ordine inverso. Il cambio di sede del 7/1 è un manifest
 di sole impostazioni come `deploy/sede-attuale.json` (con i valori nuovi). Valgono le regole del repository: installazione con script ripetibili (prova,
