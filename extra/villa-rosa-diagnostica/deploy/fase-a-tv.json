@@ -1,0 +1,33 @@
+{
+ "nome": "Villa Rosa Diagnostica, fase A: TV titoloSeo e ruolo (dopo il template medico)",
+ "tvs": [
+  {
+   "name": "titoloSeo",
+   "caption": "Title della pagina (SEO)",
+   "description": "Testo del tag title; vuoto = titolo della pagina - nome del sito",
+   "type": "text",
+   "category": "SEO",
+   "templates": [
+    "attivita",
+    "BaseTemplate",
+    "centro",
+    "home",
+    "informazioni",
+    "interna",
+    "prenotazione",
+    "prestazione",
+    "medico"
+   ]
+  },
+  {
+   "name": "ruolo",
+   "caption": "Ruolo del professionista",
+   "description": "Es. Radiologo, Neuroradiologo: decide il dato strutturato del medico",
+   "type": "text",
+   "category": "SEO",
+   "templates": [
+    "medico"
+   ]
+  }
+ ]
+}

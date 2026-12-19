@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /manager/
+Disallow: /core/
+Disallow: /connectors/
+
+Sitemap: https://villarosadiagnostica.it/sitemap.xml

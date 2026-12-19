@@ -108,7 +108,20 @@ Produzione aggiornata da Danilo il 19/12 a MODX 3.2.5 con PHP 8.5.14 (come lo st
 `sitemap` (id 43) differisce solo per il dominio. TinyMCE 4.3.4 funziona nel manager: resta finché non serve cambiarlo.
 In produzione restano registrate le versioni vecchie di getResources e GoogleSiteMap (sullo stage tolte): nessun effetto.
 
-Elementi e script da definire con il lavoro. Valgono le regole del repository: installazione con script ripetibili (prova,
+Fase A (19/12, sullo stage prima della produzione), nell'ordine:
+
+1. `scripts/deploy/installa-elementi.php /www extra/villa-rosa-diagnostica/deploy/fase-a.json`: impostazioni `vrd.*`
+   (libreria e dati della sede), `site_name`, `link_tag_scheme` = abs; chunk `header` (head unico), `header-menu`,
+   `footer`, `attivita-menu`, `prestazioni-menu`, `footer-script` (`[[vrdSchema]]`); template `home`, template nuovo
+   `medico`; snippet `vrdSchema` (`shared/snippets/seoSchema.php`, `&prefisso=vrd`); `robots.txt`.
+2. `installa-elementi.php … deploy/fase-a-tv.json`: TV `titoloSeo` (tutti i template) e `ruolo` (template `medico`).
+3. `extra/villa-rosa-diagnostica/aggiorna-risorse.php /www … deploy/risorse-fase-a.json`: 16 medici sul template
+   `medico`, risorse 29 e 62 non pubblicate, 3 non ricercabile, 43 `sitemap.xml` (XML, `&showHidden`), link della 20,
+   dati della sede nella 19 come impostazioni.
+4. `scripts/deploy/imposta-tv.php /www … deploy/tv-ruolo.json`: ruolo dei medici dal `longtitle`.
+
+Ripristino: i `ripristino.json` stampati da ciascuno script, in ordine inverso. Il cambio di sede del 7/1 è un manifest
+di sole impostazioni come `deploy/sede-attuale.json` (con i valori nuovi). Valgono le regole del repository: installazione con script ripetibili (prova,
 `--scrivi`, backup, ripristino), prima sul cloud di sviluppo e poi in produzione. Niente rilasci in
 produzione il giorno prima di una consegna di sprint del progetto né durante le settimane di verifica di
 Cerved/ProWeb.

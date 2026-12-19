@@ -1,0 +1,101 @@
+{
+ "nome": "Villa Rosa Diagnostica: ruolo dei medici (dal longtitle)",
+ "risorse": [
+  {
+   "id": 24,
+   "tv": {
+    "ruolo": "Neuroradiologo"
+   }
+  },
+  {
+   "id": 33,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 34,
+   "tv": {
+    "ruolo": "Neurologo"
+   }
+  },
+  {
+   "id": 35,
+   "tv": {
+    "ruolo": "Chirurgo Vascolare"
+   }
+  },
+  {
+   "id": 36,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 37,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 38,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 39,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 41,
+   "tv": {
+    "ruolo": "Neuroradiologo"
+   }
+  },
+  {
+   "id": 48,
+   "tv": {
+    "ruolo": "Neuroradiologo"
+   }
+  },
+  {
+   "id": 51,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 58,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 60,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 61,
+   "tv": {
+    "ruolo": "Neuroradiologo"
+   }
+  },
+  {
+   "id": 64,
+   "tv": {
+    "ruolo": "Radiologo"
+   }
+  },
+  {
+   "id": 65,
+   "tv": {
+    "ruolo": "Neuroradiologo"
+   }
+  }
+ ]
+}

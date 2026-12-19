@@ -1,0 +1,265 @@
+{
+ "nome": "Villa Rosa Diagnostica, fase A: dati della sede in impostazioni, head, link assoluti, robots, dato strutturato",
+ "settings": [
+  {
+   "key": "vrd.canonical_base",
+   "value": "https://villarosadiagnostica.it",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.trailing_slash",
+   "value": "2",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_id",
+   "value": "https://kosgroup.com/it/centri/villa-rosa-diagnostica#localbusiness",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_tipo",
+   "value": "MedicalClinic",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_name",
+   "value": "Diagnostica Villa Rosa",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_url",
+   "value": "https://villarosadiagnostica.it/",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.website_url",
+   "value": "https://villarosadiagnostica.it/",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_legal",
+   "value": "-",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_vat",
+   "value": "-",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_logo",
+   "value": "/img/villarosa-diagnostica-logo.png",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.parent_org_id",
+   "value": "https://kosgroup.com/#organization",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.parent_org_name",
+   "value": "Gruppo KOS",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.parent_org_legal",
+   "value": "KOS S.p.A.",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.parent_org_vat",
+   "value": "IT10674520159",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.parent_org_url",
+   "value": "https://kosgroup.com/it",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.tpl_medico",
+   "value": "medico",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.medico_tv_ruolo",
+   "value": "ruolo",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.medico_sede_ente",
+   "value": "1",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.breadcrumb_templates",
+   "value": "-nessuno-",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.breadcrumb_exclude",
+   "value": "-",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.tpl_article",
+   "value": "-",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.tpl_profile",
+   "value": "-",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.tpl_collection",
+   "value": "-",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.og_image",
+   "value": "img/villarosa-diagnostica-logo.png",
+   "area": "vrd"
+  },
+  {
+   "key": "site_name",
+   "value": "Diagnostica Villa Rosa",
+   "area": "site"
+  },
+  {
+   "key": "link_tag_scheme",
+   "value": "abs",
+   "area": "site"
+  },
+  {
+   "key": "vrd.org_street",
+   "value": "Via Fratelli Rosselli 83",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_zip",
+   "value": "41125",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_city",
+   "value": "Modena",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_provincia",
+   "value": "MO",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_phone",
+   "value": "+39059306335",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.telefono_testo",
+   "value": "059 306335",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_email",
+   "value": "diagnostica.villarosa@kosgroup.com",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_geo",
+   "value": "44.6312096,10.9192503",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_mappa",
+   "value": "https://www.google.com/maps/search/?api=1&query=Diagnostica%20Villa%20Rosa&query_place_id=ChIJiSDCmVLvf0cRGSJVxwDpr0U",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_orari",
+   "value": "Mo-Fr 07:30-19:30\nSa 07:30-19:00",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.orari_lun_ven",
+   "value": "7:30 - 19:30",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.orari_sabato",
+   "value": "7:30 - 19:00",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.orari_domenica",
+   "value": "Chiuso",
+   "area": "vrd"
+  }
+ ],
+ "elements": [
+  {
+   "type": "chunk",
+   "name": "header",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/header.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/chunks/header.html"
+  },
+  {
+   "type": "chunk",
+   "name": "header-menu",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/header-menu.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/chunks/header-menu.html"
+  },
+  {
+   "type": "chunk",
+   "name": "footer",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/footer.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/chunks/footer.html"
+  },
+  {
+   "type": "chunk",
+   "name": "attivita-menu",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/attivita-menu.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/chunks/attivita-menu.html"
+  },
+  {
+   "type": "chunk",
+   "name": "prestazioni-menu",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/prestazioni-menu.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/chunks/prestazioni-menu.html"
+  },
+  {
+   "type": "chunk",
+   "name": "footer-script",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/footer-script.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/chunks/footer-script.html"
+  },
+  {
+   "type": "template",
+   "name": "home",
+   "file": "extra/villa-rosa-diagnostica/elementi/templates/home.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/templates/home.html"
+  },
+  {
+   "type": "template",
+   "name": "medico",
+   "file": "extra/villa-rosa-diagnostica/elementi/templates/medico.html",
+   "description": "Pagina di un medico (dato strutturato IndividualPhysician)"
+  },
+  {
+   "type": "snippet",
+   "name": "vrdSchema",
+   "file": "shared/snippets/seoSchema.php",
+   "properties": {
+    "prefisso": "vrd"
+   },
+   "description": "Dato strutturato (libreria comune seoSchema, prefisso vrd)"
+  }
+ ],
+ "files": [
+  {
+   "file": "extra/villa-rosa-diagnostica/files/robots.txt",
+   "dest": "robots.txt"
+  }
+ ]
+}

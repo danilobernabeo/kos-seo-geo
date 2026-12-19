@@ -1,0 +1,70 @@
+{
+ "nome": "Sede attuale (Via Fratelli Rosselli 83)",
+ "settings": [
+  {
+   "key": "vrd.org_street",
+   "value": "Via Fratelli Rosselli 83",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_zip",
+   "value": "41125",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_city",
+   "value": "Modena",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_provincia",
+   "value": "MO",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_phone",
+   "value": "+39059306335",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.telefono_testo",
+   "value": "059 306335",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_email",
+   "value": "diagnostica.villarosa@kosgroup.com",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_geo",
+   "value": "44.6312096,10.9192503",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_mappa",
+   "value": "https://www.google.com/maps/search/?api=1&query=Diagnostica%20Villa%20Rosa&query_place_id=ChIJiSDCmVLvf0cRGSJVxwDpr0U",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.org_orari",
+   "value": "Mo-Fr 07:30-19:30\nSa 07:30-19:00",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.orari_lun_ven",
+   "value": "7:30 - 19:30",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.orari_sabato",
+   "value": "7:30 - 19:00",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.orari_domenica",
+   "value": "Chiuso",
+   "area": "vrd"
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "nome": "Villa Rosa Diagnostica, fase A: template dei medici, doppioni, sitemap.xml, dati della sede nella pagina Informazioni utili",
+ "risorse": [
+  {
+   "id": 24,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 33,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 34,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 35,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 36,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 37,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 38,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 39,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 41,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 48,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 51,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 58,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 60,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 61,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 64,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 65,
+   "campi": {
+    "template": {
+     "prima": "interna",
+     "dopo": "medico"
+    }
+   }
+  },
+  {
+   "id": 29,
+   "campi": {
+    "published": {
+     "prima": "1",
+     "dopo": "0"
+    }
+   }
+  },
+  {
+   "id": 62,
+   "campi": {
+    "published": {
+     "prima": "1",
+     "dopo": "0"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "campi": {
+    "searchable": {
+     "prima": "1",
+     "dopo": "0"
+    }
+   }
+  },
+  {
+   "id": 43,
+   "campi": {
+    "content_type": {
+     "prima": "HTML",
+     "dopo": "XML"
+    },
+    "uri_override": {
+     "prima": "0",
+     "dopo": "1"
+    },
+    "uri": {
+     "prima": "sitemap",
+     "dopo": "sitemap.xml"
+    },
+    "searchable": {
+     "prima": "1",
+     "dopo": "0"
+    }
+   },
+   "sostituisci": [
+    [
+     "[[!GoogleSiteMap]]",
+     "[[!GoogleSiteMap? &showHidden=`1`]]"
+    ]
+   ]
+  },
+  {
+   "id": 20,
+   "sostituisci": [
+    [
+     "<a href=\"[[~29]]\" class=\"text-decoration-none\"> <img",
+     "<a href=\"[[~7]]\" class=\"text-decoration-none\"> <img"
+    ],
+    [
+     "<a href=\"[[~29]]\" class=\"text-decoration-none\">Ecocolordoppler Vascolare</a>",
+     "<a href=\"[[~7]]\" class=\"text-decoration-none\">Ecocolordoppler Vascolare</a>"
+    ],
+    [
+     "<p><a href=\"[[~29]]\" class=\"btn",
+     "<p><a href=\"[[~7]]\" class=\"btn"
+    ]
+   ]
+  },
+  {
+   "id": 19,
+   "sostituisci": [
+    [
+     "<li>Tel. 059 303034</li>",
+     "<li>Tel. <a href=\"tel:[[++vrd.org_phone]]\">[[++vrd.telefono_testo]]</a></li>"
+    ],
+    [
+     "<li>Tel. <a href=\"tel:059306335\" title=\"Prenota telefonicamente\"><b>059 306335</b></a></li>",
+     "<li>Tel. <a href=\"tel:[[++vrd.org_phone]]\" title=\"Prenota telefonicamente\"><b>[[++vrd.telefono_testo]]</b></a></li>"
+    ],
+    [
+     "<a href=\"mailto:diagnostica@villarosa.it\" title=\"Scrivici\"><b>diagnostica@villarosa.it</b></a>",
+     "<a href=\"mailto:[[++vrd.org_email]]\" title=\"Scrivici\"><b>[[++vrd.org_email]]</b></a>"
+    ],
+    [
+     "<p>Il <strong>Poliambulatorio Specialistico Diagnostico Villa Rosa</strong> è situato in Via Fratelli Rosselli, 83 - 41125 Modena,",
+     "<p>La <strong>[[++site_name]]</strong> è in [[++vrd.org_street]] - [[++vrd.org_zip]] [[++vrd.org_city]],"
+    ],
+    [
+     "<a href=\"https://www.google.com/maps/dir//Via+Fratelli+Rosselli,+83,+41125+Modena+MO,+Italia/@44.6312773,10.9169905,17z?hl=it\" target=\"_blank\">",
+     "<a href=\"[[++vrd.org_mappa]]\" target=\"_blank\" rel=\"noopener\">"
+    ]
+   ]
+  }
+ ]
+}
