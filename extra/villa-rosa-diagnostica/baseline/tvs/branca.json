@@ -1,0 +1,24 @@
+{
+    "id": 4,
+    "name": "branca",
+    "caption": "branca",
+    "description": "",
+    "category": "tuotempo",
+    "type": "text",
+    "elements": "",
+    "default_text": "",
+    "display": "default",
+    "input_properties": {
+        "allowBlank": "true",
+        "minLength": "",
+        "maxLength": "",
+        "regex": "",
+        "regexText": ""
+    },
+    "output_properties": [],
+    "templates": [
+        3,
+        4,
+        8
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "id": 3,
+    "name": "ist",
+    "caption": "istanza",
+    "description": "",
+    "category": "tuotempo",
+    "type": "text",
+    "elements": "",
+    "default_text": "",
+    "display": "default",
+    "input_properties": {
+        "allowBlank": "true",
+        "minLength": "",
+        "maxLength": "",
+        "regex": "",
+        "regexText": ""
+    },
+    "output_properties": [],
+    "templates": [
+        3,
+        8
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "id": 1,
+    "name": "tyTitle",
+    "caption": "",
+    "description": "",
+    "category": "tuotempo",
+    "type": "text",
+    "elements": "",
+    "default_text": "",
+    "display": "default",
+    "input_properties": {
+        "allowBlank": "true",
+        "minLength": "",
+        "maxLength": "",
+        "regex": "",
+        "regexText": ""
+    },
+    "output_properties": [],
+    "templates": [
+        3
+    ]
+}

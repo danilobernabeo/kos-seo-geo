@@ -1,0 +1,1450 @@
+{
+    "sistema": {
+        "access_category_enabled": {
+            "value": "1",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "access_context_enabled": {
+            "value": "1",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "access_policies_version": {
+            "value": "1.0",
+            "namespace": "core",
+            "area": "system"
+        },
+        "access_resource_group_enabled": {
+            "value": "1",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "allow_forward_across_contexts": {
+            "value": "",
+            "namespace": "core",
+            "area": "system"
+        },
+        "allow_manager_login_forgot_password": {
+            "value": "(oscurato)",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "allow_multiple_emails": {
+            "value": "1",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "allow_tags_in_post": {
+            "value": "",
+            "namespace": "core",
+            "area": "system"
+        },
+        "anonymous_sessions": {
+            "value": "1",
+            "namespace": "core",
+            "area": "session"
+        },
+        "archive_with": {
+            "value": "",
+            "namespace": "core",
+            "area": "system"
+        },
+        "auto_check_pkg_updates": {
+            "value": "1",
+            "namespace": "core",
+            "area": "system"
+        },
+        "auto_check_pkg_updates_cache_expire": {
+            "value": "15",
+            "namespace": "core",
+            "area": "system"
+        },
+        "auto_isfolder": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "auto_menuindex": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "automatic_alias": {
+            "value": "1",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "automatic_template_assignment": {
+            "value": "parent",
+            "namespace": "core",
+            "area": "site"
+        },
+        "base_help_url": {
+            "value": "//docs.modx.com/help/",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "blocked_minutes": {
+            "value": "60",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "cache_alias_map": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_context_settings": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_db": {
+            "value": "0",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_db_expires": {
+            "value": "0",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_db_session": {
+            "value": "0",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_db_session_lifetime": {
+            "value": "",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_default": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_expires": {
+            "value": "0",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_format": {
+            "value": "0",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_handler": {
+            "value": "xPDOFileCache",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_lang_js": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_lexicon_topics": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_noncore_lexicon_topics": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_resource": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_resource_clear_partial": {
+            "value": "0",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_resource_expires": {
+            "value": "0",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_scripts": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "cache_system_settings": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "clear_cache_refresh_trees": {
+            "value": "0",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "compress_css": {
+            "value": "0",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "compress_js": {
+            "value": "0",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "confirm_navigation": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "container_suffix": {
+            "value": "/",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "context_tree_sort": {
+            "value": "",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "context_tree_sortby": {
+            "value": "rank",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "context_tree_sortdir": {
+            "value": "ASC",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "cultureKey": {
+            "value": "(oscurato)",
+            "namespace": "core",
+            "area": "language"
+        },
+        "date_timezone": {
+            "value": "",
+            "namespace": "core",
+            "area": "system"
+        },
+        "debug": {
+            "value": "",
+            "namespace": "core",
+            "area": "system"
+        },
+        "default_content_type": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "default_context": {
+            "value": "web",
+            "namespace": "core",
+            "area": "site"
+        },
+        "default_duplicate_publish_option": {
+            "value": "preserve",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "default_media_source": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "default_media_source_type": {
+            "value": "MODX\\Revolution\\Sources\\modFileMediaSource",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "default_per_page": {
+            "value": "20",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "default_template": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "default_username": {
+            "value": "(anonymous)",
+            "namespace": "core",
+            "area": "session"
+        },
+        "emailsender": {
+            "value": "danilo.bernabeo@gmail.com",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "emailsubject": {
+            "value": "Your login details",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "enable_dragdrop": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "enable_gravatar": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "enable_template_picker_in_tree": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "error_log_filename": {
+            "value": "error.log",
+            "namespace": "core",
+            "area": "system"
+        },
+        "error_log_filepath": {
+            "value": "",
+            "namespace": "core",
+            "area": "system"
+        },
+        "error_page": {
+            "value": "2",
+            "namespace": "core",
+            "area": "site"
+        },
+        "failed_login_attempts": {
+            "value": "5",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "feed_modx_news": {
+            "value": "https://feeds.feedburner.com/modx-announce",
+            "namespace": "core",
+            "area": "system"
+        },
+        "feed_modx_news_enabled": {
+            "value": "1",
+            "namespace": "core",
+            "area": "system"
+        },
+        "feed_modx_security": {
+            "value": "https://forums.modx.com/board.xml?board=294",
+            "namespace": "core",
+            "area": "system"
+        },
+        "feed_modx_security_enabled": {
+            "value": "1",
+            "namespace": "core",
+            "area": "system"
+        },
+        "forgot_login_email": {
+            "value": "<p>Hello [[+username]],</p>\n<p>A request for a password reset has been issued for your MODX user. If you sent this, you may follow this link and use this password to login. If you did not send this request, please ignore this email.</p>\n\n<p>\n    <strong>Activation Link:</strong> [[+url_scheme]][[+http_host]][[+manager_url]]?modahsh=[[+hash]]<br />\n    <strong>Username:</strong> [[+username]]<br />\n    <strong>Password:</strong> [[+password]]<br />\n</p>\n\n<p>After you log into the MODX Manager, you can change your password again, if you wish.</p>\n\n<p>Regards,<br />Site Administrator</p>",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "form_customization_use_all_groups": {
+            "value": "",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "forward_merge_excludes": {
+            "value": "type,published,class_key",
+            "namespace": "core",
+            "area": "system"
+        },
+        "friendly_alias_lowercase_only": {
+            "value": "1",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_max_length": {
+            "value": "0",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_realtime": {
+            "value": "0",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_restrict_chars": {
+            "value": "pattern",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_restrict_chars_pattern": {
+            "value": "/[\\0\\x0B\\t\\n\\r\\f\\a&=+%#<>\"~:`@\\?\\[\\]\\{\\}\\|\\^'\\\\]/",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_strip_element_tags": {
+            "value": "1",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_translit": {
+            "value": "none",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_translit_class": {
+            "value": "translit.modTransliterate",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_translit_class_path": {
+            "value": "{core_path}components/",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_trim_chars": {
+            "value": "/.-_",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_word_delimiter": {
+            "value": "-",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_alias_word_delimiters": {
+            "value": "-_",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_urls": {
+            "value": "1",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "friendly_urls_strict": {
+            "value": "0",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "global_duplicate_uri_check": {
+            "value": "0",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "googlesitemap.cache_partition": {
+            "value": "googlesitemap",
+            "namespace": "googlesitemap",
+            "area": "default"
+        },
+        "hidemenu_default": {
+            "value": "0",
+            "namespace": "core",
+            "area": "site"
+        },
+        "inline_help": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "link_tag_scheme": {
+            "value": "-1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "locale": {
+            "value": "",
+            "namespace": "core",
+            "area": "language"
+        },
+        "lock_ttl": {
+            "value": "360",
+            "namespace": "core",
+            "area": "system"
+        },
+        "log_deprecated": {
+            "value": "1",
+            "namespace": "core",
+            "area": "system"
+        },
+        "log_level": {
+            "value": "1",
+            "namespace": "core",
+            "area": "system"
+        },
+        "log_snippet_not_found": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "log_target": {
+            "value": "FILE",
+            "namespace": "core",
+            "area": "system"
+        },
+        "login_background_image": {
+            "value": "",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "login_help_button": {
+            "value": "",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "login_logo": {
+            "value": "",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "mail_charset": {
+            "value": "UTF-8",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_dkim_domain": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_dkim_identity": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_dkim_passphrase": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_dkim_privatekeyfile": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_dkim_privatekeystring": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_dkim_selector": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_encoding": {
+            "value": "8bit",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_inlinestyle_inline": {
+            "value": "1",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_inlinestyle_remove_style_tags": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_auth": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_autotls": {
+            "value": "1",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_helo": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_hosts": {
+            "value": "localhost",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_keepalive": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_pass": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_port": {
+            "value": "587",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_prefix": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_secure": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_single_to": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_timeout": {
+            "value": "10",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_smtp_user": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "mail_use_smtp": {
+            "value": "",
+            "namespace": "core",
+            "area": "mail"
+        },
+        "main_nav_parent": {
+            "value": "topnav",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_date_format": {
+            "value": "Y-m-d",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_datetime_empty_value": {
+            "value": "—",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_datetime_separator": {
+            "value": ", ",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_direction": {
+            "value": "ltr",
+            "namespace": "core",
+            "area": "language"
+        },
+        "manager_favicon_url": {
+            "value": "",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_lang_attribute": {
+            "value": "en",
+            "namespace": "core",
+            "area": "language"
+        },
+        "manager_login_url_alternate": {
+            "value": "",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "manager_logo": {
+            "value": "",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_theme": {
+            "value": "default",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_time_format": {
+            "value": "g:i a",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_tooltip_delay": {
+            "value": "2300",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_tooltip_enable": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_use_fullname": {
+            "value": "",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "manager_week_start": {
+            "value": "0",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "mgr_source_icon": {
+            "value": "icon-folder-open-o",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "mgr_tree_icon_context": {
+            "value": "tree-context",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "modx_browser_default_sort": {
+            "value": "name",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "modx_browser_default_viewmode": {
+            "value": "grid",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "modx_browser_tree_hide_files": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "modx_browser_tree_hide_tooltips": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "modx_charset": {
+            "value": "UTF-8",
+            "namespace": "core",
+            "area": "language"
+        },
+        "package_installer_at_top": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "parser_recurse_uncacheable": {
+            "value": "1",
+            "namespace": "core",
+            "area": "system"
+        },
+        "password_generated_length": {
+            "value": "(oscurato)",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "password_min_length": {
+            "value": "(oscurato)",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "passwordless_activated": {
+            "value": "",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "passwordless_expiration": {
+            "value": "(oscurato)",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "photo_profile_source": {
+            "value": "",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "phpthumb_allow_src_above_docroot": {
+            "value": "",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_cache_maxage": {
+            "value": "30",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_cache_maxfiles": {
+            "value": "10000",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_cache_maxsize": {
+            "value": "100",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_cache_source_enabled": {
+            "value": "",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_document_root": {
+            "value": "",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_error_bgcolor": {
+            "value": "CCCCFF",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_error_fontsize": {
+            "value": "1",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_error_textcolor": {
+            "value": "FF0000",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_far": {
+            "value": "C",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_imagemagick_path": {
+            "value": "",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nohotlink_enabled": {
+            "value": "1",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nohotlink_erase_image": {
+            "value": "1",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nohotlink_text_message": {
+            "value": "Off-server thumbnailing is not allowed",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nohotlink_valid_domains": {
+            "value": "{http_host}",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nooffsitelink_enabled": {
+            "value": "",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nooffsitelink_erase_image": {
+            "value": "1",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nooffsitelink_require_refer": {
+            "value": "",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nooffsitelink_text_message": {
+            "value": "Off-server linking is not allowed",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nooffsitelink_valid_domains": {
+            "value": "{http_host}",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_nooffsitelink_watermark_src": {
+            "value": "",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "phpthumb_zoomcrop": {
+            "value": "0",
+            "namespace": "core",
+            "area": "phpthumb"
+        },
+        "preserve_menuindex": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "principal_targets": {
+            "value": "MODX\\Revolution\\modAccessContext,MODX\\Revolution\\modAccessResourceGroup,MODX\\Revolution\\modAccessCategory,MODX\\Revolution\\Sources\\modAccessMediaSource,MODX\\Revolution\\modAccessNamespace",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "proxy_auth_type": {
+            "value": "BASIC",
+            "namespace": "core",
+            "area": "proxy"
+        },
+        "proxy_host": {
+            "value": "",
+            "namespace": "core",
+            "area": "proxy"
+        },
+        "proxy_password": {
+            "value": "",
+            "namespace": "core",
+            "area": "proxy"
+        },
+        "proxy_port": {
+            "value": "",
+            "namespace": "core",
+            "area": "proxy"
+        },
+        "proxy_username": {
+            "value": "",
+            "namespace": "core",
+            "area": "proxy"
+        },
+        "publish_default": {
+            "value": "",
+            "namespace": "core",
+            "area": "site"
+        },
+        "quick_search_in_content": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "quick_search_result_max": {
+            "value": "10",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "request_controller": {
+            "value": "index.php",
+            "namespace": "core",
+            "area": "gateway"
+        },
+        "request_method_strict": {
+            "value": "0",
+            "namespace": "core",
+            "area": "gateway"
+        },
+        "request_param_alias": {
+            "value": "q",
+            "namespace": "core",
+            "area": "gateway"
+        },
+        "request_param_id": {
+            "value": "id",
+            "namespace": "core",
+            "area": "gateway"
+        },
+        "resource_static_allow_absolute": {
+            "value": "0",
+            "namespace": "core",
+            "area": "static_resources"
+        },
+        "resource_static_path": {
+            "value": "{assets_path}",
+            "namespace": "core",
+            "area": "static_resources"
+        },
+        "resource_tree_node_name": {
+            "value": "pagetitle",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "resource_tree_node_name_fallback": {
+            "value": "pagetitle",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "resource_tree_node_tooltip": {
+            "value": "",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "richtext_default": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "search_default": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "send_poweredby_header": {
+            "value": "0",
+            "namespace": "core",
+            "area": "system"
+        },
+        "server_offset_time": {
+            "value": "0",
+            "namespace": "core",
+            "area": "system"
+        },
+        "session_cookie_domain": {
+            "value": "",
+            "namespace": "core",
+            "area": "session"
+        },
+        "session_cookie_httponly": {
+            "value": "1",
+            "namespace": "core",
+            "area": "session"
+        },
+        "session_cookie_lifetime": {
+            "value": "604800",
+            "namespace": "core",
+            "area": "session"
+        },
+        "session_cookie_path": {
+            "value": "",
+            "namespace": "core",
+            "area": "session"
+        },
+        "session_cookie_samesite": {
+            "value": "",
+            "namespace": "core",
+            "area": "session"
+        },
+        "session_cookie_secure": {
+            "value": "",
+            "namespace": "core",
+            "area": "session"
+        },
+        "session_gc_maxlifetime": {
+            "value": "604800",
+            "namespace": "core",
+            "area": "session"
+        },
+        "session_handler_class": {
+            "value": "MODX\\Revolution\\modSessionHandler",
+            "namespace": "core",
+            "area": "session"
+        },
+        "session_name": {
+            "value": "",
+            "namespace": "core",
+            "area": "session"
+        },
+        "set_header": {
+            "value": "1",
+            "namespace": "core",
+            "area": "system"
+        },
+        "settings_distro": {
+            "value": "traditional",
+            "namespace": "core",
+            "area": "system"
+        },
+        "settings_version": {
+            "value": "3.2.5-pl",
+            "namespace": "core",
+            "area": "system"
+        },
+        "show_tv_categories_header": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "signupemail_message": {
+            "value": "<p>Hello [[+uid]],</p>\n    <p>Here are your login details for the [[+sname]] MODX Manager:</p>\n\n    <p>\n        <strong>Username:</strong> [[+uid]]<br />\n        <strong>Password:</strong> [[+pwd]]<br />\n    </p>\n\n    <p>Once you log into the MODX Manager at [[+surl]], you can change your password.</p>\n\n    <p>Regards,<br />Site Administrator</p>",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "site_name": {
+            "value": "Villa Rosa Diagnostica",
+            "namespace": "core",
+            "area": "site"
+        },
+        "site_start": {
+            "value": "2",
+            "namespace": "core",
+            "area": "site"
+        },
+        "site_status": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "site_unavailable_message": {
+            "value": "The site is currently unavailable",
+            "namespace": "core",
+            "area": "site"
+        },
+        "site_unavailable_page": {
+            "value": "0",
+            "namespace": "core",
+            "area": "site"
+        },
+        "static_elements_automate_chunks": {
+            "value": "0",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "static_elements_automate_plugins": {
+            "value": "0",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "static_elements_automate_snippets": {
+            "value": "0",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "static_elements_automate_templates": {
+            "value": "0",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "static_elements_automate_tvs": {
+            "value": "0",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "static_elements_basepath": {
+            "value": "",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "static_elements_default_category": {
+            "value": "0",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "static_elements_default_mediasource": {
+            "value": "0",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "static_elements_html_extension": {
+            "value": ".tpl",
+            "namespace": "core",
+            "area": "static_elements"
+        },
+        "symlink_merge_fields": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        },
+        "syncsite_default": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "tiny.base_url": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.convert_fonts_to_spans": {
+            "value": "1",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.convert_newlines_to_brs": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.css_selectors": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "advanced-theme"
+        },
+        "tiny.custom_buttons1": {
+            "value": "undo,redo,selectall,separator,pastetext,pasteword,separator,search,replace,separator,nonbreaking,hr,charmap,separator,image,modxlink,unlink,anchor,media,separator,cleanup,removeformat,separator,fullscreen,print,code,help",
+            "namespace": "tinymce",
+            "area": "custom-buttons"
+        },
+        "tiny.custom_buttons2": {
+            "value": "bold,italic,underline,strikethrough,sub,sup,separator,bullist,numlist,outdent,indent,separator,justifyleft,justifycenter,justifyright,justifyfull,separator,styleselect,formatselect,separator,styleprops",
+            "namespace": "tinymce",
+            "area": "custom-buttons"
+        },
+        "tiny.custom_buttons3": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "custom-buttons"
+        },
+        "tiny.custom_buttons4": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "custom-buttons"
+        },
+        "tiny.custom_buttons5": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "custom-buttons"
+        },
+        "tiny.custom_plugins": {
+            "value": "style,advimage,advlink,modxlink,searchreplace,print,contextmenu,paste,fullscreen,noneditable,nonbreaking,xhtmlxtras,visualchars,media",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.editor_theme": {
+            "value": "advanced",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.element_format": {
+            "value": "xhtml",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.entity_encoding": {
+            "value": "named",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.fix_nesting": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.fix_table_elements": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.font_size_classes": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.font_size_style_values": {
+            "value": "xx-small,x-small,small,medium,large,x-large,xx-large",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.forced_root_block": {
+            "value": "p",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.indentation": {
+            "value": "30px",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.invalid_elements": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.nowrap": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.object_resizing": {
+            "value": "1",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.path_options": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.remove_linebreaks": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.remove_redundant_brs": {
+            "value": "1",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.removeformat_selector": {
+            "value": "b,strong,em,i,span,ins",
+            "namespace": "tinymce",
+            "area": "cleanup-output"
+        },
+        "tiny.skin": {
+            "value": "cirkuit",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.skin_variant": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.table_inline_editing": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.template_list": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.template_list_snippet": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.template_selected_content_classes": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "tiny.theme_advanced_blockformats": {
+            "value": "p,h1,h2,h3,h4,h5,h6,div,blockquote,code,pre,address",
+            "namespace": "tinymce",
+            "area": "advanced-theme"
+        },
+        "tiny.theme_advanced_font_sizes": {
+            "value": "80%,90%,100%,120%,140%,160%,180%,220%,260%,320%,400%,500%,700%",
+            "namespace": "tinymce",
+            "area": "advanced-theme"
+        },
+        "tiny.use_uncompressed_library": {
+            "value": "",
+            "namespace": "tinymce",
+            "area": "general"
+        },
+        "topmenu_show_descriptions": {
+            "value": "1",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "topmenu_subitems_max": {
+            "value": "10",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "tree_default_sort": {
+            "value": "menuindex",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "tree_root_id": {
+            "value": "0",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "tvs_below_content": {
+            "value": "0",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "unauthorized_page": {
+            "value": "2",
+            "namespace": "core",
+            "area": "site"
+        },
+        "upload_check_exists": {
+            "value": "1",
+            "namespace": "core",
+            "area": "file"
+        },
+        "upload_file_exists": {
+            "value": "1",
+            "namespace": "core",
+            "area": "file"
+        },
+        "upload_files": {
+            "value": "aac,au,avi,avif,bmp,css,doc,docx,eot,gif,gz,htm,html,ico,jpeg,jpg,js,md,mp3,mp4,mpeg,mpg,odb,odf,odg,odp,ods,odt,pdf,png,ppt,pptx,psd,rar,svg,svgz,tar,tgz,tiff,ttf,txt,wav,webp,wmv,woff,woff2,xls,xlsx,xml,z,zip",
+            "namespace": "core",
+            "area": "file"
+        },
+        "upload_maxsize": {
+            "value": "52428800",
+            "namespace": "core",
+            "area": "file"
+        },
+        "upload_translit": {
+            "value": "1",
+            "namespace": "core",
+            "area": "file"
+        },
+        "upload_translit_restrict_chars_pattern": {
+            "value": "/[\\0\\x0B\\t\\n\\r\\f\\a&=+%#<>\"~:`@\\?\\[\\]\\{\\}\\|\\^'\\\\]/",
+            "namespace": "core",
+            "area": "file"
+        },
+        "use_alias_path": {
+            "value": "0",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "use_context_resource_table": {
+            "value": "1",
+            "namespace": "core",
+            "area": "caching"
+        },
+        "use_editor": {
+            "value": "1",
+            "namespace": "core",
+            "area": "editor"
+        },
+        "use_frozen_parent_uris": {
+            "value": "0",
+            "namespace": "core",
+            "area": "furls"
+        },
+        "use_multibyte": {
+            "value": "1",
+            "namespace": "core",
+            "area": "language"
+        },
+        "use_weblink_target": {
+            "value": "",
+            "namespace": "core",
+            "area": "site"
+        },
+        "user_nav_parent": {
+            "value": "usernav",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "websignupemail_message": {
+            "value": "<p>Hello [[+uid]],</p>\n\n    <p>Here are your login details for [[+sname]]:</p>\n\n    <p><strong>Username:</strong> [[+uid]]<br />\n    <strong>Password:</strong> [[+pwd]]</p>\n\n    <p>Once you log into [[+sname]] at [[+surl]], you can change your password.</p>\n\n    <p>Regards,<br />\n    Site Administrator</p>",
+            "namespace": "core",
+            "area": "authentication"
+        },
+        "welcome_action": {
+            "value": "welcome",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "welcome_namespace": {
+            "value": "core",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "welcome_screen": {
+            "value": "",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "welcome_screen_url": {
+            "value": "//misc.modx.com/revolution/welcome.25.html ",
+            "namespace": "core",
+            "area": "manager"
+        },
+        "which_editor": {
+            "value": "TinyMCE",
+            "namespace": "core",
+            "area": "editor"
+        },
+        "which_element_editor": {
+            "value": "",
+            "namespace": "core",
+            "area": "editor"
+        },
+        "xhtml_urls": {
+            "value": "1",
+            "namespace": "core",
+            "area": "site"
+        }
+    },
+    "contesto": {
+        "mgr": {
+            "allow_tags_in_post": "1",
+            "modRequest.class": "MODX\\Revolution\\modManagerRequest"
+        }
+    }
+}

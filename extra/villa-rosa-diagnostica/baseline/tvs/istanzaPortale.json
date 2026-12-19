@@ -1,0 +1,24 @@
+{
+    "id": 2,
+    "name": "istanzaPortale",
+    "caption": "istanzaPortale",
+    "description": "",
+    "category": "tuotempo",
+    "type": "text",
+    "elements": "",
+    "default_text": "",
+    "display": "default",
+    "input_properties": {
+        "allowBlank": "true",
+        "minLength": "",
+        "maxLength": "",
+        "regex": "",
+        "regexText": ""
+    },
+    "output_properties": [],
+    "templates": [
+        3,
+        4,
+        8
+    ]
+}

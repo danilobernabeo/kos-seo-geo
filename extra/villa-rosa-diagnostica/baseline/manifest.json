@@ -1,0 +1,2753 @@
+{
+    "exported_at": "2026-12-19T00:34:48-06:00",
+    "site_url": "http://localhost/",
+    "elements": [
+        {
+            "type": "chunks",
+            "id": 30,
+            "name": "GTM_body",
+            "file": "chunks/GTM_body.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 29,
+            "name": "GTM_head",
+            "file": "chunks/GTM_head.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 34,
+            "name": "alert",
+            "file": "chunks/alert.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 11,
+            "name": "attivita-menu",
+            "file": "chunks/attivita-menu.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 25,
+            "name": "banner-app",
+            "file": "chunks/banner-app.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 33,
+            "name": "banner-opt",
+            "file": "chunks/banner-opt.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 28,
+            "name": "comunicazione-coronavirus",
+            "file": "chunks/comunicazione-coronavirus.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 31,
+            "name": "cookiebotDeclaration",
+            "file": "chunks/cookiebotDeclaration.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 4,
+            "name": "footer",
+            "file": "chunks/footer.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 16,
+            "name": "footer-prenotazione",
+            "file": "chunks/footer-prenotazione.html",
+            "category": "prenotazione",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 5,
+            "name": "footer-script",
+            "file": "chunks/footer-script.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 24,
+            "name": "gContainer",
+            "file": "chunks/gContainer.html",
+            "category": "GoogleSiteMap",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 23,
+            "name": "gtTag",
+            "file": "chunks/gtTag.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 2,
+            "name": "header",
+            "file": "chunks/header.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 3,
+            "name": "header-menu",
+            "file": "chunks/header-menu.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 15,
+            "name": "header-prenotazione",
+            "file": "chunks/header-prenotazione.html",
+            "category": "prenotazione",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 1,
+            "name": "home-slider",
+            "file": "chunks/home-slider.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 10,
+            "name": "info-10",
+            "file": "chunks/info-10.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 13,
+            "name": "info-14",
+            "file": "chunks/info-14.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 9,
+            "name": "info-5",
+            "file": "chunks/info-5.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 12,
+            "name": "info-6",
+            "file": "chunks/info-6.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 32,
+            "name": "info-7",
+            "file": "chunks/info-7.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 8,
+            "name": "info-9",
+            "file": "chunks/info-9.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 7,
+            "name": "medici",
+            "file": "chunks/medici.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 26,
+            "name": "prenotaBranca",
+            "file": "chunks/prenotaBranca.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 14,
+            "name": "prenotazione",
+            "file": "chunks/prenotazione.html",
+            "category": "prenotazione",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 22,
+            "name": "prestazioni",
+            "file": "chunks/prestazioni.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 17,
+            "name": "prestazioni-list",
+            "file": "chunks/prestazioni-list.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 6,
+            "name": "prestazioni-menu",
+            "file": "chunks/prestazioni-menu.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 20,
+            "name": "tpl-home-medici-outer",
+            "file": "chunks/tpl-home-medici-outer.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 21,
+            "name": "tpl-home-medici-row",
+            "file": "chunks/tpl-home-medici-row.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 18,
+            "name": "tpl-medici-outer",
+            "file": "chunks/tpl-medici-outer.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 19,
+            "name": "tpl-medici-row",
+            "file": "chunks/tpl-medici-row.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "chunks",
+            "id": 27,
+            "name": "widgeteer_tpl_tuotempo_item_branca",
+            "file": "chunks/widgeteer_tpl_tuotempo_item_branca.html",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "plugins",
+            "id": 2,
+            "name": "GSMCacheManager",
+            "file": "plugins/GSMCacheManager.php",
+            "category": "GoogleSiteMap",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": {
+                "cachePartition": {
+                    "name": "cachePartition",
+                    "desc": "googlesitemap.gsmcachemanager.cachePartition",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "googlesitemap",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "googlesitemap.gsmcachemanager.cachePartition",
+                    "area_trans": ""
+                }
+            },
+            "disabled": false,
+            "events": [
+                {
+                    "event": "OnSiteRefresh",
+                    "priority": 0
+                }
+            ]
+        },
+        {
+            "type": "plugins",
+            "id": 1,
+            "name": "TinyMCE",
+            "file": "plugins/TinyMCE.php",
+            "category": "",
+            "description": "TinyMCE 4.3.4-pl plugin for MODx Revolution",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": {
+                "accessibility_warnings": {
+                    "name": "accessibility_warnings",
+                    "desc": "If this option is set to true some accessibility warnings will be presented to the user if they miss specifying that information. This option is set to true by default, since we should all try to make this world a better place for disabled people. But if you are annoyed with the warnings, set this option to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If this option is set to true some accessibility warnings will be presented to the user if they miss specifying that information. This option is set to true by default, since we should all try to make this world a better place for disabled people. But if you are annoyed with the warnings, set this option to false.",
+                    "area_trans": ""
+                },
+                "apply_source_formatting": {
+                    "name": "apply_source_formatting",
+                    "desc": "This option enables you to tell TinyMCE to apply some source formatting to the output HTML code. With source formatting, the output HTML code is indented and formatted. Without source formatting, the output HTML is more compact. ",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to tell TinyMCE to apply some source formatting to the output HTML code. With source formatting, the output HTML code is indented and formatted. Without source formatting, the output HTML is more compact. ",
+                    "area_trans": ""
+                },
+                "button_tile_map": {
+                    "name": "button_tile_map",
+                    "desc": "If this option is set to true TinyMCE will use tiled images instead of individual images for most of the editor controls. This produces faster loading time since only one GIF image needs to be loaded instead of a GIF for each individual button. This option is set to false by default since it doesn't work with some DOCTYPE declarations. ",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If this option is set to true TinyMCE will use tiled images instead of individual images for most of the editor controls. This produces faster loading time since only one GIF image needs to be loaded instead of a GIF for each individual button. This option is set to false by default since it doesn't work with some DOCTYPE declarations. ",
+                    "area_trans": ""
+                },
+                "cleanup": {
+                    "name": "cleanup",
+                    "desc": "This option enables or disables the built-in clean up functionality. TinyMCE is equipped with powerful clean up functionality that enables you to specify what elements and attributes are allowed and how HTML contents should be generated. This option is set to true by default, but if you want to disable it you may set it to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables or disables the built-in clean up functionality. TinyMCE is equipped with powerful clean up functionality that enables you to specify what elements and attributes are allowed and how HTML contents should be generated. This option is set to true by default, but if you want to disable it you may set it to false.",
+                    "area_trans": ""
+                },
+                "cleanup_on_startup": {
+                    "name": "cleanup_on_startup",
+                    "desc": "If you set this option to true, TinyMCE will perform a HTML cleanup call when the editor loads. This option is set to false by default.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If you set this option to true, TinyMCE will perform a HTML cleanup call when the editor loads. This option is set to false by default.",
+                    "area_trans": ""
+                },
+                "convert_fonts_to_spans": {
+                    "name": "convert_fonts_to_spans",
+                    "desc": "If you set this option to true, TinyMCE will convert all font elements to span elements and generate span elements instead of font elements. This option should be used in order to get more W3C compatible code, since font elements are deprecated. How sizes get converted can be controlled by the font_size_classes and font_size_style_values options.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If you set this option to true, TinyMCE will convert all font elements to span elements and generate span elements instead of font elements. This option should be used in order to get more W3C compatible code, since font elements are deprecated. How sizes get converted can be controlled by the font_size_classes and font_size_style_values options.",
+                    "area_trans": ""
+                },
+                "convert_newlines_to_brs": {
+                    "name": "convert_newlines_to_brs",
+                    "desc": "If you set this option to true, newline characters codes get converted into br elements. This option is set to false by default.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If you set this option to true, newline characters codes get converted into br elements. This option is set to false by default.",
+                    "area_trans": ""
+                },
+                "convert_urls": {
+                    "name": "convert_urls",
+                    "desc": "This option enables you to control whether TinyMCE is to be clever and restore URLs to their original values. URLs are automatically converted (messed up) by default because the built-in browser logic works this way. There is no way to get the real URL unless you store it away. If you set this option to false it will try to keep these URLs intact. This option is set to true by default, which means URLs will be forced to be either absolute or relative depending on the state of relative_urls.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to control whether TinyMCE is to be clever and restore URLs to their original values. URLs are automatically converted (messed up) by default because the built-in browser logic works this way. There is no way to get the real URL unless you store it away. If you set this option to false it will try to keep these URLs intact. This option is set to true by default, which means URLs will be forced to be either absolute or relative depending on the state of relative_urls.",
+                    "area_trans": ""
+                },
+                "dialog_type": {
+                    "name": "dialog_type",
+                    "desc": "This option enables you to specify how dialogs/popups should be opened. Possible values are \"window\" and \"modal\", where the window option opens a normal window and the dialog option opens a modal dialog. This option is set to \"window\" by default.",
+                    "type": "list",
+                    "options": [
+                        {
+                            "text": "Window",
+                            "value": "window",
+                            "name": "Window"
+                        },
+                        {
+                            "text": "Modal",
+                            "value": "modal",
+                            "name": "Modal"
+                        }
+                    ],
+                    "value": "window",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to specify how dialogs/popups should be opened. Possible values are \"window\" and \"modal\", where the window option opens a normal window and the dialog option opens a modal dialog. This option is set to \"window\" by default.",
+                    "area_trans": ""
+                },
+                "directionality": {
+                    "name": "directionality",
+                    "desc": "This option specifies the default writing direction. Some languages (Like Hebrew, Arabic, Urdu...) write from right to left instead of left to right. The default value of this option is \"ltr\" but if you want to use from right to left mode specify \"rtl\" instead.",
+                    "type": "list",
+                    "options": [
+                        {
+                            "value": "ltr",
+                            "text": "Left to Right",
+                            "name": "Left to Right"
+                        },
+                        {
+                            "value": "rtl",
+                            "text": "Right to Left",
+                            "name": "Right to Left"
+                        }
+                    ],
+                    "value": "ltr",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option specifies the default writing direction. Some languages (Like Hebrew, Arabic, Urdu...) write from right to left instead of left to right. The default value of this option is \"ltr\" but if you want to use from right to left mode specify \"rtl\" instead.",
+                    "area_trans": ""
+                },
+                "element_format": {
+                    "name": "element_format",
+                    "desc": "This option enables control if elements should be in html or xhtml mode. xhtml is the default state for this option. This means that for example &lt;br /&gt; will be &lt;br&gt; if you set this option to \"html\".",
+                    "type": "list",
+                    "options": [
+                        {
+                            "value": "xhtml",
+                            "text": "XHTML",
+                            "name": "XHTML"
+                        },
+                        {
+                            "value": "html",
+                            "text": "HTML",
+                            "name": "HTML"
+                        }
+                    ],
+                    "value": "xhtml",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables control if elements should be in html or xhtml mode. xhtml is the default state for this option. This means that for example &lt;br /&gt; will be &lt;br&gt; if you set this option to \"html\".",
+                    "area_trans": ""
+                },
+                "entity_encoding": {
+                    "name": "entity_encoding",
+                    "desc": "This option controls how entities/characters get processed by TinyMCE.",
+                    "type": "list",
+                    "options": [
+                        {
+                            "value": "",
+                            "text": "None",
+                            "name": "None"
+                        },
+                        {
+                            "value": "named",
+                            "text": "Named",
+                            "name": "Named"
+                        },
+                        {
+                            "value": "numeric",
+                            "text": "Numeric",
+                            "name": "Numeric"
+                        },
+                        {
+                            "value": "raw",
+                            "text": "Raw",
+                            "name": "Raw"
+                        }
+                    ],
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option controls how entities/characters get processed by TinyMCE.",
+                    "area_trans": ""
+                },
+                "force_p_newlines": {
+                    "name": "force_p_newlines",
+                    "desc": "This option enables you to disable/enable the creation of paragraphs on return/enter in Mozilla/Firefox. The default value of this option is true. ",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to disable/enable the creation of paragraphs on return/enter in Mozilla/Firefox. The default value of this option is true. ",
+                    "area_trans": ""
+                },
+                "force_hex_style_colors": {
+                    "name": "force_hex_style_colors",
+                    "desc": "This option enables you to control TinyMCE to force the color format to use hexadecimal instead of rgb strings. It converts for example \"color: rgb(255, 255, 0)\" to \"#FFFF00\". This option is set to true by default since otherwice MSIE and Firefox would differ in this behavior.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to control TinyMCE to force the color format to use hexadecimal instead of rgb strings. It converts for example \"color: rgb(255, 255, 0)\" to \"#FFFF00\". This option is set to true by default since otherwice MSIE and Firefox would differ in this behavior.",
+                    "area_trans": ""
+                },
+                "height": {
+                    "name": "height",
+                    "desc": "Sets the height of the TinyMCE editor.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "400px",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Sets the height of the TinyMCE editor.",
+                    "area_trans": ""
+                },
+                "indentation": {
+                    "name": "indentation",
+                    "desc": "This option allows specification of the indentation level for indent/outdent buttons in the UI. This defaults to 30px but can be any value.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "30px",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option allows specification of the indentation level for indent/outdent buttons in the UI. This defaults to 30px but can be any value.",
+                    "area_trans": ""
+                },
+                "invalid_elements": {
+                    "name": "invalid_elements",
+                    "desc": "This option should contain a comma separated list of element names to exclude from the content. Elements in this list will removed when TinyMCE executes a cleanup.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option should contain a comma separated list of element names to exclude from the content. Elements in this list will removed when TinyMCE executes a cleanup.",
+                    "area_trans": ""
+                },
+                "nowrap": {
+                    "name": "nowrap",
+                    "desc": "This nowrap option enables you to control how whitespace is to be wordwrapped within the editor. This option is set to false by default, but if you enable it by setting it to true editor contents will never wrap.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This nowrap option enables you to control how whitespace is to be wordwrapped within the editor. This option is set to false by default, but if you enable it by setting it to true editor contents will never wrap.",
+                    "area_trans": ""
+                },
+                "object_resizing": {
+                    "name": "object_resizing",
+                    "desc": "This option gives you the ability to turn on/off the inline resizing controls of tables and images in Firefox/Mozilla. These are enabled by default.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option gives you the ability to turn on/off the inline resizing controls of tables and images in Firefox/Mozilla. These are enabled by default.",
+                    "area_trans": ""
+                },
+                "path_options": {
+                    "name": "path_options",
+                    "desc": "Sets a group of options. Note: This will override the relative_urls, document_base_url and remove_script_host settings.",
+                    "type": "textfield",
+                    "options": [
+                        {
+                            "value": "docrelative",
+                            "text": "Document Relative",
+                            "name": "Document Relative"
+                        },
+                        {
+                            "value": "rootrelative",
+                            "text": "Root Relative",
+                            "name": "Root Relative"
+                        },
+                        {
+                            "value": "fullpathurl",
+                            "text": "Full Path URL",
+                            "name": "Full Path URL"
+                        }
+                    ],
+                    "value": "docrelative",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Sets a group of options. Note: This will override the relative_urls, document_base_url and remove_script_host settings.",
+                    "area_trans": ""
+                },
+                "plugin_insertdate_dateFormat": {
+                    "name": "plugin_insertdate_dateFormat",
+                    "desc": "Formatting of dates when using the InsertDate plugin.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "%Y-%m-%d",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Formatting of dates when using the InsertDate plugin.",
+                    "area_trans": ""
+                },
+                "plugin_insertdate_timeFormat": {
+                    "name": "plugin_insertdate_timeFormat",
+                    "desc": "Formatting of times when using the InsertDate plugin.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "%H:%M:%S",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Formatting of times when using the InsertDate plugin.",
+                    "area_trans": ""
+                },
+                "preformatted": {
+                    "name": "preformatted",
+                    "desc": "If you enable this feature, whitespace such as tabs and spaces will be preserved. Much like the behavior of a &lt;pre&gt; element. This can be handy when integrating TinyMCE with webmail clients. This option is disabled by default.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If you enable this feature, whitespace such as tabs and spaces will be preserved. Much like the behavior of a &lt;pre&gt; element. This can be handy when integrating TinyMCE with webmail clients. This option is disabled by default.",
+                    "area_trans": ""
+                },
+                "relative_urls": {
+                    "name": "relative_urls",
+                    "desc": "If this option is set to true, all URLs returned from the file manager will be relative from the specified document_base_url. If it is set to false all URLs will be converted to absolute URLs. This option is set to true by default.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If this option is set to true, all URLs returned from the file manager will be relative from the specified document_base_url. If it is set to false all URLs will be converted to absolute URLs. This option is set to true by default.",
+                    "area_trans": ""
+                },
+                "remove_linebreaks": {
+                    "name": "remove_linebreaks",
+                    "desc": "This option controls whether line break characters should be removed from output HTML. This option is enabled by default because there are differences between browser implementations regarding what to do with white space in the DOM. Gecko and Safari place white space in text nodes in the DOM. IE and Opera remove them from the DOM and therefore the line breaks will automatically be removed in those. This option will normalize this behavior when enabled (true) and all browsers will have a white-space-stripped DOM serialization.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option controls whether line break characters should be removed from output HTML. This option is enabled by default because there are differences between browser implementations regarding what to do with white space in the DOM. Gecko and Safari place white space in text nodes in the DOM. IE and Opera remove them from the DOM and therefore the line breaks will automatically be removed in those. This option will normalize this behavior when enabled (true) and all browsers will have a white-space-stripped DOM serialization.",
+                    "area_trans": ""
+                },
+                "remove_script_host": {
+                    "name": "remove_script_host",
+                    "desc": "If this option is enabled the protocol and host part of the URLs returned from the file manager will be removed. This option is only used if the relative_urls option is set to false. This option is set to true by default.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If this option is enabled the protocol and host part of the URLs returned from the file manager will be removed. This option is only used if the relative_urls option is set to false. This option is set to true by default.",
+                    "area_trans": ""
+                },
+                "remove_trailing_nbsp": {
+                    "name": "remove_trailing_nbsp",
+                    "desc": "This option enables you to specify that TinyMCE should remove any traling &nbsp; characters in block elements if you start to write inside them. Paragraphs are default padded with a &nbsp; and if you write text into such paragraphs the space will remain. Setting this option to true will remove the space. This option is set to false by default since the cursor jumps a bit in Gecko browsers.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to specify that TinyMCE should remove any traling &nbsp; characters in block elements if you start to write inside them. Paragraphs are default padded with a &nbsp; and if you write text into such paragraphs the space will remain. Setting this option to true will remove the space. This option is set to false by default since the cursor jumps a bit in Gecko browsers.",
+                    "area_trans": ""
+                },
+                "skin": {
+                    "name": "skin",
+                    "desc": "This option enables you to specify what skin you want to use with your theme. A skin is basically a CSS file that gets loaded from the skins directory inside the theme. The advanced theme that TinyMCE comes with has two skins, these are called \"default\" and \"o2k7\". We added another skin named \"cirkuit\" that is chosen by default.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "cirkuit",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to specify what skin you want to use with your theme. A skin is basically a CSS file that gets loaded from the skins directory inside the theme. The advanced theme that TinyMCE comes with has two skins, these are called \"default\" and \"o2k7\". We added another skin named \"cirkuit\" that is chosen by default.",
+                    "area_trans": ""
+                },
+                "skin_variant": {
+                    "name": "skin_variant",
+                    "desc": "This option enables you to specify a variant for the skin, for example \"silver\" or \"black\". \"default\" skin does not offer any variant, whereas \"o2k7\" default offers \"silver\" or \"black\" variants to the default one. For the \"cirkuit\" skin there's one variant named \"silver\". When creating a skin, additional variants may also be created, by adding ui_[variant_name].css files alongside the default ui.css.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to specify a variant for the skin, for example \"silver\" or \"black\". \"default\" skin does not offer any variant, whereas \"o2k7\" default offers \"silver\" or \"black\" variants to the default one. For the \"cirkuit\" skin there's one variant named \"silver\". When creating a skin, additional variants may also be created, by adding ui_[variant_name].css files alongside the default ui.css.",
+                    "area_trans": ""
+                },
+                "table_inline_editing": {
+                    "name": "table_inline_editing",
+                    "desc": "This option gives you the ability to turn on/off the inline table editing controls in Firefox/Mozilla. According to the TinyMCE documentation, these controls are somewhat buggy and not redesignable, so they are disabled by default.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option gives you the ability to turn on/off the inline table editing controls in Firefox/Mozilla. According to the TinyMCE documentation, these controls are somewhat buggy and not redesignable, so they are disabled by default.",
+                    "area_trans": ""
+                },
+                "theme_advanced_disable": {
+                    "name": "theme_advanced_disable",
+                    "desc": "This option should contain a comma separated list of controls to disable from any toolbar row/panel in TinyMCE.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option should contain a comma separated list of controls to disable from any toolbar row/panel in TinyMCE.",
+                    "area_trans": ""
+                },
+                "theme_advanced_path": {
+                    "name": "theme_advanced_path",
+                    "desc": "This option gives you the ability to enable/disable the element path. This option is only useful if the theme_advanced_statusbar_location option is set to \"top\" or \"bottom\". This option is set to \"true\" by default. Setting this option to \"false\" will effectively hide the path tool, though it still takes up room in the Status Bar.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option gives you the ability to enable/disable the element path. This option is only useful if the theme_advanced_statusbar_location option is set to \"top\" or \"bottom\". This option is set to \"true\" by default. Setting this option to \"false\" will effectively hide the path tool, though it still takes up room in the Status Bar.",
+                    "area_trans": ""
+                },
+                "theme_advanced_resize_horizontal": {
+                    "name": "theme_advanced_resize_horizontal",
+                    "desc": "This option gives you the ability to enable/disable the horizontal resizing. This option is only useful if the theme_advanced_statusbar_location option is set to \"top\" or \"bottom\" and when the theme_advanced_resizing is set to true. This option is set to true by default, allowing both resizing horizontal and vertical.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option gives you the ability to enable/disable the horizontal resizing. This option is only useful if the theme_advanced_statusbar_location option is set to \"top\" or \"bottom\" and when the theme_advanced_resizing is set to true. This option is set to true by default, allowing both resizing horizontal and vertical.",
+                    "area_trans": ""
+                },
+                "theme_advanced_resizing": {
+                    "name": "theme_advanced_resizing",
+                    "desc": "This option gives you the ability to enable/disable the resizing button. This option is only useful if the theme_advanced_statusbar_location option is set to \"top\" or \"bottom\". This option is set to false by default.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option gives you the ability to enable/disable the resizing button. This option is only useful if the theme_advanced_statusbar_location option is set to \"top\" or \"bottom\". This option is set to false by default.",
+                    "area_trans": ""
+                },
+                "theme_advanced_statusbar_location": {
+                    "name": "theme_advanced_statusbar_location",
+                    "desc": "This option enables you to specify where the element statusbar with the path and resize tool should be located. This option can be set to \"top\" or \"bottom\". The default value is set to \"top\". This option can only be used when the theme is set to \"advanced\".",
+                    "type": "list",
+                    "options": [
+                        {
+                            "value": "top",
+                            "text": "Top",
+                            "name": "Top"
+                        },
+                        {
+                            "value": "bottom",
+                            "text": "Bottom",
+                            "name": "Bottom"
+                        }
+                    ],
+                    "value": "bottom",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to specify where the element statusbar with the path and resize tool should be located. This option can be set to \"top\" or \"bottom\". The default value is set to \"top\". This option can only be used when the theme is set to \"advanced\".",
+                    "area_trans": ""
+                },
+                "theme_advanced_toolbar_align": {
+                    "name": "theme_advanced_toolbar_align",
+                    "desc": "This option enables you to specify the alignment of the toolbar, this value can be \"left\", \"right\" or \"center\" (the default). This option can only be used when theme is set to \"advanced\".",
+                    "type": "textfield",
+                    "options": [
+                        {
+                            "value": "center",
+                            "text": "Center",
+                            "name": "Center"
+                        },
+                        {
+                            "value": "left",
+                            "text": "Left",
+                            "name": "Left"
+                        },
+                        {
+                            "value": "right",
+                            "text": "Right",
+                            "name": "Right"
+                        }
+                    ],
+                    "value": "left",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "This option enables you to specify the alignment of the toolbar, this value can be \"left\", \"right\" or \"center\" (the default). This option can only be used when theme is set to \"advanced\".",
+                    "area_trans": ""
+                },
+                "theme_advanced_toolbar_location": {
+                    "name": "theme_advanced_toolbar_location",
+                    "desc": "\nThis option enables you to specify where the toolbar should be located. This option can be set to \"top\" or \"bottom\" (the defualt). This option can only be used when theme is set to advanced.",
+                    "type": "list",
+                    "options": [
+                        {
+                            "value": "top",
+                            "text": "Top",
+                            "name": "Top"
+                        },
+                        {
+                            "value": "bottom",
+                            "text": "Bottom",
+                            "name": "Bottom"
+                        }
+                    ],
+                    "value": "top",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "\nThis option enables you to specify where the toolbar should be located. This option can be set to \"top\" or \"bottom\" (the defualt). This option can only be used when theme is set to advanced.",
+                    "area_trans": ""
+                },
+                "width": {
+                    "name": "width",
+                    "desc": "The width of the TinyMCE editor.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "95%",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "The width of the TinyMCE editor.",
+                    "area_trans": ""
+                },
+                "template_selected_content_classes": {
+                    "name": "template_selected_content_classes",
+                    "desc": "Specify a list of CSS class names for the template plugin. They must be separated by spaces. Any template element with one of the specified CSS classes will have its content replaced by the selected editor content when first inserted.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Specify a list of CSS class names for the template plugin. They must be separated by spaces. Any template element with one of the specified CSS classes will have its content replaced by the selected editor content when first inserted.",
+                    "area_trans": ""
+                }
+            },
+            "disabled": false,
+            "events": [
+                {
+                    "event": "OnRichTextBrowserInit",
+                    "priority": 0
+                },
+                {
+                    "event": "OnRichTextEditorInit",
+                    "priority": 0
+                },
+                {
+                    "event": "OnRichTextEditorRegister",
+                    "priority": 0
+                }
+            ]
+        },
+        {
+            "type": "snippets",
+            "id": 3,
+            "name": "GoogleSiteMap",
+            "file": "snippets/GoogleSiteMap.php",
+            "category": "GoogleSiteMap",
+            "description": "New GoogleSiteMap Snippet—many times faster than Version 1, but with less options. If params are specified that depend on the old version, it will be called.",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": {
+                "cachePrefix": {
+                    "name": "cachePrefix",
+                    "desc": "prop_gsm.cacheprefix_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "googlesitemap",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. Default: \"googlesitemap\". Prefix for cache file(s).",
+                    "area_trans": ""
+                },
+                "cachePartition": {
+                    "name": "cachePartition",
+                    "desc": "prop_gsm.cachepartition_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "googlesitemap",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. Default: \"googlesitemap\". Folder under core/cache/ for cache file(s).",
+                    "area_trans": ""
+                },
+                "cacheExpires": {
+                    "name": "cacheExpires",
+                    "desc": "prop_gsm.cacheexpires_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "86400",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. Default: 86400. Time to expire cache. Default is 1 day.",
+                    "area_trans": ""
+                },
+                "context": {
+                    "name": "context",
+                    "desc": "prop_gsm.context_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Limit to the specified Context(s). If empty, will grab Resources from current Context. Defaults to empty, can support a comma-separated list.",
+                    "area_trans": ""
+                },
+                "hideDeleted": {
+                    "name": "hideDeleted",
+                    "desc": "prop_gsm.hidedeleted_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "If true, will show only nondeleted Resources.",
+                    "area_trans": ""
+                },
+                "showHidden": {
+                    "name": "showHidden",
+                    "desc": "prop_gsm.showhidden_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "If true, will show Resources hidden from menus.",
+                    "area_trans": ""
+                },
+                "googleSchema": {
+                    "name": "googleSchema",
+                    "desc": "prop_gsm.googleschema_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The location of the GoogleSiteMap schema.",
+                    "area_trans": ""
+                },
+                "published": {
+                    "name": "published",
+                    "desc": "prop_gsm.published_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "If true, will only show published resources.",
+                    "area_trans": ""
+                },
+                "searchable": {
+                    "name": "searchable",
+                    "desc": "prop_gsm.searchable_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "If true, will only show searchable resources.",
+                    "area_trans": ""
+                },
+                "sortBy": {
+                    "name": "sortBy",
+                    "desc": "prop_gsm.sortby_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "menuindex",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The field to sort the results by.",
+                    "area_trans": ""
+                },
+                "sortDir": {
+                    "name": "sortDir",
+                    "desc": "prop_gsm.sortdir_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "ASC",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The direction to sort in.",
+                    "area_trans": ""
+                },
+                "containerTpl": {
+                    "name": "containerTpl",
+                    "desc": "prop_gsm.containertpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "gContainer",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The Chunk to use for the output container.",
+                    "area_trans": ""
+                },
+                "priorityTV": {
+                    "name": "priorityTV",
+                    "desc": "prop_gsm.prioritytv_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. The name or ID of a TV to use to override the priority for a page.",
+                    "area_trans": ""
+                },
+                "legacyProps": {
+                    "name": "legacyProps",
+                    "desc": "prop_gsm.legacyprops_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "allowedtemplates, excludeResources, excludeChildrenOf, sortByAlias, templateFilter, itemTpl, maxDepth, startId, where",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Only modify this if you really know what you are doing. Properties in this list will trigger the execution of the legacy GoogleSiteMap Snippet.",
+                    "area_trans": ""
+                },
+                "legacySnippet": {
+                    "name": "legacySnippet",
+                    "desc": "prop_gsm.legacysnippet_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "GoogleSiteMapVersion1",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Only modify this if you really know what you are doing. This snippet will be called if a legacy property is passed to the call to GoogleSiteMap",
+                    "area_trans": ""
+                }
+            }
+        },
+        {
+            "type": "snippets",
+            "id": 4,
+            "name": "GoogleSiteMapVersion1",
+            "file": "snippets/GoogleSiteMapVersion1.php",
+            "category": "GoogleSiteMap",
+            "description": "Old GoogleSiteMap Snippet—many times SLOWER than new version, but with more options. Beware potential server errors trying to execute this Snippet.",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": {
+                "allowedtemplates": {
+                    "name": "allowedtemplates",
+                    "desc": "prop_gsm.allowedtemplates_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "A comma-separated list of Template IDs to filter by. Will only filter if a value is set.",
+                    "area_trans": ""
+                },
+                "context": {
+                    "name": "context",
+                    "desc": "prop_gsm.context_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Limit to the specified Context(s). If empty, will grab Resources from current Context. Defaults to empty, can support a comma-separated list.",
+                    "area_trans": ""
+                },
+                "maxDepth": {
+                    "name": "maxDepth",
+                    "desc": "prop_gsm.maxdepth_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": 0,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The depth down the tree to grab Resources. If set to empty or 0, will grab all depths.",
+                    "area_trans": ""
+                },
+                "hideDeleted": {
+                    "name": "hideDeleted",
+                    "desc": "prop_gsm.hidedeleted_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "If true, will show only nondeleted Resources.",
+                    "area_trans": ""
+                },
+                "showHidden": {
+                    "name": "showHidden",
+                    "desc": "prop_gsm.showhidden_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "If true, will show Resources hidden from menus.",
+                    "area_trans": ""
+                },
+                "googleSchema": {
+                    "name": "googleSchema",
+                    "desc": "prop_gsm.googleschema_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The location of the GoogleSiteMap schema.",
+                    "area_trans": ""
+                },
+                "published": {
+                    "name": "published",
+                    "desc": "prop_gsm.published_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "If true, will only show published resources.",
+                    "area_trans": ""
+                },
+                "searchable": {
+                    "name": "searchable",
+                    "desc": "prop_gsm.searchable_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "If true, will only show searchable resources.",
+                    "area_trans": ""
+                },
+                "excludeResources": {
+                    "name": "excludeResources",
+                    "desc": "prop_gsm.excluderesources_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. A comma-separated list of Resources to skip.",
+                    "area_trans": ""
+                },
+                "excludeChildrenOf": {
+                    "name": "excludeChildrenOf",
+                    "desc": "prop_gsm.excludechildrenof_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. A comma-separated list of Resources whose children to skip.",
+                    "area_trans": ""
+                },
+                "sortBy": {
+                    "name": "sortBy",
+                    "desc": "prop_gsm.sortby_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "menuindex",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The field to sort the results by.",
+                    "area_trans": ""
+                },
+                "sortByAlias": {
+                    "name": "sortByAlias",
+                    "desc": "prop_gsm.sortbyalias_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "modResource",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The class to use as the alias for the sortBy property.",
+                    "area_trans": ""
+                },
+                "sortDir": {
+                    "name": "sortDir",
+                    "desc": "prop_gsm.sortdir_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "ASC",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The direction to sort in.",
+                    "area_trans": ""
+                },
+                "templateFilter": {
+                    "name": "templateFilter",
+                    "desc": "prop_gsm.templatefilter_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "id",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The modTemplate column to filter by.",
+                    "area_trans": ""
+                },
+                "itemTpl": {
+                    "name": "itemTpl",
+                    "desc": "prop_gsm.itemtpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "gItem",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The Chunk to use for each result item.",
+                    "area_trans": ""
+                },
+                "containerTpl": {
+                    "name": "containerTpl",
+                    "desc": "prop_gsm.containertpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "gContainer",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "The Chunk to use for the output container.",
+                    "area_trans": ""
+                },
+                "startId": {
+                    "name": "startId",
+                    "desc": "prop_gsm.startid_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "0",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. The ID of a Resource to start the sitemap from. 0 will do the entire site.",
+                    "area_trans": ""
+                },
+                "where": {
+                    "name": "where",
+                    "desc": "prop_gsm.where_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. A JSON object of parameters to pass into the where statement.",
+                    "area_trans": ""
+                },
+                "priorityTV": {
+                    "name": "priorityTV",
+                    "desc": "prop_gsm.prioritytv_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "googlesitemap:properties",
+                    "area": "",
+                    "desc_trans": "Optional. The name or ID of a TV to use to override the priority for a page.",
+                    "area_trans": ""
+                }
+            }
+        },
+        {
+            "type": "snippets",
+            "id": 1,
+            "name": "Wayfinder",
+            "file": "snippets/Wayfinder.php",
+            "category": "",
+            "description": "Wayfinder for MODx Revolution 2.0.0-beta-5 and later.",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": {
+                "level": {
+                    "name": "level",
+                    "desc": "prop_wayfinder.level_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "0",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Depth (number of levels) to build the menu from. 0 goes through all levels.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "includeDocs": {
+                    "name": "includeDocs",
+                    "desc": "prop_wayfinder.includeDocs_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "0",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Acts as a filter and will limit the output to only the documents specified in this parameter. The startId is still required.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "excludeDocs": {
+                    "name": "excludeDocs",
+                    "desc": "prop_wayfinder.excludeDocs_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "0",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Acts as a filter and will remove the documents specified in this parameter from the output. The startId is still required.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "contexts": {
+                    "name": "contexts",
+                    "desc": "prop_wayfinder.contexts_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Specify the contexts for the Resources that will be loaded in this menu. Useful when used with startId at 0 to show all first-level items. Note: This will increase load times a bit, but if you set cacheResults to 1, that will offset the load time.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "cacheResults": {
+                    "name": "cacheResults",
+                    "desc": "prop_wayfinder.cacheResults_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Cache the generated menu to the MODX Resource cache. Setting this to 1 will speed up the loading of your menus.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "cacheTime": {
+                    "name": "cacheTime",
+                    "desc": "prop_wayfinder.cacheTime_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": 3600,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "The number of seconds to store the cached menu, if cacheResults is 1. Set to 0 to store indefinitely until cache is manually cleared.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "ph": {
+                    "name": "ph",
+                    "desc": "prop_wayfinder.ph_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "To display send the output of Wayfinder to a placeholder set the ph parameter equal to the name of the desired placeholder. All output including the debugging (if on) will be sent to the placeholder specified.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "debug": {
+                    "name": "debug",
+                    "desc": "prop_wayfinder.debug_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "With the debug parameter set to 1, Wayfinder will output information on how each Resource was processed.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "ignoreHidden": {
+                    "name": "ignoreHidden",
+                    "desc": "prop_wayfinder.ignoreHidden_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "The ignoreHidden parameter allows Wayfinder to ignore the display in menu flag that can be set for each document. With this parameter set to 1, all Resources will be displayed regardless of the Display in Menu flag.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "hideSubMenus": {
+                    "name": "hideSubMenus",
+                    "desc": "prop_wayfinder.hideSubMenus_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "The hideSubMenus parameter will remove all non-active submenus from the Wayfinder output if set to 1. This parameter only works if multiple levels are being displayed.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "useWeblinkUrl": {
+                    "name": "useWeblinkUrl",
+                    "desc": "prop_wayfinder.useWeblinkUrl_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": " If WebLinks are used in the output, Wayfinder will output the link specified in the WebLink instead of the normal MODx link. To use the standard display of WebLinks (like any other Resource) set this to 0.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "fullLink": {
+                    "name": "fullLink",
+                    "desc": "prop_wayfinder.fullLink_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "If set to 1, will display the entire, absolute URL in the link. (It is recommended to use scheme instead.)",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "scheme": {
+                    "name": "scheme",
+                    "desc": "prop_wayfinder.scheme_desc",
+                    "type": "list",
+                    "options": [
+                        {
+                            "text": "prop_wayfinder.relative",
+                            "value": "",
+                            "name": "Relative"
+                        },
+                        {
+                            "text": "prop_wayfinder.absolute",
+                            "value": "abs",
+                            "name": "Absolute"
+                        },
+                        {
+                            "text": "prop_wayfinder.full",
+                            "value": "full",
+                            "name": "Full"
+                        }
+                    ],
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Determines how URLs are generated for each link. Set to \"abs\" to show the absolute URL, \"full\" to show the full URL, and blank to use the relative URL. Defaults to relative.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "sortOrder": {
+                    "name": "sortOrder",
+                    "desc": "prop_wayfinder.sortOrder_desc",
+                    "type": "list",
+                    "options": [
+                        {
+                            "text": "prop_wayfinder.ascending",
+                            "value": "ASC",
+                            "name": "Ascending"
+                        },
+                        {
+                            "text": "prop_wayfinder.descending",
+                            "value": "DESC",
+                            "name": "Descending"
+                        }
+                    ],
+                    "value": "ASC",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Allows the menu to be sorted in either ascending or descending order.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "sortBy": {
+                    "name": "sortBy",
+                    "desc": "prop_wayfinder.sortBy_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "menuindex",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Sorts the output by any of the Resource fields on a level by level basis. This means that each submenu will be sorted independently of all other submenus at the same level. Random will sort the output differently every time the page is loaded if the snippet is called uncached.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "limit": {
+                    "name": "limit",
+                    "desc": "prop_wayfinder.limit_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "0",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Causes Wayfinder to only process the number of items specified per level.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "cssTpl": {
+                    "name": "cssTpl",
+                    "desc": "prop_wayfinder.cssTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "This parameter allows for a chunk containing a link to a style sheet or style information to be inserted into the head section of the generated page.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "jsTpl": {
+                    "name": "jsTpl",
+                    "desc": "prop_wayfinder.jsTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "This parameter allows for a chunk containing some Javascript to be inserted into the head section of the generated page.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "rowIdPrefix": {
+                    "name": "rowIdPrefix",
+                    "desc": "prop_wayfinder.rowIdPrefix_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "If set, Wayfinder will replace the id placeholder with a unique id consisting of the specified prefix plus the Resource id.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "textOfLinks": {
+                    "name": "textOfLinks",
+                    "desc": "prop_wayfinder.textOfLinks_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "menutitle",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "This field will be inserted into the linktext placeholder.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "titleOfLinks": {
+                    "name": "titleOfLinks",
+                    "desc": "prop_wayfinder.titleOfLinks_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "pagetitle",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "This field will be inserted into the linktitle placeholder.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "displayStart": {
+                    "name": "displayStart",
+                    "desc": "prop_wayfinder.displayStart_desc",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Show the document as referenced by startId in the menu.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "firstClass": {
+                    "name": "firstClass",
+                    "desc": "prop_wayfinder.firstClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "first",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class for the first item at a given menu level.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "lastClass": {
+                    "name": "lastClass",
+                    "desc": "prop_wayfinder.lastClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "last",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class for the last item at a given menu level.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "hereClass": {
+                    "name": "hereClass",
+                    "desc": "prop_wayfinder.hereClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "active",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class for the items showing where you are, all the way up the chain.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "parentClass": {
+                    "name": "parentClass",
+                    "desc": "prop_wayfinder.parentClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class for menu items that are a container and have children.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "rowClass": {
+                    "name": "rowClass",
+                    "desc": "prop_wayfinder.rowClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class denoting each output row.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "outerClass": {
+                    "name": "outerClass",
+                    "desc": "prop_wayfinder.outerClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class for the outer template.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "innerClass": {
+                    "name": "innerClass",
+                    "desc": "prop_wayfinder.innerClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class for the inner template.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "levelClass": {
+                    "name": "levelClass",
+                    "desc": "prop_wayfinder.levelClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class denoting every output row level. The level number will be added to the specified class (level1, level2, level3 etc if you specified \"level\").",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "selfClass": {
+                    "name": "selfClass",
+                    "desc": "prop_wayfinder.selfClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class for the current item.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "webLinkClass": {
+                    "name": "webLinkClass",
+                    "desc": "prop_wayfinder.webLinkClass_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "CSS class for weblink items.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "outerTpl": {
+                    "name": "outerTpl",
+                    "desc": "prop_wayfinder.outerTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for the outer most container; if not included, a string including \"<ul>[[+wf.wrapper]]</ul>\" is assumed.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "rowTpl": {
+                    "name": "rowTpl",
+                    "desc": "prop_wayfinder.rowTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for the regular row items.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "parentRowTpl": {
+                    "name": "parentRowTpl",
+                    "desc": "prop_wayfinder.parentRowTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for any Resource that is a container and has children. Remember the [wf.wrapper] placeholder to output the children documents.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "parentRowHereTpl": {
+                    "name": "parentRowHereTpl",
+                    "desc": "prop_wayfinder.parentRowHereTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for the current Resource if it is a container and has children. Remember the [wf.wrapper] placeholder to output the children documents.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "hereTpl": {
+                    "name": "hereTpl",
+                    "desc": "prop_wayfinder.hereTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for the current Resource.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "innerTpl": {
+                    "name": "innerTpl",
+                    "desc": "prop_wayfinder.innerTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for each submenu. If no innerTpl is specified the outerTpl is used in its place.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "innerRowTpl": {
+                    "name": "innerRowTpl",
+                    "desc": "prop_wayfinder.innerRowTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for the row items in a subfolder.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "innerHereTpl": {
+                    "name": "innerHereTpl",
+                    "desc": "prop_wayfinder.innerHereTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for the current Resource if it is in a subfolder.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "activeParentRowTpl": {
+                    "name": "activeParentRowTpl",
+                    "desc": "prop_wayfinder.activeParentRowTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for items that are containers, have children and are currently active in the tree.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "categoryFoldersTpl": {
+                    "name": "categoryFoldersTpl",
+                    "desc": "prop_wayfinder.categoryFoldersTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for category folders. Category folders are determined by setting the template to blank or by setting the link attributes field to rel=\"category\".",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "startItemTpl": {
+                    "name": "startItemTpl",
+                    "desc": "prop_wayfinder.startItemTpl_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Name of the chunk containing the template for the start item, if enabled via the &displayStart parameter. Note: the default template shows the start item but does not link it. If you do not need a link, a class can be applied to the default template using the parameter &firstClass=`className`.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "permissions": {
+                    "name": "permissions",
+                    "desc": "prop_wayfinder.permissions_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "list",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Will check for a permission on the Resource. Defaults to \"list\" - set to blank to skip normal permissions checks.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "hereId": {
+                    "name": "hereId",
+                    "desc": "prop_wayfinder.hereId_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Optional. If set, will change the \"here\" Resource to this ID. Defaults to the currently active Resource.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "where": {
+                    "name": "where",
+                    "desc": "prop_wayfinder.where_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Optional. A JSON object for where conditions for all items selected in the menu.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "templates": {
+                    "name": "templates",
+                    "desc": "prop_wayfinder.templates_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Optional. A comma-separated list of Template IDs to restrict selected Resources to.",
+                    "area": "",
+                    "area_trans": ""
+                },
+                "previewUnpublished": {
+                    "name": "previewUnpublished",
+                    "desc": "prop_wayfinder.previewunpublished_desc",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": "wayfinder:properties",
+                    "desc_trans": "Optional. If set to Yes, if you are logged into the mgr and have the view_unpublished permission, it will allow previewing of unpublished resources in your menus in the front-end.",
+                    "area": "",
+                    "area_trans": ""
+                }
+            }
+        },
+        {
+            "type": "snippets",
+            "id": 6,
+            "name": "copyYears",
+            "file": "snippets/copyYears.php",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "snippets",
+            "id": 2,
+            "name": "getResources",
+            "file": "snippets/getResources.php",
+            "category": "",
+            "description": "<strong>1.7.1-pl</strong> A general purpose Resource listing and summarization snippet for MODX Revolution",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": {
+                "tpl": {
+                    "name": "tpl",
+                    "desc": "Name of a chunk serving as a resource template. NOTE: if not provided, properties are dumped to output for each resource.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Name of a chunk serving as a resource template. NOTE: if not provided, properties are dumped to output for each resource.",
+                    "area_trans": ""
+                },
+                "tplOdd": {
+                    "name": "tplOdd",
+                    "desc": "Name of a chunk serving as resource template for resources with an odd idx value (see idx property).",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Name of a chunk serving as resource template for resources with an odd idx value (see idx property).",
+                    "area_trans": ""
+                },
+                "tplFirst": {
+                    "name": "tplFirst",
+                    "desc": "Name of a chunk serving as resource template for the first resource (see first property).",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Name of a chunk serving as resource template for the first resource (see first property).",
+                    "area_trans": ""
+                },
+                "tplLast": {
+                    "name": "tplLast",
+                    "desc": "Name of a chunk serving as resource template for the last resource (see last property).",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Name of a chunk serving as resource template for the last resource (see last property).",
+                    "area_trans": ""
+                },
+                "tplWrapper": {
+                    "name": "tplWrapper",
+                    "desc": "Name of a chunk serving as wrapper template for the Snippet output. This does not work with toSeparatePlaceholders.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Name of a chunk serving as wrapper template for the Snippet output. This does not work with toSeparatePlaceholders.",
+                    "area_trans": ""
+                },
+                "wrapIfEmpty": {
+                    "name": "wrapIfEmpty",
+                    "desc": "Indicates if empty output should be wrapped by the tplWrapper, if specified. Defaults to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Indicates if empty output should be wrapped by the tplWrapper, if specified. Defaults to false.",
+                    "area_trans": ""
+                },
+                "sortby": {
+                    "name": "sortby",
+                    "desc": "A field name to sort by or JSON object of field names and sortdir for each field, e.g. {\"publishedon\":\"ASC\",\"createdon\":\"DESC\"}. Defaults to publishedon.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "publishedon",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "A field name to sort by or JSON object of field names and sortdir for each field, e.g. {\"publishedon\":\"ASC\",\"createdon\":\"DESC\"}. Defaults to publishedon.",
+                    "area_trans": ""
+                },
+                "sortbyTV": {
+                    "name": "sortbyTV",
+                    "desc": "Name of a Template Variable to sort by. Defaults to empty string.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Name of a Template Variable to sort by. Defaults to empty string.",
+                    "area_trans": ""
+                },
+                "sortbyTVType": {
+                    "name": "sortbyTVType",
+                    "desc": "An optional type to indicate how to sort on the Template Variable value.",
+                    "type": "list",
+                    "options": [
+                        {
+                            "text": "string",
+                            "value": "string",
+                            "name": "string"
+                        },
+                        {
+                            "text": "integer",
+                            "value": "integer",
+                            "name": "integer"
+                        },
+                        {
+                            "text": "decimal",
+                            "value": "decimal",
+                            "name": "decimal"
+                        },
+                        {
+                            "text": "datetime",
+                            "value": "datetime",
+                            "name": "datetime"
+                        }
+                    ],
+                    "value": "string",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "An optional type to indicate how to sort on the Template Variable value.",
+                    "area_trans": ""
+                },
+                "sortbyAlias": {
+                    "name": "sortbyAlias",
+                    "desc": "Query alias for sortby field. Defaults to an empty string.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Query alias for sortby field. Defaults to an empty string.",
+                    "area_trans": ""
+                },
+                "sortbyEscaped": {
+                    "name": "sortbyEscaped",
+                    "desc": "Determines if the field name specified in sortby should be escaped. Defaults to 0.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "0",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Determines if the field name specified in sortby should be escaped. Defaults to 0.",
+                    "area_trans": ""
+                },
+                "sortdir": {
+                    "name": "sortdir",
+                    "desc": "Order which to sort by. Defaults to DESC.",
+                    "type": "list",
+                    "options": [
+                        {
+                            "text": "ASC",
+                            "value": "ASC",
+                            "name": "ASC"
+                        },
+                        {
+                            "text": "DESC",
+                            "value": "DESC",
+                            "name": "DESC"
+                        }
+                    ],
+                    "value": "DESC",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Order which to sort by. Defaults to DESC.",
+                    "area_trans": ""
+                },
+                "sortdirTV": {
+                    "name": "sortdirTV",
+                    "desc": "Order which to sort a Template Variable by. Defaults to DESC.",
+                    "type": "list",
+                    "options": [
+                        {
+                            "text": "ASC",
+                            "value": "ASC",
+                            "name": "ASC"
+                        },
+                        {
+                            "text": "DESC",
+                            "value": "DESC",
+                            "name": "DESC"
+                        }
+                    ],
+                    "value": "DESC",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Order which to sort a Template Variable by. Defaults to DESC.",
+                    "area_trans": ""
+                },
+                "limit": {
+                    "name": "limit",
+                    "desc": "Limits the number of resources returned. Defaults to 5.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "5",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Limits the number of resources returned. Defaults to 5.",
+                    "area_trans": ""
+                },
+                "offset": {
+                    "name": "offset",
+                    "desc": "An offset of resources returned by the criteria to skip.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "0",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "An offset of resources returned by the criteria to skip.",
+                    "area_trans": ""
+                },
+                "tvFilters": {
+                    "name": "tvFilters",
+                    "desc": "Delimited-list of TemplateVar values to filter resources by. Supports two delimiters and two value search formats. THe first delimiter || represents a logical OR and the primary grouping mechanism.  Within each group you can provide a comma-delimited list of values. These values can be either tied to a specific TemplateVar by name, e.g. myTV==value, or just the value, indicating you are searching for the value in any TemplateVar tied to the Resource. An example would be &tvFilters=`filter2==one,filter1==bar%||filter1==foo`. <br />NOTE: filtering by values uses a LIKE query and % is considered a wildcard. <br />ANOTHER NOTE: This only looks at the raw value set for specific Resource, i. e. there must be a value specifically set for the Resource and it is not evaluated.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Delimited-list of TemplateVar values to filter resources by. Supports two delimiters and two value search formats. THe first delimiter || represents a logical OR and the primary grouping mechanism.  Within each group you can provide a comma-delimited list of values. These values can be either tied to a specific TemplateVar by name, e.g. myTV==value, or just the value, indicating you are searching for the value in any TemplateVar tied to the Resource. An example would be &tvFilters=`filter2==one,filter1==bar%||filter1==foo`. <br />NOTE: filtering by values uses a LIKE query and % is considered a wildcard. <br />ANOTHER NOTE: This only looks at the raw value set for specific Resource, i. e. there must be a value specifically set for the Resource and it is not evaluated.",
+                    "area_trans": ""
+                },
+                "tvFiltersAndDelimiter": {
+                    "name": "tvFiltersAndDelimiter",
+                    "desc": "The delimiter to use to separate logical AND expressions in tvFilters. Default is ,",
+                    "type": "textfield",
+                    "options": "",
+                    "value": ",",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "The delimiter to use to separate logical AND expressions in tvFilters. Default is ,",
+                    "area_trans": ""
+                },
+                "tvFiltersOrDelimiter": {
+                    "name": "tvFiltersOrDelimiter",
+                    "desc": "The delimiter to use to separate logical OR expressions in tvFilters. Default is ||",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "||",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "The delimiter to use to separate logical OR expressions in tvFilters. Default is ||",
+                    "area_trans": ""
+                },
+                "depth": {
+                    "name": "depth",
+                    "desc": "Integer value indicating depth to search for resources from each parent. Defaults to 10.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "10",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Integer value indicating depth to search for resources from each parent. Defaults to 10.",
+                    "area_trans": ""
+                },
+                "parents": {
+                    "name": "parents",
+                    "desc": "Optional. Comma-delimited list of ids serving as parents.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Optional. Comma-delimited list of ids serving as parents.",
+                    "area_trans": ""
+                },
+                "includeContent": {
+                    "name": "includeContent",
+                    "desc": "Indicates if the content of each resource should be returned in the results. Defaults to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Indicates if the content of each resource should be returned in the results. Defaults to false.",
+                    "area_trans": ""
+                },
+                "includeTVs": {
+                    "name": "includeTVs",
+                    "desc": "Indicates if TemplateVar values should be included in the properties available to each resource template. Defaults to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Indicates if TemplateVar values should be included in the properties available to each resource template. Defaults to false.",
+                    "area_trans": ""
+                },
+                "includeTVList": {
+                    "name": "includeTVList",
+                    "desc": "Limits included TVs to those specified as a comma-delimited list of TV names. Defaults to empty.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Limits included TVs to those specified as a comma-delimited list of TV names. Defaults to empty.",
+                    "area_trans": ""
+                },
+                "showHidden": {
+                    "name": "showHidden",
+                    "desc": "Indicates if Resources that are hidden from menus should be shown. Defaults to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Indicates if Resources that are hidden from menus should be shown. Defaults to false.",
+                    "area_trans": ""
+                },
+                "showUnpublished": {
+                    "name": "showUnpublished",
+                    "desc": "Indicates if Resources that are unpublished should be shown. Defaults to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Indicates if Resources that are unpublished should be shown. Defaults to false.",
+                    "area_trans": ""
+                },
+                "showDeleted": {
+                    "name": "showDeleted",
+                    "desc": "Indicates if Resources that are deleted should be shown. Defaults to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Indicates if Resources that are deleted should be shown. Defaults to false.",
+                    "area_trans": ""
+                },
+                "resources": {
+                    "name": "resources",
+                    "desc": "A comma-separated list of resource IDs to exclude or include. IDs with a - in front mean to exclude. Ex: 123,-456 means to include Resource 123, but always exclude Resource 456.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "A comma-separated list of resource IDs to exclude or include. IDs with a - in front mean to exclude. Ex: 123,-456 means to include Resource 123, but always exclude Resource 456.",
+                    "area_trans": ""
+                },
+                "processTVs": {
+                    "name": "processTVs",
+                    "desc": "Indicates if TemplateVar values should be rendered as they would on the resource being summarized. Defaults to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Indicates if TemplateVar values should be rendered as they would on the resource being summarized. Defaults to false.",
+                    "area_trans": ""
+                },
+                "processTVList": {
+                    "name": "processTVList",
+                    "desc": "Limits processed TVs to those specified as a comma-delimited list of TV names; note only includedTVs will be available for processing if specified. Defaults to empty.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Limits processed TVs to those specified as a comma-delimited list of TV names; note only includedTVs will be available for processing if specified. Defaults to empty.",
+                    "area_trans": ""
+                },
+                "prepareTVs": {
+                    "name": "prepareTVs",
+                    "desc": "Indicates if TemplateVar values that are not processed fully should be prepared before being returned. Defaults to true.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": true,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Indicates if TemplateVar values that are not processed fully should be prepared before being returned. Defaults to true.",
+                    "area_trans": ""
+                },
+                "prepareTVList": {
+                    "name": "prepareTVList",
+                    "desc": "Limits prepared TVs to those specified as a comma-delimited list of TV names; note only includedTVs will be available for preparing if specified. Defaults to empty.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Limits prepared TVs to those specified as a comma-delimited list of TV names; note only includedTVs will be available for preparing if specified. Defaults to empty.",
+                    "area_trans": ""
+                },
+                "tvPrefix": {
+                    "name": "tvPrefix",
+                    "desc": "The prefix for TemplateVar properties. Defaults to: tv.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "tv.",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "The prefix for TemplateVar properties. Defaults to: tv.",
+                    "area_trans": ""
+                },
+                "idx": {
+                    "name": "idx",
+                    "desc": "You can define the starting idx of the resources, which is an property that is incremented as each resource is rendered.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "You can define the starting idx of the resources, which is an property that is incremented as each resource is rendered.",
+                    "area_trans": ""
+                },
+                "first": {
+                    "name": "first",
+                    "desc": "Define the idx which represents the first resource (see tplFirst). Defaults to 1.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Define the idx which represents the first resource (see tplFirst). Defaults to 1.",
+                    "area_trans": ""
+                },
+                "last": {
+                    "name": "last",
+                    "desc": "Define the idx which represents the last resource (see tplLast). Defaults to the number of resources being summarized + first - 1",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Define the idx which represents the last resource (see tplLast). Defaults to the number of resources being summarized + first - 1",
+                    "area_trans": ""
+                },
+                "toPlaceholder": {
+                    "name": "toPlaceholder",
+                    "desc": "If set, will assign the result to this placeholder instead of outputting it directly.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If set, will assign the result to this placeholder instead of outputting it directly.",
+                    "area_trans": ""
+                },
+                "toSeparatePlaceholders": {
+                    "name": "toSeparatePlaceholders",
+                    "desc": "If set, will assign EACH result to a separate placeholder named by this param suffixed with a sequential number (starting from 0).",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If set, will assign EACH result to a separate placeholder named by this param suffixed with a sequential number (starting from 0).",
+                    "area_trans": ""
+                },
+                "debug": {
+                    "name": "debug",
+                    "desc": "If true, will send the SQL query to the MODX log. Defaults to false.",
+                    "type": "combo-boolean",
+                    "options": "",
+                    "value": false,
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "If true, will send the SQL query to the MODX log. Defaults to false.",
+                    "area_trans": ""
+                },
+                "where": {
+                    "name": "where",
+                    "desc": "A JSON expression of criteria to build any additional where clauses from, e.g. &where=`{{\"alias:LIKE\":\"foo%\", \"OR:alias:LIKE\":\"%bar\"},{\"OR:pagetitle:=\":\"foobar\", \"AND:description:=\":\"raboof\"}}`",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "A JSON expression of criteria to build any additional where clauses from, e.g. &where=`{{\"alias:LIKE\":\"foo%\", \"OR:alias:LIKE\":\"%bar\"},{\"OR:pagetitle:=\":\"foobar\", \"AND:description:=\":\"raboof\"}}`",
+                    "area_trans": ""
+                },
+                "dbCacheFlag": {
+                    "name": "dbCacheFlag",
+                    "desc": "Determines how result sets are cached if cache_db is enabled in MODX. 0|false = do not cache result set; 1 = cache result set according to cache settings, any other integer value = number of seconds to cache result set",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "0",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "Determines how result sets are cached if cache_db is enabled in MODX. 0|false = do not cache result set; 1 = cache result set according to cache settings, any other integer value = number of seconds to cache result set",
+                    "area_trans": ""
+                },
+                "context": {
+                    "name": "context",
+                    "desc": "A comma-delimited list of context keys for limiting results. Default is empty, i.e. do not limit results by context.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "A comma-delimited list of context keys for limiting results. Default is empty, i.e. do not limit results by context.",
+                    "area_trans": ""
+                },
+                "tplCondition": {
+                    "name": "tplCondition",
+                    "desc": "A condition to compare against the conditionalTpls property to map Resources to different tpls based on custom conditional logic.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "A condition to compare against the conditionalTpls property to map Resources to different tpls based on custom conditional logic.",
+                    "area_trans": ""
+                },
+                "tplOperator": {
+                    "name": "tplOperator",
+                    "desc": "An optional operator to use for the tplCondition when comparing against the conditionalTpls operands. Default is == (equals).",
+                    "type": "list",
+                    "options": [
+                        {
+                            "text": "is equal to",
+                            "value": "==",
+                            "name": "is equal to"
+                        },
+                        {
+                            "text": "is not equal to",
+                            "value": "!=",
+                            "name": "is not equal to"
+                        },
+                        {
+                            "text": "less than",
+                            "value": "<",
+                            "name": "less than"
+                        },
+                        {
+                            "text": "less than or equal to",
+                            "value": "<=",
+                            "name": "less than or equal to"
+                        },
+                        {
+                            "text": "greater than or equal to",
+                            "value": ">=",
+                            "name": "greater than or equal to"
+                        },
+                        {
+                            "text": "is empty",
+                            "value": "empty",
+                            "name": "is empty"
+                        },
+                        {
+                            "text": "is not empty",
+                            "value": "!empty",
+                            "name": "is not empty"
+                        },
+                        {
+                            "text": "is null",
+                            "value": "null",
+                            "name": "is null"
+                        },
+                        {
+                            "text": "is in array",
+                            "value": "inarray",
+                            "name": "is in array"
+                        },
+                        {
+                            "text": "is between",
+                            "value": "between",
+                            "name": "is between"
+                        }
+                    ],
+                    "value": "==",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "An optional operator to use for the tplCondition when comparing against the conditionalTpls operands. Default is == (equals).",
+                    "area_trans": ""
+                },
+                "conditionalTpls": {
+                    "name": "conditionalTpls",
+                    "desc": "A JSON map of conditional operands and tpls to compare against the tplCondition property using the specified tplOperator.",
+                    "type": "textfield",
+                    "options": "",
+                    "value": "",
+                    "lexicon": null,
+                    "area": "",
+                    "desc_trans": "A JSON map of conditional operands and tpls to compare against the tplCondition property using the specified tplOperator.",
+                    "area_trans": ""
+                }
+            }
+        },
+        {
+            "type": "snippets",
+            "id": 5,
+            "name": "prenotaBra",
+            "file": "snippets/prenotaBra.php",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "snippets",
+            "id": 7,
+            "name": "prenotaSede",
+            "file": "snippets/prenotaSede.php",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "snippets",
+            "id": 8,
+            "name": "prenotaSedePortale",
+            "file": "snippets/prenotaSedePortale.php",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "snippets",
+            "id": 9,
+            "name": "prenotaSedePortale2",
+            "file": "snippets/prenotaSedePortale2.php",
+            "category": "",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "templates",
+            "id": 1,
+            "name": "BaseTemplate",
+            "file": "templates/BaseTemplate.html",
+            "category": "",
+            "description": "Template",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": []
+        },
+        {
+            "type": "templates",
+            "id": 4,
+            "name": "attivita",
+            "file": "templates/attivita.html",
+            "category": "",
+            "description": "Template",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": []
+        },
+        {
+            "type": "templates",
+            "id": 7,
+            "name": "centro",
+            "file": "templates/centro.html",
+            "category": "",
+            "description": "Template",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": []
+        },
+        {
+            "type": "templates",
+            "id": 2,
+            "name": "home",
+            "file": "templates/home.html",
+            "category": "",
+            "description": "Template",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": []
+        },
+        {
+            "type": "templates",
+            "id": 8,
+            "name": "informazioni",
+            "file": "templates/informazioni.html",
+            "category": "",
+            "description": "Template",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": []
+        },
+        {
+            "type": "templates",
+            "id": 5,
+            "name": "interna",
+            "file": "templates/interna.html",
+            "category": "",
+            "description": "Template",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": []
+        },
+        {
+            "type": "templates",
+            "id": 6,
+            "name": "prenotazione",
+            "file": "templates/prenotazione.html",
+            "category": "prenotazione",
+            "description": "",
+            "static": false,
+            "static_file": "",
+            "source": 1,
+            "properties": []
+        },
+        {
+            "type": "templates",
+            "id": 3,
+            "name": "prestazione",
+            "file": "templates/prestazione.html",
+            "category": "",
+            "description": "Template",
+            "static": false,
+            "static_file": "",
+            "source": 0,
+            "properties": []
+        },
+        {
+            "type": "tvs",
+            "id": 4,
+            "name": "branca",
+            "file": "tvs/branca.json",
+            "category": "tuotempo"
+        },
+        {
+            "type": "tvs",
+            "id": 3,
+            "name": "ist",
+            "file": "tvs/ist.json",
+            "category": "tuotempo"
+        },
+        {
+            "type": "tvs",
+            "id": 2,
+            "name": "istanzaPortale",
+            "file": "tvs/istanzaPortale.json",
+            "category": "tuotempo"
+        },
+        {
+            "type": "tvs",
+            "id": 1,
+            "name": "tyTitle",
+            "file": "tvs/tyTitle.json",
+            "category": "tuotempo"
+        }
+    ]
+}
