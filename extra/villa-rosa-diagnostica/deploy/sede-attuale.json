@@ -65,6 +65,16 @@
    "key": "vrd.orari_domenica",
    "value": "Chiuso",
    "area": "vrd"
+  },
+  {
+   "key": "vrd.testata_occhiello",
+   "value": "Dal 7 gennaio 2027 in Via Asiago 45",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.testata_servizi",
+   "value": "risonanza magnetica, radiologia, ecografie e visite specialistiche",
+   "area": "vrd"
   }
  ]
 }

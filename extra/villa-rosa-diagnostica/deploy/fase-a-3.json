@@ -1,0 +1,66 @@
+{
+ "nome": "Villa Rosa Diagnostica, fase A (3): testata fissa della home al posto dello slider, riquadro Prenota online, velocità (defer, CSS dello slider tolti)",
+ "settings": [
+  {
+   "key": "vrd.prenota_url",
+   "value": "https://kosgroup.com/it/centri/villa-rosa-diagnostica#prenota-online",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.versione_css",
+   "value": "20261219",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.testata_occhiello",
+   "value": "Dal 7 gennaio 2027 in Via Asiago 45",
+   "area": "vrd"
+  },
+  {
+   "key": "vrd.testata_servizi",
+   "value": "risonanza magnetica, radiologia, ecografie e visite specialistiche",
+   "area": "vrd"
+  }
+ ],
+ "elements": [
+  {
+   "type": "chunk",
+   "name": "home-testata",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/home-testata.html",
+   "description": "Testata fissa della home (al posto di home-slider)"
+  },
+  {
+   "type": "chunk",
+   "name": "header",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/header.html"
+  },
+  {
+   "type": "chunk",
+   "name": "footer-script",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/footer-script.html"
+  },
+  {
+   "type": "template",
+   "name": "home",
+   "file": "extra/villa-rosa-diagnostica/elementi/templates/home.html"
+  }
+ ],
+ "files": [
+  {
+   "file": "extra/villa-rosa-diagnostica/files/css/vrd.css",
+   "dest": "css/vrd.css"
+  },
+  {
+   "file": "extra/villa-rosa-diagnostica/files/img/home/testata-800.jpg",
+   "dest": "img/home/testata-800.jpg"
+  },
+  {
+   "file": "extra/villa-rosa-diagnostica/files/img/home/testata-1200.jpg",
+   "dest": "img/home/testata-1200.jpg"
+  },
+  {
+   "file": "extra/villa-rosa-diagnostica/files/img/home/testata-1920.jpg",
+   "dest": "img/home/testata-1920.jpg"
+  }
+ ]
+}
