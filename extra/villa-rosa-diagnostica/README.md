@@ -122,6 +122,12 @@ Fase A (19/12, sullo stage prima della produzione), nell'ordine:
 4. `scripts/deploy/imposta-tv.php /www … deploy/tv-ruolo.json`: ruolo dei medici dal `longtitle`.
 5. `installa-elementi.php … deploy/fase-a-2.json`: link assoluti nel chunk `medici` e nei PDF del piè di pagina,
    `noindex` sul `BaseTemplate` (pagina 3).
+6. `installa-elementi.php … deploy/fase-a-3.json`: home senza slider Revolution, testata fissa (chunk `home-testata`)
+   con il rendering della nuova sede dal flyer (taglio per computer e per telefono, JPEG e WebP in `img/home/`),
+   riquadro «Prenota online» al posto dell'email (`vrd.prenota_url`, per ora la scheda kosgroup), H2 al posto del
+   secondo H1; su tutte le pagine script in `defer`, via CSS e JS dello slider, `theme-shop.css` e il font
+   «Shadows Into Light», `preconnect` a Google Fonts, foglio `css/vrd.css`. Testi della testata in `vrd.testata_*`
+   (cambiano il 7/1 con i dati della sede). Stage 19/12, backup `20261219-022258`.
 
 Stage, 19/12: passi 1-5 applicati (backup `20261219-010623`, `-010636`, `-010740-vrd-risorse`). Controllo: 42 pagine 200,
 canonical, og e un solo `@graph` su tutte (home: WebPage, WebSite, MedicalClinic con l'@id della scheda kosgroup; medici:
