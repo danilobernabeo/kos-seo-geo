@@ -268,7 +268,7 @@ $pulisci = function ($a) use (&$pulisci) {
  * Emesso per intero su ogni pagina: è anche il valore di author sui contenuti
  * della redazione, quindi deve essere risolvibile senza seguire altri @id.
  */
-$org = function ($lingua = '') use ($cfg, $csv, $ORG_ID, $PARENT_ID, $CANON, $pulisci, $P) {
+$org = function ($lingua = '') use ($cfg, $csv, $ORG_ID, $PARENT_ID, $CANON, $pulisci, $P, &$orari, &$TIPI_STRUTTURA) {
     // Nome dell'ente nella lingua della pagina (kosgroup.com: «Gruppo KOS» in italiano,
     // «KOS Group» in inglese); l'altra forma va in alternateName. Stesso @id: l'entità è una.
     $nome = $cfg('org_name', 'Anni Azzurri');
@@ -311,13 +311,20 @@ $org = function ($lingua = '') use ($cfg, $csv, $ORG_ID, $PARENT_ID, $CANON, $pu
     // Società controllate con un proprio sito e @id (kosgroup.com → KOS Care su anniazzurri.it).
     $figlie = array_map(function ($id) { return ['@id' => $id]; }, $csv($cfg('sub_org_ids', '')));
 
+    // Ente del sito che è una struttura (villarosadiagnostica.it, 19/12/2026): tipi da <prefisso>.org_tipo (solo
+    // Organization o tipi noti delle strutture), ragione sociale e partita IVA tolte con "-" (la struttura non è una
+    // società), orari, coordinate, mappa ed email. Impostazioni facoltative: senza, il nodo resta quello di prima.
+    $tipiEnte = array_values(array_intersect($csv($cfg('org_tipo', 'Organization')), array_merge(['Organization'], $TIPI_STRUTTURA))) ?: ['Organization'];
+    $legale = $cfg('org_legal', 'KOS Care S.r.l.');
+    $iva = $cfg('org_vat', 'IT01148190547');
+    $geo = array_map('trim', explode(',', (string) $cfg('org_geo', ''))) + ['', ''];   // "lat,lng" con il punto decimale
     return $pulisci([
-        '@type'              => 'Organization',
+        '@type'              => count($tipiEnte) === 1 ? $tipiEnte[0] : $tipiEnte,
         '@id'                => $ORG_ID,
         'name'               => $nome,
         'alternateName'      => $altro,
-        'legalName'          => $cfg('org_legal', 'KOS Care S.r.l.'),
-        'vatID'              => $cfg('org_vat',   'IT01148190547'),
+        'legalName'          => $legale === '-' ? null : $legale,
+        'vatID'              => $iva === '-' ? null : $iva,
         'taxID'              => $cfg('org_taxid', ''),
         'url'                => $cfg('org_url',   $CANON . '/'),
         'subOrganization'    => $figlie,
@@ -334,8 +341,14 @@ $org = function ($lingua = '') use ($cfg, $csv, $ORG_ID, $PARENT_ID, $CANON, $pu
             'streetAddress'   => $cfg('org_street', 'Via Durini, 9'),
             'postalCode'      => $cfg('org_zip',    '20122'),
             'addressLocality' => $cfg('org_city',   'Milano'),
+            'addressRegion'   => strtoupper((string) $cfg('org_provincia', '')),
             'addressCountry'  => 'IT',
         ],
+        'email'              => $cfg('org_email', ''),
+        'geo'                => (is_numeric($geo[0]) && is_numeric($geo[1]))
+                                    ? ['@type' => 'GeoCoordinates', 'latitude' => (float) $geo[0], 'longitude' => (float) $geo[1]] : null,
+        'hasMap'             => preg_match('#^https://#', (string) $cfg('org_mappa', '')) ? $cfg('org_mappa', '') : null,
+        'openingHoursSpecification' => $orari($cfg('org_orari', '')),
     ]);
 };
 
@@ -804,7 +817,7 @@ $riferimentiStrutture = function ($csvId) use ($modx, $CLS_RES, $url, $tv, $idDi
         // telefono della scheda, gli stessi del nodo completo sulla sua pagina.
         $out[] = array_filter([
             '@type' => count($tipi) === 1 ? $tipi[0] : $tipi, '@id' => $idDi($u, 'struttura'),
-            'name' => $tv($r, 'str.nome') ?: $r->get('pagetitle'), 'url' => $u,
+            'name' => $tv($r, 'str.nome') ?: $r->get('pagetitle'), 'url' => $tv($r, 'str.url') ?: $u,
             'address' => [
                 '@type'           => 'PostalAddress',
                 'streetAddress'   => (string) $tv($r, 'str.via'),
@@ -865,7 +878,7 @@ $ruoloProfessionista = function ($ruolo) use ($RUOLI_NON_MEDICI, $RUOLI_MEDICI, 
 };
 $professionista = function ($r) use (
     $modx, $CLS_RES, $url, $tv, $testo, $immagine, $pulisci, $idDi, $ORG_ID, $MED_TV_STR, $MED_TV_IMG, $MED_TV_RUOLO,
-    $ruoloProfessionista, &$riferimentiStrutture, &$nodoStruttura, $REPARTI
+    $ruoloProfessionista, &$riferimentiStrutture, &$nodoStruttura, $REPARTI, $cfg, &$org
 ) {
     if (!$r || !$r->get('published') || $r->get('deleted')) return null;
     $pagina = $url($r->get('id'));
@@ -883,6 +896,14 @@ $professionista = function ($r) use (
             $indirizzo = $ns['address'] ?? null;
             $telefono  = $ns['telephone'] ?? null;   // centralino della sede: è il numero a cui si prenota il medico
         }
+    }
+    // Sito di una sola struttura (<prefisso>.medico_sede_ente = 1, villarosadiagnostica.it): senza TV della sede il
+    // professionista opera nella struttura che è l'ente del sito; riferimento tipizzato con indirizzo e telefono.
+    if (!$strutture && (int) $cfg('medico_sede_ente', 0) === 1 && ($ente = $org()) && !empty($ente['address'])) {
+        $strutture = [array_filter(['@type' => $ente['@type'], '@id' => $ente['@id'], 'name' => $ente['name'] ?? null,
+            'url' => $ente['url'] ?? null, 'address' => $ente['address'], 'telephone' => $ente['telephone'] ?? null])];
+        $indirizzo = $ente['address'];
+        $telefono  = $ente['telephone'] ?? null;
     }
     if (!$indirizzo) $tipo['medico'] = false;
     $nodo = [
@@ -943,7 +964,7 @@ $nodoStruttura = function ($r, $extraServizi = []) use (
         '@type'       => count($tipi) === 1 ? $tipi[0] : $tipi,
         '@id'         => $idDi($pagina, 'struttura'),
         'name'        => $nome,
-        'url'         => $pagina,
+        'url'         => $tv($r, 'str.url') ?: $pagina,   // TV facoltativa: sito proprio della struttura (19/12/2026)
         'description' => $testo($r->get('description') ?: $r->get('introtext')),
         'image'       => $immagineStruttura($r),
         'telephone'   => $tv($r, 'str.telefono'),
