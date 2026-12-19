@@ -49,6 +49,7 @@ contatto.
 | `sintesi-fase-1-abc.md` | fase 1: sito, contenuti, misurazione (analisi A, B, C) |
 | `sintesi-fase-2.md` | fase 2: traffico, funnel di prenotazione, misurazione, verifiche tecniche (21/11/2026) |
 | `sintesi-marca-tre-pagine.md` | la marca «villa rosa» divisa tra sito, scheda su kosgroup.com e clinica psichiatrica |
+| `controllo-sito.php` | fotografia del sito in sola lettura (ambiente, pacchetti, elementi, pagine via HTTP, indirizzi tecnici, log), per MODX 2 e 3: confronto produzione/stage per il via libera all'aggiornamento a MODX 3.2.5 |
 | `sql/` | interrogazioni BigQuery riproducibili |
 | `docx/` | versione Word dei documenti |
 | `dati/` | estrazioni e risultati delle analisi (senza dati personali) |
@@ -79,11 +80,19 @@ contatto.
 | 26/11/2026 | Revisione della chat principale su `analisi-consolidata.md`: nome «Diagnostica Villa Rosa» già deciso (resta l'allineamento del titolo della scheda kosgroup); ente giuridico da verificare (società e partita IVA), non una scelta; il sito usa lo stesso `@id` della scheda kosgroup (`#localbusiness`); ipotesi principale sul calo di marca: campagna Ads di marca dal 18/11/2025; paragrafo 9 diviso in «da fare comunque» e «dipende dalle decisioni»; cambio di indirizzo del 7/1 come vincolo; versione per il marketing | Chat principale |
 | 26/11/2026 | Prenotazione (decisione tecnica di Danilo): «Prenota online» con il widget generale; pagine d'esame e dei professionisti con widget filtrato se ci sono più combinazioni prestazione/professionista, pulsante diretto se una sola (scelta automatica dai dati TuoTempo); widget generale sulla scheda kosgroup; stesso componente dei widget di kosgroup.com; dati da un elenco esportato da kosgroup (stessa sincronizzazione) o dalle API TuoTempo; widget caricato in basso o al clic; nomi delle agende da controllare; evento `click_tuotempo` con esame o professionista | Danilo, chat principale |
 | 11/12/2026 | Proposta riscritta in forma sintetica dopo le perplessità sul prezzo: blocchi A (apertura), B (prenotazione e novità), C (velocità) e immagine in versione leggera (home, testata, colori e caratteri, un giro di revisione), testi come opzione a parte; profilo Google e portali fuori (passaggio RetailTune), assistenza a consumo; prenotazione aggiunta al sito, quella di kosgroup.com resta. Stima 6,5 giornate più 1 | Danilo |
+| 19/12/2026 | Approvata anche l'opzione testi e 2,5 giornate in più: tutte le attività del piano incluse (anche dato strutturato dei medici, redirect di diagnosticavillarosa.it e villarosa.it, pagina 404, accessibilità, PDF del gruppo, pagine delle prestazioni specialistiche) | Danilo |
+| 19/12/2026 | MODX da 2.8.9 a 3.2.5: prima lo stage, poi la produzione dopo il controllo con `controllo-sito.php`; si usa la libreria comune del repository. Fable aveva sconsigliato l'aggiornamento prima del 7/1: produzione aggiornata come passo a sé, lontano dall'apertura | Danilo |
+| 19/12/2026 | Prenotazione con il widget TuoTempo della scheda kosgroup: nessuna modifica su TuoTempo. Yext e RetailTune li aggiorna Danilo con i valori del sito | Danilo |
+| 19/12/2026 | Dati della nuova sede dal flyer A5 del 19/12: Via Asiago 45, 41125 Modena, parcheggio interno; telefono unico 059 306335 (diagnostica e ambulatori); email diagnostica.villarosa@kosgroup.com; app MyKOS; Direzione Sanitaria Maria Paola Barbieri; il QR «prenota online» punta alla home `https://villarosadiagnostica.it/` (non va cambiata né reindirizzata). Orari da avere; da confermare il 21/12: un solo telefono anche per la TMS, riattivazione di RX e Cone Beam | flyer, Danilo |
 | 18/12/2026 | Proposta sintetica riscritta in forma descrittiva per un lettore non tecnico (Danilo): ogni attività con il perché e il beneficio, attività grafiche e tecniche valorizzate, dati concreti dall'analisi (orari incoerenti, cinque email, home da telefono in circa 9 secondi); stesso perimetro e stessi tempi dell'11/12, due importi separati (a corpo e opzione testi) | Danilo |
 
 ## Rilasci e ripristino
 
-Da definire con la proposta. Valgono le regole del repository: installazione con script ripetibili (prova,
+Ambienti (19/12/2026): stage `https://lii5g1ya.modx.dev` (utente `c0046`, alias `vrd-stage`), produzione
+`https://villarosadiagnostica.it` (utente `c0254`, alias `vrd-prod`), chiave `~/.ssh/modxcloud-2026`. Stage in MODX 3.2.5;
+produzione in MODX 2.8.9 fino all'aggiornamento.
+
+Elementi e script da definire con il lavoro. Valgono le regole del repository: installazione con script ripetibili (prova,
 `--scrivi`, backup, ripristino), prima sul cloud di sviluppo e poi in produzione. Niente rilasci in
 produzione il giorno prima di una consegna di sprint del progetto né durante le settimane di verifica di
 Cerved/ProWeb.
