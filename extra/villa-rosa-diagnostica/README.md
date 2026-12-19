@@ -92,6 +92,18 @@ Ambienti (19/12/2026): stage `https://lii5g1ya.modx.dev` (utente `c0046`, alias 
 `https://villarosadiagnostica.it` (utente `c0254`, alias `vrd-prod`), chiave `~/.ssh/modxcloud-2026`. Stage in MODX 3.2.5;
 produzione in MODX 2.8.9 fino all'aggiornamento.
 
+Protezione dello stage (19/12/2026): Basic Auth utente `kos` (stessa password degli altri stage, `$env:AUTH`), file
+`/www/core/.htpasswd`, regole web in cima: `add_header X-Robots-Tag "noindex, nofollow" always;`,
+`auth_basic "Ambiente di prova Diagnostica Villa Rosa";`, `auth_basic_user_file /c0046/www/core/.htpasswd;`. Verifica:
+401 senza credenziali, 200 con, `.htpasswd` 403. Con PHP 8.5 il comando di `docs/ambienti-di-prova.md` fallisce
+(«You can use -r only once»): l'impronta si genera passando la password da `$env:AUTH` sull'ingresso standard di ssh,
+senza argomenti a `php -r`. Gli script che leggono lo stage via HTTP vogliono `VRD_AUTH=kos:$env:AUTH`.
+
+Confronto MODX 2.8.9 (produzione) / 3.2.5 (stage) del 19/12 con `controllo-sito.php`: 42 pagine 200, title, description,
+H1 e testo identici; elementi identici; nessun errore nei log. Unica differenza: il link alla home diventa
+`https://lii5g1ya.modx.dev/` invece di `/` (si risolve con i link assoluti). Da provare nel manager: TinyMCE 4.3.4.
+PHP: produzione 8.1.34, stage 8.5.14.
+
 Elementi e script da definire con il lavoro. Valgono le regole del repository: installazione con script ripetibili (prova,
 `--scrivi`, backup, ripristino), prima sul cloud di sviluppo e poi in produzione. Niente rilasci in
 produzione il giorno prima di una consegna di sprint del progetto né durante le settimane di verifica di
