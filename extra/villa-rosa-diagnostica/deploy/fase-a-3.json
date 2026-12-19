@@ -8,7 +8,7 @@
   },
   {
    "key": "vrd.versione_css",
-   "value": "20261219",
+   "value": "20261219b",
    "area": "vrd"
   },
   {
@@ -51,16 +51,20 @@
    "dest": "css/vrd.css"
   },
   {
-   "file": "extra/villa-rosa-diagnostica/files/img/home/testata-800.jpg",
-   "dest": "img/home/testata-800.jpg"
+   "file": "extra/villa-rosa-diagnostica/files/img/home/sede-1200.jpg",
+   "dest": "img/home/sede-1200.jpg"
   },
   {
-   "file": "extra/villa-rosa-diagnostica/files/img/home/testata-1200.jpg",
-   "dest": "img/home/testata-1200.jpg"
+   "file": "extra/villa-rosa-diagnostica/files/img/home/sede-1757.jpg",
+   "dest": "img/home/sede-1757.jpg"
   },
   {
-   "file": "extra/villa-rosa-diagnostica/files/img/home/testata-1920.jpg",
-   "dest": "img/home/testata-1920.jpg"
+   "file": "extra/villa-rosa-diagnostica/files/img/home/sede-mobile-480.jpg",
+   "dest": "img/home/sede-mobile-480.jpg"
+  },
+  {
+   "file": "extra/villa-rosa-diagnostica/files/img/home/sede-mobile-800.jpg",
+   "dest": "img/home/sede-mobile-800.jpg"
   }
  ]
 }

@@ -1,11 +1,14 @@
 <section class="vrd-testata">
-	<img class="vrd-testata__img" src="/img/home/testata-1920.jpg"
-		srcset="/img/home/testata-800.jpg 800w, /img/home/testata-1200.jpg 1200w, /img/home/testata-1920.jpg 1920w"
-		sizes="100vw" width="1920" height="650" alt="" fetchpriority="high" decoding="async">
+	<picture>
+		<source media="(max-width: 767px)" srcset="/img/home/sede-mobile-480.jpg 480w, /img/home/sede-mobile-800.jpg 800w" sizes="100vw" width="800" height="500">
+		<img class="vrd-testata__img" src="/img/home/sede-1757.jpg" srcset="/img/home/sede-1200.jpg 1200w, /img/home/sede-1757.jpg 1757w"
+			sizes="100vw" width="1757" height="732" fetchpriority="high" decoding="async"
+			alt="La nuova sede della Diagnostica Villa Rosa in Via Asiago 45 a Modena (rendering)">
+	</picture>
 	<div class="container vrd-testata__testo">
 		<p class="vrd-testata__occhiello">[[++vrd.testata_occhiello]]</p>
 		<h1 class="vrd-testata__titolo">[[++site_name]]</h1>
-		<p class="vrd-testata__sotto">[[++vrd.org_street]], [[++vrd.org_city]] · [[++vrd.testata_servizi]]</p>
+		<p class="vrd-testata__sotto">[[++vrd.org_street]], [[++vrd.org_city]]<br>[[++vrd.testata_servizi]]</p>
 		<p class="vrd-testata__azioni">
 			<a class="btn btn-lg btn-primary vrd-testata__btn" href="[[++vrd.prenota_url]]">Prenota online</a>
 			<a class="btn btn-lg vrd-testata__btn vrd-testata__btn--tel" href="tel:[[++vrd.org_phone]]">Chiama [[++vrd.telefono_testo]]</a>
