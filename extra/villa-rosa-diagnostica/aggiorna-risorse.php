@@ -58,9 +58,9 @@ foreach ($dati['risorse'] as $voce) {
         $prima = $daNome($campo, $pd['prima']); $dopo = $daNome($campo, $pd['dopo']);
         if ($prima === null || $dopo === null) { echo "  ! $et: $campo, valore «{$pd['dopo']}» sconosciuto — FERMO\n"; $ok = false; break; }
         $att = (string) $r->get($campo);
-        if ($att === $dopo) { echo "  = $et: $campo già «$dopo»\n"; continue; }
-        if ($att !== $prima && !$forza) { echo "  ! $et: $campo vale «$att», atteso «$prima» — FERMO\n"; $ok = false; break; }
-        echo "  ~ $et: $campo «$att» → «$dopo»\n";
+        if ($att === $dopo) { echo "  = $et: $campo già «{$dopo}»\n"; continue; }
+        if ($att !== $prima && !$forza) { echo "  ! $et: $campo vale «{$att}», atteso «{$prima}» — FERMO\n"; $ok = false; break; }
+        echo "  ~ $et: $campo «{$att}» → «{$dopo}»\n";
         $modifiche[$campo] = $dopo;
         $rip['campi'][$campo] = ['prima' => $dopo, 'dopo' => $att];
     }
