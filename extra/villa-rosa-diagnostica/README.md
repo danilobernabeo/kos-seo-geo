@@ -126,6 +126,10 @@ Fase A (19/12, sullo stage prima della produzione), nell'ordine:
 Stage, 19/12: passi 1-5 applicati (backup `20261219-010623`, `-010636`, `-010740-vrd-risorse`). Controllo: 42 pagine 200,
 canonical, og e un solo `@graph` su tutte (home: WebPage, WebSite, MedicalClinic con l'@id della scheda kosgroup; medici:
 IndividualPhysician con `practicesAt`), nessun link relativo, `sitemap.xml` 200, nessun errore del sito nel registro.
+Regole web: `files/web-rules/redirect-fase-a.conf` aggiunto sullo stage sotto la protezione (19/12, applicato dopo circa
+un minuto): `/index.php` 301 verso `/`, `/index.php?id=20` 200 (nessun loop), `/ecocolordoppler`,
+`/stimolazione-magnetica-transcranica-(tms)` e `/sitemap` in 301 verso le pagine giuste. In produzione
+`files/web-rules/produzione.conf` con il rilascio della fase A; ripristino con `produzione-baseline.conf`.
 
 Ripristino: i `ripristino.json` stampati da ciascuno script, in ordine inverso. Il cambio di sede del 7/1 è un manifest
 di sole impostazioni come `deploy/sede-attuale.json` (con i valori nuovi). Valgono le regole del repository: installazione con script ripetibili (prova,
