@@ -49,6 +49,7 @@ contatto.
 | `sintesi-fase-1-abc.md` | fase 1: sito, contenuti, misurazione (analisi A, B, C) |
 | `sintesi-fase-2.md` | fase 2: traffico, funnel di prenotazione, misurazione, verifiche tecniche (21/11/2026) |
 | `sintesi-marca-tre-pagine.md` | la marca «villa rosa» divisa tra sito, scheda su kosgroup.com e clinica psichiatrica |
+| `piano-tecnico.md` | piano tecnico delle fasi A e B (dati della sede, head, redirect, dato strutturato con la libreria comune estesa, prestazioni, prenotazione), rivisto da Fable il 19/12; docx in `docx/` |
 | `controllo-sito.php` | fotografia del sito in sola lettura (ambiente, pacchetti, elementi, pagine via HTTP, indirizzi tecnici, log), per MODX 2 e 3: confronto produzione/stage per il via libera all'aggiornamento a MODX 3.2.5 |
 | `sql/` | interrogazioni BigQuery riproducibili |
 | `docx/` | versione Word dei documenti |
