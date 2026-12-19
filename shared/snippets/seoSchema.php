@@ -268,7 +268,7 @@ $pulisci = function ($a) use (&$pulisci) {
  * Emesso per intero su ogni pagina: è anche il valore di author sui contenuti
  * della redazione, quindi deve essere risolvibile senza seguire altri @id.
  */
-$org = function ($lingua = '') use ($cfg, $csv, $ORG_ID, $PARENT_ID, $CANON, $pulisci, $P, &$orari, &$TIPI_STRUTTURA) {
+$org = function ($lingua = '') use ($cfg, $csv, $ORG_ID, $PARENT_ID, $CANON, $pulisci, $P, &$orari, &$TIPI_STRUTTURA, $modx) {
     // Nome dell'ente nella lingua della pagina (kosgroup.com: «Gruppo KOS» in italiano,
     // «KOS Group» in inglese); l'altra forma va in alternateName. Stesso @id: l'entità è una.
     $nome = $cfg('org_name', 'Anni Azzurri');
@@ -314,10 +314,15 @@ $org = function ($lingua = '') use ($cfg, $csv, $ORG_ID, $PARENT_ID, $CANON, $pu
     // Ente del sito che è una struttura (villarosadiagnostica.it, 19/12/2026): tipi da <prefisso>.org_tipo (solo
     // Organization o tipi noti delle strutture), ragione sociale e partita IVA tolte con "-" (la struttura non è una
     // società), orari, coordinate, mappa ed email. Impostazioni facoltative: senza, il nodo resta quello di prima.
-    $tipiEnte = array_values(array_intersect($csv($cfg('org_tipo', 'Organization')), array_merge(['Organization'], $TIPI_STRUTTURA))) ?: ['Organization'];
+    $tipiEnte = array_values(array_intersect($csv($cfg('org_tipo', 'Organization')), array_merge(['Organization'], $TIPI_STRUTTURA)));
+    if (!$tipiEnte) {
+        $modx->log(1, "[seoSchema] {$P}.org_tipo senza tipi validi («" . $cfg('org_tipo', '') . "»): uso Organization");
+        $tipiEnte = ['Organization'];
+    }
     $legale = $cfg('org_legal', 'KOS Care S.r.l.');
     $iva = $cfg('org_vat', 'IT01148190547');
-    $geo = array_map('trim', explode(',', (string) $cfg('org_geo', ''))) + ['', ''];   // "lat,lng" con il punto decimale
+    // "lat,lng" con il punto decimale; altre forme (virgola decimale) non escono, invece di dare coordinate sbagliate
+    $geo = preg_match('/^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/', trim((string) $cfg('org_geo', '')), $mg) ? [$mg[1], $mg[2]] : ['', ''];
     return $pulisci([
         '@type'              => count($tipiEnte) === 1 ? $tipiEnte[0] : $tipiEnte,
         '@id'                => $ORG_ID,
@@ -817,7 +822,7 @@ $riferimentiStrutture = function ($csvId) use ($modx, $CLS_RES, $url, $tv, $idDi
         // telefono della scheda, gli stessi del nodo completo sulla sua pagina.
         $out[] = array_filter([
             '@type' => count($tipi) === 1 ? $tipi[0] : $tipi, '@id' => $idDi($u, 'struttura'),
-            'name' => $tv($r, 'str.nome') ?: $r->get('pagetitle'), 'url' => $tv($r, 'str.url') ?: $u,
+            'name' => $tv($r, 'str.nome') ?: $r->get('pagetitle'), 'url' => preg_match('#^https://#', (string) $tv($r, 'str.url')) ? $tv($r, 'str.url') : $u,
             'address' => [
                 '@type'           => 'PostalAddress',
                 'streetAddress'   => (string) $tv($r, 'str.via'),
@@ -964,7 +969,8 @@ $nodoStruttura = function ($r, $extraServizi = []) use (
         '@type'       => count($tipi) === 1 ? $tipi[0] : $tipi,
         '@id'         => $idDi($pagina, 'struttura'),
         'name'        => $nome,
-        'url'         => $tv($r, 'str.url') ?: $pagina,   // TV facoltativa: sito proprio della struttura (19/12/2026)
+        // TV facoltativa: sito proprio della struttura (19/12/2026), solo un indirizzo https
+        'url'         => preg_match('#^https://#', (string) $tv($r, 'str.url')) ? $tv($r, 'str.url') : $pagina,
         'description' => $testo($r->get('description') ?: $r->get('introtext')),
         'image'       => $immagineStruttura($r),
         'telephone'   => $tv($r, 'str.telefono'),
