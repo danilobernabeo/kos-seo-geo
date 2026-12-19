@@ -1,0 +1,22 @@
+{
+ "nome": "Villa Rosa Diagnostica, fase A (2): link assoluti nel chunk medici e nel piè di pagina, noindex sul BaseTemplate",
+ "elements": [
+  {
+   "type": "chunk",
+   "name": "medici",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/medici.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/chunks/medici.html"
+  },
+  {
+   "type": "chunk",
+   "name": "footer",
+   "file": "extra/villa-rosa-diagnostica/elementi/chunks/footer.html"
+  },
+  {
+   "type": "template",
+   "name": "BaseTemplate",
+   "file": "extra/villa-rosa-diagnostica/elementi/templates/BaseTemplate.html",
+   "baseline": "extra/villa-rosa-diagnostica/baseline/templates/BaseTemplate.html"
+  }
+ ]
+}
