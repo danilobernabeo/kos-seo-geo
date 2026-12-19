@@ -65,6 +65,22 @@
   {
    "file": "extra/villa-rosa-diagnostica/files/img/home/sede-mobile-800.jpg",
    "dest": "img/home/sede-mobile-800.jpg"
+  },
+  {
+   "file": "extra/villa-rosa-diagnostica/files/img/home/sede-1200.webp",
+   "dest": "img/home/sede-1200.webp"
+  },
+  {
+   "file": "extra/villa-rosa-diagnostica/files/img/home/sede-1757.webp",
+   "dest": "img/home/sede-1757.webp"
+  },
+  {
+   "file": "extra/villa-rosa-diagnostica/files/img/home/sede-mobile-480.webp",
+   "dest": "img/home/sede-mobile-480.webp"
+  },
+  {
+   "file": "extra/villa-rosa-diagnostica/files/img/home/sede-mobile-800.webp",
+   "dest": "img/home/sede-mobile-800.webp"
   }
  ]
 }
