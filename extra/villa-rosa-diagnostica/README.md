@@ -89,8 +89,8 @@ contatto.
 ## Rilasci e ripristino
 
 Ambienti (19/12/2026): stage `https://lii5g1ya.modx.dev` (utente `c0046`, alias `vrd-stage`), produzione
-`https://villarosadiagnostica.it` (utente `c0254`, alias `vrd-prod`), chiave `~/.ssh/modxcloud-2026`. Stage in MODX 3.2.5;
-produzione in MODX 2.8.9 fino all'aggiornamento.
+`https://villarosadiagnostica.it` (utente `c0254`, alias `vrd-prod`), chiave `~/.ssh/modxcloud-2026`. Stage e produzione in MODX 3.2.5
+(produzione aggiornata il 19/12).
 
 Protezione dello stage (19/12/2026): Basic Auth utente `kos` (stessa password degli altri stage, `$env:AUTH`), file
 `/www/core/.htpasswd`, regole web in cima: `add_header X-Robots-Tag "noindex, nofollow" always;`,
@@ -102,7 +102,10 @@ senza argomenti a `php -r`. Gli script che leggono lo stage via HTTP vogliono `V
 Confronto MODX 2.8.9 (produzione) / 3.2.5 (stage) del 19/12 con `controllo-sito.php`: 42 pagine 200, title, description,
 H1 e testo identici; elementi identici; nessun errore nei log. Unica differenza: il link alla home diventa
 `https://lii5g1ya.modx.dev/` invece di `/` (si risolve con i link assoluti). Da provare nel manager: TinyMCE 4.3.4.
-PHP: produzione 8.1.34, stage 8.5.14.
+Produzione aggiornata da Danilo il 19/12 a MODX 3.2.5 con PHP 8.5.14 (come lo stage). Controllo dopo l'aggiornamento:
+42 pagine 200, title, description, H1, testo, link ed elementi identici allo stage, nessun errore nei log; la pagina
+`sitemap` (id 43) differisce solo per il dominio. TinyMCE 4.3.4 funziona nel manager: resta finché non serve cambiarlo.
+In produzione restano registrate le versioni vecchie di getResources e GoogleSiteMap (sullo stage tolte): nessun effetto.
 
 Elementi e script da definire con il lavoro. Valgono le regole del repository: installazione con script ripetibili (prova,
 `--scrivi`, backup, ripristino), prima sul cloud di sviluppo e poi in produzione. Niente rilasci in
