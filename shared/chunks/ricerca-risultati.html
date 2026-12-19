@@ -272,7 +272,10 @@
     var conKm = l.tipo !== 'struttura' && (l.tipo === 'comune' || !l.zona);
     // mappa compatta: le stesse strutture, per id RetailTune, in un iframe della stessa origine
     var ids = (l.mappa_rt || []).filter(function (x) { return /^\d+$/.test(String(x)); });
-    var src = schede && compatta && ids.length ? compatta + '?storeids=' + ids.join(',') : '';
+    // struttura cercata per nome, una sola: mappa centrata sul suo pin con la scheda aperta (parametro `selected` di
+    // RetailTune, 19/12; ignorato se l'id non è tra quelli filtrati)
+    var sel = l.tipo === 'struttura' && elenco.length === 1 && /^\d+$/.test(String(s0.rt || '')) && ids.indexOf(s0.rt) > -1 ? '&selected=' + s0.rt : '';
+    var src = schede && compatta && ids.length ? compatta + '?storeids=' + ids.join(',') + sel : '';
     var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2>';
     // la mappa va sotto le schede (revisione UX del 17/12: su telefono indirizzo e «Chiama» finivano sotto lo schermo)
     function voce(s) {
@@ -295,7 +298,7 @@
     if (src) h += '<button type="button" class="kr__salta">Salta la mappa</button><div id="kr-mappa"></div>';
     // un solo link: lo store locator completo con le stesse strutture (o, senza id, con la provincia o la regione)
     var par = [];
-    if (ids.length) par.push('storeids=' + ids.join(','));
+    if (ids.length) par.push('storeids=' + ids.join(',') + sel);
     else if (l.zona) par.push(l.sigla ? 'province=' + encodeURIComponent(l.sigla) : 'region=' + encodeURIComponent(l.regione));
     if (elenco.length) h += '<p><a href="' + esc(mappa + (par.length ? '?' + par.join('&') : '')) + '">Apri la mappa a tutto schermo</a></p>';
     // stessa ricerca (indietro, pagina 1): il riquadro non si ricostruisce e la mappa non si ricarica

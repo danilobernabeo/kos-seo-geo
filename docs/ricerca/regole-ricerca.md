@@ -73,6 +73,7 @@ Documento interno, aggiornato al 15/12/2026. Fotografia dei risultati delle 64 r
 - mappa compatta con le stesse strutture (dettagli sotto);
 - 3 schede, le più vicine: nome con distanza, indirizzo, telefono in forma leggibile (link in formato internazionale), orari di oggi calcolati sull'ora italiana con gli orari speciali, pulsanti Indicazioni (Google Maps con il `place_id`), Chiama, Scheda; poi «Mostra le altre N», che apre le altre schede nello stesso riquadro; poi, se c'è, la riga della struttura vicina in un'altra provincia;
 - un solo link, «Apri la mappa a tutto schermo»: lo store locator completo con le stesse strutture (`storeids`; senza id, la provincia o la regione).
+- struttura cercata per nome, una sola (19/12): mappa compatta e link a tutto schermo con `selected=<id RetailTune>`, cioè mappa centrata sul suo pin e scheda aperta (su telefono: elenco con la struttura in evidenza); con più strutture o con le zone nessuna selezione. Parametro di RetailTune del 19/12, ignorato se l'id non è tra quelli filtrati.
 
 **Mappa compatta** (16/12, dagli esempi di RetailTune del 16/12):
 - il widget in modalità `compact` in una pagina del sito senza template (`prova-mappa-compatta`, creata da `scripts/retailtune/pagina-prova-widget.php`, `noindex` nel codice), mostrata in un iframe della stessa origine;
