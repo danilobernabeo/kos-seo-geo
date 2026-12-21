@@ -7,12 +7,12 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 
 ## Cosa fa
 
-- **Risultati da tutto il sito**, pagine e PDF, con le pagine dei servizi prima delle news. Capisce anche le parole scritte male e le ricerche in inglese; se nessuna pagina è davvero pertinente, un avviso lo dice. Su kosgroup.com i pulsanti per sezione filtrano i risultati.
+- **Risultati da tutto il sito**, pagine e PDF come sono pubblicati oggi, con le pagine dei servizi prima delle news. Capisce anche le parole scritte male e le ricerche in inglese; se nessuna pagina è davvero pertinente, un avviso lo dice. Su kosgroup.com i pulsanti per sezione filtrano i risultati.
 - **Strutture vicine.**
   - Se la ricerca nomina un comune, una provincia o una regione, in testa compaiono le strutture di quella provincia, dalla più vicina, con telefono, orari e indicazioni stradali.
   - Se una struttura di un'altra provincia è più vicina, una riga la segnala.
   - Se la ricerca nomina una struttura, in testa compare la sua scheda (tutte, se il nome è condiviso). Se nella zona manca il tipo cercato, il titolo lo dice e propone la struttura più vicina entro 100 km.
-  - Sotto le schede compare una mappa con le stesse strutture, se avete accettato i cookie di marketing; altrimenti un pulsante permette di attivarla. «Apri la mappa a tutto schermo» porta alla nuova mappa completa delle strutture, anch'essa in prova.
+  - Sotto le schede compare una mappa con le stesse strutture, se avete accettato i cookie di marketing; altrimenti un pulsante permette di attivarla. Con una sola struttura, la mappa si apre sul suo riquadro. «Apri la mappa a tutto schermo» porta alla nuova mappa completa delle strutture, anch'essa in prova.
 - **Risposta «In breve».** Per le domande pratiche (ingresso e ricovero, costi, documenti, contatti, orari, prenotazioni, referti) in testa compare una breve sintesi generata dall'AI, con i link alle pagine da cui è tratta.
   - **Fonti:** usa solo un elenco chiuso di pagine del sito.
   - **Quando non compare, per scelta:** domande su sintomi, diagnosi, farmaci o terapie; domande che nominano una città o una struttura; temi fiscali, psichiatria e urgenze; casi in cui le pagine non bastano.
@@ -31,7 +31,7 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 | rsa a novara | in più, la struttura vicina in un'altra provincia |
 | centro diurno alzheimer milano | il centro diurno della provincia |
 | resideza anziani bergamo | parola scritta male: risultati comunque pertinenti |
-| rsa villa clarice | scheda della struttura in testa, poi i suoi documenti |
+| rsa villa clarice | scheda in testa, mappa aperta sulla struttura, poi i documenti |
 | orari visite parenti | nessuna sintesi: riga «A chi chiedere» che rimanda alla residenza |
 
 | kosgroup.com | Cosa guardare |
