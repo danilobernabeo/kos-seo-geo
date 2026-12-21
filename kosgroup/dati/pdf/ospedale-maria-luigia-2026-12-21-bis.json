@@ -1,0 +1,26 @@
+{
+ "sito": "kos",
+ "descrizione": "Ospedale Maria Luigia, seconda passata del 21/12: liste di attesa e soddisfazione 2025 riscritte con qpdf (tabella dei riferimenti classica, contenuto invariato) perché pdf-metadati.php non trovava gli oggetti nei file di «Microsoft Print to PDF»; sorgenti in extra/kos-ospedale-maria-luigia/files/pdf/.",
+ "pdf": [
+  {
+   "s": "20260529-Liste-di-attesa.pdf",
+   "p": "/assets/doc/strutture/ospedale-maria-luigia/liste-di-attesa.pdf",
+   "t": "Liste di attesa 2025 – Ospedale Maria Luigia",
+   "d": "Liste di attesa 2025 dell'Ospedale Maria Luigia (art. 41 d.lgs. 33/2013): criteri di formazione e tempi di attesa.",
+   "a": "Gruppo KOS",
+   "l": "it-IT",
+   "nuovo": true
+  },
+  {
+   "s": "20260529-Soddisfazione.pdf",
+   "p": "/assets/doc/strutture/ospedale-maria-luigia/indagine-soddisfazione-utenti-2025.pdf",
+   "t": "Indagine sulla soddisfazione degli utenti 2025 – Ospedale Maria Luigia",
+   "d": "Risultati dell'indagine sulla soddisfazione degli utenti dell'Ospedale Maria Luigia per l'anno 2025: valutazioni medie per quesito.",
+   "a": "Gruppo KOS",
+   "l": "it-IT",
+   "nuovo": true
+  }
+ ],
+ "sospesi": [],
+ "rimuovi": []
+}
