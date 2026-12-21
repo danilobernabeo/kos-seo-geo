@@ -27,9 +27,9 @@ $modx = modX::getInstance();
 $modx->initialize('mgr');
 $pre = $modx->getOption('table_prefix', null, 'modx_');
 $tv = ['str.nome', 'str.citta', 'str.provincia', 'str.lat', 'str.lng', 'str.tipo', 'str.marchio',
-    'str.via', 'str.cap', 'str.telefono', 'str.orari', 'str.orari_speciali', 'str.place_id', 'str.codice', 'str.aree'];
+    'str.via', 'str.cap', 'str.telefono', 'str.orari', 'str.orari_speciali', 'str.place_id', 'str.codice', 'str.aree', 'noindex'];
 $in = implode(',', array_map(fn($n) => $modx->quote($n), $tv));
-$righe = $modx->query("SELECT c.id, c.uri, c.pagetitle, t.name, v.value
+$righe = $modx->query("SELECT c.id, c.uri, c.pagetitle, c.searchable, t.name, v.value
     FROM {$pre}site_content c
     JOIN {$pre}site_tmplvar_contentvalues v ON v.contentid = c.id
     JOIN {$pre}site_tmplvars t ON t.id = v.tmplvarid AND t.name IN ($in)
@@ -37,12 +37,14 @@ $righe = $modx->query("SELECT c.id, c.uri, c.pagetitle, t.name, v.value
 $per = [];
 foreach ($righe as $r) {
     $id = (int) $r['id'];
-    $per[$id] ??= ['uri' => (string) $r['uri'], 'titolo' => (string) $r['pagetitle']];
+    $per[$id] ??= ['uri' => (string) $r['uri'], 'titolo' => (string) $r['pagetitle'], 'cercabile' => (int) $r['searchable']];
     $per[$id][$r['name']] = trim((string) $r['value']);
 }
 $base = "https://$sito/";
 $out = [];
 foreach ($per as $p) {
+    // schede non pubbliche (21/12: Ospedale Maria Luigia in approvazione): non ricercabili o con la TV noindex
+    if (!$p['cercabile'] || ($p['noindex'] ?? '') === '1') { echo "esclusa (non pubblica): /{$p['uri']}\n"; continue; }
     $lat = (float) str_replace(',', '.', $p['str.lat'] ?? '');
     $lng = (float) str_replace(',', '.', $p['str.lng'] ?? '');
     if (!$lat || !$lng) continue;
