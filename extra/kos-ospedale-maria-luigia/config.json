@@ -42,8 +42,7 @@
   "str.lng": "10.3993221",
   "str.orari": "",
   "str.tipo": "Hospital",
-  "str.specialita": "Psychiatric",
-  "str.aree": "Psichiatria"
+  "str.specialita": "Psychiatric"
  },
  "tv_servizi": {
   "mapAreePsichiatria": [
