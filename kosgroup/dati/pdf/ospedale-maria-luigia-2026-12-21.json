@@ -1,0 +1,26 @@
+{
+ "sito": "kos",
+ "descrizione": "Ospedale Maria Luigia (scheda nuova del 21/12): documenti informativi scaricati da Danilo dal sito dell'ospedale. Cartella nuova, elencata dal chunk documenti (docList) della scheda; il nome del file dà il nome mostrato. Manca l'indagine sulla soddisfazione 2025 (da aggiungere quando c'è).",
+ "pdf": [
+  {
+   "s": "cartaservizi_novembre-2020.pdf",
+   "p": "/assets/doc/strutture/ospedale-maria-luigia/carta-dei-servizi.pdf",
+   "t": "Carta dei servizi – Ospedale Maria Luigia",
+   "d": "Carta dei servizi dell'Ospedale Maria Luigia di Monticelli Terme (Parma), ospedale privato accreditato e poliambulatorio, edizione di novembre 2020.",
+   "a": "Gruppo KOS",
+   "l": "it-IT",
+   "nuovo": true
+  },
+  {
+   "s": "20260529-Liste-di-attesa.pdf",
+   "p": "/assets/doc/strutture/ospedale-maria-luigia/liste-di-attesa.pdf",
+   "t": "Liste di attesa 2025 – Ospedale Maria Luigia",
+   "d": "Informazioni sulle liste di attesa dell'Ospedale Maria Luigia per l'anno 2025 (art. 41, comma 6, d.lgs. 33/2013): criteri di formazione e tempi di attesa.",
+   "a": "Gruppo KOS",
+   "l": "it-IT",
+   "nuovo": true
+  }
+ ],
+ "sospesi": [],
+ "rimuovi": []
+}
