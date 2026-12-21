@@ -122,10 +122,12 @@ $contenuto = $risolvi($leggi($C['contenuto']));
 $tvNuove = [];
 foreach ($C['tv'] as $n => $v) $tvNuove[$n] = ['config', (string) $v];
 foreach ($C['tv_da_file'] as $n => $f) $tvNuove[$n] = [$f, $risolvi($leggi($f))];
+$tvServiziIds = [];
 foreach ($C['tv_servizi'] as $n => $uris) {
     $ids = [];
     foreach ($uris as $u) { $r = $perUri($u); if (!$r) $ferma("servizio /$u non trovato"); else $ids[] = (int) $r->get('id'); }
     $tvNuove[$n] = ['servizi: ' . count($ids) . ' pagine', implode(',', $ids)];
+    $tvServiziIds = array_merge($tvServiziIds, $ids);
 }
 ksort($tvNuove);
 echo "\n-- Contenuto (" . strlen($contenuto) . " byte) e TV\n";
@@ -139,7 +141,7 @@ foreach (array_unique($nc[1]) as $n) $ferma("chiamata non in cache [[!$n…]] (i
 if (preg_match('/\{\{uri:/', $tutto)) $ferma('link {{uri:…}} non risolti');
 foreach (['str.lat', 'str.lng'] as $n) if (($tvNuove[$n][1] ?? '') === '') {
     if ($STAGE) echo "  i TV $n vuota: sullo stage si procede (il nodo della struttura nel dato strutturato resta senza coordinate)\n";
-    else $ferma("TV $n vuota: coordinate da inserire in config.json prima della produzione");
+    else { echo "  ! TV $n vuota: coordinate da inserire in config.json prima della produzione — FERMO (anche con --forza)\n"; $errori++; }
 }
 foreach ($tvNuove as $n => [, $v]) {
     $tvo = $modx->getObject(modTemplateVar::class, ['name' => $n]);
@@ -215,7 +217,7 @@ if ($esistente) {
     $f = "$bk/risorsa-{$esistente->get('id')}.html";
     file_put_contents($f, (string) $esistente->get('content'));
     $x = ['id' => (int) $esistente->get('id'), 'content' => $f, 'campi' => [], 'tv' => []];
-    foreach (['pagetitle', 'longtitle', 'description', 'introtext', 'menutitle', 'richtext'] as $k) $x['campi'][$k] = $esistente->get($k);
+    foreach (array_keys(array_diff_key($campi, ['content' => 1])) as $k) $x['campi'][$k] = $esistente->get($k);
     foreach (array_keys($tvNuove) as $n) $x['tv'][$n] = $tvValore($esistente, $n);
     $R['risorse'][] = $x; $salvaR();
     foreach (['menuindex', 'published', 'hidemenu', 'searchable', 'alias'] as $k) unset($campi[$k]);
@@ -227,6 +229,7 @@ if ($esistente) {
     $o->set('createdon', time()); $o->set('createdby', 1);
     if ($campi['published']) { $o->set('publishedon', time()); $o->set('publishedby', 1); }
 }
+if (!is_dir($bk) || !is_writable($bk)) { echo "  ! cartella di backup $bk non scrivibile: niente scritto\n"; exit(2); }
 if (!$o->save()) { echo "  ! scheda: salvataggio fallito\n"; exit(2); }
 if ((string) $o->get('uri') === '') { $o->set('uri', $o->getAliasPath($o->get('alias'))); $o->save(); }
 $ID = (int) $o->get('id');
@@ -274,6 +277,8 @@ foreach ($foto as $a) {
 }
 $ids = [$ID];
 foreach ([$elenco, $centri] as $x) if ($x) $ids[] = (int) $x->get('id');
+// pagine dei servizi mappati: possono elencare le strutture che li offrono
+foreach ($tvServiziIds as $i) $ids[] = $i;
 foreach ($news as [$r]) $ids[] = (int) $r->get('id');
 $R['pagine_cache'] = $ids; $salvaR();
 echo '== Cache: mappa del contesto e ' . $svuota($ids, true) . ' file delle pagine coinvolte (' . implode(', ', $ids) . "); niente scaldacache.\n";

@@ -12,7 +12,7 @@
  "campi": {
   "pagetitle": "Ospedale Maria Luigia",
   "longtitle": "Ospedale Maria Luigia: psichiatria a Monticelli Terme | KOS",
-  "description": "Ospedale Maria Luigia a Monticelli Terme (Parma): clinica psichiatrica accreditata con il SSN, 164 posti letto, Day Hospital e poliambulatorio.",
+  "description": "Ospedale Maria Luigia a Monticelli Terme (Parma): ospedale privato accreditato con il SSN per i disturbi psichiatrici, con Day Hospital e poliambulatorio.",
   "introtext": "",
   "menutitle": "",
   "alias": "ospedale-maria-luigia",
@@ -40,7 +40,7 @@
   "str.email": "ospedalemarialuigia@kosgroup.com",
   "str.lat": "",
   "str.lng": "",
-  "str.orari": "Mo-Su 00:00-23:59",
+  "str.orari": "",
   "str.tipo": "Hospital",
   "str.specialita": "Psychiatric",
   "str.aree": "Psichiatria"

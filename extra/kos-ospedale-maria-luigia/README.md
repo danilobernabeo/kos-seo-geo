@@ -23,6 +23,8 @@ psichiatriche (Villa Margherita Vicenza Psichiatria) e i testi del Word di KOS (
   La struttura, Aree di intervento (chunk con `mapAreePsichiatria`), Documenti (chunk `documenti`, docList sulla cartella
   `assets/doc/strutture/<alias>`), Come accedere; contatti, approfondimenti, modale (équipe e prestazioni con
   `mapInterventiPsichiatria`) e Come raggiungerci sono TV.
+- `elementi/struttura.html`, `accedere.html` e `trasparenza.html` sono le parti da cui è stato composto
+  `elementi/contenuto.html` (il 21/12, dal contenuto del modello): una modifica va fatta anche in `contenuto.html`.
 - Contenuto in `elementi/contenuto.html` (dal modello, con testata a immagine unica, La struttura, Trasparenza dopo i
   documenti, Come accedere e pulsanti nuovi); TV in `config.json` ed `elementi/`. Nessuna TV del modello copiata.
 - Dato strutturato: `str.tipo` = `Hospital` (ricovero ordinario, SPOI, 164 posti letto), `str.specialita` = `Psychiatric`;
@@ -38,3 +40,22 @@ psichiatriche (Villa Margherita Vicenza Psichiatria) e i testi del Word di KOS (
 2. `installa.php /www` (prova), poi `--scrivi`; sullo stage le coordinate possono mancare, in produzione no.
 3. PDF con `scripts/pdf/sostituisci-pdf.php` e `pdf-metadati.php` (`kosgroup/dati/pdf/ospedale-maria-luigia-2026-12-21.json`).
 4. Collaudo sullo stage, revisione indipendente, poi produzione.
+
+## Revisione indipendente (Fable, 21/12) e correzioni
+
+- La frase finale delle prestazioni era finita dentro la chiamata Wayfinder (`&includeDocs`): spostata dopo.
+- Fedeltà al Word: description senza «164 posti letto accreditati» (gli accreditati sono 148); nessun orario nel dato
+  strutturato (il Word ne dà solo uno, dell'Ufficio Ricoveri); la nota sull'ingresso da via Montepelato passa sotto
+  «In automobile»; la nota su sonno e disturbo post traumatico torna sotto le Aree di intervento, come nel Word; tolto il
+  numero del poliambulatorio aggiunto nell'approfondimento.
+- `installa.php`: coordinate obbligatorie in produzione anche con `--forza`; in aggiornamento il backup salva tutti i
+  campi che si riscrivono; si ferma se la cartella di backup non è scrivibile; cache anche delle 18 pagine dei servizi.
+- Produzione: prima i PDF, poi la scheda (il chunk `documenti` ha una cache di 24 ore e non deve memorizzare l'elenco vuoto).
+- Restano a KOS: le email (contatti e invio della relazione clinica a `ricoveri@ospedalemarialuigia.it`, come nel Word)
+  al posto dei moduli HubSpot; `Hospital` motivato nel registro delle decisioni.
+
+## Rilasci
+
+| Data | Ambiente | Esito | Ripristino |
+|---|---|---|---|
+| 21/12 | stage (c0044) | scheda creata; PDF (carta dei servizi; liste di attesa e soddisfazione riscritte con qpdf per i metadati); verifica: title, H1, 11 aree, 7 prestazioni, 10 figure dell'équipe, 4 approfondimenti, 3 documenti, immagini 200, scheda nell'elenco delle cliniche psichiatriche, un solo `@graph` con `Hospital` `#localbusiness` | scheda: manifest nel backup di `installa.php`; PDF: `/paas/c0044/backup-kos-seo-geo/20261221-103610-pdf-sostituiti` e `…-103800-pdf-sostituiti` |
