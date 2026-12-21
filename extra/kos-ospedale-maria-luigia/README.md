@@ -14,6 +14,7 @@ psichiatriche (Villa Margherita Vicenza Psichiatria) e i testi del Word di KOS (
 | Prenotazione | niente barra né pulsante «Prenota online» (non in TuoTempo) |
 | Documenti | carta dei servizi (novembre 2020, quella in vigore), liste di attesa e soddisfazione 2025, scaricati da Danilo dal sito dell'ospedale; Trasparenza come link esterno |
 
+| Visibilità | in approvazione di KOS (21/12): `riservata` in `config.json` → nascosta da menu, elenchi e sitemap, non ricercabile, `noindex, nofollow`, fuori da llms.txt e dalla news; raggiungibile solo dall'indirizzo. Per pubblicarla: `riservata` = false e `--scrivi` |
 | Pulsanti | niente moduli HubSpot per l'ospedale: «Chiama l'Ufficio Ricoveri» e «Scrivi all'Ufficio Ricoveri» al posto di «Parla con noi» e «Info Ricovero» |
 
 ## Modello e scelte

@@ -119,8 +119,10 @@ $risolvi = function (string $s, ?int $idNuova = null) use ($perUri, $ferma, $C):
     }, $s);
 };
 $contenuto = $risolvi($leggi($C['contenuto']));
+$RIS = !empty($C['riservata']);   // in approvazione: raggiungibile dall'indirizzo, ma nascosta, non ricercabile, noindex
 $tvNuove = [];
 foreach ($C['tv'] as $n => $v) $tvNuove[$n] = ['config', (string) $v];
+$tvNuove['noindex'] = [$RIS ? 'riservata' : 'pubblica', $RIS ? '1' : ''];
 foreach ($C['tv_da_file'] as $n => $f) $tvNuove[$n] = [$f, $risolvi($leggi($f))];
 $tvServiziIds = [];
 foreach ($C['tv_servizi'] as $n => $uris) {
@@ -161,6 +163,8 @@ $campi = $modello->toArray('', true);
 foreach (['id', 'uri', 'createdon', 'createdby', 'editedon', 'editedby', 'publishedon', 'publishedby', 'deleted', 'deletedon',
           'deletedby', 'pub_date', 'unpub_date', 'properties'] as $k) unset($campi[$k]);
 $campi = array_merge($campi, $C['campi'], ['content' => $contenuto, 'uri_override' => 0]);
+if ($RIS) { $campi['hidemenu'] = 1; $campi['searchable'] = 0; }
+echo '  visibilità: ' . ($RIS ? 'RISERVATA (in approvazione: nascosta dai menu, elenchi e sitemap; non ricercabile; noindex, nofollow; fuori da llms.txt e dalla news)' : 'pubblica') . "\n";
 $campi['menuindex'] = $esistente ? (int) $esistente->get('menuindex') : (int) $modello->get('menuindex') + 1;
 foreach (['pagetitle', 'longtitle', 'description', 'alias'] as $k) printf("  %-12s %s\n", $k, $campi[$k]);
 printf("  %-12s published %d, searchable %d, hidemenu %d, cacheable %d, richtext %d, template %d\n", 'impostazioni',
@@ -177,12 +181,16 @@ foreach ($C['news_uri'] as $u) {
     $r = $perUri($u);
     if (!$r) { echo "  i /$u assente: salto\n"; continue; }
     $news[] = [$r, $v = $tvValore($r, 'idStruttura')];
-    echo "  {$r->get('id')} /$u: idStruttura «{$v}» + id della scheda\n";
+    echo "  {$r->get('id')} /$u: idStruttura «{$v}»" . ($RIS ? " (riservata: senza l'id della scheda)\n" : " + id della scheda\n");
 }
 $llmsNuovo = null;
 if (is_file("$webroot/llms.txt")) {
     $l = (string) file_get_contents("$webroot/llms.txt");
-    if (str_contains($l, $C['llms']['riga'])) echo "\n-- llms.txt: riga già presente\n";
+    if ($RIS) {
+        if (str_contains($l, $C['llms']['riga'])) { $llmsNuovo = str_replace($C['llms']['riga'] . "\n", '', $l); echo "\n-- llms.txt: - riga della scheda (riservata)\n"; }
+        else echo "\n-- llms.txt: riga assente (riservata)\n";
+    }
+    elseif (str_contains($l, $C['llms']['riga'])) echo "\n-- llms.txt: riga già presente\n";
     else {
         $righe = explode("\n", $l); $dopo = null;
         foreach ($righe as $i => $r) if (str_contains($r, $C['llms']['dopo_riga_con'])) $dopo = $i;
@@ -220,7 +228,7 @@ if ($esistente) {
     foreach (array_keys(array_diff_key($campi, ['content' => 1])) as $k) $x['campi'][$k] = $esistente->get($k);
     foreach (array_keys($tvNuove) as $n) $x['tv'][$n] = $tvValore($esistente, $n);
     $R['risorse'][] = $x; $salvaR();
-    foreach (['menuindex', 'published', 'hidemenu', 'searchable', 'alias'] as $k) unset($campi[$k]);
+    foreach (array_merge(['menuindex', 'published', 'alias'], $RIS ? [] : ['hidemenu', 'searchable']) as $k) unset($campi[$k]);
     $o = $esistente;
     $o->fromArray($campi);
 } else {
@@ -250,6 +258,13 @@ foreach ($tvNuove as $n => [, $v]) {
 echo '  ' . ($esistente ? '~' : '+') . " scheda $ID /{$o->get('uri')}\n";
 foreach ($news as [$r, $v]) {
     $ids = array_values(array_filter(array_map('trim', explode(',', $v)), 'strlen'));
+    if ($RIS) {
+        if (!in_array((string) $ID, $ids, true)) { echo "  = news {$r->get('id')}: senza l'id della scheda\n"; continue; }
+        $R['risorse'][] = ['id' => (int) $r->get('id'), 'tv' => ['idStruttura' => $v]]; $salvaR();
+        $r->setTVValue('idStruttura', implode(',', array_diff($ids, [(string) $ID])));
+        echo "  ~ news {$r->get('id')}: tolto l'id della scheda (riservata)\n";
+        continue;
+    }
     if (in_array((string) $ID, $ids, true)) { echo "  = news {$r->get('id')}: id già presente\n"; continue; }
     $R['risorse'][] = ['id' => (int) $r->get('id'), 'tv' => ['idStruttura' => $v]]; $salvaR();
     $r->setTVValue('idStruttura', implode(',', array_merge($ids, [(string) $ID])));
@@ -279,6 +294,8 @@ $ids = [$ID];
 foreach ([$elenco, $centri] as $x) if ($x) $ids[] = (int) $x->get('id');
 // pagine dei servizi mappati: possono elencare le strutture che li offrono
 foreach ($tvServiziIds as $i) $ids[] = $i;
+// sitemap (le schede nascoste dai menu ne escono) e llms.txt sono file o pagine in cache
+foreach (['sitemap.xml', 'it/sitemap.xml'] as $u) if ($x = $perUri($u)) $ids[] = (int) $x->get('id');
 foreach ($news as [$r]) $ids[] = (int) $r->get('id');
 $R['pagine_cache'] = $ids; $salvaR();
 echo '== Cache: mappa del contesto e ' . $svuota($ids, true) . ' file delle pagine coinvolte (' . implode(', ', $ids) . "); niente scaldacache.\n";

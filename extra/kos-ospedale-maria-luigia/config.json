@@ -1,5 +1,7 @@
 {
  "nota": "Scheda Ospedale Maria Luigia (lavoro extra, 21/12). Campi e impostazioni dalla scheda modello (Villa dei Pini Firenze, clinica psichiatrica pura); testi dal Word di KOS; TV tutte da qui (nessuna TV del modello copiata: contatti, moduli HubSpot, Yext e social sono di Villa dei Pini).",
+ "riservata": true,
+ "riservata_nota": "Danilo, 21/12: scheda visibile a chi ha l'indirizzo, per l'approvazione di KOS, ma non pubblica: nascosta dai menu e dagli elenchi (hidemenu 1, quindi fuori anche dalla sitemap), non ricercabile (searchable 0), noindex, nofollow (TV noindex), fuori da llms.txt e dalla news dell'acquisizione. Per pubblicarla: riservata = false e rilanciare --scrivi.",
  "cloud_stage": [
   "c0044"
  ],
