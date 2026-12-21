@@ -1,0 +1,96 @@
+{
+ "nota": "Scheda Ospedale Maria Luigia (lavoro extra, 21/12). Campi e impostazioni dalla scheda modello (Villa dei Pini Firenze, clinica psichiatrica pura); testi dal Word di KOS; TV tutte da qui (nessuna TV del modello copiata: contatti, moduli HubSpot, Yext e social sono di Villa dei Pini).",
+ "cloud_stage": [
+  "c0044"
+ ],
+ "cloud_produzione": [
+  "c0095"
+ ],
+ "modello_uri": "it/centri/villa-dei-pini-firenze",
+ "elenco_uri": "it/strutture/cliniche-psichiatriche",
+ "centri_uri": "it/centri",
+ "campi": {
+  "pagetitle": "Ospedale Maria Luigia",
+  "longtitle": "Ospedale Maria Luigia: psichiatria a Monticelli Terme | KOS",
+  "description": "Ospedale Maria Luigia a Monticelli Terme (Parma): clinica psichiatrica accreditata con il SSN, 164 posti letto, Day Hospital e poliambulatorio.",
+  "introtext": "",
+  "menutitle": "",
+  "alias": "ospedale-maria-luigia",
+  "richtext": 0
+ },
+ "contenuto": "elementi/contenuto.html",
+ "tv_da_file": {
+  "contatti_struttura": "elementi/contatti.html",
+  "approfondimenti": "elementi/approfondimenti.html",
+  "modale": "elementi/modale.html",
+  "come_raggiungerci": "elementi/raggiungerci.html"
+ },
+ "tv": {
+  "tipo_struttura": "Cliniche psichiatriche",
+  "indirizzo_struttura": "Via Montepelato Nord, 41 - 43022 Monticelli Terme PR",
+  "bgCitazione": "assets/img/bg-ospedale-maria-luigia.jpg",
+  "regione": "Emilia-Romagna",
+  "provincia": "Parma",
+  "str.nome": "Ospedale Maria Luigia",
+  "str.via": "Via Montepelato Nord, 41",
+  "str.cap": "43022",
+  "str.citta": "Monticelli Terme",
+  "str.provincia": "PR",
+  "str.telefono": "+390521682511",
+  "str.email": "ospedalemarialuigia@kosgroup.com",
+  "str.lat": "",
+  "str.lng": "",
+  "str.orari": "Mo-Su 00:00-23:59",
+  "str.tipo": "Hospital",
+  "str.specialita": "Psychiatric",
+  "str.aree": "Psichiatria"
+ },
+ "tv_servizi": {
+  "mapAreePsichiatria": [
+   "it/servizi-e-cure/psichiatria/dipendenze",
+   "it/servizi-e-cure/psichiatria/disturbi-d-ansia",
+   "it/servizi-e-cure/psichiatria/disturbi-del-sonno",
+   "it/servizi-e-cure/psichiatria/disturbi-dell-umore-e-depressione",
+   "it/servizi-e-cure/psichiatria/disturbi-nutrizione-e-alimentazione",
+   "it/servizi-e-cure/psichiatria/disturbi-della-personalita",
+   "it/servizi-e-cure/psichiatria/disturbo-ossessivo-compulsivo",
+   "it/servizi-e-cure/psichiatria/disturbo-post-traumatico-da-stress",
+   "it/servizi-e-cure/psichiatria/patologie-psicogeriatriche",
+   "it/servizi-e-cure/psichiatria/psicosi",
+   "it/servizi-e-cure/psichiatria/schizofrenia"
+  ],
+  "mapInterventiPsichiatria": [
+   "it/servizi-e-cure/psichiatria/trattamenti/mindfulness",
+   "it/servizi-e-cure/psichiatria/trattamenti/riabilitazione-psichiatrica",
+   "it/servizi-e-cure/psichiatria/trattamenti/emdr",
+   "it/servizi-e-cure/psichiatria/trattamenti/riabilitazione-delle-funzioni-neurocognitive",
+   "it/servizi-e-cure/psichiatria/trattamenti/social-skills-training",
+   "it/servizi-e-cure/psichiatria/trattamenti/farmacologico",
+   "it/servizi-e-cure/psichiatria/trattamenti/psicoterapeutico-approccio-cognitivo-comportamentale"
+  ]
+ },
+ "news_uri": [
+  "it/news-e-media/news/2026/kos-acquisisce-l-ospedale-maria-luigia-di-monticelli-terme-parma"
+ ],
+ "llms": {
+  "riga": "- [Ospedale Maria Luigia](https://kosgroup.com/it/centri/ospedale-maria-luigia): clinica psichiatrica, Monticelli Terme (PR)",
+  "dopo_riga_con": "/it/centri/centro-cardinal-ferrari)"
+ },
+ "immagini": [
+  "assets/img/header/ospedale-maria-luigia.jpg",
+  "assets/img/header/ospedale-maria-luigia-mobile.jpg",
+  "assets/img/strutture/ospedale-maria-luigia.jpg",
+  "assets/img/bg-ospedale-maria-luigia.jpg"
+ ],
+ "parole_del_modello": [
+  "Villa dei Pini",
+  "villadeipini",
+  "Firenze",
+  "Foscolo",
+  "Pieri",
+  "Damone",
+  "PCL",
+  "CoDA",
+  "neuronifestival"
+ ]
+}
