@@ -45,8 +45,18 @@ Orari comunicati da KOS il 02/12:
 - Segno d'inizio della sezione: nelle pagine pubblicate era diventato `<!-- inizio punto-prelievi -->` (modifica dal
   pannello, contenuto salvato con fine riga CRLF): `installa.php` riconosce entrambi i segni e si ferma se trova la fine
   senza l'inizio (prima avrebbe inserito una seconda sezione); il modello usa ora il segno corto, senza percorsi interni.
-- Restano fuori: il pieghevole di Cinisello (PDF v6) riporta ancora il ritiro referti 8:30-19:30 (serve una versione
-  nuova da KOS); orari dei profili Google delle due strutture (RetailTune).
+- Restano fuori: orari dei profili Google delle due strutture (RetailTune). Il pieghevole di Cinisello con i referti
+  8:30-19:30 è stato sostituito il 22/12 (sotto).
+
+## Pieghevoli «WEB» del 22/12
+
+KOS ha mandato i due pieghevoli in versione per il web (`KOS PRELIEVI SMARTINO WEB.pdf`, `KOS PRELIEVI CMR CINISELLO
+WEB.pdf`, cartella locale `aggiornamento-punto-prelievi`): sei pagine singole A5 al posto delle due facciate del 6 ante,
+leggibili da telefono senza ingrandire. Stessi percorsi, prezzi e telefoni; orari allineati al 02/12 (Poliambulatorio
+7:00-19:00, referti Cinisello 8:30-19:00, Bollate 8:00-18:00). Stessi percorsi di pubblicazione e stessi metadati
+(`pdf-metadati.json`, applicati qui prima del commit); copertine rifatte da `prepara-copertine.sh`, ora dalla pagina 1
+intera (600 × 857, riquadro di indirizzo e orari coperto come prima). Rilascio: `installa.php` (copia i file diversi,
+aggiorna il peso nel box) e varianti WebP.
 
 ## Cosa tocca
 
