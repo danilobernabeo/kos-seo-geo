@@ -13,7 +13,7 @@
  *   php nuovo-autore.php /www --ripristina <cartella>/ripristino.json [--scrivi]
  *
  * Nel contenuto i link interni si scrivono [[~{{uri:<uri>}}]]: lo script li risolve in [[~id]] e si ferma se la
- * pagina non c'è. Cache: mappa del contesto (alias nuovo) e la sola pagina autore; niente svuotamento del sito.
+ * pagina non c'è. Cache: mappa del contesto (alias nuovo), la sola pagina autore e la sitemap; niente svuotamento del sito.
  */
 if (PHP_SAPI !== 'cli') exit(1);
 $DIR = __DIR__;
@@ -39,6 +39,8 @@ $svuota = function (array $ids) use ($modx): int {
     $n = 0;
     foreach ($ids as $id) foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/$id.cache.php") ?: [],
         glob(MODX_CORE_PATH . "cache/*/resources/$id.cache.php") ?: [])) as $f) $n += (int) @unlink($f);
+    // sitemap di pdoSitemap: ha una cache propria (core/cache/*/sitemap/), che non segue quella delle risorse
+    foreach (glob(MODX_CORE_PATH . 'cache/*/sitemap/*') ?: [] as $f) $n += (int) @unlink($f);
     return $n;
 };
 
