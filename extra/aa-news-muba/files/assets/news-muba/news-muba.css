@@ -185,6 +185,7 @@
 
 /* ---------- videotutorial: anteprima senza YouTube finché non si preme play ---------- */
 .muba-video-elenco { margin-top: .5rem; }
+.muba-video-racconto { margin: 1rem 0 .75rem; }
 /* invito «Prova anche tu a casa!» sopra i video e pulsante sotto ciascuno (apre la stessa finestra del play) */
 .muba-video-invito { margin-top: 1.5rem; }
 .news-muba-page .muba-video-frase {

@@ -8,6 +8,9 @@ quello classico delle news (template `interna-articolo`), con la grafica del tot
   dal PDF Illustrator del totem senza le foto delle decorazioni;
 - galleria: mosaico di 5 foto con la griglia della home (versione ridotta, come nelle pagine interne, sotto i
   1200 px) e visore a tutto schermo con tutte le foto, divise per residenza;
+- video di racconto del progetto («Il Natale prende forma, insieme», canale Gruppo KOS, 22/12) tra «Un Natale alla
+  portata di tutti» e la galleria, con lo stesso meccanismo dei tutorial; anteprima `video-racconto.webp`, la copertina
+  ufficiale di YouTube (1280 × 720) salvata da Danilo;
 - tre videotutorial con anteprima e pulsante play (l'anteprima riprende la parte bassa del totem: la decorazione
   fotografica appesa al filo, palla bianca e palline, in una cornice blu scura): il video si apre in una finestra sopra la pagina, uno alla volta;
   YouTube (`youtube-nocookie.com`) si carica solo al clic e si ferma alla chiusura della finestra.
