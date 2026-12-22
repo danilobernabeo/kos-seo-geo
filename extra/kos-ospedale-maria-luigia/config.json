@@ -39,12 +39,13 @@
   "str.citta": "Monticelli Terme",
   "str.provincia": "PR",
   "str.telefono": "+390521682511",
-  "str.email": "ospedalemarialuigia@kosgroup.com",
+  "str.email": "info@ospedalemarialuigia.it",
   "str.lat": "44.733499",
   "str.lng": "10.3993221",
   "str.orari": "",
   "str.tipo": "Hospital",
-  "str.specialita": "Psychiatric"
+  "str.specialita": "Psychiatric",
+  "str.sameAs": "https://www.ospedalemarialuigia.it/"
  },
  "tv_servizi": {
   "mapAreePsichiatria": [
@@ -81,7 +82,8 @@
   "assets/img/header/ospedale-maria-luigia.jpg",
   "assets/img/header/ospedale-maria-luigia-mobile.jpg",
   "assets/img/strutture/ospedale-maria-luigia.jpg",
-  "assets/img/bg-ospedale-maria-luigia.jpg"
+  "assets/img/bg-ospedale-maria-luigia.jpg",
+  "assets/img/web.png"
  ],
  "parole_del_modello": [
   "Villa dei Pini",
