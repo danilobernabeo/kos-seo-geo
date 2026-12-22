@@ -39,8 +39,11 @@ $svuota = function (array $ids) use ($modx): int {
     $n = 0;
     foreach ($ids as $id) foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/$id.cache.php") ?: [],
         glob(MODX_CORE_PATH . "cache/*/resources/$id.cache.php") ?: [])) as $f) $n += (int) @unlink($f);
-    // sitemap di pdoSitemap: ha una cache propria (core/cache/*/sitemap/), che non segue quella delle risorse
-    foreach (glob(MODX_CORE_PATH . 'cache/*/sitemap/*') ?: [] as $f) $n += (int) @unlink($f);
+    // sitemap di pdoSitemap: ha una cache propria (core/cache/pdotools/sitemap/<chiave>/…), che non segue quella delle risorse
+    foreach (glob(MODX_CORE_PATH . 'cache/*/sitemap', GLOB_ONLYDIR) ?: [] as $d) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($d, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $f)
+            $f->isDir() ? @rmdir($f->getPathname()) : ($n += (int) @unlink($f->getPathname()));
+    }
     return $n;
 };
 
