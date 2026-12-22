@@ -605,3 +605,23 @@ sugli articoli c'era già dal 19/10; l'`image` mancante sugli Article (sopra).
 | 3/11/2026 | stage (c0025) | installato e collaudato; pagina 596, contenitore 595, template 69; 62 firme; regola web da aggiornare | `php firme.php /www --ripristina /paas/c0025/backup-kos-seo-geo/20261103-083708-firme/ripristino.json --scrivi`; `php scripts/deploy/installa-elementi.php /www /paas/c0025/backup-kos-seo-geo/20261103-083415/ripristino.json --scrivi` (versioni originali; quello del 084323 riporta alla prima versione dell'extra); `php installa.php /www --ripristina /paas/c0025/backup-kos-seo-geo/20261103-083708-firma-autore/ripristino.json --scrivi` |
 | 3/11/2026 | produzione (c0072) | regola web con `autori/`; installazione, elementi del progetto (firma con foto sotto il titolo, firma della redazione con monogramma AA, nessun box a fine articolo, `image` dell'Article da `newsImage`), 64 firme (62 + 2 dopo il 14/10). Verificato dal sito: pagina autore 200 senza noindex, un solo JSON-LD (ProfilePage, Person…), 64 articoli nell'elenco, briciole = BreadcrumbList; articoli firmati con `author` → `#person` e firma; articolo della redazione con `author` → `#organization` e firma della redazione; sitemap da ricontrollare dopo la scadenza della cache | `php firme.php /www --ripristina /paas/c0072/backup-kos-seo-geo/20261103-104812-firme/ripristino.json --scrivi` (tabella `modx_site_tmplvar_contentvalues_bak_20261103`); `php scripts/deploy/installa-elementi.php /www /paas/c0072/backup-kos-seo-geo/20261103-104754/ripristino.json --scrivi`; `php installa.php /www --ripristina /paas/c0072/backup-kos-seo-geo/20261103-104727-firma-autore/ripristino.json --scrivi` |
 | | produzione | lunedì 9 o martedì 10/11, dopo l'ok di Danilo e il controllo del collaudo dalla chat «Dato strutturato»; mai il 12/11 | |
+
+## Secondo autore: Salvatore Lo Medico (22/12)
+
+Materiale inviato dall'autore a Danilo (biografia, titoli, profili, foto). Pagina `/autori/salvatore-lo-medico` da
+`autore-salvatore-lo-medico.json` con `nuovo-autore.php` (generico: template, TV, contenitore e plugin esistono già).
+La select della TV `aut.ref` elenca i figli di `/autori/` col template autore: la pagina ci entra da sola, senza
+toccare la TV.
+
+- Ruolo «Referente Attività Educative» (in pagina: «… - Gruppo KOS Care»), professione Educatore professionale.
+- Nessun titolo «Dott.» (coerenza con la prima firma), nessuna pubblicazione: la sezione «Pubblicazioni» è «Progetti»
+  (supporto scientifico ad Azzurramente®, con link).
+- `sameAs`: LinkedIn, verificato il 22/12 (ruolo e KOS coincidono con la scheda). AlboWeb no: il link del Word è la
+  pagina di ricerca generica.
+- Albo vuoto in attesa: «Ordine TSRM e PSTRP, n. 432, elenco speciale ad esaurimento» senza provincia; il numero è
+  per ordine. Domanda all'autore inviata da Danilo; poi `aut.albo_nome`/`aut.albo_numero` e `--aggiorna`.
+- Foto: l'originale aveva i loghi della Mostra del Cinema di Venezia sullo sfondo; scontornata (rembg,
+  isnet-general-use) su sfondo chiaro uniforme `#ECF0F5`, 1000 × 1000. Da sostituire se l'autore manda uno scatto
+  con sfondo neutro (domanda inviata): file nuovo in `foto/`, poi rimuovere quello sul sito e rilanciare.
+- Da decidere: il blocco «Chi firma i nostri approfondimenti» in «La nostra équipe» nomina solo Antonella Schiavino.
+

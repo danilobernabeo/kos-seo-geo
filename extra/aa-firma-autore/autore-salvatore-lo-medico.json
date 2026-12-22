@@ -1,0 +1,48 @@
+{
+ "_nota": "Seconda pagina autore (22/12, materiale dell'autore inviato a Danilo: biografia, titoli, profili). Si installa con nuovo-autore.php: template, TV, contenitore e plugin esistono già dall'installazione di Antonella Schiavino. Le chiavi sotto 'tv' sono i nomi esatti delle TV.",
+ "risorsa": {
+  "pagetitle": "Salvatore Lo Medico",
+  "longtitle": "Salvatore Lo Medico - Referente Attività Educative",
+  "alias": "salvatore-lo-medico",
+  "uri": "autori/salvatore-lo-medico",
+  "description": "Salvatore Lo Medico, educatore professionale e Referente delle Attività Educative di Anni Azzurri: terapie non farmacologiche e benessere della persona anziana.",
+  "introtext": "Educatore professionale, iscritto all'elenco speciale ad esaurimento dell'Ordine dei TSRM e PSTRP",
+  "hidemenu": 1,
+  "published": 1,
+  "searchable": 1
+ },
+ "tv": {
+  "aut.given": "Salvatore",
+  "aut.family": "Lo Medico",
+  "aut.honorific": "",
+  "aut.jobTitle": "Referente Attività Educative",
+  "aut.bio": "Educatore professionale, opera in Anni Azzurri dal 2010, dove è oggi Referente delle Attività Educative di Gruppo nella Direzione Sanitaria. Progetta e coordina attività e terapie non farmacologiche per il benessere della persona anziana, la prevenzione del declino cognitivo e la gestione dei disturbi comportamentali.",
+  "aut.foto": "assets/img/autori/salvatore-lo-medico.jpg",
+  "aut.professione": "Educatore professionale",
+  "aut.professione_cat": "Professioni sanitarie della riabilitazione",
+  "aut.knowsAbout": "Attività educative nelle residenze per anziani\nTerapie non farmacologiche\nPrevenzione del declino cognitivo\nGestione dei disturbi comportamentali nella persona anziana\nBenessere e qualità della vita nella terza età",
+  "aut.albo_nome": "",
+  "aut.albo_numero": "",
+  "aut.credential": "Laurea magistrale in Scienze Umane e Pedagogiche",
+  "aut.sameAs": "https://www.linkedin.com/in/salvatore-lo-medico-699390247/",
+  "aut.affiliazione": "",
+  "aut.pub_titolo": "",
+  "aut.pub_doi": "",
+  "aut.pub_url": "",
+  "aut.pub_data": "",
+  "aut.consenso": 1
+ },
+ "note_sui_campi": {
+  "aut.honorific": "Vuoto come per Antonella Schiavino: la laurea magistrale darebbe titolo a «Dott.», ma la firma resta col solo nome per coerenza tra gli autori. Si può aggiungere senza altre modifiche.",
+  "aut.albo": "Vuoti in attesa di conferma dell'ordine provinciale: il Word dice «Ordine dei TSRM e PSTRP, n. 432, Elenco speciale ad esaurimento» senza provincia, e il numero è per ordine. Con nome e numero vuoti lo snippet non emette identifier, credenziale e memberOf (README, TV aut.albo_nome). Nel testo l'iscrizione è citata senza numero.",
+  "aut.sameAs": "LinkedIn verificato il 22/12: «Referente attività educative - Area RSA - KOS GROUP», Milano, Università di Palermo; conferma la scheda. AlboWeb non va in sameAs: il link del Word è la pagina di ricerca generica, non una scheda della persona.",
+  "aut.affiliazione": "Vuoto: ha lavorato alla Residenza Anni Azzurri Navigli, ma oggi è referente di gruppo nella Direzione Sanitaria; un'affiliazione alla sola residenza sarebbe parziale.",
+  "aut.foto": "La foto fornita aveva lo sfondo con i loghi della Mostra del Cinema di Venezia: scontornata con rembg (isnet-general-use) su sfondo chiaro uniforme #ECF0F5, 1000×1000. Originale nella cartella di Danilo; da sostituire se l'autore manda uno scatto con sfondo neutro.",
+  "aut.consenso": "Il materiale (biografia, titoli, profili esterni, foto) è stato preparato e inviato dall'autore per la pubblicazione (Danilo, 22/12)."
+ },
+ "foto": {
+  "file": "foto/salvatore-lo-medico.jpg",
+  "destinazione_sul_sito": "assets/img/autori/salvatore-lo-medico.jpg"
+ },
+ "contenuto": "<section class=\"scheda-autore__bio\">\n  <h2>Il percorso professionale</h2>\n  <p>Laureato in Scienze Umane e Pedagogiche, opera dal 2010 in Anni Azzurri (Gruppo KOS), dove ha maturato oltre quindici anni di esperienza sul campo come Educatore Professionale, in particolare alla <a href=\"[[~{{uri:residenza-anni-azzurri-navigli}}]]\">Residenza Anni Azzurri Navigli</a> di Milano, per poi assumere il ruolo di Referente delle Attività Educative di Gruppo all'interno della Direzione Sanitaria.</p>\n  <p>Il suo percorso lo ha portato a concentrare le conoscenze applicate sui processi di invecchiamento, sul benessere e sulla cura della terza età. Con una forte vocazione verso l'innovazione socio-sanitaria, progetta e coordina attività e terapie non farmacologiche pensate per rallentare l'invecchiamento, prevenire il declino cognitivo e contrastare i disturbi comportamentali, unendo rigore metodologico ed empatia per tutelare la dignità e la qualità della vita della persona anziana.</p>\n</section>\n\n<section class=\"scheda-autore__competenze\">\n  <h2>Aree di competenza</h2>\n  <ul>\n    <li>Attività educative nelle residenze per anziani</li>\n    <li>Terapie non farmacologiche</li>\n    <li>Prevenzione del declino cognitivo</li>\n    <li>Gestione dei disturbi comportamentali nella persona anziana</li>\n    <li>Benessere e qualità della vita nella terza età</li>\n  </ul>\n</section>\n\n<section class=\"scheda-autore__formazione\">\n  <h2>Formazione e iscrizione professionale</h2>\n  <ul>\n    <li>Laurea magistrale in Scienze Umane e Pedagogiche</li>\n    <li>Iscritto all'elenco speciale ad esaurimento dell'Ordine dei TSRM e delle professioni sanitarie tecniche, della riabilitazione e della prevenzione</li>\n  </ul>\n</section>\n\n<section class=\"scheda-autore__pubblicazioni\">\n  <h2>Progetti</h2>\n  <p>Ha curato il supporto scientifico per la realizzazione di <a href=\"[[~{{uri:azzurramente}}]]\">Azzurramente®</a>, il progetto di Anni Azzurri con giochi per stimolare e mantenere attive la memoria e le capacità cognitive.</p>\n</section>\n"
+}
