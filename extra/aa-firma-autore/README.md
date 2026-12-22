@@ -624,4 +624,4 @@ toccare la TV.
   isnet-general-use) su sfondo chiaro uniforme `#ECF0F5`, 1000 × 1000. Da sostituire se l'autore manda uno scatto
   con sfondo neutro (domanda inviata): file nuovo in `foto/`, poi rimuovere quello sul sito e rilanciare.
 - Da decidere: il blocco «Chi firma i nostri approfondimenti» in «La nostra équipe» nomina solo Antonella Schiavino.
-
+- 22/12 stage (c0025): pagina 200, H1, ruolo, 4 sezioni + «Articoli firmati», link Navigli e Azzurramente, foto 200, un solo `@graph` con `#person` (LinkedIn in `sameAs`, nessun identifier d'albo). Title allineato a quello di Antonella (trattino lungo). Ripristino: `php nuovo-autore.php /www --ripristina /paas/c0025/backup-kos-seo-geo/20261222-163629-autore-salvatore-lo-medico/ripristino.json --scrivi`.
