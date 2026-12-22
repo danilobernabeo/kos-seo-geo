@@ -9,7 +9,8 @@
  *   php nuovo-autore.php /www autore-<alias>.json              prova: controlla e mostra, non scrive
  *   php nuovo-autore.php /www autore-<alias>.json --scrivi     crea la pagina (pubblicata solo se aut.consenso = 1)
  *   php nuovo-autore.php /www autore-<alias>.json --aggiorna [--scrivi]
- *                                                              pagina esistente: riscrive campi, contenuto e TV
+ *                                                              pagina esistente: riscrive campi, contenuto e TV; se la foto
+ *                                                              del pacchetto è diversa la sostituisce (backup) e ne rigenera le varianti
  *   php nuovo-autore.php /www --ripristina <cartella>/ripristino.json [--scrivi]
  *
  * Nel contenuto i link interni si scrivono [[~{{uri:<uri>}}]]: lo script li risolve in [[~id]] e si ferma se la
@@ -65,6 +66,10 @@ if ($fileRip !== null) {
         }
     }
     foreach ($R['file_creati'] ?? [] as $rel) { echo "  - /$rel\n"; if ($scrivi) @unlink("$webroot/$rel"); }
+    foreach ($R['file_modificati'] ?? [] as $x) {
+        echo "  ~ /{$x['rel']}: versione di prima\n";
+        if ($scrivi) { copy($x['backup'], "$webroot/{$x['rel']}"); foreach (glob("$webroot/assets/cache-img/" . preg_replace('#^assets/#', '', preg_replace('/\.[a-z]+$/i', '', $x['rel'])) . '-*') ?: [] as $v) @unlink($v); }
+    }
     if ($scrivi) echo '== Cache: mappa del contesto e ' . $svuota(array_filter([(int) ($R['creata'] ?? 0), (int) ($R['prima']['id'] ?? 0)])) . " file. Fatto.\n";
     exit(0);
 }
@@ -111,11 +116,12 @@ foreach ($J['tv'] as $n => $v) if ((string) $v !== '') echo "    $n = " . mb_str
 $foto = ltrim((string) $J['foto']['destinazione_sul_sito'], '/');
 $src = "$DIR/" . $J['foto']['file'];
 if (ltrim((string) $J['tv']['aut.foto'], '/') !== $foto) $ferma('aut.foto e foto.destinazione_sul_sito non coincidono');
-$copia = false;
+$copia = false; $sostituisci = false;
 if (!is_file($src)) $ferma("foto $src mancante");
 elseif (is_file("$webroot/$foto")) {
     if (md5_file("$webroot/$foto") === md5_file($src)) echo "  = /$foto già presente\n";
-    else $ferma("/$foto esiste con un contenuto diverso (non si sovrascrive)");
+    elseif ($aggiorna) { $sostituisci = $copia = true; $d = getimagesize($src); echo "  ~ /$foto sostituita ({$d[0]}×{$d[1]}, " . filesize($src) . " byte; la vecchia nel backup; varianti in assets/cache-img rigenerate)\n"; }
+    else $ferma("/$foto esiste con un contenuto diverso (per sostituirla --aggiorna)");
 } else { $copia = true; $d = getimagesize($src); echo "  + /$foto ({$d[0]}×{$d[1]}, " . filesize($src) . " byte)\n"; }
 // select della TV aut.ref
 $ref = $modx->getObject(modTemplateVar::class, ['name' => 'aut.ref']);
@@ -127,7 +133,7 @@ if (!$scrivi) { echo "== Prova riuscita. Rilanciare con --scrivi.\n"; exit(0); }
 /* ---------- scrittura ---------- */
 $bk = rtrim((string) getenv('HOME'), '/') . '/backup-kos-seo-geo/' . date('Ymd-His') . '-autore-' . $R['alias'];
 if (!@mkdir($bk, 0775, true)) { echo "  ! backup $bk non creato — FERMO\n"; exit(2); }
-$rip = ['creata' => null, 'prima' => null, 'file_creati' => []];
+$rip = ['creata' => null, 'prima' => null, 'file_creati' => [], 'file_modificati' => []];
 $salva = fn() => file_put_contents("$bk/ripristino.json", json_encode($rip, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 $campi = ['pagetitle' => $R['pagetitle'], 'longtitle' => $R['longtitle'], 'description' => $R['description'],
           'introtext' => $R['introtext'], 'content' => $contenuto, 'hidemenu' => (int) $R['hidemenu'], 'searchable' => (int) $R['searchable']];
@@ -154,9 +160,16 @@ foreach ($J['tv'] as $n => $v) if ((string) $v !== '' || $esistente) $p->setTVVa
 echo '  ' . ($esistente ? '~' : '+') . " pagina {$p->get('id')} /{$p->get('uri')}\n";
 if ($copia) {
     @mkdir(dirname("$webroot/$foto"), 0775, true);
+    if ($sostituisci) {
+        copy("$webroot/$foto", "$bk/" . basename($foto));
+        $rip['file_modificati'][] = ['rel' => $foto, 'backup' => "$bk/" . basename($foto)];
+    } else $rip['file_creati'][] = $foto;
+    $salva();
     copy($src, "$webroot/$foto"); @chmod("$webroot/$foto", 0644);
-    $rip['file_creati'][] = $foto; $salva();
-    echo "  + /$foto\n";
+    // varianti dello snippet immagine (assets/cache-img/<percorso senza assets/>-<larghezza>.*): si rigenerano dalla foto nuova
+    $base = preg_replace('#^assets/#', '', preg_replace('/\.[a-z]+$/i', '', $foto));
+    foreach (glob("$webroot/assets/cache-img/$base-*") ?: [] as $v) @unlink($v);
+    echo '  ' . ($sostituisci ? '~' : '+') . " /$foto\n";
 }
 echo '== Cache: mappa del contesto e ' . $svuota([(int) $p->get('id')]) . " file della pagina; niente scaldacache.\n";
 echo "== Ripristino: php nuovo-autore.php /www --ripristina $bk/ripristino.json --scrivi\n";
