@@ -138,7 +138,7 @@ Analisi il 14/12.
 | Prove sul sito, fase B | 21/11/2026 9:45-10:20: il fumetto non compare (vedi sotto) |
 | Attivazione tolta per prova | 21/11/2026 10:18 circa, «Tempo sulla pagina» senza spunta (anche sul telefono: pulsante subito) |
 | Attivazione ripristinata | 21/11/2026 10:20, «Tempo sulla pagina» 7 s, opzione desktop invariata |
-| Cambio B→A | |
+| Cambio B→A | **non avvenuto** (verifica del 22/12 in BigQuery): dal 15/12 al 20/12 da computer 0-2 aperture automatiche al giorno, contro 450-630 al giorno nella fase A di novembre; la fase B è proseguita fino al 21/12 |
 
 ### Fase B effettiva: solo pulsante (21/11)
 
@@ -214,3 +214,31 @@ stagionalità. Nella query `b_a` e `fine` sono segnaposti (31/12 e 8/1) finché 
 allora tutti i giorni dopo il 23/11 contano come fase B.
 
 Aggiornamento del 14/12: il riscontro di Cerved/ProWeb sullo sprint 4 è arrivato il 14/12 (voci 13 e 22 di anniazzurri.it OK). Fase A dal 15/12 mattina al 21/12, analisi il 22/12 (promemoria spostato). L'ora esatta del cambio in HubSpot va annotata qui e in `b_a` della query.
+
+### Esito al 22/12: seconda fase A non fatta (BigQuery il 22/12, dati fino al 20/12)
+
+Il cambio B→A previsto per il 15/12 non risulta: nessuna apertura automatica della chat da computer dopo il 6/12
+(0-3 al giorno, come in tutta la fase B; in fase A erano 450-630 al giorno). `b_a` della query resta un segnaposto.
+Al posto della seconda A, il confronto usa la fase B divisa in due metà, con il telefono come controllo.
+
+| Dispositivo | Periodo | Sessioni | Contatti per 100 sessioni | senza telefono | Conversazioni per 100 | Clic sul telefono per 100 | CLS p75 | Pagine con CLS > 0,1 |
+|---|---|---|---|---|---|---|---|---|
+| computer | A 12-21/11 | 5.459 | 5,46 | 3,52 | 1,08 (59) | 1,94 | 0,077 | 19,5% |
+| computer | B 23/11-6/12 | 7.357 | 3,83 | 2,70 | 0,20 (15) | 1,13 | 0,013 | 1,4% |
+| computer | B 7-20/12 | 6.456 | 5,50 | 3,35 | 0,17 (11) | 2,15 | 0,013 | 1,5% |
+| telefono | A 12-21/11 | 15.735 | 3,38 | 1,68 | 0,04 | 1,70 | 0 | 2,2% |
+| telefono | B 23/11-6/12 | 21.884 | 3,56 | 1,59 | 0,03 | 1,97 | 0 | 1,4% |
+| telefono | B 7-20/12 | 20.499 | 3,55 | 1,76 | 0,03 | 1,79 | 0 | 1,2% |
+
+Lettura:
+- nella seconda metà della fase B i contatti da computer tornano al livello della fase A (5,50 contro 5,46; al netto
+  del telefono, che cresce del 5%, -4%): dentro la soglia del 15% della regola di decisione, quindi **B resta**;
+- senza i clic sul telefono il calo è del 5% (3,35 contro 3,52): moduli ed email compensano;
+- le conversazioni in chat restano basse (-84%) e non risalgono; i clic sul telefono invece risalgono (2,15 ogni 100
+  sessioni, sopra la fase A), quindi la ripresa dei contatti non viene dalla chat;
+- il CLS da computer resta 0,013 (p75) con l'1,5% delle pagine sopra 0,1, contro 0,077 e 19,5% in fase A;
+- limite: senza la seconda fase A la stagionalità è controllata solo dal telefono; il calo di fine novembre e la
+  ripresa di dicembre non hanno una causa accertata (domanda prima delle feste, altre modifiche del sito).
+
+Proposta da portare a KOS: tenere l'impostazione B (solo pulsante e messaggio di benvenuto da computer), già attiva.
+HubSpot non va toccato.
