@@ -1,6 +1,22 @@
 {
-  "_nota": "Correzioni manuali all'estrazione automatica delle rette (scripts/ricerca/rette-carte.py), verificate sul PDF il 23/12/2026. Chiave: URL della scheda. «escludi»: struttura fuori dalle FAQ e dal riquadro (tariffe di altra natura).",
-  "https://anniazzurri.it/residenza-anni-azzurri-vico-mercati": {"privato_min": 119.0, "privato_max": 121.0, "convenzionato_min": 102.5, "convenzionato_max": 104.5, "singola": 40.0, "nota": "paragrafo 9.x non riconosciuto dallo script; tabella a p. della carta: doppia 102,50/119,00, nucleo protetto 104,50/121,00"},
-  "https://anniazzurri.it/residenza-anni-azzurri-sestri-ponente": {"nota": "tabella senza intestazione privato/convenzionato (colonne Mantenimento e Protetta): tariffe private"},
-  "https://anniazzurri.it/residenza-anni-azzurri-san-sisto-2": {"escludi": true, "nota": "alloggi protetti, retta mensile: carta degli alloggi"}
+ "_nota": "Correzioni manuali all'estrazione automatica delle rette (scripts/ricerca/rette-carte.py), verificate sul PDF il 23/12/2026. Chiave: URL della scheda. «escludi»: struttura fuori dalle FAQ e dal riquadro (tariffe di altra natura).",
+ "https://anniazzurri.it/residenza-anni-azzurri-vico-mercati": {
+  "privato_min": 119.0,
+  "privato_max": 121.0,
+  "convenzionato_min": 102.5,
+  "convenzionato_max": 104.5,
+  "singola": 40.0,
+  "nota": "paragrafo 9.x non riconosciuto dallo script; tabella a p. della carta: doppia 102,50/119,00, nucleo protetto 104,50/121,00"
+ },
+ "https://anniazzurri.it/residenza-anni-azzurri-sestri-ponente": {
+  "nota": "tabella senza intestazione privato/convenzionato (colonne Mantenimento e Protetta): tariffe private"
+ },
+ "https://anniazzurri.it/residenza-anni-azzurri-san-sisto-2": {
+  "escludi": true,
+  "nota": "alloggi protetti, retta mensile: carta degli alloggi"
+ },
+ "https://anniazzurri.it/residenza-anni-azzurri-sant-anna": {
+  "nota_retta": "in convenzione più 65 € al mese di lavanderia",
+  "nota": "asterisco sulla tariffa convenzionata: lavanderia 65 € mensili (carta 2026)"
+ }
 }

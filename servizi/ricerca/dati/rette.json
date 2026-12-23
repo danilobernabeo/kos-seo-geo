@@ -6,11 +6,14 @@
    110.0
   ],
   "convenzione": [
-   38.3,
+   42.5,
    42.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-abitare-il-tempo/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-b-franchiolo": {
   "privato": [
@@ -22,7 +25,10 @@
    63.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-b-franchiolo/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-beato-angelico": {
   "privato": [
@@ -34,7 +40,10 @@
    65.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-beato-angelico/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": true,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-borgomanero": {
   "privato": [
@@ -46,7 +55,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-borgomanero/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-campi-bisenzio": {
   "privato": [
@@ -58,7 +70,10 @@
    64.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-campi-bisenzio/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-carmagnola": {
   "privato": [
@@ -70,7 +85,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-carmagnola/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-casa-argento": {
   "privato": [
@@ -82,7 +100,10 @@
    65.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-casa-argento/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-casa-serena": {
   "privato": [
@@ -94,7 +115,10 @@
    61.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-casa-serena/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-castagnola": {
   "privato": [
@@ -106,7 +130,10 @@
    63.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-castagnola/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-casteldonino": {
   "privato": [
@@ -118,7 +145,10 @@
    59.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-casteldonino/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-cit-turin": {
   "privato": [
@@ -130,7 +160,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-cit-turin/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-conero": {
   "privato": [
@@ -142,7 +175,10 @@
    42.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-conero/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-dorica": {
   "privato": [
@@ -154,7 +190,10 @@
    66.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-dorica/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-ducale-1": {
   "privato": [
@@ -163,7 +202,10 @@
   ],
   "convenzione": null,
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-ducale-1/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-ducale-2-3": {
   "privato": [
@@ -172,7 +214,10 @@
   ],
   "convenzione": null,
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-ducale-2-3/Carta%20dei%20servizi%20Ducale%202.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-idice": {
   "privato": [
@@ -181,7 +226,10 @@
   ],
   "convenzione": null,
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-idice/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-il-giardino": {
   "privato": [
@@ -190,7 +238,10 @@
   ],
   "convenzione": null,
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-il-giardino/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-il-poggione": {
   "privato": [
@@ -202,7 +253,10 @@
    64.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-il-poggione/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-la-corte": {
   "privato": [
@@ -214,7 +268,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-la-corte/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-le-grange": {
   "privato": [
@@ -226,7 +283,10 @@
    63.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-le-grange/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-melograno": {
   "privato": null,
@@ -235,7 +295,10 @@
    110.8
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-melograno/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-mestre": {
   "privato": [
@@ -243,11 +306,14 @@
    99.0
   ],
   "convenzione": [
-   70.0,
+   77.0,
    77.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-mestre/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-minerva": {
   "privato": [
@@ -259,7 +325,10 @@
    62.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-minerva/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-mirasole": {
   "privato": [
@@ -271,7 +340,10 @@
    110.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-mirasole/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-montanaro": {
   "privato": [
@@ -283,7 +355,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-montanaro/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-navigli": {
   "privato": null,
@@ -292,7 +367,10 @@
    116.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-navigli/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-palladio": {
   "privato": [
@@ -304,7 +382,10 @@
    54.33
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-palladio/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-parco-di-veio": {
   "privato": null,
@@ -313,7 +394,10 @@
    64.86
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-parco-di-veio/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-parco-sempione": {
   "privato": [
@@ -325,7 +409,10 @@
    122.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-parco-sempione/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-pgr-cinisello": {
   "privato": null,
@@ -334,7 +421,10 @@
    112.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-pgr-cinisello/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-pgr-milano": {
   "privato": null,
@@ -343,7 +433,10 @@
    112.8
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-pgr-milano/Carta%20dei%20servizi%20Polo%20Geriatrico%20Riabilitativo%201.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-quarto-d-altino": {
   "privato": [
@@ -355,7 +448,10 @@
    80.86
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-quarto-d-altino/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-rezzato": {
   "privato": [
@@ -367,7 +463,10 @@
    113.1
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-rezzato/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": true
  },
  "https://anniazzurri.it/residenza-anni-azzurri-sacra-famiglia": {
   "privato": [
@@ -379,7 +478,10 @@
    62.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-sacra-famiglia/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-san-faustino": {
   "privato": [
@@ -391,7 +493,10 @@
    122.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-san-faustino/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-san-giuseppe": {
   "privato": [
@@ -403,7 +508,10 @@
    62.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-san-giuseppe/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-san-lorenzo": {
   "privato": [
@@ -415,7 +523,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-san-lorenzo/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-san-luca": {
   "privato": [
@@ -427,7 +538,10 @@
    134.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-san-luca/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-san-martino": {
   "privato": null,
@@ -436,7 +550,10 @@
    111.8
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-san-martino/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-san-rocco": {
   "privato": null,
@@ -445,7 +562,10 @@
    110.8
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-san-rocco/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-san-sisto": {
   "privato": [
@@ -457,7 +577,10 @@
    106.9
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-san-sisto/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-sant-anna": {
   "privato": [
@@ -469,7 +592,10 @@
    70.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-sant-anna/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "in convenzione più 65 € al mese di lavanderia",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-santa-maria-in-chienti": {
   "privato": [
@@ -481,7 +607,10 @@
    64.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-santa-maria-in-chienti/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-santambrogio": {
   "privato": null,
@@ -490,7 +619,10 @@
    108.8
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-santambrogio/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-santena": {
   "privato": [
@@ -502,7 +634,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-santena/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-sestri-ponente": {
   "privato": [
@@ -511,7 +646,10 @@
   ],
   "convenzione": null,
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-sestri-ponente/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-tonengo": {
   "privato": [
@@ -523,7 +661,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-tonengo/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-valdaso": {
   "privato": [
@@ -535,7 +676,10 @@
    42.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-valdaso/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-vico-mercati": {
   "privato": [
@@ -547,7 +691,10 @@
    104.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-vico-mercati/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-villa-clarice": {
   "privato": [
@@ -559,7 +706,10 @@
    103.0
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-villa-clarice/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-villa-dei-ciliegi": {
   "privato": [
@@ -568,16 +718,22 @@
   ],
   "convenzione": null,
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-villa-dei-ciliegi/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-villa-pineta": {
   "privato": null,
   "convenzione": [
-   30.6,
+   54.15,
    54.15
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-villa-pineta/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-villa-reale": {
   "privato": [
@@ -589,7 +745,10 @@
    112.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-villa-reale/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-villa-san-vincenzo": {
   "privato": [
@@ -601,7 +760,10 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-villa-san-vincenzo/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-villaggio-san-francesco": {
   "privato": [
@@ -613,7 +775,10 @@
    102.5
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-villaggio-san-francesco/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  },
  "https://anniazzurri.it/residenza-anni-azzurri-volpiano": {
   "privato": [
@@ -625,6 +790,9 @@
    54.91
   ],
   "carta": "https://anniazzurri.it/assets/doc/strutture/residenza-anni-azzurri-volpiano/Carta%20dei%20servizi.pdf",
-  "anno": "2026"
+  "anno": "2026",
+  "da": false,
+  "nota": "",
+  "fuori_regione": false
  }
 }

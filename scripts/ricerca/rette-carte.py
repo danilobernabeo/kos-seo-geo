@@ -90,6 +90,8 @@ def pulisci(s):
 COL_CONV = re.compile(r'convenzion|accreditat', re.I)
 COL_PRIV = re.compile(r'privat|solvent', re.I)
 ESCLUDI = re.compile(r'supplement|singola|aggiuntiv|extra|cauzion|deposito|mensil|contratto\*?\s*€', re.I)
+# righe di tariffe particolari, fuori dalle fasce ordinarie (revisione Fable del 23/12)
+SPECIALI = re.compile(r'sollievo|temporane|riabilitaz|disabil', re.I)
 
 
 def analizza(testo):
@@ -103,7 +105,8 @@ def analizza(testo):
     n_c, _, comprende = cerca(sez, 'retta comprende')
     n_nc, _, non_comprende = cerca(sez, 'non comprende')
     righe = tar.splitlines()
-    supplementi, convenz, privato, altro = [], [], [], []
+    supplementi, convenz, privato, altro, speciali, contratto = [], [], [], [], [], []
+    da_priv = da_conv = False
     col_conv, col_priv = [], []  # posizioni (colonna del testo) delle intestazioni
     prec = ''
     for r in righe:
@@ -117,6 +120,13 @@ def analizza(testo):
             continue
         if ESCLUDI.search(r) or re.search(r'aggiuntiv|supplement', prec, re.I):
             supplementi.append(pulisci(r))
+            if not re.search(r'singola|supplement|mensil', r, re.I) and re.search(r'contratto|aggiuntiv', r + prec, re.I):
+                contratto += [v for _, v in valori]
+            prec = r
+            continue
+        etichetta = r[:valori[0][0]]
+        if SPECIALI.search(etichetta) or (not etichetta.strip() and SPECIALI.search(prec)):
+            speciali.append(pulisci(r) if etichetta.strip() else pulisci(prec) + ' ' + pulisci(r))
             prec = r
             continue
         for pos, val in valori:
@@ -125,6 +135,8 @@ def analizza(testo):
                 dc = min((abs(pos - c) for c in col_conv), default=10 ** 6)
                 dp = min((abs(pos - c) for c in col_priv), default=10 ** 6)
                 (convenz if dc < dp else privato).append(val)
+                if re.search(r'\bda\s*€\s*[\d.,]+(?![\d.,])(?!\s*a\s*€)', r[max(0, pos - 4):pos + 15]):
+                    da_conv, da_priv = (True, da_priv) if dc < dp else (da_conv, True)
             elif COL_CONV.search(r):
                 convenz.append(val)
             elif COL_PRIV.search(r):
@@ -135,6 +147,7 @@ def analizza(testo):
     if not privato and not convenz:
         privato = altro  # nessuna intestazione: tariffa unica, di norma privata (da controllare)
     anno = re.findall(r'\b(20\d\d)\b', tit_t + ' ' + tar)
+    magg = re.search(r'maggiorazione del (\d+\s*%)', tar, re.I)
     return {
         'sezione_tariffe': f'9.{n_t} {tit_t}' if n_t else '',
         'tariffe_testo': '\n'.join(r.rstrip() for r in righe if r.strip())[:2500],
@@ -143,6 +156,12 @@ def analizza(testo):
         'convenzionato_min': min(convenz) if convenz else None,
         'convenzionato_max': max(convenz) if convenz else None,
         'senza_intestazione': bool(altro) and not (col_conv or col_priv),
+        'privato_a_partire': da_priv, 'convenzionato_a_partire': da_conv,
+        'privato_fuori_regione': bool(re.search(r'privat\w*\s+fuori\s+regione', tar, re.I)),
+        'convenzione_ufficio_ammissioni': bool(re.search(r'ufficio\s+ammissioni', tar, re.I)),
+        'servizi_a_contratto': sorted(set(contratto)),
+        'tariffe_speciali': speciali,
+        'maggiorazione_temporanei': magg.group(1).replace(' ', '') if magg else '',
         'supplementi': supplementi,
         'anni_citati': sorted(set(anno)),
         'comprende': pulisci(comprende)[:4000] if n_c else '',

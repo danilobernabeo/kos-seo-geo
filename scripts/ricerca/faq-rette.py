@@ -37,8 +37,10 @@ def mese(x):
     return f'{int(round(x * 30 / 10.0) * 10):,}'.replace(',', '.')
 
 
-def fascia(a, b):
-    return f'{euro(a)}' if abs(a - b) < 0.01 else f'da {euro(a)} a {euro(b)}'
+def fascia(a, b, da=False):
+    if abs(a - b) < 0.01:
+        return f'a partire da {euro(a)}' if da else euro(a)
+    return f'da {euro(a)} a {euro(b)}'
 
 
 def singola(v):
@@ -77,33 +79,49 @@ def voce(regione, vv, anno, n, stile='classico'):
     if conv:
         a, b = min(v['convenzionato_min'] for v in conv), max(v['convenzionato_max'] for v in conv)
         righe.append(f'<li><strong>in convenzione</strong> con il Servizio Sanitario Regionale: {fascia(a, b)} al giorno '
-                     f'a carico dell\'ospite, mentre la quota sanitaria è a carico della Regione;</li>')
+                     f'a carico dell\'ospite; la quota sanitaria è coperta dal contributo regionale;</li>')
     if sing:
-        fs = fascia(min(sing), max(sing))
-        righe.append(f'<li>la camera singola ha un supplemento giornaliero {"di " + fs if not fs.startswith("da ") else fs}.</li>')
+        righe.append(f'<li>la camera singola ha un supplemento giornaliero a partire da {euro(min(sing))}.</li>')
+    contr = sorted({x for v in vv for x in v.get('servizi_a_contratto', [])})
+    ammiss = [v['nome'].replace('Residenza Anni Azzurri ', '') for v in vv if v.get('convenzione_ufficio_ammissioni')]
+    magg = sorted({int(v['maggiorazione_temporanei'].rstrip('%')) for v in vv if v.get('maggiorazione_temporanei')})
+    note = []
+    if contr:
+        note.append(f'Alla retta in convenzione si aggiungono i servizi aggiuntivi a contratto previsti dalla normativa '
+                    f'regionale ({fascia(contr[0], contr[-1])} al giorno).')
+    if ammiss:
+        note.append(f'In {"alcune residenze" if len(ammiss) > 1 else "una residenza"} ({html.escape(", ".join(ammiss), quote=False)}) '
+                    f'la quota in convenzione è definita dall\'Ufficio Ammissioni.')
+    if magg:
+        note.append(f'Per i soggiorni temporanei e brevi può essere prevista una maggiorazione '
+                    f'({str(magg[0]) + "%" if len(magg) == 1 else "dal " + str(magg[0]) + "% al " + str(magg[-1]) + "%"}).')
+    note.append('Se il reddito non basta, si può chiedere un contributo al Comune in base all\'ISEE.')
     elenco = []
     for v in sorted(vv, key=lambda x: x['nome']):
         parti = []
         if v.get('privato_min') is not None:
-            parti.append(f"privato {fascia(v['privato_min'], v['privato_max'])}")
+            parti.append(f"privato{' (fuori regione)' if v.get('privato_fuori_regione') else ''} "
+                         f"{fascia(v['privato_min'], v['privato_max'], v.get('privato_a_partire'))}")
         if v.get('convenzionato_min') is not None:
-            parti.append(f"convenzione {fascia(v['convenzionato_min'], v['convenzionato_max'])}")
+            parti.append(f"convenzione {fascia(v['convenzionato_min'], v['convenzionato_max'], v.get('convenzionato_a_partire'))}")
+        nota = f"; {html.escape(v['nota_retta'], quote=False)}" if v.get('nota_retta') else ''
         path = '/' + v['url'].split('anniazzurri.it/', 1)[1]
-        nome = html.escape(v['nome'].replace('Residenza Anni Azzurri ', ''))
-        elenco.append(f'<li><a href="{path}">{nome}</a> ({html.escape(v["citta"])}): {", ".join(parti)} al giorno</li>')
+        nome = html.escape(v['nome'].replace('Residenza Anni Azzurri ', ''), quote=False)
+        elenco.append(f'<li><a href="{path}">{nome}</a> ({html.escape(v["citta"], quote=False)}): {", ".join(parti)} al giorno{nota}</li>')
     prep = 'nel' if regione == 'Lazio' else 'nelle' if regione == 'Marche' else 'in'
     domanda = f'Quanto costa una residenza Anni Azzurri {prep} {regione}?'
-    chi = (f'della nostra residenza {prep} {regione}, {html.escape(vv[0]["nome"])}' if len(vv) == 1
+    chi = (f'della nostra residenza {prep} {regione}, {html.escape(vv[0]["nome"], quote=False)}' if len(vv) == 1
            else f'delle nostre residenze {prep} {regione}')
     lista = '' if len(vv) == 1 else f'<p>Le rette delle singole residenze:</p><ul>{"".join(elenco)}</ul>'
     corpo = (f'<p>Le rette sono giornaliere e cambiano da residenza a residenza in base al tipo di camera e '
              f'all\'intensità di assistenza. Secondo le carte dei servizi {anno} {chi}:</p>'
              f'<ul>{"".join(righe)}</ul>'
+             f'<p>{" ".join(note)}</p>'
              f'{lista}'
              f'<p>La retta comprende vitto, alloggio, assistenza sanitaria e socio-assistenziale e animazione '
-             f'(<a href="/cosa-comprende-la-retta">cosa comprende la retta</a>); di solito non comprende parrucchiere, '
-             f'podologo, lavanderia dei capi personali e spese personali. Tariffe aggiornate, eventuali supplementi '
-             f'e servizi esclusi sono nella carta dei servizi di ogni residenza.</p>')
+             f'(<a href="/cosa-comprende-la-retta">cosa comprende la retta</a>); può non comprendere servizi come '
+             f'parrucchiere, podologo e lavanderia dei capi personali. Tariffe aggiornate, supplementi e servizi '
+             f'inclusi o esclusi sono nella carta dei servizi di ogni residenza.</p>')
 
     if stile == 'faq':
         return f'''{INIZIO}
@@ -129,7 +147,7 @@ def voce(regione, vv, anno, n, stile='classico'):
             <div class="container">
               <div class="row">
                 <div class="col-12">
-                  <p class="h2 accordion-header">
+                  <p class="h2 accordion-header" id="heading-rette">
                     <button class="accordion-button text-primary px-0 py-4 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-rette" aria-expanded="false" aria-controls="collapse-rette">
                       <span class="accordion-button-text flex-1 pe-5">{domanda}</span>
                       <div class="accordion-button-helper mr-3 d-none d-md-block font-size-base text-brown">
@@ -138,7 +156,7 @@ def voce(regione, vv, anno, n, stile='classico'):
                       </div>
                     </button>
                   </p>
-                  <div id="collapse-rette" class="accordion-collapse collapse">
+                  <div id="collapse-rette" class="accordion-collapse collapse" aria-labelledby="heading-rette">
                     <div class="accordion-body text-brown p-0 pb-4 col-12 col-lg-9">
                       {corpo}
                     </div>
@@ -177,7 +195,8 @@ def main():
     rette = {v['url']: {'privato': [v['privato_min'], v['privato_max']] if v.get('privato_min') is not None else None,
                         'convenzione': [v['convenzionato_min'], v['convenzionato_max']]
                         if v.get('convenzionato_min') is not None else None,
-                        'carta': v['carta'], 'anno': a.anno}
+                        'carta': v['carta'], 'anno': a.anno, 'da': bool(v.get('privato_a_partire')),
+                        'nota': v.get('nota_retta', ''), 'fuori_regione': bool(v.get('privato_fuori_regione'))}
              for vv in per.values() for v in vv}
     if a.scrivi:
         with open(RETTE, 'w', encoding='utf-8') as f:

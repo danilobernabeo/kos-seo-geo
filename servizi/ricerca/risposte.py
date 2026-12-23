@@ -35,11 +35,10 @@ PAGINE = {
         'mio-padre-non-riesce-piu-a-gestire-soldi-e-bollette-come-posso-aiutarlo', 'ingresso-in-rsa',
         'una-giornata-tipo-in-rsa-cosa-aspettarsi', 'assistenza-notturna-in-rsa-come-funziona', 'menu-in-rsa-come-sono-gestiti-i-pasti',
         'quanto-durano-le-cure-domiciliari', 'badante-o-assistente-domiciliare-le-differenze',
-        'anni-azzurri-lancia-il-nuovo-servizio-sportello-sociale-per-famiglie-e-caregiver',
-        # pagine regionali (23/12): FAQ «Quanto costa una residenza Anni Azzurri in <regione>?» generata dalle carte dei
-        # servizi (scripts/ricerca/faq-rette.py) e FAQ già pubblicate su accesso, contributi e tempi d'attesa
-        'rsa-in-lombardia', 'rsa-in-piemonte', 'rsa-in-liguria', 'rsa-nelle-marche', 'rsa-in-emilia-romagna',
-        'rsa-in-veneto', 'rsa-in-toscana', 'rsa-nel-lazio')],
+        'anni-azzurri-lancia-il-nuovo-servizio-sportello-sociale-per-famiglie-e-caregiver')],
+        # Pagine regionali (23/12, revisione Fable): NON nell'elenco. domanda_pratica() esclude le ricerche che nominano
+        # una regione, quindi servirebbero solo alle domande generiche, dove Vertex prenderebbe le cifre di una regione
+        # qualsiasi. Da riprendere con un filtro sulla sola pagina della regione nominata.
     'kosgroup': [K + p for p in (
         'prenota-online', 'ritiro-referti', 'contattaci', 'convenzioni',
         'news-e-media/approfondimenti/come-richiedere-assistenza-domiciliare-per-anziani')],
