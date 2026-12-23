@@ -1,0 +1,15 @@
+{
+ "_nota": "News «Fili di Cura» (Residenza Anni Azzurri Conero, 23/12): testo dal Word di KOS (Downloads newsaa), con correzioni minime (date, «Clinica Oncologica», «abilità residue», «équipe», «malattia di Alzheimer»); foto di gruppo completa come immagine della news (16:9, 1366 × 768), le due foto quadrate in galleria (1000 e 920 px).",
+ "modello_uri": "la-radio-on-the-road-fa-tappa-a-bagnolo",
+ "risorsa": {
+  "pagetitle": "Fili di Cura, il progetto solidale della Residenza Anni Azzurri Conero",
+  "longtitle": "Fili di Cura: doni a maglia dalla Residenza Conero",
+  "alias": "fili-di-cura-il-progetto-solidale-della-residenza-anni-azzurri-conero",
+  "description": "Le ospiti della Residenza Anni Azzurri Conero hanno realizzato a maglia e uncinetto doni per la Fondazione Salesi e gli Ospedali Riuniti di Ancona.",
+  "introtext": "Fasce per capelli, sciarpe e cappellini fatti a mano dalle ospiti, donati alle pazienti oncologiche e ai bambini dei reparti pediatrici di Ancona."
+ },
+ "contenuto": "elementi/fili-di-cura-contenuto.html",
+ "tv": {"newsImage": "assets/img/news/fili-di-cura-il-progetto-solidale-della-residenza-anni-azzurri-conero.jpg"},
+ "immagine": "files/assets/img/news/fili-di-cura-il-progetto-solidale-della-residenza-anni-azzurri-conero.jpg",
+ "galleria": "files/assets/img/news/fili-di-cura-20261223"
+}

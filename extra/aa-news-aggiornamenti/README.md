@@ -34,6 +34,21 @@ cartella se esiste già) e svuota la cache della sola news.
 |---|---|---|
 | `parkinson-20261214` | `/malattia-di-parkinson-il-ruolo-della-riabilitazione-e-le-prospettive-di-cura` | 7 foto WhatsApp del convegno del 12/12 (Downloads `aggiornamento_20261214`), ordine: apertura, relazioni, tavolo, professioniste, foto di gruppo; verticali ritagliate a 3:4 e portate a 750×1000, la foto di gruppo orizzontale 1000×750; 70-129 KB. La 06 (quattro professioniste) viene da un originale di 529×600: ingrandita, meno nitida delle altre |
 
+## News nuove in bozza (`nuova-news.php`)
+
+Crea una news NON pubblicata da un JSON: campi, contenuto (`elementi/`), `newsImage`, immagine della news in
+`assets/img/news/` e galleria copiata in `assets/img/news/<id>/` (griglia nel contenuto, come Bagnolo). Template,
+genitore e impostazioni dalla news modello (Bagnolo); editor visuale spento sulla bozza (riscriverebbe la griglia).
+Nessun file esistente sovrascritto; backup e ripristino; cache: solo la mappa del contesto (la bozza non è negli elenchi).
+
+    php extra/aa-news-aggiornamenti/nuova-news.php /www extra/aa-news-aggiornamenti/<news>.json        prova
+    ... --scrivi
+    php extra/aa-news-aggiornamenti/nuova-news.php /www --ripristina <backup>/ripristino.json --scrivi
+
+| JSON | News | Note |
+|---|---|---|
+| `fili-di-cura.json` | «Fili di Cura, il progetto solidale della Residenza Anni Azzurri Conero» (23/12) | testo dal Word di KOS (Downloads `newsaa`) con correzioni minime; foto di gruppo completa come immagine (16:9, 1366 × 768, 183 KB); in galleria le due foto quadrate (Fondazione Salesi 1000 px, Residenza Conero 920 px). Nella foto della Residenza compaiono tre ospiti (il testo parla di ospiti con Alzheimer): liberatorie da confermare con KOS prima della pubblicazione |
+
 ## Regole per `scripts/deploy/sostituisci-testo.php`
 
 Inserimenti dentro il testo (non in fondo): sostituzioni esatte, con prova, backup e ripristino; lo script svuota tutta la
