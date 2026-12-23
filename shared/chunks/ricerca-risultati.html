@@ -228,6 +228,17 @@
     if (s.telefono) info.push('<a href="tel:' + esc(tel(s.tel || s.telefono)) + '">' + esc(s.telefono) + '</a>');
     if (s.oggi) info.push('Oggi: ' + esc(s.oggi));
     if (info.length) h += '<div class="kr__riga">' + info.join(' · ') + '</div>';
+    // retta giornaliera dalla carta dei servizi (23/12, solo residenze anniazzurri.it; dati/rette.json del servizio)
+    if (s.retta && (s.retta.privato || s.retta.convenzione)) {
+      var eu = function (x) { return String(x.toFixed(2)).replace('.', ',').replace(',00', ''); };
+      var fa = function (v) { return v[0] === v[1] ? eu(v[0]) + ' €' : 'da ' + eu(v[0]) + ' a ' + eu(v[1]) + ' €'; };
+      var rr = [];
+      if (s.retta.privato) rr.push('privato ' + fa(s.retta.privato));
+      if (s.retta.convenzione) rr.push('in convenzione ' + fa(s.retta.convenzione));
+      h += '<div class="kr__riga">Retta al giorno: ' + esc(rr.join(', ')) + (s.retta.carta ? ' · <a href="' + esc(s.retta.carta) +
+        '" target="_blank" rel="noopener" aria-label="Carta dei servizi ' + esc(s.retta.anno || '') + ' di ' + esc(s.nome) +
+        ' (PDF, si apre in una nuova scheda)">carta dei servizi ' + esc(s.retta.anno || '') + '</a>' : '') + '</div>';
+    }
     // nomi accessibili con il nome della struttura: nell'elenco dei link del lettore di schermo «Chiama» e «Scheda»
     // ripetuti non dicono quale (revisione UX del 17/12)
     var nn = esc(s.nome);

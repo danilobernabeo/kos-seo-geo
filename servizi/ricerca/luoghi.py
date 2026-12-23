@@ -134,8 +134,14 @@ def _carica():
         _TIPI_AMB = {k: set(v) for k, v in (dati_rt.get('tipi_ambulatoriali') or {}).items() if not k.startswith('_')}
     except (OSError, ValueError, KeyError):
         rt = {}
+    # rette dalle carte dei servizi delle residenze (23/12, scripts/ricerca/faq-rette.py): file assente, niente retta
+    try:
+        rette = json.loads((DATI / 'rette.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        rette = {}
     for s in strutture:
         s['rt'] = rt.get(s['url'])
+        s['retta'] = rette.get(s['url'])
     return comuni, strutture
 
 
@@ -570,4 +576,4 @@ def _scheda(s):
     return {'nome': s['nome'], 'url': s['url'], 'citta': citta_leggibile(s['citta']), 'km': round(s['km']), 'codice': s.get('codice', ''),
             'via': s.get('via', ''), 'cap': s.get('cap', ''), 'sp': s.get('sp', ''), 'telefono': telefono_leggibile(s.get('telefono', '')),
             'tel': s.get('telefono', ''), 'oggi': oggi(s.get('orari', ''), s.get('orari_speciali', '')), 'place_id': s.get('place_id', ''),
-            'lat': s['lat'], 'lon': s['lon'], 'rt': s.get('rt')}
+            'lat': s['lat'], 'lon': s['lon'], 'rt': s.get('rt'), 'retta': s.get('retta')}

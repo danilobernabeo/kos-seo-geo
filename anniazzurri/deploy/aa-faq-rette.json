@@ -1,0 +1,66 @@
+{
+ "nome": "Linea C ricerca: FAQ «Quanto costa una residenza Anni Azzurri in <regione>?» nelle 8 pagine regionali, generata da scripts/ricerca/faq-rette.py dalle carte dei servizi 2026 (23/12)",
+ "elements": [
+  {
+   "type": "chunk",
+   "name": "faq-rsa-in-emilia-romagna",
+   "file": "anniazzurri/elements/chunks/faq-rsa-in-emilia-romagna.html",
+   "baseline": "anniazzurri/baseline/chunks/faq-rsa-in-emilia-romagna.html"
+  },
+  {
+   "type": "chunk",
+   "name": "faq-rsa-in-liguria",
+   "file": "anniazzurri/elements/chunks/faq-rsa-in-liguria.html",
+   "baseline": "anniazzurri/baseline/chunks/faq-rsa-in-liguria.html"
+  },
+  {
+   "type": "chunk",
+   "name": "faq-rsa-in-lombardia",
+   "file": "anniazzurri/elements/chunks/faq-rsa-in-lombardia.html",
+   "baseline": "anniazzurri/baseline/chunks/faq-rsa-in-lombardia.html"
+  },
+  {
+   "type": "chunk",
+   "name": "faq-rsa-in-piemonte",
+   "file": "anniazzurri/elements/chunks/faq-rsa-in-piemonte.html",
+   "baseline": "anniazzurri/baseline/chunks/faq-rsa-in-piemonte.html"
+  },
+  {
+   "type": "chunk",
+   "name": "faq-rsa-in-toscana",
+   "file": "anniazzurri/elements/chunks/faq-rsa-in-toscana.html",
+   "baseline": "anniazzurri/baseline/chunks/faq-rsa-in-toscana.html"
+  },
+  {
+   "type": "chunk",
+   "name": "faq-rsa-in-veneto",
+   "file": "anniazzurri/elements/chunks/faq-rsa-in-veneto.html",
+   "baseline": "anniazzurri/baseline/chunks/faq-rsa-in-veneto.html"
+  },
+  {
+   "type": "chunk",
+   "name": "faq-rsa-nel-lazio",
+   "file": "anniazzurri/elements/chunks/faq-rsa-nel-lazio.html",
+   "baseline": "anniazzurri/baseline/chunks/faq-rsa-nel-lazio.html"
+  },
+  {
+   "type": "chunk",
+   "name": "faq-rsa-nelle-marche",
+   "file": "anniazzurri/elements/chunks/faq-rsa-nelle-marche.html",
+   "baseline": "anniazzurri/baseline/chunks/faq-rsa-nelle-marche.html"
+  }
+ ],
+ "cache": {
+  "risorse": [],
+  "pagine_con": [
+   "id=\"FEMI\"",
+   "id=\"FLAZ\"",
+   "id=\"FLIG\"",
+   "id=\"FLOM\"",
+   "id=\"FMAR\"",
+   "id=\"FPIE\"",
+   "id=\"FTOS\"",
+   "id=\"FVEN\""
+  ]
+ }
+}

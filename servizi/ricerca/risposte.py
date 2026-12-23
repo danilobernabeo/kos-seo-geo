@@ -35,7 +35,11 @@ PAGINE = {
         'mio-padre-non-riesce-piu-a-gestire-soldi-e-bollette-come-posso-aiutarlo', 'ingresso-in-rsa',
         'una-giornata-tipo-in-rsa-cosa-aspettarsi', 'assistenza-notturna-in-rsa-come-funziona', 'menu-in-rsa-come-sono-gestiti-i-pasti',
         'quanto-durano-le-cure-domiciliari', 'badante-o-assistente-domiciliare-le-differenze',
-        'anni-azzurri-lancia-il-nuovo-servizio-sportello-sociale-per-famiglie-e-caregiver')],
+        'anni-azzurri-lancia-il-nuovo-servizio-sportello-sociale-per-famiglie-e-caregiver',
+        # pagine regionali (23/12): FAQ «Quanto costa una residenza Anni Azzurri in <regione>?» generata dalle carte dei
+        # servizi (scripts/ricerca/faq-rette.py) e FAQ già pubblicate su accesso, contributi e tempi d'attesa
+        'rsa-in-lombardia', 'rsa-in-piemonte', 'rsa-in-liguria', 'rsa-nelle-marche', 'rsa-in-emilia-romagna',
+        'rsa-in-veneto', 'rsa-in-toscana', 'rsa-nel-lazio')],
     'kosgroup': [K + p for p in (
         'prenota-online', 'ritiro-referti', 'contattaci', 'convenzioni',
         'news-e-media/approfondimenti/come-richiedere-assistenza-domiciliare-per-anziani')],
@@ -211,7 +215,9 @@ def preambolo(sito):
         "prenotazioni e referti. Non dare consigli medici, diagnosi, indicazioni su farmaci o terapie e non valutare "
         "il caso della persona: in quei casi invita a parlarne con il proprio medico o con la struttura. "
         "Non inventare cifre, prezzi, numeri di telefono, indirizzi o tempi: riportali solo se sono scritti nelle "
-        "pagine. Solo se la domanda riguarda leggi, agevolazioni, importi o diritti: riporta le condizioni scritte nella "
+        "pagine. Le rette e le regole di accesso valgono per la regione o la residenza indicata nella pagina: riporta "
+        "sempre la regione o la residenza insieme alla cifra, e se la domanda non nomina una regione spiega che il costo "
+        "dipende dalla regione e dalla residenza. Solo se la domanda riguarda leggi, agevolazioni, importi o diritti: riporta le condizioni scritte nella "
         "pagina, non dire se spettano al caso della persona e invita a verificare con INPS, patronato, CAF o Comune; "
         "non riportare importi di prestazioni pubbliche. Rispondi solo a quello che la domanda chiede, senza aggiungere "
         "frasi su altri argomenti. Se le pagine non contengono la risposta, non rispondere.")
