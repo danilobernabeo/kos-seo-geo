@@ -110,3 +110,33 @@ class Controlli1612(unittest.TestCase):
             for p in pagine:
                 self.assertNotIn(p, PAGINE[sito])
 
+
+
+class CostiRegione(unittest.TestCase):
+    """23/12: domande sui costi con un luogo, risposta dalla sola pagina della regione."""
+
+    def test_regione_e_citta(self):
+        from risposte import pagine_regione
+        A = 'https://anniazzurri.it/'
+        self.assertEqual(pagine_regione('anniazzurri', 'quanto costa una rsa in piemonte'),
+                         [A + 'rsa-in-piemonte', A + 'cosa-comprende-la-retta'])
+        self.assertEqual(pagine_regione('anniazzurri', 'rette rsa torino')[0], A + 'rsa-in-piemonte')
+        self.assertEqual(pagine_regione('anniazzurri', 'costo casa di riposo provincia di cuneo')[0], A + 'rsa-in-piemonte')
+        self.assertEqual(pagine_regione('anniazzurri', 'prezzi rsa lombardia')[0], A + 'rsa-in-lombardia')
+
+    def test_esclusi(self):
+        from risposte import pagine_regione
+        self.assertEqual(pagine_regione('anniazzurri', 'quanto costa una rsa'), [])  # nessun luogo
+        self.assertEqual(pagine_regione('anniazzurri', 'rsa a torino'), [])  # non è una domanda sui costi
+        self.assertEqual(pagine_regione('kosgroup', 'quanto costa una visita a milano'), [])
+        self.assertEqual(pagine_regione('anniazzurri', 'retta rsa palermo'), [])  # regione senza residenze
+
+    def test_filtro_e_fonti(self):
+        from risposte import corpo_risposta, _ammessa
+        p = ['https://anniazzurri.it/rsa-in-piemonte', 'https://anniazzurri.it/cosa-comprende-la-retta']
+        f = corpo_risposta('anniazzurri', 'retta rsa torino', p)['searchSpec']['searchParams']['filter']
+        self.assertIn('rsa-in-piemonte', f)
+        self.assertNotIn('rsa-in-lombardia', f)
+        self.assertNotIn('quanto-costa-una-rsa"', f)
+        self.assertTrue(_ammessa('https://anniazzurri.it/rsa-in-piemonte', 'anniazzurri', p))
+        self.assertFalse(_ammessa('https://anniazzurri.it/rsa-in-lombardia', 'anniazzurri', p))

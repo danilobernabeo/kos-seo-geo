@@ -32,7 +32,7 @@ from crisi import e_crisi
 import registro
 from pulizia import pulisci
 from luoghi import PIU_VICINE, RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
-from risposte import corpo_risposta, domanda_pratica, leggi_risposta, rinvio_pratico
+from risposte import corpo_risposta, domanda_pratica, leggi_risposta, pagine_regione, rinvio_pratico
 from testo import copertura, parole, traduci, normalizza, cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
@@ -451,8 +451,9 @@ def cerca():
                                                   )[:RISULTATI_PER_PAGINA]
                 # Risposta generata (15/12, perimetro dell'offerta e del DPO: risposte.py): la pagina la chiede a
                 # /risposta solo se qui è segnata come possibile, così i risultati non aspettano l'AI.
-                if sito in RISPOSTE and not crisi and domanda_pratica(testo) and \
-                        (not esito.get('correzione') or domanda_pratica(esito['correzione'])):
+                if sito in RISPOSTE and not crisi and (
+                        (domanda_pratica(testo) and (not esito.get('correzione') or domanda_pratica(esito['correzione'])))
+                        or (pagine_regione(sito, testo) and (not esito.get('correzione') or pagine_regione(sito, esito['correzione'])))):
                     esito['risposta'] = True
                 # riga di rinvio al contatto giusto se la sintesi manca (17/12)
                 # ma non accanto a un riquadro, che dà già telefoni e orari (revisione del 17/12 sera: a14, k12, a12)
@@ -524,8 +525,12 @@ def risposta():
     testo, regole = pulisci(originale)
     # la correzione ortografica di Vertex arriva dalla pagina (da /cerca): deve passare la regola anche lei
     correzione, _ = pulisci(str(dati.get('correzione', ''))[:200])
-    if sito not in RISPOSTE or not testo or e_crisi(originale) or e_crisi(correzione) or not domanda_pratica(testo) or \
-            (correzione and not domanda_pratica(correzione)):
+    # costi con un luogo (23/12): risposta dalla sola pagina della regione; correzione con lo stesso luogo
+    pagine = pagine_regione(sito, testo) if not domanda_pratica(testo) else []
+    if pagine and correzione and pagine_regione(sito, correzione) != pagine:
+        pagine = []
+    if sito not in RISPOSTE or not testo or e_crisi(originale) or e_crisi(correzione) or \
+            not (pagine or (domanda_pratica(testo) and (not correzione or domanda_pratica(correzione)))):
         registra(evento='risposta', sito=sito, esito='non_prevista')
         return jsonify(risposta=None)
     if not entro_il_limite():
@@ -535,12 +540,12 @@ def risposta():
     servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
                 f'{APP[sito]}/servingConfigs/default_search:answer')
     try:
-        r = _sessione.post(servizio, json=corpo_risposta(sito, testo), timeout=25,
+        r = _sessione.post(servizio, json=corpo_risposta(sito, testo, pagine or None), timeout=25,
                            headers={'Authorization': 'Bearer ' + credenziali(), 'x-goog-user-project': PROGETTO})
         if r.status_code != 200:
             raise RuntimeError(f'vertex {r.status_code}')
         j = r.json()
-        esito, motivo = leggi_risposta(j, sito, senza_marchio)
+        esito, motivo = leggi_risposta(j, sito, senza_marchio, pagine or None)
     except Exception as e:  # noqa: BLE001 - nel log solo il tipo e lo stato HTTP, mai messaggi che possano contenere testo
         registra(severity='ERROR', evento='errore_risposta', sito=sito, tipo=type(e).__name__,
                  dettaglio=str(e) if isinstance(e, RuntimeError) else '')

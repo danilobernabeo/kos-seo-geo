@@ -7,7 +7,9 @@
 Nessun testo nei log, come per la ricerca.
 """
 import re
+import json
 import unicodedata
+from pathlib import Path
 
 A = 'https://anniazzurri.it/'
 K = 'https://kosgroup.com/it/'
@@ -192,8 +194,43 @@ def domanda_pratica(testo):
     return bool(_PRATICHE.search(t)) and not _ESCLUSE.search(t) and not luogo_o_struttura(testo)
 
 
-def filtro_pagine(sito):
-    return ' OR '.join(f'siteSearch:"{u}"' for u in PAGINE.get(sito, []))
+# Domande sui costi che nominano un luogo (23/12, Danilo: la risposta breve è molto apprezzata dal gruppo di lavoro):
+# la risposta si compone dalla sola pagina regionale della regione del luogo (FAQ «Quanto costa una residenza Anni
+# Azzurri in <regione>?», generata dalle carte dei servizi) e da «Cosa comprende la retta», mai dalle altre regioni.
+_COSTI = re.compile(r' (?:cost[oi]|costa(?:no)?|prezz[oi]|rett[ae]|tariff[ae]|quanto (?:si )?(?:paga|spende|viene)) ')
+
+
+def _pagine_regionali(sito):
+    try:
+        d = json.loads((Path(__file__).parent / 'dati' / 'pagine-zona.json').read_text(encoding='utf-8'))
+        return {r: v[0] for r, v in d.get(sito, {}).get('regioni', {}).items()}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def pagine_regione(sito, testo):
+    """Pagine per la risposta a una domanda sui costi con un comune, una provincia o una regione (non una struttura):
+    [pagina regionale, cosa comprende la retta]; [] negli altri casi."""
+    if sito != 'anniazzurri':
+        return []
+    from luoghi import trova_luogo  # import tardivo: luoghi carica i dati dei comuni
+    t = _norm(testo)
+    if len(t.split()) < 2 or not _COSTI.search(t) or _ESCLUSE.search(t) or any(f' {n} ' in t for n in _nomi_strutture()):
+        return []
+    luogo = trova_luogo(testo)
+    if not luogo:
+        return []
+    tipo, nome, voci = luogo
+    if tipo == 'comune' and not any(v.get('cap') for v in voci) and not \
+            re.search(r' (?:a|ad|in|vicino a|presso|zona|comune di|provincia di) ' + re.escape(_norm(nome).strip()) + ' ', t):
+        return []
+    regioni = {v.get('r') for v in voci if v.get('r')}
+    url = _pagine_regionali(sito).get(regioni.pop()) if len(regioni) == 1 else None
+    return [url, A + 'cosa-comprende-la-retta'] if url else []
+
+
+def filtro_pagine(sito, pagine=None):
+    return ' OR '.join(f'siteSearch:"{u}"' for u in (pagine or PAGINE.get(sito, [])))
 
 
 NOMI = {'anniazzurri': 'Anni Azzurri (residenze per anziani e cure domiciliari del Gruppo KOS)',
@@ -222,11 +259,12 @@ def preambolo(sito):
         "frasi su altri argomenti. Se le pagine non contengono la risposta, non rispondere.")
 
 
-def corpo_risposta(sito, testo):
-    """Richiesta al metodo answer di Vertex (servingConfigs/default_search:answer)."""
+def corpo_risposta(sito, testo, pagine=None):
+    """Richiesta al metodo answer di Vertex (servingConfigs/default_search:answer); pagine: elenco ristretto (costi
+    con un luogo, pagine_regione)."""
     return {
         'query': {'text': testo},
-        'searchSpec': {'searchParams': {'maxReturnResults': 5, 'filter': filtro_pagine(sito)}},
+        'searchSpec': {'searchParams': {'maxReturnResults': 5, 'filter': filtro_pagine(sito, pagine)}},
         'answerGenerationSpec': {
             'modelSpec': {'modelVersion': 'stable'},
             'promptSpec': {'preamble': preambolo(sito)},
@@ -244,9 +282,9 @@ def corpo_risposta(sito, testo):
     }
 
 
-def _ammessa(url, sito):
+def _ammessa(url, sito, pagine=None):
     u = (url or '').split('#')[0].split('?')[0].rstrip('/')
-    return u in {p.rstrip('/') for p in PAGINE.get(sito, [])}
+    return u in {p.rstrip('/') for p in (pagine or PAGINE.get(sito, []))}
 
 
 # Sotto questa aderenza complessiva (0-1) la risposta non si mostra; un tratto di testo senza citazione più lungo di
@@ -255,7 +293,7 @@ ADERENZA_MIN = 0.6
 SCOPERTO_MAX = 25
 
 
-def leggi_risposta(j, sito, senza_marchio=lambda t: t):
+def leggi_risposta(j, sito, senza_marchio=lambda t: t, pagine=None):
     """Dalla risposta di Vertex al formato della pagina. Restituisce (risposta, motivo): risposta None con il motivo
     (registrato nel log, mai testo) se Vertex non ha risposto o se la risposta non è del tutto fondata sulle pagine
     dell'elenco: senza citazioni, con una fonte fuori elenco, con tratti lunghi non citati o con aderenza bassa.
@@ -306,7 +344,7 @@ def leggi_risposta(j, sito, senza_marchio=lambda t: t):
         for k in rif:
             info = riferimenti[k].get('unstructuredDocumentInfo') or (riferimenti[k].get('chunkInfo') or {}).get('documentMetadata') or {}
             url = info.get('uri', '')
-            if not _ammessa(url, sito):
+            if not _ammessa(url, sito, pagine):
                 return None, 'fonte_fuori_elenco'
             if url not in numero:
                 fonti.append({'titolo': senza_marchio(info.get('title', '')) or url, 'url': url})
