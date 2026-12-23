@@ -228,7 +228,8 @@ if ($esistente) {
     foreach (array_keys(array_diff_key($campi, ['content' => 1])) as $k) $x['campi'][$k] = $esistente->get($k);
     foreach (array_keys($tvNuove) as $n) $x['tv'][$n] = $tvValore($esistente, $n);
     $R['risorse'][] = $x; $salvaR();
-    foreach (array_merge(['menuindex', 'published', 'alias'], $RIS ? [] : ['hidemenu', 'searchable']) as $k) unset($campi[$k]);
+    // visibilità sempre da config: riservata → nascosta e non ricercabile; pubblica → come il modello (23/12)
+    foreach (['menuindex', 'published', 'alias'] as $k) unset($campi[$k]);
     $o = $esistente;
     $o->fromArray($campi);
 } else {
