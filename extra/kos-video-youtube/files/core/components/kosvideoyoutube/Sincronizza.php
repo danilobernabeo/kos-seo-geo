@@ -342,13 +342,15 @@ class Sincronizza
 
     /** segnaposto di un link a una pagina di kosgroup.com dentro il testo (diventa <a> in contenuto()) */
     public const LINK = "\u{E000}";
+    /** segnaposto di un link a una pagina di anniazzurri.it (sito del gruppo): diventa <a> con il testo «anniazzurri.it» (23/12) */
+    public const LINK_AA = "\u{E002}";
 
     /**
      * testo della descrizione YouTube senza hashtag e righe di soli link/social. I link a pagine di kosgroup.com restano,
      * come segnaposto del percorso (link interno assoluto, regola del progetto); gli altri link si tolgono, e con loro un
      * invito rimasto senza destinazione («Scopri di più:», «Info:») a fine riga (13/12).
      */
-    public static function testo(string $d, bool $pulisci = true): array
+    public static function testo(string $d, bool $pulisci = true, bool $esterniAA = true, bool $invitiNuovi = true): array
     {
         $paragrafi = [];
         if ($pulisci) $d = Trascrizioni::bmp($d);
@@ -356,19 +358,25 @@ class Sincronizza
             $righe = [];
             foreach (explode("\n", $p) as $r) {
                 $tolto = false;
-                $r = preg_replace_callback('~https?://\S+~u', function ($m) use (&$tolto) {
+                $r = preg_replace_callback('~https?://\S+~u', function ($m) use (&$tolto, $esterniAA) {
                     $u = rtrim($m[0], '.,;:!?)»"\'');
                     $resto = substr($m[0], strlen($u));
                     if (preg_match('~^https?://(?:www\.)?kosgroup\.com(/[^?#\s]*)?~i', $u, $k)) {
                         $path = '/' . trim($k[1] ?? '', '/');
                         return self::LINK . $path . self::LINK . $resto;
                     }
+                    // pagine di anniazzurri.it (sito del gruppo): link esterno, come nel paragrafo delle strutture (23/12)
+                    if ($esterniAA && preg_match('~^https?://(?:www\.)?anniazzurri\.it(/[^?#\s]*)?$~i', $u, $k)) {
+                        return self::LINK_AA . 'https://anniazzurri.it/' . ltrim(rtrim($k[1] ?? '', '/'), '/') . self::LINK_AA . $resto;
+                    }
                     $tolto = true;
                     return $resto;
                 }, $r);
                 $r = trim($r);
-                // invito rimasto senza link: «… Scopri di più:» → tolto
-                if ($tolto) $r = trim(preg_replace('/(?:^|(?<=[.!?…])\s*)[^.!?…:' . self::LINK . ']{1,40}:\s*$/u', '', $r));
+                // invito rimasto senza link: «… Scopri di più:», «… Scopri di più su», «… clicca qui» → tolto (23/12: anche senza i due punti)
+                if ($tolto) $r = trim($invitiNuovi
+                    ? preg_replace('/(?:^|(?<=[.!?…])\s*)[^.!?…:' . self::LINK . self::LINK_AA . ']{1,40}(?::|\s(?:su|qui|al link|al sito|sul sito))\s*$/iu', '', $r)
+                    : preg_replace('/(?:^|(?<=[.!?…])\s*)[^.!?…:' . self::LINK . ']{1,40}:\s*$/u', '', $r));   // regola fino al 22/12
                 $r = trim(preg_replace('/(?:^|\s)#[\p{L}\p{N}_]+/u', '', $r));
                 if ($r === '' || preg_match('/^[\p{P}\p{S}\s]*$/u', $r) || preg_match('/^(seguici|iscriviti|follow|instagram|facebook|linkedin|sito|web)\b/iu', $r)) continue;
                 $righe[] = $r;
@@ -392,18 +400,19 @@ class Sincronizza
             // come li ha salvati il database a 3 byte: ogni carattere fuori dal piano base è diventato «????»
             $db = fn(string $x) => preg_replace('/[\x{10000}-\x{10FFFF}]/u', '????', $x);
             $grezzo = fn(array $par) => implode("\n", array_map(fn($x) => '<p>' . htmlspecialchars(trim($x), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>', $par));
-            $prime = [$db($grezzo(self::testoVecchio($v['descrizione']))), $db($this->contenutoGrezzo(self::testo($v['descrizione'], false)))];
+            $senzaAA = $this->contenuto(self::testo($v['descrizione'], true, false, false));   // regole dal 13/12 al 22/12 (link ad anniazzurri.it tolti)
+            $prime = [$db($grezzo(self::testoVecchio($v['descrizione']))), $db($this->contenutoGrezzo(self::testo($v['descrizione'], false))), $senzaAA, $db($senzaAA)];
             $nuovo = $this->contenuto(self::testo($v['descrizione']));
             $originale = (string) $r->get('content');
             $c = Strutture::senzaBlocco($originale);
             $codBlk = $this->st->codiciDaBlocco($originale);
             $descNuova = self::frase(self::senzaLink(self::testo($v['descrizione'])[0] ?? (string) $r->get('pagetitle')), 155);
             $descDb = (string) $r->get('description');
-            $descPrime = [$db(self::frase(self::testoVecchio($v['descrizione'])[0] ?? '', 155)), $db(self::frase(self::senzaLink(self::testo($v['descrizione'], false)[0] ?? ''), 155))];
+            $descPrime = [$db(self::frase(self::testoVecchio($v['descrizione'])[0] ?? '', 155)), $db(self::frase(self::senzaLink(self::testo($v['descrizione'], false)[0] ?? ''), 155)), self::frase(self::senzaLink(self::testo($v['descrizione'], true, false, false)[0] ?? ''), 155)];
             $cambiaDesc = $descDb !== $descNuova && in_array($descDb, $descPrime, true) && $descNuova !== '';
             if ($nuovo === $c && !$cambiaDesc) continue;
             if ($nuovo !== $c && !in_array($c, $prime, true)) { $this->righe[] = "= {$p['id']} /{$p['uri']}: testo modificato dopo l'importazione, non lo tocco"; continue; }
-            $this->righe[] = "~ {$p['id']} /{$p['uri']}: " . ($nuovo !== $c ? 'testo (link a kosgroup.com, emoji e lettere stilizzate)' : '') . ($cambiaDesc ? ($nuovo !== $c ? ' e ' : '') . 'description' : '');
+            $this->righe[] = "~ {$p['id']} /{$p['uri']}: " . ($nuovo !== $c ? 'testo (link a kosgroup.com e anniazzurri.it, emoji e lettere stilizzate)' : '') . ($cambiaDesc ? ($nuovo !== $c ? ' e ' : '') . 'description' : '');
             if (!$scrivi) continue;
             $prima = ['content' => $originale, 'description' => $descDb, 'introtext' => (string) $r->get('introtext'), 'tv' => $this->tv($p['id'], Trascrizioni::TV)];
             // stesso paragrafo delle strutture, senza le strutture che il testo nuovo collega già
@@ -437,6 +446,7 @@ class Sincronizza
     /** testo semplice (description, controlli): il link a kosgroup.com non compare */
     public static function senzaLink(string $t): string
     {
+        $t = preg_replace('/\s*[^.!?…:' . self::LINK_AA . ']{1,40}(?::|\s(?:su|qui))\s*' . self::LINK_AA . '[^' . self::LINK_AA . ']*' . self::LINK_AA . '|' . self::LINK_AA . '[^' . self::LINK_AA . ']*' . self::LINK_AA . '/iu', '', $t);
         return trim(preg_replace('/\s*[^.!?…:' . self::LINK . ']{1,40}:\s*' . self::LINK . '[^' . self::LINK . ']*' . self::LINK . '|' . self::LINK . '[^' . self::LINK . ']*' . self::LINK . '/u', '', $t));
     }
 
@@ -476,6 +486,8 @@ class Sincronizza
                 return '<a href="[[~' . (int) $r->get('id') . ']]">' . htmlspecialchars($t, ENT_QUOTES) . '</a>';
             }, $h);
             $h = trim(preg_replace('/\s*[^.!?…:<>]{1,40}:\s*\x{E001}|\x{E001}/u', '', $h));
+            $h = preg_replace_callback('/' . self::LINK_AA . '([^' . self::LINK_AA . ']*)' . self::LINK_AA . '/u',
+                fn($m) => '<a href="' . htmlspecialchars($m[1], ENT_QUOTES) . '" target="_blank" rel="noopener">anniazzurri.it</a>', $h);
             if ($h !== '') $out[] = "<p>$h</p>";
         }
         return implode("\n", $out);

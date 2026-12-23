@@ -269,4 +269,10 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
   nuovi 107; FERMO per la soglia, poi `--scrivi --forza`: **107 bozze create** (circa 30 minuti, con le descrizioni
   scritte da Gemini dove YouTube non ne ha). Ripristino:
   `php extra/kos-video-youtube/sincronizza.php /www --ripristina /paas/c0095/backup-kos-seo-geo/20261223-071759-video-youtube/ripristino.json --scrivi`
+- **Link ad anniazzurri.it nelle descrizioni (23/12):** sulla bozza del video MUBA restava «Scopri di più su» senza
+  seguito: il link ad anniazzurri.it era tolto (si tenevano solo quelli a kosgroup.com) e l'invito si toglieva solo se
+  finiva con i due punti. Ora i link a pagine di anniazzurri.it (sito del gruppo) restano, come link esterno con il
+  testo «anniazzurri.it» (stesso criterio del paragrafo delle strutture); gli altri link si tolgono insieme all'invito
+  anche senza i due punti («… su», «… qui», «… al link»). Le bozze già create con il testo di allora si rifanno con
+  `--aggiorna-testi` (solo bozze con il testo non modificato dalla redazione).
 
