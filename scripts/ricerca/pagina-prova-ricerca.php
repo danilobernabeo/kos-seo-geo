@@ -94,7 +94,8 @@ if (isset($opt['togli'])) {
     exit(0);
 }
 $servizio = rtrim((string) ($opt['servizio'] ?? ''), '/');
-if (!preg_match('#^https://[a-z0-9-]+\.europe-west8\.run\.app$#', $servizio)) { fwrite(STDERR, "FERMO: --servizio=https://….europe-west8.run.app\n"); exit(1); }
+// anche l'indirizzo della revisione con tag di Cloud Run (prova---ricerca-….a.run.app), per collaudare sullo stage (23/12)
+if (!preg_match('#^https://(?:[a-z0-9-]+\.europe-west8\.run\.app|prova---ricerca-[a-z0-9]+-oc\.a\.run\.app)$#', $servizio)) { fwrite(STDERR, "FERMO: --servizio=https://….europe-west8.run.app o https://prova---ricerca-….a.run.app\n"); exit(1); }
 
 // stesso codice della pagina dei risultati definitiva (chunk shared/chunks/ricerca-risultati.html), con i valori scritti
 // al posto dei segnaposto MODX: la pagina di prova non dipende dall'impostazione ricerca.servizio
