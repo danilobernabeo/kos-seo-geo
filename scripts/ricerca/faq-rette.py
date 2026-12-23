@@ -103,7 +103,7 @@ def voce(regione, vv, anno, n, stile='classico'):
             parti.append(f"privato{' (fuori regione)' if v.get('privato_fuori_regione') else ''} "
                          f"{fascia(v['privato_min'], v['privato_max'], v.get('privato_a_partire'))}")
         if v.get('convenzionato_min') is not None:
-            parti.append(f"convenzione {fascia(v['convenzionato_min'], v['convenzionato_max'], v.get('convenzionato_a_partire'))}")
+            parti.append(f"in convenzione {fascia(v['convenzionato_min'], v['convenzionato_max'], v.get('convenzionato_a_partire'))}")
         nota = f"; {html.escape(v['nota_retta'], quote=False)}" if v.get('nota_retta') else ''
         path = '/' + v['url'].split('anniazzurri.it/', 1)[1]
         nome = html.escape(v['nome'].replace('Residenza Anni Azzurri ', ''), quote=False)
