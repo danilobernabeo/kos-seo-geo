@@ -258,3 +258,15 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
   chiave nuova per la produzione, gli esiti dello stage copiati prima (testimonianze già riconosciute), le trascrizioni a
   lotti sulle sole bozze e le 21 pagine già pubblicate solo dopo la rilettura della redazione (la nota promette «salvato
   come bozza e riletto»). `installa.php` non svuota più tutta la cache: impostazioni, elementi e le sole pagine video.
+
+## Produzione (23/12/2026)
+
+- Installazione (c0095): file, impostazioni, TV, riga nel template, chiave tolta da `syncYoutubeVideos`. La prima
+  scrittura si è fermata sullo svuotamento della cache delle pagine video (iteratore xPDO senza criteri dopo
+  `refresh()`): sostituito da una query diretta e rilanciato. `kos.vertex_account` copiata dallo stage con
+  `copia-impostazione.php` (valore mai mostrato; impronte confrontate).
+- Prova: playlist 128 video (due in più dello stage: «Il nostro 2026», 17/12, e il video MUBA, 22/12), sul sito 21,
+  nuovi 107; FERMO per la soglia, poi `--scrivi --forza`: **107 bozze create** (circa 30 minuti, con le descrizioni
+  scritte da Gemini dove YouTube non ne ha). Ripristino:
+  `php extra/kos-video-youtube/sincronizza.php /www --ripristina /paas/c0095/backup-kos-seo-geo/20261223-071759-video-youtube/ripristino.json --scrivi`
+
