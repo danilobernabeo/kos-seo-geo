@@ -41,8 +41,11 @@ $modx->initialize('mgr');
 $svuotaVideo = function () use ($modx): int {
     $modx->cacheManager->refresh(['system_settings' => [], 'scripts' => []]);
     $t = $modx->getObject(modTemplate::class, ['templatename' => 'video']); $n = 0;
-    if ($t) foreach ($modx->getIterator(MODX\Revolution\modResource::class, ['template' => $t->get('id')]) as $r)
-        foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/{$r->get('id')}.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/{$r->get('id')}.cache.php") ?: [])) as $f) if (@unlink($f)) $n++;
+    // id letti con una query diretta: dopo refresh() l'iteratore di xPDO in produzione restava senza criteri (23/12)
+    $ids = [];
+    if ($t && ($st = $modx->query('SELECT id FROM ' . $modx->getTableName(MODX\Revolution\modResource::class) . ' WHERE template = ' . (int) $t->get('id')))) $ids = $st->fetchAll(PDO::FETCH_COLUMN);
+    foreach ($ids as $id)
+        foreach (array_unique(array_merge(glob(MODX_CORE_PATH . "cache/*/*/resources/$id.cache.php") ?: [], glob(MODX_CORE_PATH . "cache/*/resources/$id.cache.php") ?: [])) as $f) if (@unlink($f)) $n++;
     return $n;
 };
 $dest = fn(string $rel) => MODX_CORE_PATH . substr($rel, 5);   // files/core/... → cartella core di MODX
