@@ -275,4 +275,9 @@ esterno per le 57 residenze di anniazzurri.it (`strutture-aa.json`, dalla Stores
   testo «anniazzurri.it» (stesso criterio del paragrafo delle strutture); gli altri link si tolgono insieme all'invito
   anche senza i due punti («… su», «… qui», «… al link»). Le bozze già create con il testo di allora si rifanno con
   `--aggiorna-testi` (solo bozze con il testo non modificato dalla redazione).
+- Produzione, 23/12: trascrizioni (giro manuale: 11 scritte, 15 senza parlato, 21 testimonianze con la sola descrizione;
+  le altre già trascritte alla creazione delle bozze; ripristino `/paas/c0095/backup-kos-seo-geo/20261223-075742-video-youtube/ripristino.json`);
+  `--aggiorna-testi`: 4 bozze con i link ad anniazzurri.it (ripristino `/paas/c0095/backup-kos-seo-geo/20261223-091034-video-testi/ripristino.json`).
+  Cron ancora spento (`kos.youtube_attiva` = 0) finché la redazione non rivede la playlist del sito, che contiene quasi
+  tutto il canale (caricata il 13/12 dalla selezione di allora) e riceve anche video aggiunti al caricamento (MUBA, «Il nostro 2026»).
 
