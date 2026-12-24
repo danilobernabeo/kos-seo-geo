@@ -567,7 +567,9 @@ def strutture_vicine(sito, q):
     per_retta = sito == 'anniazzurri' and (cerca_economica(q) or (tipo != 'comune' and cerca_costo(q))) and \
         sum(_retta_minima(s) is not None for s in zona) > 1
     if per_retta:
-        zona.sort(key=lambda s: (_retta_minima(s) is None, _retta_minima(s) or 0))
+        # a parità di retta minima (in Piemonte la quota in convenzione è quasi uguale ovunque) conta quella privata
+        privato = lambda s: ((s.get('retta') or {}).get('privato') or [float('inf')] * 2)
+        zona.sort(key=lambda s: (_retta_minima(s) is None, _retta_minima(s) or 0, privato(s)))
     lontano = not zona and bool(con_km) and con_km[0]['km'] > LONTANO_KM
     # «ecco le più vicine» solo entro LONTANO_KM (revisione del 17/12 sera: Arco di Trento a 381 km per Fermo)
     scelte = zona[:MASSIMO] if zona else ([] if lontano else [x for x in con_km[:PIU_VICINE] if x['km'] <= LONTANO_KM])

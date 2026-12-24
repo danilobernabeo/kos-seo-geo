@@ -198,6 +198,9 @@ class SegnalazioniCallCenter(unittest.TestCase):
         for q, atteso in (('quanto costa una rsa in piemonte', True), ('rette rsa provincia di cuneo', True),
                           ('quanto costa una rsa a torino', False), ('rsa economica a torino', True)):
             self.assertEqual(strutture_vicine('anniazzurri', q)['per_retta'], atteso, q)
+        # a parità di quota in convenzione, la retta privata più bassa: Cit Turin (da 109 €) in fondo
+        t = [x['nome'].split('Azzurri ')[-1] for x in strutture_vicine('anniazzurri', 'rsa economica a torino')['strutture']]
+        self.assertEqual((t[0], t[-1]), ('Montanaro', 'Cit Turin'))
 
 if __name__ == '__main__':
     unittest.main()
