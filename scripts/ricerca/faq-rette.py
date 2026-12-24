@@ -33,10 +33,6 @@ def euro(x):
     return (s[:-3] if s.endswith(',00') else s) + ' €'
 
 
-def mese(x):
-    return f'{int(round(x * 30 / 10.0) * 10):,}'.replace(',', '.')
-
-
 def fascia(a, b, da=False):
     if abs(a - b) < 0.01:
         return f'a partire da {euro(a)}' if da else euro(a)
@@ -72,16 +68,17 @@ def voce(regione, vv, anno, n, stile='classico'):
     conv = [v for v in vv if v.get('convenzionato_min') is not None]
     sing = [v['singola'] for v in vv if v.get('singola')]
     righe = []
-    if priv:
-        a, b = min(v['privato_min'] for v in priv), max(v['privato_max'] for v in priv)
-        righe.append(f'<li><strong>in regime privato</strong>: {fascia(a, b)} al giorno (circa {mese(a)}'
-                     f'{"" if abs(a - b) < 0.01 else "-" + mese(b)} € al mese);</li>')
     if conv:
         a, b = min(v['convenzionato_min'] for v in conv), max(v['convenzionato_max'] for v in conv)
         righe.append(f'<li><strong>in convenzione</strong> con il Servizio Sanitario Regionale: {fascia(a, b)} al giorno '
                      f'a carico dell\'ospite; la quota sanitaria è coperta dal contributo regionale;</li>')
+    # solo cifre giornaliere, come nelle carte (24/12, Danilo): il mensile compariva solo sul privato e dava un'idea sbagliata
+    if priv:
+        a, b = min(v['privato_min'] for v in priv), max(v['privato_max'] for v in priv)
+        righe.append(f'<li><strong>in regime privato</strong>: {fascia(a, b)} al giorno;</li>')
     if sing:
         righe.append(f'<li>la camera singola ha un supplemento giornaliero a partire da {euro(min(sing))}.</li>')
+    righe[-1] = re.sub(r';</li>$', '.</li>', righe[-1])
     contr = sorted({x for v in vv for x in v.get('servizi_a_contratto', [])})
     ammiss = [v['nome'].replace('Residenza Anni Azzurri ', '') for v in vv if v.get('convenzione_ufficio_ammissioni')]
     magg = sorted({int(v['maggiorazione_temporanei'].rstrip('%')) for v in vv if v.get('maggiorazione_temporanei')})
@@ -99,11 +96,11 @@ def voce(regione, vv, anno, n, stile='classico'):
     elenco = []
     for v in sorted(vv, key=lambda x: x['nome']):
         parti = []
+        if v.get('convenzionato_min') is not None:
+            parti.append(f"in convenzione {fascia(v['convenzionato_min'], v['convenzionato_max'], v.get('convenzionato_a_partire'))}")
         if v.get('privato_min') is not None:
             parti.append(f"privato{' (fuori regione)' if v.get('privato_fuori_regione') else ''} "
                          f"{fascia(v['privato_min'], v['privato_max'], v.get('privato_a_partire'))}")
-        if v.get('convenzionato_min') is not None:
-            parti.append(f"in convenzione {fascia(v['convenzionato_min'], v['convenzionato_max'], v.get('convenzionato_a_partire'))}")
         nota = f"; {html.escape(v['nota_retta'], quote=False)}" if v.get('nota_retta') else ''
         path = '/' + v['url'].split('anniazzurri.it/', 1)[1]
         nome = html.escape(v['nome'].replace('Residenza Anni Azzurri ', ''), quote=False)
