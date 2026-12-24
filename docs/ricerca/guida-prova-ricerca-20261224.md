@@ -5,17 +5,28 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 - **kosgroup.com:** https://kosgroup.com/it/prova-ricerca-schede
 - **anniazzurri.it:** https://anniazzurri.it/prova-ricerca-schede
 
+## Come funziona, in breve
+
+La tecnologia è di Google, ma non è il motore di ricerca Google. Google cerca in tutto il web e impara ogni giorno da miliardi di ricerche; la nostra ricerca conosce solo i nostri due siti.
+
+- **Se un'informazione sul sito non c'è**, o è scritta in modo poco chiaro, la ricerca non può trovarla.
+- **La sintesi «In breve»** usa solo pagine scelte da noi. Se non trova una risposta abbastanza sicura non compare: meglio nessuna risposta che una sbagliata.
+- **Le schede delle strutture** (distanza, orari, rette) seguono regole scritte da noi. Per esempio, abbiamo dovuto insegnarle che in «dove trovo le rette» la parola «trovo» è un verbo e non il comune di Trovo.
+
+Per questo le vostre segnalazioni contano: ognuna corregge una regola o indica un contenuto che manca.
+
 ## Cosa fa
 
 - **Risultati da tutto il sito**, pagine e PDF come sono pubblicati oggi, con le pagine dei servizi prima delle news. Capisce anche le parole scritte male e le ricerche in inglese; se nessuna pagina è davvero pertinente, un avviso lo dice. Su kosgroup.com i pulsanti per sezione filtrano i risultati.
 - **Strutture vicine.**
   - Se la ricerca nomina un comune, una provincia o una regione, in testa compaiono le strutture di quella provincia, dalla più vicina, con telefono, orari e indicazioni stradali.
   - Se una struttura di un'altra provincia è più vicina, una riga la segnala.
+  - Su anniazzurri.it ogni residenza mostra la retta al giorno, con il link alla carta dei servizi. Se chiedete la più economica, o i costi di una regione o di una provincia, l'elenco parte dalla retta più bassa.
   - Se la ricerca nomina una struttura, in testa compare la sua scheda (tutte, se il nome è condiviso). Se nella zona manca il tipo cercato, il titolo lo dice e propone la struttura più vicina entro 100 km.
   - Sotto le schede compare una mappa con le stesse strutture, se avete accettato i cookie di marketing; altrimenti un pulsante permette di attivarla. Con una sola struttura, la mappa si apre sul suo riquadro. «Apri la mappa a tutto schermo» porta alla nuova mappa completa delle strutture, anch'essa in prova.
 - **Risposta «In breve».** Per le domande pratiche (ingresso e ricovero, costi, documenti, contatti, orari, prenotazioni, referti) in testa compare una breve sintesi generata dall'AI, con i link alle pagine da cui è tratta.
   - **Fonti:** usa solo un elenco chiuso di pagine del sito.
-  - **Quando non compare, per scelta:** domande su sintomi, diagnosi, farmaci o terapie; domande che nominano una città o una struttura; temi fiscali, psichiatria e urgenze; casi in cui le pagine non bastano.
+  - **Quando non compare, per scelta:** domande su sintomi, diagnosi, farmaci o terapie; domande che nominano una città o una struttura (tranne i costi delle residenze Anni Azzurri: lì la sintesi riporta le rette della zona); temi fiscali, psichiatria e urgenze; casi in cui le pagine non bastano.
   - **Al posto della sintesi:** per le domande pratiche senza sintesi (per esempio orari delle visite o cosa portare per il ricovero) compare la riga «A chi chiedere», con il contatto giusto per la domanda.
 - **Situazioni di crisi.** Se la ricerca esprime un disagio grave o un pericolo, in testa compare un riquadro con il 112 e le linee di ascolto, e nessuna sintesi.
 
@@ -24,7 +35,8 @@ Stiamo sostituendo la ricerca di Yext su kosgroup.com e anniazzurri.it. Fino al 
 | anniazzurri.it | Cosa guardare |
 |---|---|
 | che documenti servono per entrare in rsa | sintesi «In breve» con i link alle pagine |
-| quanto costa una rsa | sintesi sui costi e sulle convenzioni |
+| quanto costa una rsa a torino | sintesi con le rette della zona, poi le residenze dalla più vicina |
+| rsa più economica in lombardia | residenze dalla retta più bassa |
 | come funziona il ricovero di sollievo | sintesi e pagina del servizio tra i primi risultati |
 | il numero verde è aperto il 24 dicembre | orari festivi, con tutte le chiusure |
 | rsa a torino | strutture della provincia con telefono e orari, e le stesse sulla mappa |
