@@ -163,8 +163,9 @@
       fiscale: 'Per le detrazioni rivolgiti al tuo CAF o al commercialista; per la documentazione delle spese chiedi alla struttura.'
     }
   };
+  // il link ha il percorso della pagina: con il <base> del sito «#q=…» da solo porta alla home
   // rette senza un luogo (24/12, call center): come trovarle, sotto la sintesi o al posto del rinvio generico
-  var RETTE = 'Per vedere le rette aggiungi la città o la regione, per esempio <a href="#q=quanto+costa+una+rsa+a+torino">quanto costa ' +
+  var RETTE = 'Per vedere le rette aggiungi la città o la regione, per esempio <a href="' + esc(location.pathname) + '#q=quanto+costa+una+rsa+a+torino">quanto costa ' +
     'una rsa a torino</a>. Le tariffe di ogni residenza sono anche nella sua carta dei servizi, nel capitolo sugli aspetti economici.';
   function rinvio(j) {
     if (j.rette) {

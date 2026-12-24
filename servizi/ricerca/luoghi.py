@@ -484,6 +484,15 @@ _ECONOMICA = re.compile(r' (?:economic(?:a|o|he)|meno car[aeio]|(?:costa|costano
                         r'(?:costo|prezzo) (?:piu )?basso|rett[ae] (?:piu )?bass[ae]|low cost) ')
 
 
+# domande sui costi in generale (Danilo, 24/12): con una regione o una provincia l'ordine per retta vale sempre; con un
+# comune («quanto costa una rsa a torino») resta la distanza, salvo che si chieda la più economica
+_COSTO = re.compile(r' (?:cost[oi]|costa(?:no)?|prezz[oi]|rett[ae]|tariff[ae]|quanto (?:si )?(?:paga|spende|viene)) ')
+
+
+def cerca_costo(q):
+    return bool(_COSTO.search(' ' + normalizza(q).strip() + ' '))
+
+
 def cerca_economica(q):
     return bool(_ECONOMICA.search(' ' + normalizza(q).strip() + ' '))
 
@@ -555,7 +564,8 @@ def strutture_vicine(sito, q):
     else:
         zona = [s for s in con_km if dentro(s)]
     # più economica: ordine per retta minima; le strutture senza retta giornaliera in fondo
-    per_retta = sito == 'anniazzurri' and cerca_economica(q) and sum(_retta_minima(s) is not None for s in zona) > 1
+    per_retta = sito == 'anniazzurri' and (cerca_economica(q) or (tipo != 'comune' and cerca_costo(q))) and \
+        sum(_retta_minima(s) is not None for s in zona) > 1
     if per_retta:
         zona.sort(key=lambda s: (_retta_minima(s) is None, _retta_minima(s) or 0))
     lontano = not zona and bool(con_km) and con_km[0]['km'] > LONTANO_KM

@@ -195,6 +195,9 @@ class SegnalazioniCallCenter(unittest.TestCase):
         self.assertEqual(m, sorted(m))
         self.assertIsNone(r['strutture'][-1]['retta'])
         self.assertFalse(strutture_vicine('anniazzurri', 'rsa in Lombardia')['per_retta'])
+        for q, atteso in (('quanto costa una rsa in piemonte', True), ('rette rsa provincia di cuneo', True),
+                          ('quanto costa una rsa a torino', False), ('rsa economica a torino', True)):
+            self.assertEqual(strutture_vicine('anniazzurri', q)['per_retta'], atteso, q)
 
 if __name__ == '__main__':
     unittest.main()
