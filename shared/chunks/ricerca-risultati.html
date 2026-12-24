@@ -243,8 +243,9 @@
       var eu = function (x) { return String(x.toFixed(2)).replace('.', ',').replace(',00', ''); };
       var fa = function (v, da) { return v[0] === v[1] ? (da ? 'a partire da ' : '') + eu(v[0]) + ' €' : 'da ' + eu(v[0]) + ' a ' + eu(v[1]) + ' €'; };
       var rr = [];
-      if (s.retta.privato) rr.push('privato' + (s.retta.fuori_regione ? ' (fuori regione) ' : ' ') + fa(s.retta.privato, s.retta.da));
+      // prima la convenzione, su cui si basa l'ordine per retta, come nelle FAQ regionali (24/12)
       if (s.retta.convenzione) rr.push('in convenzione (quota dell\'ospite) ' + fa(s.retta.convenzione, s.retta.da));
+      if (s.retta.privato) rr.push('privato' + (s.retta.fuori_regione ? ' (fuori regione) ' : ' ') + fa(s.retta.privato, s.retta.da));
       if (s.retta.nota) rr.push(s.retta.nota);
       h += '<div class="kr__riga">Retta al giorno: ' + esc(rr.join(', ')) + (s.retta.carta ? ' · <a href="' + esc(s.retta.carta) +
         '" target="_blank" rel="noopener" aria-label="Carta dei servizi ' + esc(s.retta.anno || '') + ' di ' + esc(s.nome) +
