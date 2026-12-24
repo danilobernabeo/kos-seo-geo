@@ -173,6 +173,29 @@ class Zona1712(unittest.TestCase):
         self.assertTrue(r['vicina_fuori'])
 
 
+
+class SegnalazioniCallCenter(unittest.TestCase):
+    """24/12: prime segnalazioni del call center di Anni Azzurri."""
+
+    def test_parole_comuni(self):
+        for q in ('dove trovo le rette', 'dove trovo la modulistica', 'mio padre non è in grado di camminare',
+                  "quanto conta l'isee", 'camera al terzo piano', 'documenti a norma di legge', 'torno a casa dopo il ricovero',
+                  'indice di massa corporea', 'rsa in campagna', 'zone in cui operate', 'anziani non in grado di mangiare da soli'):
+            self.assertIsNone(trova_luogo(q), q)
+
+    def test_restano_luoghi(self):
+        for q, n in (('rsa a trovo', 'Trovo'), ('trovo', 'Trovo'), ('rsa grado', 'Grado'), ('rsa in provincia di potenza', 'Potenza'),
+                     ('casa di riposo massa', 'Massa'), ('rsa crema', 'Crema'), ('dove trovo una rsa a torino', 'Torino')):
+            self.assertEqual((trova_luogo(q) or (0, None))[1], n, q)
+
+    def test_piu_economica(self):
+        r = strutture_vicine('anniazzurri', 'qual è la rsa più economica in Lombardia?')
+        self.assertTrue(r['per_retta'])
+        m = [min(s['retta'][k][0] for k in ('privato', 'convenzione') if s['retta'][k]) for s in r['strutture'] if s['retta']]
+        self.assertEqual(m, sorted(m))
+        self.assertIsNone(r['strutture'][-1]['retta'])
+        self.assertFalse(strutture_vicine('anniazzurri', 'rsa in Lombardia')['per_retta'])
+
 if __name__ == '__main__':
     unittest.main()
 

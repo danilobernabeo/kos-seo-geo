@@ -140,3 +140,13 @@ class CostiRegione(unittest.TestCase):
         self.assertNotIn('quanto-costa-una-rsa"', f)
         self.assertTrue(_ammessa('https://anniazzurri.it/rsa-in-piemonte', 'anniazzurri', p))
         self.assertFalse(_ammessa('https://anniazzurri.it/rsa-in-lombardia', 'anniazzurri', p))
+
+    def test_economica_e_rette(self):
+        from risposte import pagine_regione, rette_senza_luogo, testo_per_risposta
+        q = 'qual è la rsa più economica in Lombardia?'
+        self.assertTrue(pagine_regione('anniazzurri', q)[0].endswith('/rsa-in-lombardia'))
+        self.assertEqual(testo_per_risposta(q), 'quanto costa una rsa in Lombardia')
+        self.assertEqual(testo_per_risposta('rette rsa torino'), 'rette rsa torino')
+        self.assertTrue(rette_senza_luogo('anniazzurri', 'dove trovo le rette'))
+        self.assertFalse(rette_senza_luogo('anniazzurri', 'quanto costa una rsa a torino'))
+        self.assertFalse(rette_senza_luogo('kosgroup', 'quanto costa una rsa'))

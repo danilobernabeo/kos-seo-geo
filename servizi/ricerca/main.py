@@ -32,7 +32,7 @@ from crisi import e_crisi
 import registro
 from pulizia import pulisci
 from luoghi import PIU_VICINE, RESIDENZE, aree_cercate, nome_struttura, nomi_nominati, nomina, ordine_struttura, struttura_nominata, pagine_di_zona, strutture_del_comune, strutture_vicine, unita_cercata, zona_della_ricerca
-from risposte import corpo_risposta, domanda_pratica, leggi_risposta, pagine_regione, rinvio_pratico
+from risposte import corpo_risposta, domanda_pratica, leggi_risposta, pagine_regione, rette_senza_luogo, rinvio_pratico, testo_per_risposta
 from testo import copertura, parole, traduci, normalizza, cerca_documenti, corta, in_titolo, nel_titolo_servizio, scorciatoia, senza_marchio, estratto_pulito
 
 PROGETTO = os.environ.get('PROGETTO', 'kos-ricerca')
@@ -455,6 +455,9 @@ def cerca():
                         (domanda_pratica(testo) and (not esito.get('correzione') or domanda_pratica(esito['correzione'])))
                         or (pagine_regione(sito, testo) and (not esito.get('correzione') or pagine_regione(sito, esito['correzione'])))):
                     esito['risposta'] = True
+                # rette senza un luogo (24/12): la pagina suggerisce come trovarle
+                if not crisi and rette_senza_luogo(sito, testo):
+                    esito['rette'] = True
                 # riga di rinvio al contatto giusto se la sintesi manca (17/12)
                 # ma non accanto a un riquadro, che dà già telefoni e orari (revisione del 17/12 sera: a14, k12, a12)
                 rinvio = '' if crisi or esito.get('luogo') else rinvio_pratico(testo)
@@ -540,7 +543,7 @@ def risposta():
     servizio = (f'{HOST}/v1/projects/{PROGETTO}/locations/{LOCALITA}/collections/default_collection/engines/'
                 f'{APP[sito]}/servingConfigs/default_search:answer')
     try:
-        r = _sessione.post(servizio, json=corpo_risposta(sito, testo, pagine or None), timeout=25,
+        r = _sessione.post(servizio, json=corpo_risposta(sito, testo_per_risposta(testo) if pagine else testo, pagine or None), timeout=25,
                            headers={'Authorization': 'Bearer ' + credenziali(), 'x-goog-user-project': PROGETTO})
         if r.status_code != 200:
             raise RuntimeError(f'vertex {r.status_code}')

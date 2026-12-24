@@ -163,7 +163,16 @@
       fiscale: 'Per le detrazioni rivolgiti al tuo CAF o al commercialista; per la documentazione delle spese chiedi alla struttura.'
     }
   };
+  // rette senza un luogo (24/12, call center): come trovarle, sotto la sintesi o al posto del rinvio generico
+  var RETTE = 'Per vedere le rette aggiungi la città o la regione, per esempio <a href="#q=quanto+costa+una+rsa+a+torino">quanto costa ' +
+    'una rsa a torino</a>. Le tariffe di ogni residenza sono anche nella sua carta dei servizi, nel capitolo sugli aspetti economici.';
   function rinvio(j) {
+    if (j.rette) {
+      rispostaBox.className = 'kr__risposta kr__rinvio'; rispostaBox.removeAttribute('aria-busy');
+      rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo" class="kr__etichetta">Dove trovare le rette</h2><p>' + RETTE + '</p>';
+      rispostaBox.hidden = false;
+      return true;
+    }
     var t = RINVIO[sito] && (RINVIO[sito][j.rinvio] || RINVIO[sito].contatti);
     if (!j.rinvio || !t) return false;
     rispostaBox.className = 'kr__risposta kr__rinvio'; rispostaBox.removeAttribute('aria-busy');
@@ -205,7 +214,7 @@
         var primaH = rispostaBox.offsetHeight, sopra = rispostaBox.getBoundingClientRect().top < 0;
         rispostaBox.innerHTML = '<h2 id="kr-risposta-titolo">In breve <span class="kr__ai">Sintesi generata dall\'AI</span></h2>' + testo +
           '<ol>' + fonti.map(function (f) { return '<li><a href="' + esc(f.url) + '">' + esc(f.titolo) + '</a></li>'; }).join('') + '</ol>' +
-          '<small>Sintesi generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura.</small>';
+          '<small>Sintesi generata automaticamente dalle pagine indicate: verifica i dettagli nella pagina o chiedi alla struttura.</small>' + (j.rette ? '<p style="margin-top:10px">' + RETTE + '</p>' : '');
         rispostaBox.className = 'kr__risposta'; rispostaBox.removeAttribute('aria-busy');
         rispostaBox.hidden = false;
         if (sopra) window.scrollBy(0, rispostaBox.offsetHeight - primaH);
@@ -278,7 +287,7 @@
     var s0 = elenco[0];
     var titolo = l.tipo === 'struttura' ? (elenco.length === 1 ? s0.nome + ' · ' + s0.citta + (s0.sp ? ' (' + s0.sp + ')' : '') :
       'Le nostre strutture «' + l.nome + '» (' + elenco.length + ')') :
-      l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' + daComune :
+      l.zona ? u[1] + ' ' + cosa + ' ' + dove + ' (' + elenco.length + ')' + (l.per_retta ? ', dalla retta più bassa' : daComune) :
       l.lontano ? 'Non abbiamo ' + cosa + (l.tipo === 'comune' ? ' vicino a ' + l.nome : ' ' + dove) :
       'Non abbiamo ' + cosa + ' ' + dove + ': ecco ' + (elenco.length === 1 ? (u[2] === 'i più vicini' ? 'il più vicino' : 'la più vicina') : u[2]);
     var conKm = l.tipo !== 'struttura' && (l.tipo === 'comune' || !l.zona);
@@ -289,6 +298,8 @@
     var sel = l.tipo === 'struttura' && elenco.length === 1 && /^\d+$/.test(String(s0.rt || '')) && ids.indexOf(s0.rt) > -1 ? '&selected=' + s0.rt : '';
     var src = schede && compatta && ids.length ? compatta + '?storeids=' + ids.join(',') + sel : '';
     var h = '<h2 id="kr-luogo-titolo">' + esc(titolo) + '</h2>';
+    if (l.per_retta) h += '<div class="kr__riga">In ordine di retta minima a carico dell\'ospite, in convenzione o in privato, secondo le ' +
+      'carte dei servizi. La retta effettiva dipende da camera, assistenza e disponibilità dei posti in convenzione.</div>';
     // la mappa va sotto le schede (revisione UX del 17/12: su telefono indirizzo e «Chiama» finivano sotto lo schermo)
     function voce(s) {
       return schede ? scheda(s, conKm) : '<li><a href="' + esc(s.url) + '">' + esc(s.nome) + '</a> <span class="kr__km">' + esc(s.citta) +

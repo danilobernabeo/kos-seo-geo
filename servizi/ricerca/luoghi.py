@@ -84,7 +84,26 @@ def _aree(s):
     return {RESIDENZE} if s['sito'] == 'anniazzurri' else set(NON_RESIDENZIALI)
 
 # comuni che sono anche parole comuni nelle ricerche (dalla prova di novembre, scripts/ricerca/misura.py, più altri)
-MAI_LUOGHI = {'scena', 'male'}
+# «in campagna», «a norma», «al terzo piano» (24/12): comuni che non sono mai il luogo cercato
+MAI_LUOGHI = {'scena', 'male', 'campagna', 'norma', 'ultimo', 'terzo', 'quarto', 'quinto', 'settimo', 'nomi', 'conta',
+              'siano', 'anzi', 'liberi', 'meta', 'finale', 'inverno'}
+# Comuni che sono anche parole di uso comune (24/12, call center: «dove trovo le rette» mostrava le strutture vicine a
+# Trovo, in provincia di Pavia; «non è in grado di camminare» quelle vicine a Grado). Contano come luogo solo se la
+# ricerca è il solo nome, se vengono dopo una parola di struttura («rsa grado», «rsa a trovo») o dopo «a», «vicino a»,
+# «zona», «provincia di», «comune di». Elenco scelto a mano fra i comuni con frequenza alta nell'italiano (wordfreq).
+PAROLE_COMUNI = set(
+    'trovo grado rende bianco bianchi sacco canale zone onore nave grosso rossa segni romana chiusa fascia naso bomba '
+    'torno colonna licenza tornata mossa amato cardinale mura parete capaci viola quindici troia greci musei fallo '
+    'cambiano quadri donato cerchio ponti urbana panni lana canna calci carro lenta toro castelli matrice arena fortezza '
+    'amaro campana martello maglie fossa rotonda scopa force penne mattinata patti altare lode altissimo borghi erbe '
+    'laghi giove acuto archi liscia diamante candela contrada casella camino mantello rive pizzo apice volano nesso cene '
+    'sigillo grotte novella taverna asso monta macello ceto pila cave covo maglione terrazzo barile perito sommo fosso '
+    'portici mango levate greggio premia fornelli furore riposto fornace tramonti girasole pico soave dazio stilo serrata '
+    'pigra tortora serre pergola mozzo ardore benestare soglio spinoso camini marta barbara vittoria bruno potenza massa '
+    'quattro chiesa mercato guarda piazza termini palazzo battaglia guardia romano madonna campione montagna marina '
+    'pietra taglio rivolta angolo fabbrica fabbriche tempio popoli boschi schiavi fontana cappella cappelle monastero '
+    'giardini macchia limone cancello casale stagno pellegrino portico scaletta lastra inverso montano belvedere incisa '
+    'villetta fossato altopiano'.split())
 NON_LUOGHI = set('salve mese parenti posta carbone varsi sono cento fondi lavoro villa casa santa centro bella vita '
                  'monte piano valle porto calcio cane ponte pace sole nove mare colle cervo ospedaletto arco pero bra '
                  'campo campi fiume lago scala forno capo prato rocca torre pieve corte castello medicina dello minori '
@@ -247,6 +266,11 @@ def trova_luogo(q):
                 continue
             if n == 1 and (chiave in NON_LUOGHI or len(chiave) < 4) and not indicato:
                 continue
+            if n == 1 and chiave in PAROLE_COMUNI and len(parole) > 1:
+                avanti = [w for w in parole[:i] if w not in ('di', 'da', 'in', 'del', 'della')]
+                if not (prima in ('a', 'ad', 'vicino', 'presso', 'zona', 'provincia', 'comune') or
+                        (avanti and avanti[-1] in _PRIMA_DI_LUOGO - {'anziani'})):
+                    continue
             if _dentro_nome_struttura(parole, i, i + n):
                 continue
             # «provincia di X» e «regione X» scelgono il livello; altrimenti il comune ha la precedenza
@@ -455,6 +479,21 @@ def pagine_di_zona(sito, zona):
     return mie, tutte
 
 
+# «qual è la rsa più economica in Lombardia?» (24/12, call center): le residenze della zona dalla retta più bassa
+_ECONOMICA = re.compile(r' (?:economic(?:a|o|he)|meno car[aeio]|(?:costa|costano) (?:di )?meno|(?:basso|minor) (?:costo|prezzo)|'
+                        r'(?:costo|prezzo) (?:piu )?basso|rett[ae] (?:piu )?bass[ae]|low cost) ')
+
+
+def cerca_economica(q):
+    return bool(_ECONOMICA.search(' ' + normalizza(q).strip() + ' '))
+
+
+def _retta_minima(s):
+    """La cifra più bassa a carico dell'ospite nella carta dei servizi, in convenzione o in privato; None se manca."""
+    r = s.get('retta') or {}
+    return min((r[k][0] for k in ('privato', 'convenzione') if r.get(k)), default=None)
+
+
 def strutture_vicine(sito, q):
     """{'nome', 'tipo', 'zona', 'strutture': [{nome, url, citta, km, via, cap, telefono, oggi, …}]} oppure None."""
     trovato = trova_luogo(q)
@@ -515,6 +554,10 @@ def strutture_vicine(sito, q):
             vicina_fuori = _scheda(con_km[0])
     else:
         zona = [s for s in con_km if dentro(s)]
+    # più economica: ordine per retta minima; le strutture senza retta giornaliera in fondo
+    per_retta = sito == 'anniazzurri' and cerca_economica(q) and sum(_retta_minima(s) is not None for s in zona) > 1
+    if per_retta:
+        zona.sort(key=lambda s: (_retta_minima(s) is None, _retta_minima(s) or 0))
     lontano = not zona and bool(con_km) and con_km[0]['km'] > LONTANO_KM
     # «ecco le più vicine» solo entro LONTANO_KM (revisione del 17/12 sera: Arco di Trento a 381 km per Fermo)
     scelte = zona[:MASSIMO] if zona else ([] if lontano else [x for x in con_km[:PIU_VICINE] if x['km'] <= LONTANO_KM])
@@ -531,6 +574,7 @@ def strutture_vicine(sito, q):
     return {'nome': nome.split('/')[0], 'tipo': tipo, 'zona': bool(zona), 'totale_zona': len(zona), 'sigla': sigla,
             'regione': regione.split('/')[0], 'provincia': provincia.split('/')[0], 'totale_mappa': in_mappa,
             'raggio_km': RAGGIO_KM, 'lontano': lontano, 'vicina_fuori': vicina_fuori, 'aree': sorted(cercate), 'unita': unita,
+            'per_retta': per_retta,
             'strutture': [_scheda(s) for s in scelte],
             # strutture della mappa compatta (id RetailTune, filtro storeids): tutta la zona del riquadro, con le stesse
             # aree e unità, o le più vicine se in zona non ce ne sono (16/12)

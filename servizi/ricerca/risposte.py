@@ -200,6 +200,30 @@ def domanda_pratica(testo):
 _COSTI = re.compile(r' (?:cost[oi]|costa(?:no)?|prezz[oi]|rett[ae]|tariff[ae]|quanto (?:si )?(?:paga|spende|viene)) ')
 
 
+_STRUTTURA_GENERICA = re.compile(r' (?:rsa|residenz[ae]|cas[ae] di riposo|struttur[ae]|rett[ae]) ')
+
+
+def rette_senza_luogo(sito, testo):
+    """«dove trovo le rette», «quanto costa una rsa» (24/12, call center): la pagina suggerisce di aggiungere il luogo e
+    ricorda la carta dei servizi."""
+    t = _norm(testo)
+    return sito == 'anniazzurri' and bool(_COSTI.search(t) and _STRUTTURA_GENERICA.search(t)) and \
+        not _ESCLUSE.search(t) and not luogo_o_struttura(testo)
+
+
+def testo_per_risposta(testo):
+    """Testo da mandare a Vertex. «la più economica» diventa la domanda sui costi della zona: la classifica la fa il
+    riquadro sulle cifre delle carte, non l'AI."""
+    from luoghi import cerca_economica, trova_luogo
+    if not cerca_economica(testo):
+        return testo
+    luogo = trova_luogo(testo)
+    if not luogo:
+        return testo
+    dove = {'provincia': 'in provincia di ', 'regione': 'in ', 'comune': 'a '}[luogo[0]] + luogo[1]
+    return 'quanto costa una rsa ' + dove
+
+
 def _pagine_regionali(sito):
     try:
         d = json.loads((Path(__file__).parent / 'dati' / 'pagine-zona.json').read_text(encoding='utf-8'))
@@ -213,9 +237,9 @@ def pagine_regione(sito, testo):
     [pagina regionale, cosa comprende la retta]; [] negli altri casi."""
     if sito != 'anniazzurri':
         return []
-    from luoghi import trova_luogo  # import tardivo: luoghi carica i dati dei comuni
+    from luoghi import cerca_economica, trova_luogo  # import tardivo: luoghi carica i dati dei comuni
     t = _norm(testo)
-    if len(t.split()) < 2 or not _COSTI.search(t) or _ESCLUSE.search(t) or any(f' {n} ' in t for n in _nomi_strutture()):
+    if len(t.split()) < 2 or not (_COSTI.search(t) or cerca_economica(testo)) or _ESCLUSE.search(t) or any(f' {n} ' in t for n in _nomi_strutture()):
         return []
     luogo = trova_luogo(testo)
     if not luogo:
