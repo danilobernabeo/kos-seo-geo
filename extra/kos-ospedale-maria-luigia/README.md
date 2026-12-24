@@ -10,7 +10,7 @@ psichiatriche (Villa Margherita Vicenza Psichiatria) e i testi del Word di KOS (
 |---|---|
 | Testata | immagine unica (foto 1, edificio con la fontana), non galleria |
 | Piè di pagina | foto 3 (edificio nuovo): la 2 è a bassa risoluzione e la 3 regge il ritaglio largo della fascia |
-| Email | dal 22/12 (Danilo): contatti e dato strutturato `info@ospedalemarialuigia.it`, pulsante «Scrivi all'Ufficio Ricoveri» e invio della relazione a `ricoveri@ospedalemarialuigia.it` (nel Word era `ospedalemarialuigia@kosgroup.com`) |
+| Email | **dal 24/12 (richiesta di KOS): nessuna email nel box dei contatti né nel dato strutturato (`str.email` vuota: non si dichiara un dato che la pagina non mostra); resta solo `ricoveri@ospedalemarialuigia.it` in «Come accedere»**. Prima, dal 22/12 (Danilo): contatti e dato strutturato `info@ospedalemarialuigia.it`, pulsante «Scrivi all'Ufficio Ricoveri» e invio della relazione a `ricoveri@ospedalemarialuigia.it` (nel Word era `ospedalemarialuigia@kosgroup.com`) |
 | Sito dell'ospedale | 22/12: ultima riga del box dei contatti (icona `assets/img/web.png`, disegnata come le altre: 48 × 48, stesso colore) e `str.sameAs` nel dato strutturato (stessa entità del `#localbusiness`) |
 | Prenotazione | niente barra né pulsante «Prenota online» (non in TuoTempo) |
 | Documenti | carta dei servizi (novembre 2020, quella in vigore), liste di attesa e soddisfazione 2025, scaricati da Danilo dal sito dell'ospedale; Trasparenza come link esterno |
